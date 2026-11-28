@@ -5,7 +5,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 ## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
   (generic start G-code from slice_bambu.py; NC-004); the tool was fixed and the re-sliced plate
-  printed 15:30 to about 18:05. Bambu Connect hand-off, AMS check and print log tools added
+  printed 15:29 to 18:07. Bambu Connect hand-off, AMS check and print log tools added
   (private playbook). Suppliers and equipment moved to the private lab repository; supplier
   evidence saved there (Mouser ISO 9001 certificates, PiShop reseller listing, McMaster-Carr
   note). copier update to minimalQMS 349de64 (PR #15).

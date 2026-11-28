@@ -22,7 +22,7 @@ from_stock:                    # parts from kc's stock, not bought for this buil
   - {pn: HWN-0006, qty: 16, source: "kc's stock; exact part Tri-Star M20X100C confirmed by kc 2026-11-27"}
   - {pn: HWB-0036, qty: 16, source: "kc's stock (Class B)"}
 made_in_house:                 # print_log.csv
-  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_2.3mf, machine: EQ-004, printed: "2026-11-28 15:30 to about 18:05",
+  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_2.3mf, machine: EQ-004, printed: "2026-11-28 15:29 to 18:07",
      process: "Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate"}
   # B001_print_P1S.3mf failed at layer 1 (NC-004); the H2S plates were not used. All plates kept in this folder.
 equipment:                     # lab repository equipment.csv
