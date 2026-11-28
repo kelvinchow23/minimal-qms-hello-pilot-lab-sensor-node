@@ -2,6 +2,28 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
+  (generic start G-code from slice_bambu.py; NC-004); the tool was fixed and the re-sliced plate
+  printed 15:30 to about 18:05. Bambu Connect hand-off, AMS check and print log tools added
+  (private playbook). Suppliers and equipment moved to the private lab repository; supplier
+  evidence saved there (Mouser ISO 9001 certificates, PiShop reseller listing, McMaster-Carr
+  note). copier update to minimalQMS 349de64 (PR #15).
+- **Independent check:** a fresh review-agent checked LSN and the lab repository against the
+  procedures and found 11 items; kc: "fix all five", and for this pilot "its ok to open up a bunch
+  of noncomfrances because were rewriting the qms as we porgress ... just make a note of it that
+  this project was used as part of the process of building the qms". Done: README and plan.yaml
+  note; `builds/B001/build.yaml` opened after the fact; NC-001 to NC-005 raised (dispositions
+  proposed, for kc); print log carries EQ numbers; rule conflicts sent to minimal-qms PR #50;
+  playbook PR #12 and private playbook PR #11; lab repository PR #2 updated (P1S qualification
+  evidence, DigiKey evidence pending).
+- **Next:** kc decides the NC dispositions; kc says where the Pi and supplies in stock were bought
+  (NC-002). Merge order: minimal-qms #49, then #50, then lab repository #2, then copier again in
+  LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
+  (closes G2R-7, NC-004 and the P1S qualification), then assemble B001 and run TP-002.
+- **Blocked / unsure:** DigiKey's certificate needs kc to download it (bot check).
+- **Time:** agent about 3 h (build 1.5, documentation 1, review 0.5); human: not yet given.
+
 ## 2026-11-27 (late): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** kc signed req 4243 and posted it to the purchasing channel (kc: "ive signed and
   uploaded to slack"). Recorded in `purchasing/purchases.csv` (P-0001 to P-0004, LSN lines only;

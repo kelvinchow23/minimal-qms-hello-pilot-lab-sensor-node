@@ -5,6 +5,8 @@ involvement: balanced      # kc, 2026-11-26: "im ok going with balanced right no
 product: LSN-A-0001        # top assembly, allocated 2026-11-24 in the design stage
 iteration: 1
 qms_rev: "349de64"   # the minimalQMS revision this project runs under (copier update 2026-11-28; earlier f4d60f4 -> f0ba1f4 -> 3c041ac)
+# LSN is the pilot used to build minimalQMS: records follow the rules in force when they were made;
+# gaps against later rules are logged as NCs (nonconformance/), not backfilled (kc, 2026-11-28).
 goal: >-
   A minimal hardware unit that can be deployed in self-driving labs, used as a hardware
   pilot to run design iterations through minimalQMS. Each iteration should produce a

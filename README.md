@@ -10,6 +10,14 @@ A minimal hardware unit that can be deployed in self-driving labs. It is also a 
 pilot: it is iterated through minimalQMS to test and fix the QMS before QMS-rev A.
 (Approved at G0, 2026-11-23; see `00_planning/plan.yaml`.)
 
+## This project and minimalQMS
+LSN was used to build minimalQMS: the procedures were written and rewritten while it ran
+(`qms_rev` in `00_planning/plan.yaml` shows each update). Its records follow the rules in force
+when they were made and are not reworked each time a rule changes. Where a record falls short
+of a rule, it is logged as a nonconformance (`nonconformance/`, found in "process") instead of
+being backfilled, and problems with the rules themselves go in `qms/qms-findings.csv`. Expect
+more of both here than in a product started under a finished QMS.
+
 ## Key specs
 - Measures temperature, humidity, pressure (BME280) and a VOC air-quality index (SGP40).
 - Raspberry Pi Zero 2 W, Wi-Fi; wall-powered through a UL-listed supply; no soldering.
@@ -24,7 +32,7 @@ Full list: `01_requirements/requirements.yaml`.
 | Current stage | Build and verify (G3 + G4 next); G2 approved 2026-11-27 |
 | Approved for build | LSN-A-0001 rev A (not released) |
 | Released revision | none yet |
-| Units built | 0 (build B001: 2 units, parts being ordered) |
+| Units built | 0 (build B001: 2 units; housings printed 2026-11-28, Mouser parts on order; `builds/B001/build.yaml`) |
 | BOM cost per unit | CA$65.52 before tax (A01, prices of 2026-11-24; Pi and SD card from inventory, not priced) |
 
 ## Where things are
@@ -42,6 +50,7 @@ Full list: `01_requirements/requirements.yaml`.
 | Filled travellers and test results | `builds/B00n/` |
 | Orders as placed | `purchasing/purchases.csv`, `purchasing/requisitions/` |
 | Approved suppliers, equipment (EQ-nnn), printer qualifications | the private lab repository (`minimal-qms-lab-private`), cited here by name or EQ number |
+| Nonconformances (including records that missed a rule) | `nonconformance/NC-nnn.md` |
 | Problems with minimalQMS itself | `qms/qms-findings.csv` |
 | Session log and time | `worklog.md` |
 
