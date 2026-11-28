@@ -39,8 +39,8 @@ Full list: `01_requirements/requirements.yaml`.
 | **The build document to build from** (instructions, A01 BOM, A02 make files, A03 tests, A04 traveller) | `03_build_package/` |
 | **What to order for a build** (reqs per supplier, totals, stock, checklist) | `builds/B00n/order_sheet.md` (upload file per supplier beside it) |
 | Filled travellers and test results | `builds/B00n/` |
-| Suppliers; orders as placed | `purchasing/suppliers.csv`; `purchasing/purchases.csv`, `purchasing/requisitions/` |
-| Test equipment | `equipment/equipment.csv` |
+| Orders as placed | `purchasing/purchases.csv`, `purchasing/requisitions/` |
+| Approved suppliers, equipment (EQ-nnn), printer qualifications | the private lab repository (`minimal-qms-lab-private`), cited here by name or EQ number |
 | Problems with minimalQMS itself | `qms/qms-findings.csv` |
 | Session log and time | `worklog.md` |
 
