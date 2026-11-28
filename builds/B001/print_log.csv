@@ -1,0 +1,5 @@
+pn,description,qty,file,printer,filament,state,started,finished,notes
+LSN-0001,"Housing base, rev A",2,B001_print_P1S.3mf,headache (P1S),PETG PETG HF #F75403 (AMS 1 slot 1),printing,2026-11-28 14:44,-,plate 1 of B001 (with 2 x LSN-0002)
+LSN-0002,"Housing lid, rev A (printed flipped)",2,B001_print_P1S.3mf,headache (P1S),PETG PETG HF #F75403 (AMS 1 slot 1),printing,2026-11-28 14:44,-,plate 1 of B001 (with 2 x LSN-0001)
+LSN-0001,"Housing base, rev A",2,B001_print_H2S.3mf,-,-,sliced,-,-,alternative plate for the H2S; not used if the P1S plate prints
+LSN-0002,"Housing lid, rev A (printed flipped)",2,B001_print_H2S.3mf,-,-,sliced,-,-,alternative plate for the H2S; not used if the P1S plate prints
