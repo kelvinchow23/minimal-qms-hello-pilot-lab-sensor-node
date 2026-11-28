@@ -25,6 +25,7 @@ Full list: `01_requirements/requirements.yaml`.
 | Approved for build | LSN-A-0001 rev A (not released) |
 | Released revision | none yet |
 | Units built | 0 (build B001: 2 units, parts being ordered) |
+| BOM cost per unit | CA$65.52 before tax (A01, prices of 2026-11-24; Pi and SD card from inventory, not priced) |
 
 ## Where things are
 | What | Where |

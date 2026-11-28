@@ -66,6 +66,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 - [ ] Is every fix found while building in the build document, re-exported, and do the units
       to be released match it (or are the differences recorded)?
 - [ ] Release: is the build document set to Released, and tagged `<PN>-rev<X>`?
+- [ ] Cost: were prices refreshed, and is the BOM cost per unit stated in the README with
+      its date and any parts on request (SOP-005 section 6)?
 
 ## G4 Released
 
