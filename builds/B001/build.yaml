@@ -24,7 +24,9 @@ from_stock:                    # parts from kc's stock, not bought for this buil
 made_in_house:                 # print_log.csv
   - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_2.3mf, machine: EQ-004, printed: "2026-11-28 15:29 to 18:07",
      process: "Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate"}
-  # B001_print_P1S.3mf failed at layer 1 (NC-004); the H2S plates were not used. All plates kept in this folder.
+     # visual check by kc 2026-11-28: "the print came out fine"; build checks (traveller steps 1, 4, 6) not done yet
+  # B001_print_P1S.3mf failed at layer 1 (NC-004). The H2S plates are the same parts sliced for the other
+  # printer as an alternative; they were never sent (Bambu task history) and are not needed. All plates kept here.
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
   - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)

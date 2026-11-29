@@ -17,6 +17,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   proposed, for kc); print log carries EQ numbers; rule conflicts sent to minimal-qms PR #50;
   playbook PR #12 and private playbook PR #11; lab repository PR #2 updated (P1S qualification
   evidence, DigiKey evidence pending).
+- **Later the same day:** kc on the reprint: "the print came out fine. it printed two full sets".
+  Bambu's task history checked: two B001 tasks only (the failed plate and the reprint, 98 g), nothing
+  queued; the H2S plates were alternatives and were never sent. Print log, build record and NC-004
+  carry the visual check. The P1S qualification stays pending: it rests on the build checks, which
+  need the parts in hand (inserts and lid snaps can be checked now; the sensor boards are on order).
 - **Next:** kc decides the NC dispositions; kc says where the Pi and supplies in stock were bought
   (NC-002). Merge order: minimal-qms #49, then #50, then lab repository #2, then copier again in
   LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
