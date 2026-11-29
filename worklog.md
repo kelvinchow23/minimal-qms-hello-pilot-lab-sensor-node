@@ -22,6 +22,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   queued; the H2S plates were alternatives and were never sent. Print log, build record and NC-004
   carry the visual check. The P1S qualification stays pending: it rests on the build checks, which
   need the parts in hand (inserts and lid snaps can be checked now; the sensor boards are on order).
+- **Insert tool clearance (kc's concern before step 1):** measured on the released base STL; the BME280
+  bosses are 3.8 mm (axis to wall) from full-height walls, 18 mm below the rim. Finding B001-C2, open;
+  depends on the size of kc's insert tool. No Benchy has been printed on either printer.
 - **Next:** kc decides the NC dispositions; kc says where the Pi and supplies in stock were bought
   (NC-002). Merge order: minimal-qms #49, then #50, then lab repository #2, then copier again in
   LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
