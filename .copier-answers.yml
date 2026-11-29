@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: 9a38e8f
+_commit: 9cdd78e
 _src_path: gh:kelvinchow23/minimal-qms-rulebook
 approver_id: kc
 approver_name: Kelvin Chow
@@ -8,6 +8,7 @@ description: Pilot lab sensor node, used to run minimalQMS end to end before QMS
 ecad_tool: KiCad
 involvement: balanced
 mcad_tool: Fusion
+origin: new
 project_code: LSN
 project_name: Lab sensor node
 repo_name: minimal-qms-hello-pilot-lab-sensor-node

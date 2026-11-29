@@ -68,4 +68,4 @@ has everything needed to buy, make, build and test the product.
 <!-- Iterations, with links to their reviews and lessons learned. -->
 
 ---
-Developed with [minimalQMS](https://github.com/kelvinchow23/minimal-qms). Project code `LSN`.
+Developed with [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook). Project code `LSN`.

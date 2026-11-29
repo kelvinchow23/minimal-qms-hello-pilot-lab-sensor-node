@@ -7,6 +7,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   and #16, playbook #12 and #14, private playbook #11. Before that, playbook #13 (design-for-x skill:
   design for manufacture, assembly and service) on kc's "go ahead". copier update to minimalQMS 9a38e8f
   (this PR): new forms SOP-006-A07 and A08, build record fields; Q33, Q35 and Q36 marked fixed.
+- **Later:** kc renamed the repos: minimal-qms is now minimal-qms-rulebook, and minimal-qms-ots-library is
+  minimal-qms-locker-room (old addresses redirect; records keep the old names as written). Merged on kc's
+  words: the rename PRs, the path for adopting an existing design (rulebook #51), the second-project
+  fixes (#53: stock from an unknown source, one findings list, substitutes, template rules), the process
+  figure (#54), playbook #15 and #17, lab repository #3 (P1S PETG test printed, cube not measured; PLA
+  plate sliced). copier update to minimalQMS 9cdd78e (this PR): template source renamed, new forms
+  SOP-003-A04 and SOP-004-A07, plan `origin: new`. LSN's findings list keeps its own IDs.
 - **Next:** unchanged from 2026-11-28 (parked until Monday 2026-11-30): insert tool measurement
   (B001-C2), P1S qualification plate, NC dispositions, receipt of the Mouser order. Outside LSN: kc wants
   minimalQMS ready to adopt an existing design as a second project.
