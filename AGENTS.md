@@ -8,13 +8,15 @@ Instructions for any AI agent (Claude Code, Codex, Cowork, …) working in this 
 **Lab sensor node** (project code `LSN`): Pilot lab sensor node, used to run minimalQMS end to end before QMS-rev A.
 
 This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms),
-revision `3c041ac` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
+revision `349de64` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
 - The procedures (SOPs) are in the minimal-qms repo, `sops/`. Shared names, IDs and the
   layout of this repo are defined in its `docs/INTERFACES.md`.
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
   do not edit `qms/forms/` (it is replaced by `copier update`). Findings about minimalQMS
   itself go in `qms/qms-findings.csv`.
-- Folders such as `purchasing/`, `builds/`, `equipment/`, `deviations/` and `nonconformance/`
+- Equipment, process qualifications and approved suppliers are kept in the organization's lab
+  repository (minimalQMS `docs/INTERFACES.md`, "Lab repository"); cite them by ID or name.
+- Folders such as `purchasing/`, `builds/`, `deviations/` and `nonconformance/`
   do not exist until their first record: create them then, with the names in minimalQMS
   `docs/INTERFACES.md`, from the form in `qms/forms/`.
 - Off-the-shelf parts, project codes and purchasing tools are in
@@ -59,6 +61,8 @@ human for approval.
    `[DOC] summary` for plans, requirements and reviews.
 6. **Run the checks before finishing,** and report failures honestly.
 7. **No secrets in the repo:** no API keys, tokens, passwords, Wi-Fi credentials or personal data.
+   No price that is not public (a quote, a discount): it stays in the private OTS library,
+   and this repo says `on request` (SOP-005 section 6).
 8. **AI output is input, not a decision.** List each finding so the human can accept or
    reject it. Don't resolve findings yourself.
 9. **Work on the current gate only.** Exploring and discussing later work is fine; acting on

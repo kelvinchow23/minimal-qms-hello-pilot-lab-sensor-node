@@ -14,7 +14,7 @@ levels:
     records: >-
       G0-G2: plan.yaml goal and scope lines; requirements.yaml with 3 to 6 essential functions
       (risks.csv optional); worklog.md design history; the build document and its appendices;
-      purchasing/suppliers.csv; the human's approval. G3-G4: one line in worklog.md that the
+      suppliers in the lab repository (SOP-005); the human's approval. G3-G4: one line in worklog.md that the
       first unit works in its intended use, with the essential checks passed.
   balanced:
     together: [[G0, G1], [G2], [G3, G4]]
