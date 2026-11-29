@@ -2,6 +2,48 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
+  (generic start G-code from slice_bambu.py; NC-004); the tool was fixed and the re-sliced plate
+  printed 15:29 to 18:07. Bambu Connect hand-off, AMS check and print log tools added
+  (private playbook). Suppliers and equipment moved to the private lab repository; supplier
+  evidence saved there (Mouser ISO 9001 certificates, PiShop reseller listing, McMaster-Carr
+  note). copier update to minimalQMS 349de64 (PR #15).
+- **Independent check:** a fresh review-agent checked LSN and the lab repository against the
+  procedures and found 11 items; kc: "fix all five", and for this pilot "its ok to open up a bunch
+  of noncomfrances because were rewriting the qms as we porgress ... just make a note of it that
+  this project was used as part of the process of building the qms". Done: README and plan.yaml
+  note; `builds/B001/build.yaml` opened after the fact; NC-001 to NC-005 raised (dispositions
+  proposed, for kc); print log carries EQ numbers; rule conflicts sent to minimal-qms PR #50;
+  playbook PR #12 and private playbook PR #11; lab repository PR #2 updated (P1S qualification
+  evidence, DigiKey evidence pending).
+- **Later the same day:** kc on the reprint: "the print came out fine. it printed two full sets".
+  Bambu's task history checked: two B001 tasks only (the failed plate and the reprint, 98 g), nothing
+  queued; the H2S plates were alternatives and were never sent. Print log, build record and NC-004
+  carry the visual check. The P1S qualification stays pending: it rests on the build checks, which
+  need the parts in hand (inserts and lid snaps can be checked now; the sensor boards are on order).
+- **Insert tool clearance (kc's concern before step 1):** measured on the released base STL; the BME280
+  bosses are 3.8 mm (axis to wall) from full-height walls, 18 mm below the rim. Finding B001-C2, open;
+  depends on the size of kc's insert tool. No Benchy has been printed on either printer.
+- **Printer qualification:** kc: "i would rather it be like some standard test to qualify a printer". The
+  rule now qualifies by standard test parts only (a 30 mm cube with calipers and a Benchy by eye), not by a
+  product's first article (Q36; minimal-qms PR #50, playbook PR #12). The test plate is sliced for the P1S
+  in the lab repository (PR #2), not printed. The B001 parts are
+  still checked at traveller steps 1, 4 and 6, but those no longer decide the printer's qualification.
+- **Next:** kc decides the NC dispositions; kc says where the Pi and supplies in stock were bought
+  (NC-002). Merge order: minimal-qms #49, then #50, then lab repository #2, then copier again in
+  LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
+  (closes G2R-7, NC-004 and the P1S qualification), then assemble B001 and run TP-002.
+- **Blocked / unsure:** DigiKey's certificate needs kc to download it (bot check).
+- **Parked until Monday 2026-11-30** (kc: "this will wait until monday"). Open then:
+  1. Insert tool (B001-C2): kc measures the heater tube's diameter and the fitted M2 tip's reach on the
+     light blue Weller iron; the pockets are 18 mm deep, the BME280 bosses 3.8 mm from the walls.
+     Depending on that: press the inserts, or change the design and reprint.
+  2. P1S qualification: the cube and Benchy plate is sliced (lab repository) and was opened in Bambu
+     Connect; not known to be printed. Needs the three cube sizes (EQ-002), the Benchy by eye, a photo.
+  3. No background watching of prints (removed at kc's request); kc says when a print has ended.
+- **Time:** agent about 5 h (build 2, documentation 2, review 1); human hands-on 1 h for the whole of 2026-11-28 (kc 2026-11-28: "i'd say 1 hour each"; not split by activity).
+
 ## 2026-11-27 (late): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** kc signed req 4243 and posted it to the purchasing channel (kc: "ive signed and
   uploaded to slack"). Recorded in `purchasing/purchases.csv` (P-0001 to P-0004, LSN lines only;
@@ -18,7 +60,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   B001; ECM-0001" etc.). Req PDF for #4243 generated through Documint by the tool and downloaded
   (`Req 4243 Mouser.pdf`). record_order.py now records only LSN's share of a req (`--plan`).
 - **Next:** kc signs and posts req #4243; then the order is recorded (`record_order.py --plan`).
-- **Time:** agent about 1 h (purchasing 0.75, design 0.25); human: not yet given.
+- **Time:** agent about 1 h (purchasing 0.75, design 0.25); human: in the day's 1 h (see the first 2026-11-27 entry).
 
 ## 2026-11-27 (later): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** purchasing reworked around one order sheet per build (kc: "it should be a document
@@ -31,7 +73,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   recorded in `purchasing/` (LSN lines only) with the req number as order_ref.
 - **Blocked / unsure:** `record_order.py` records every line of an upload file; the inventory line
   must be left out of LSN's purchases.csv by hand until the tool knows about extras.
-- **Time:** agent about 0.75 h (purchasing); human: not yet given.
+- **Time:** agent about 0.75 h (purchasing); human: in the day's 1 h (see the first 2026-11-27 entry).
 
 ## 2026-11-27: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G2-F1 accepted (kc: "yes accpet it"); G2R-5 monitoring-only statement on the
@@ -48,7 +90,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Blocked / unsure:** the Fusion MCP returned no script output this session, so the agent
   could not check for a milestone API. The OTS parts are still `draft` in the library; the
   purchasing skill asks for `released` (kc's active/obsolete question is open).
-- **Time:** agent about 0.75 h (review 0.25, documentation 0.25, purchasing 0.25); human: not yet given.
+- **Time:** agent about 0.75 h (review 0.25, documentation 0.25, purchasing 0.25); human hands-on 1 h for the whole of 2026-11-27 (kc 2026-11-28: "i'd say 1 hour each"; not split by activity).
 
 ## 2026-11-26 (evening): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** fresh independent review of the package (G2R-1 to G2R-9) recorded in DR-003 with

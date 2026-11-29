@@ -1,0 +1,35 @@
+# Build record header (SOP-006-A01). Opened 2026-11-28 after the housings had already been printed,
+# when the independent compliance check found it missing (NC-001). Nothing in it is backdated: dates
+# are when things happened, taken from purchases.csv, print_log.csv and git.
+build: B001
+started: 2026-11-27            # order sheet drawn up and Mouser req 4243 submitted; housings printed 2026-11-28
+builder: kc
+assembly: {pn: LSN-A-0001, rev: A, state: approved-for-build}   # G2, DR-003, kc 2026-11-27; not released
+built_from: {commit: a152ac4, cad: "Fusion LSN-A-0001 v31 (LSN-0001 Base v7, LSN-0002 Lid v6)"}   # main at G2 approval; A02 README
+qms_rev: "349de64"             # minimalQMS revision at the time of printing (plan.yaml)
+config:                        # made parts; software lsn-node is its own item (ECR-003), not part of this build
+  LSN-0001: A
+  LSN-0002: A
+units: []                      # 2 units; serial numbers given at assembly (SOP-002 section 7)
+
+# The fields below follow the build record as revised in minimal-qms PR #50 (open), which this pilot
+# prompted; the form in qms/forms/ does not have them yet.
+purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); not yet received
+from_stock:                    # parts from kc's stock, not bought for this build (order_sheet.md, stock.csv)
+  - {pn: ECM-0004, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
+  - {pn: ECP-0001, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
+  - {pn: ECX-0001, qty: 2, source: "kc's stock (Class B, any equivalent card; source not needed)"}
+  - {pn: HWN-0006, qty: 16, source: "kc's stock; exact part Tri-Star M20X100C confirmed by kc 2026-11-27"}
+  - {pn: HWB-0036, qty: 16, source: "kc's stock (Class B)"}
+made_in_house:                 # print_log.csv
+  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_2.3mf, machine: EQ-004, printed: "2026-11-28 15:29 to 18:07",
+     process: "Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate"}
+     # visual check by kc 2026-11-28: "the print came out fine"; build checks (traveller steps 1, 4, 6) not done yet
+  # B001_print_P1S.3mf failed at layer 1 (NC-004). The H2S plates are the same parts sliced for the other
+  # printer as an alternative; they were never sent (Bambu task history) and are not needed. All plates kept here.
+equipment:                     # lab repository equipment.csv
+  - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
+  - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)
+  - EQ-003                     # weather station reference: TP-002 pressure check
+deviations: []
+nonconformances: [NC-001, NC-002, NC-003, NC-004, NC-005]
