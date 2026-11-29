@@ -42,7 +42,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   2. P1S qualification: the cube and Benchy plate is sliced (lab repository) and was opened in Bambu
      Connect; not known to be printed. Needs the three cube sizes (EQ-002), the Benchy by eye, a photo.
   3. No background watching of prints (removed at kc's request); kc says when a print has ended.
-- **Time:** agent about 5 h (build 2, documentation 2, review 1); human: not yet given.
+- **Time:** agent about 5 h (build 2, documentation 2, review 1); human hands-on 1 h for the whole of 2026-11-28 (kc 2026-11-28: "i'd say 1 hour each"; not split by activity).
 
 ## 2026-11-27 (late): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** kc signed req 4243 and posted it to the purchasing channel (kc: "ive signed and
@@ -60,7 +60,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   B001; ECM-0001" etc.). Req PDF for #4243 generated through Documint by the tool and downloaded
   (`Req 4243 Mouser.pdf`). record_order.py now records only LSN's share of a req (`--plan`).
 - **Next:** kc signs and posts req #4243; then the order is recorded (`record_order.py --plan`).
-- **Time:** agent about 1 h (purchasing 0.75, design 0.25); human: not yet given.
+- **Time:** agent about 1 h (purchasing 0.75, design 0.25); human: in the day's 1 h (see the first 2026-11-27 entry).
 
 ## 2026-11-27 (later): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** purchasing reworked around one order sheet per build (kc: "it should be a document
@@ -73,7 +73,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   recorded in `purchasing/` (LSN lines only) with the req number as order_ref.
 - **Blocked / unsure:** `record_order.py` records every line of an upload file; the inventory line
   must be left out of LSN's purchases.csv by hand until the tool knows about extras.
-- **Time:** agent about 0.75 h (purchasing); human: not yet given.
+- **Time:** agent about 0.75 h (purchasing); human: in the day's 1 h (see the first 2026-11-27 entry).
 
 ## 2026-11-27: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G2-F1 accepted (kc: "yes accpet it"); G2R-5 monitoring-only statement on the
@@ -90,7 +90,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Blocked / unsure:** the Fusion MCP returned no script output this session, so the agent
   could not check for a milestone API. The OTS parts are still `draft` in the library; the
   purchasing skill asks for `released` (kc's active/obsolete question is open).
-- **Time:** agent about 0.75 h (review 0.25, documentation 0.25, purchasing 0.25); human: not yet given.
+- **Time:** agent about 0.75 h (review 0.25, documentation 0.25, purchasing 0.25); human hands-on 1 h for the whole of 2026-11-27 (kc 2026-11-28: "i'd say 1 hour each"; not split by activity).
 
 ## 2026-11-26 (evening): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** fresh independent review of the package (G2R-1 to G2R-9) recorded in DR-003 with
