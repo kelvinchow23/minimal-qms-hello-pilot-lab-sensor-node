@@ -35,7 +35,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
   (closes G2R-7, NC-004 and the P1S qualification), then assemble B001 and run TP-002.
 - **Blocked / unsure:** DigiKey's certificate needs kc to download it (bot check).
-- **Time:** agent about 3 h (build 1.5, documentation 1, review 0.5); human: not yet given.
+- **Parked until Monday 2026-11-30** (kc: "this will wait until monday"). Open then:
+  1. Insert tool (B001-C2): kc measures the heater tube's diameter and the fitted M2 tip's reach on the
+     light blue Weller iron; the pockets are 18 mm deep, the BME280 bosses 3.8 mm from the walls.
+     Depending on that: press the inserts, or change the design and reprint.
+  2. P1S qualification: the cube and Benchy plate is sliced (lab repository) and was opened in Bambu
+     Connect; not known to be printed. Needs the three cube sizes (EQ-002), the Benchy by eye, a photo.
+  3. No background watching of prints (removed at kc's request); kc says when a print has ended.
+- **Time:** agent about 5 h (build 2, documentation 2, review 1); human: not yet given.
 
 ## 2026-11-27 (late): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** kc signed req 4243 and posted it to the purchasing channel (kc: "ive signed and
