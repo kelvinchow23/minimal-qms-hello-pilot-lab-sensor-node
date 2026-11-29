@@ -1,0 +1,3 @@
+process,model,material,profile,nozzle_mm,status,basis,date,evidence,notes
+3D printing,Bambu Lab P1S,PETG,0.20mm Standard (Bambu system preset),0.4,qualified,cube + benchy,2026-12-01,"qualifications/qualification_P1S_PETG-HF.3mf and .jpg, printed in Bambu PETG HF; cube 30.1 x 30.0 x 29.9 mm measured with EQ-002; Benchy overhangs, bridges and chimney clean",example row - delete
+3D printing,Bambu Lab H2S,PETG,0.20mm Standard (Bambu system preset),0.4,not qualified,-,-,-,"example row - delete; material: the family (PLA, PETG, TPU, ASA/ABS), the exact material goes in the evidence; status: qualified / not qualified; basis: the standard test parts (cube + benchy for 3D printing)"

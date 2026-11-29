@@ -2,6 +2,17 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **Changed:** kc: "yes merge prs". Merged in order: minimal-qms #49 and #50, lab repository #2, LSN #15
+  and #16, playbook #12 and #14, private playbook #11. Before that, playbook #13 (design-for-x skill:
+  design for manufacture, assembly and service) on kc's "go ahead". copier update to minimalQMS 9a38e8f
+  (this PR): new forms SOP-006-A07 and A08, build record fields; Q33, Q35 and Q36 marked fixed.
+- **Next:** unchanged from 2026-11-28 (parked until Monday 2026-11-30): insert tool measurement
+  (B001-C2), P1S qualification plate, NC dispositions, receipt of the Mouser order. Outside LSN: kc wants
+  minimalQMS ready to adopt an existing design as a second project.
+- **Blocked / unsure:** nothing new.
+- **Time:** agent about 1.5 h (documentation 1, review 0.5); human: not yet given.
+
 ## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
   (generic start G-code from slice_bambu.py; NC-004); the tool was fixed and the re-sliced plate

@@ -12,8 +12,8 @@ config:                        # made parts; software lsn-node is its own item (
   LSN-0002: A
 units: []                      # 2 units; serial numbers given at assembly (SOP-002 section 7)
 
-# The fields below follow the build record as revised in minimal-qms PR #50 (open), which this pilot
-# prompted; the form in qms/forms/ does not have them yet.
+# The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
+# (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
 purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); not yet received
 from_stock:                    # parts from kc's stock, not bought for this build (order_sheet.md, stock.csv)
   - {pn: ECM-0004, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
