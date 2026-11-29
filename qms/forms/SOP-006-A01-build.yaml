@@ -9,5 +9,12 @@ config:                        # revision of every made part and firmware used
   PRX-A-0003: A
   PRX-0004: C
   PRX-0006: v1.2.0
-units: [PRX-A-0001-261202A, PRX-A-0001-261202B]
+units: [PRX-A-0001-261202A, PRX-A-0001-261202B]   # may be added at assembly
+purchases: [P-0012, P-0013]    # purchase lines bought for this build (purchases.csv)
+from_stock:                    # parts taken from stock, not bought for this build
+  - {pn: ECM-0004, qty: 2, source: "Mouser order 4100, 2026-10-02"}
+made_in_house:                 # from print_log.csv; process as qualified (lab repository qualifications.csv)
+  - {pns: [PRX-0004], file: B002_print_P1S.3mf, machine: EQ-004, process: "Bambu Lab P1S, Bambu PETG HF, 0.20mm Standard, 0.4 mm nozzle"}
+equipment: [EQ-002]            # instruments used for accept or reject decisions
 deviations: []                 # e.g. [DEV-001]
+nonconformances: []            # e.g. [NC-003]
