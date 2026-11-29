@@ -25,6 +25,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Insert tool clearance (kc's concern before step 1):** measured on the released base STL; the BME280
   bosses are 3.8 mm (axis to wall) from full-height walls, 18 mm below the rim. Finding B001-C2, open;
   depends on the size of kc's insert tool. No Benchy has been printed on either printer.
+- **Printer qualification:** kc: "i would rather it be like some standard test to qualify a printer". The
+  rule now qualifies by a Benchy only, not by a product's first article (Q36; minimal-qms PR #50, playbook
+  PR #12). A Benchy is sliced for the P1S in the lab repository (PR #2), not printed. The B001 parts are
+  still checked at traveller steps 1, 4 and 6, but those no longer decide the printer's qualification.
 - **Next:** kc decides the NC dispositions; kc says where the Pi and supplies in stock were bought
   (NC-002). Merge order: minimal-qms #49, then #50, then lab repository #2, then copier again in
   LSN. When the Mouser parts arrive: check the printed parts at traveller steps 1, 4 and 6
