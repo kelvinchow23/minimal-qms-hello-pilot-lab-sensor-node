@@ -2,6 +2,25 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-30: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **Changed (outside LSN, affects its CAD later):** kc asked for one shared Fusion library of
+  off-the-shelf models, shown in the parts catalogue ("Yes, set it up"). The hub already had a shared
+  folder `OTS library` beside the LSN folder, with ten McMaster-Carr designs used by another assembly,
+  so nothing was created or moved in Fusion. Open PRs, not merged: locker room #23 (`model` and
+  `model_source` columns, site column and filter), private library #4 (`models.csv`: where each design
+  is in the hub), playbook #18 (fusion-cad rev G: off-the-shelf designs live once in the shared
+  folder; `fusion_ots_models.py`), private playbook #13, rulebook #55 (column definition).
+- **LSN:** its nine off-the-shelf designs (ECM-0001 to 0004, ECP-0001, ECW-0001, ECX-0001,
+  HWB-0036, HWN-0006) stay in the product folder's `OTS parts` until
+  build B001 is closed, then move to the shared folder. No LSN design, BOM or record changed.
+  `check.py --repo`: 58 library parts, 3 custom parts, 0 errors.
+- **Next:** unchanged: Monday bench items (cube readings, insert tool measurement B001-C2, M2 screw
+  on a BME280 boss), NC dispositions, Mouser receipt. After B001: move the nine designs and check the
+  assembly's references.
+- **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
+  tested. The address of the GrabCAD model behind ECM-0004 is not recorded.
+- **Time:** agent about 1 h (documentation 1); human: not yet given.
+
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **Changed:** kc: "yes merge prs". Merged in order: minimal-qms #49 and #50, lab repository #2, LSN #15
   and #16, playbook #12 and #14, private playbook #11. Before that, playbook #13 (design-for-x skill:
