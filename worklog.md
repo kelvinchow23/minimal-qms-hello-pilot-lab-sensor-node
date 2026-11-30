@@ -6,10 +6,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Changed (outside LSN, affects its CAD later):** kc asked for one shared Fusion library of
   off-the-shelf models, shown in the parts catalogue ("Yes, set it up"). The hub already had a shared
   folder `OTS library` beside the LSN folder, with ten McMaster-Carr designs used by another assembly,
-  so nothing was created or moved in Fusion. Open PRs, not merged: locker room #23 (`model` and
+  so nothing was created or moved in Fusion. PRs: locker room #23 (`model` and
   `model_source` columns, site column and filter), private library #4 (`models.csv`: where each design
   is in the hub), playbook #18 (fusion-cad rev G: off-the-shelf designs live once in the shared
   folder; `fusion_ots_models.py`), private playbook #13, rulebook #55 (column definition).
+- **Merged** on kc's words, 2026-11-30 ("Yes, merge them"): locker room #23, private library #4,
+  playbook #18, private playbook #13, rulebook #55. Checks on main after the merges: `check.py --repo`
+  0 errors; `sync_template.py --check` current.
 - **LSN:** its nine off-the-shelf designs (ECM-0001 to 0004, ECP-0001, ECW-0001, ECX-0001,
   HWB-0036, HWN-0006) stay in the product folder's `OTS parts` until
   build B001 is closed, then move to the shared folder. No LSN design, BOM or record changed.
