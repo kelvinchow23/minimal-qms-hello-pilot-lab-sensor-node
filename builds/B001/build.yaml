@@ -27,6 +27,12 @@ made_in_house:                 # print_log.csv
      # visual check by kc 2026-11-28: "the print came out fine"; build checks (traveller steps 1, 4, 6) not done yet
   # B001_print_P1S.3mf failed at layer 1 (NC-004). The H2S plates are the same parts sliced for the other
   # printer as an alternative; they were never sent (Bambu task history) and are not needed. All plates kept here.
+  # Build fix 2026-11-30 (finding B001-C2, kc: "Yes, 72 mm"): the housing is now 72 mm wide (Fusion LSN-A-0001
+  # v32, LSN-0001 Base v8, LSN-0002 Lid v7). The housings printed 2026-11-28 are from Base v7 and Lid v6
+  # (68 mm wide) and are superseded; they are discarded (kc 2026-11-30: "i wil lthrow away my previous prints").
+  # Reprint sliced 2026-11-30, not printed yet: B001_print_P1S_3.3mf (LSN-0001 x2, LSN-0002 x2 from Base v8 and
+  # Lid v7; Bambu PETG HF, 0.20mm Standard; about 2.6 h, 102 g). When it is printed, add it here and update
+  # built_from. The P1S passed its PETG test parts on 2026-11-30 (lab repository qualifications.csv).
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
   - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)

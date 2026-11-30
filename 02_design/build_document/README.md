@@ -3,7 +3,7 @@ assembly: LSN-A-0001
 rev: A
 status: approved for build   # G2, DR-003, kc 2026-11-27; released at G3 + G4
 time_estimate: 40 min    # per unit, hands-on, plus SD card preparation; correct after the first build
-source: "Fusion: LSN-A-0001 v31"
+source: "Fusion: LSN-A-0001 v32"   # build fix B001-C2, 2026-11-30 (v31 at G2)
 ---
 
 # Assembly instruction: LSN-A-0001 Lab Sensor Node
@@ -62,6 +62,29 @@ Checks from the assembly-instructions skill (rev B when run; the skill is now re
 | Pictures | Every step has a render |
 
 Not covered: hands, cable stiffness, plug latching force. The first build is the final check.
+
+## Tool access re-checked for the real insert tool (2026-11-30, agent, Fusion LSN-A-0001 v32)
+
+The check above passed with an assumed tool and was wrong for the BME280 bosses (finding B001-C2). kc
+measured the iron at 8.5 mm, taken as 9 mm, so an insert axis needs 4.5 mm to the nearest wall. The
+housing was widened from 68 to 72 mm (LSN-0001 Base v8, LSN-0002 Lid v7): the sensor bay is 32 mm, was
+28 mm, and the Pi bay and partition moved 2 mm with the port wall. Measured on the exported base STL:
+
+| Bosses | Axis to nearest wall | Against a 9 mm tool |
+|---|---|---|
+| BME280 (4; 2 take inserts) | 5.8 mm, was 3.8 mm | 1.3 mm clear |
+| Pi, port wall (2) | 5.0 mm, not changed | 0.5 mm clear: shield the wall (step 1 note) |
+| Pi, partition side (2) | 6.0 mm, not changed | 1.5 mm clear |
+| SGP40 (4; 2 take inserts) | 7.3 to 9.7 mm | 2.8 mm or more clear |
+
+The Pi's port-wall bosses cannot move: the ports must reach the wall openings. Only the SGP40 bosses
+have the 2 mm heat margin of the design-for-x skill.
+In the assembly at v32: all 21 joints healthy, BOM read from the CAD equals `bom.csv`, nothing hidden.
+Interference: the intended ones (8 inserts in their holes, 8 screws in inserts, SHIM on the header
+pins, overlaps inside the imported board models), and one 0.2 mm3 sliver 0.01 mm thick where the Pi
+board seats on its 4 bosses (the board's height did not change; the widening is in y only). The step
+pictures are still the v28
+renders: the housing in them is 4 mm narrower; no step changed.
 
 ## Record
 

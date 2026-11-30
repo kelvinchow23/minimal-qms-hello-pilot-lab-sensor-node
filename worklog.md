@@ -13,6 +13,23 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Merged** on kc's words, 2026-11-30 ("Yes, merge them"): locker room #23, private library #4,
   playbook #18, private playbook #13, rulebook #55. Checks on main after the merges: `check.py --repo`
   0 errors; `sync_template.py --check` current.
+- **Merged later** on kc's words ("yes merge both"): LSN #18 (template update to minimalQMS 9cdd78e) and
+  lab repository #4 (P1S PLA test print and photo; not yet qualified).
+- **Insert tool (B001-C2):** kc measured the iron: "the soldering iron diamter is 8.5mm lets round up to
+  9mm. so one of them needs to be moved its too close to a wall". Checked on the released base STL
+  against a 9 mm tube: all four BME280 bosses are 3.8 mm from a wall (0.7 mm short), and the two that
+  take inserts are a diagonal pair, one beside each wall. They cannot be shifted inside the 28 mm
+  sensor bay (board 25.4 mm). Pi port-side bosses are 0.5 mm clear and cannot move (the ports). Finding
+  updated with kc's decision to move them; proposed: housing depth 68 to 72 mm.
+- **Changed (design, build fix, revision A kept):** kc: "Yes, 72 mm". `box_width` 68 to 72 mm in the
+  base and the lid; the Pi bay and partition moved 2 mm with the port wall (`pi_cy`, `partition_y`), so
+  the sensor bay is 32 mm and the sensors did not move. LSN-0001 Base v8, LSN-0002 Lid v7, LSN-A-0001
+  v32. The snap groove and snap bump sketches had an undimensioned circle that stayed behind when the
+  wall moved; both are now dimensioned to the wall and the rim. Checked: timelines healthy, 21 joints
+  healthy, BOM read from the CAD equals `bom.csv`, nothing hidden, the STEP names every PN. BME280 bosses
+  5.8 mm from both walls on the new STL. Make files re-exported; build document regenerated with the new
+  CAD versions, the tool's 9 mm width and a shield note for the Pi port wall (0.5 mm clear) in step 1.
+  Step pictures are still the v28 renders. The housings printed 2026-11-28 are superseded.
 - **LSN:** its nine off-the-shelf designs (ECM-0001 to 0004, ECP-0001, ECW-0001, ECX-0001,
   HWB-0036, HWN-0006) stay in the product folder's `OTS parts` until
   build B001 is closed, then move to the shared folder. No LSN design, BOM or record changed.
@@ -21,7 +38,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   on a BME280 boss), NC dispositions, Mouser receipt. After B001: move the nine designs and check the
   assembly's references.
 - **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
-  tested. The address of the GrabCAD model behind ECM-0004 is not recorded.
+  tested. The address of the GrabCAD model behind ECM-0004 is not recorded. The iron's tip reach is not
+  measured (8.5 mm was read as the heated tube).
+- **Later:** kc reviewed the fix ("looks good to me") and discards the four 68 mm housings ("i wil lthrow
+  away my previous prints"). The reprint waits for the P1S PETG qualification: kc measures the test cube.
+- **Printer test parts:** kc measured both cubes with EQ-002 (PETG 29.95, 29.96, 29.94 mm; PLA 29.99,
+  29.86, 29.95 mm; limit 30.0 +/- 0.2) and passed both Benchys ("all pass for benchy"). Lab repository
+  PR #5 marks the P1S qualified for PETG and PLA; not merged. New plate sliced from the 72 mm make
+  files: `builds/B001/B001_print_P1S_3.3mf`, 2 bases and 2 lids, about 2.6 h, 102 g; not sent.
 - **Time:** agent about 1 h (documentation 1); human: not yet given.
 
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
