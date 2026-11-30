@@ -46,6 +46,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   29.86, 29.95 mm; limit 30.0 +/- 0.2) and passed both Benchys ("all pass for benchy"). Lab repository
   PR #5 marks the P1S qualified for PETG and PLA; not merged. New plate sliced from the 72 mm make
   files: `builds/B001/B001_print_P1S_3.3mf`, 2 bases and 2 lids, about 2.6 h, 102 g; not sent.
+- **Merged** on kc's words ("Yes, merge all three"): lab repository #5 (P1S qualified for PETG and PLA),
+  LSN #19 (the 72 mm housing, make files, build package, plate) and playbook #20 (two Fusion agent
+  notes). P1S read idle with PETG HF in AMS 1 slot 1; plate opened in Bambu Connect on kc's "Yes, open
+  it". Whether it was started is not known yet.
+- **Step 1 wording:** the Kapton shield the agent had written into step 1 is removed (kc: "lets do
+  without kapton"). The step keeps the tool's 9 mm width and says to keep it upright at the 2 Pi bosses
+  by the port wall (0.5 mm clear). Build package regenerated.
 - **Time:** agent about 1 h (documentation 1); human: not yet given.
 
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc

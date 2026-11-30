@@ -117,7 +117,7 @@
    ],
    "notes": [
     "Only the bosses shown. The other 4 sensor bosses stay empty.",
-  "Tool at most 9 mm wide. The 2 Pi bosses at the port wall have 0.5 mm to spare: cover that wall with Kapton tape first."
+  "Tool at most 9 mm wide. At the 2 Pi bosses by the port wall it clears the wall by 0.5 mm: keep it upright."
    ],
    "w": 1136,
    "h": 722,

@@ -73,7 +73,7 @@ housing was widened from 68 to 72 mm (LSN-0001 Base v8, LSN-0002 Lid v7): the se
 | Bosses | Axis to nearest wall | Against a 9 mm tool |
 |---|---|---|
 | BME280 (4; 2 take inserts) | 5.8 mm, was 3.8 mm | 1.3 mm clear |
-| Pi, port wall (2) | 5.0 mm, not changed | 0.5 mm clear: shield the wall (step 1 note) |
+| Pi, port wall (2) | 5.0 mm, not changed | 0.5 mm clear: no shield (kc 2026-11-30: "lets do without kapton"); step 1 says to keep the tool upright |
 | Pi, partition side (2) | 6.0 mm, not changed | 1.5 mm clear |
 | SGP40 (4; 2 take inserts) | 7.3 to 9.7 mm | 2.8 mm or more clear |
 
