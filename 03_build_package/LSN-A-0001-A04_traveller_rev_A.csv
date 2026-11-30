@@ -4,9 +4,9 @@ Rev,A
 Assembly name,Lab Sensor Node
 Assembly no.,LSN-A-0001
 Status,Approved for build
-Date,2026-11-26
-Approval,"DR-003, kc 2026-11-27"
-Design source,Fusion LSN-A-0001 v31
+Date,2026-11-30
+Approval,"DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30"
+Design source,Fusion LSN-A-0001 v32
 
 serial_number,
 build_number,

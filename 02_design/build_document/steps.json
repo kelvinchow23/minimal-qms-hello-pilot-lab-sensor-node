@@ -2,7 +2,7 @@
  "assembly": "LSN-A-0001",
  "rev": "A",
  "title": "Lab Sensor Node",
- "source": "Fusion: LSN-A-0001 v31 (v29 + Part Number properties, lid shown), LSN-0001 Base v7, LSN-0002 Lid v6 (STLs exported from these; step renders from v28)",
+ "source": "Fusion: LSN-A-0001 v32 (build fix B001-C2: housing 72 mm wide), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; step renders from v28, when the housing was 68 mm wide)",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -36,7 +36,7 @@
  },
  "before": {
   "tools": [
-   "Heat-set insert tool with an M2 tip (about 230 °C for PETG)",
+   "Heat-set insert tool with an M2 tip (about 230 °C for PETG), at most 9 mm wide over the 20 mm above the tip",
    "Phillips #0 precision screwdriver",
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
@@ -116,7 +116,8 @@
     }
    ],
    "notes": [
-    "Only the bosses shown. The other 4 sensor bosses stay empty."
+    "Only the bosses shown. The other 4 sensor bosses stay empty.",
+  "Tool at most 9 mm wide. The 2 Pi bosses at the port wall have 0.5 mm to spare: cover that wall with Kapton tape first."
    ],
    "w": 1136,
    "h": 722,
@@ -468,17 +469,17 @@
  },
  "document": {
   "status": "Approved for build",
-  "approval": "DR-003, kc 2026-11-27",
+  "approval": "DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30",
   "print_note": "PETG, any colour, standard print profile.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-11-26\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v7\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v6\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v7)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v6)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v31)\n  Bought parts: supplier models, see the BOM (A01).\n",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-11-30\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v32)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n",
   "tp_briefs": {
    "TP-002": "i2cdetect: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Warm-up: rise at most 2 °C after 1 h; Within 60 s: hand +1 °C, breath +5 %RH, isopropyl wipe VOC +100; Pressure within ±5 hPa of the weather station; Two units agree within ±1 °C, ±5 %RH, ±2 hPa"
   },
   "no_incoming": "Every part is off the shelf, bought as the A01 Purchasing column says, or printed in house; problems show up in the build and tests. Printed parts are checked at steps 1 and 6.",
-  "date": "2026-11-26",
+  "date": "2026-11-30",
   "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015)."
  },
- "source_top": "Fusion LSN-A-0001 v31",
+ "source_top": "Fusion LSN-A-0001 v32",
  "name": "Lab Sensor Node",
  "first_unit_checks": [
   "Assembled unit within 100 × 100 × 100 mm (REQ-007)",
