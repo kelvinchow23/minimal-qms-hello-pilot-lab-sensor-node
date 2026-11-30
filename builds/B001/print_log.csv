@@ -7,3 +7,5 @@ LSN-0001,"Housing base, rev A",2,B001_print_P1S_2.3mf,EQ-004 headache (P1S),PETG
 LSN-0002,"Housing lid, rev A (printed flipped)",2,B001_print_P1S_2.3mf,EQ-004 headache (P1S),PETG PETG HF #F75403 (AMS 1 slot 1),done,2026-11-28 15:29,2026-11-28 18:07,"re-slice for P1S with the printer's own start G-code (first layer at the right temperature); plate used 98 g of filament (Bambu task history). Visual check by kc 2026-11-28: ""the print came out fine""; build checks (traveller steps 1, 4, 6) not done yet. Superseded by the B001-C2 fix (housing 72 mm wide) and discarded: kc 2026-11-30: ""i wil lthrow away my previous prints"""
 LSN-0001,"Housing base, rev A",2,B001_print_H2S_2.3mf,-,-,not used,-,-,re-slice for H2S with the printer's own start G-code (first layer at the right temperature)
 LSN-0002,"Housing lid, rev A (printed flipped)",2,B001_print_H2S_2.3mf,-,-,not used,-,-,re-slice for H2S with the printer's own start G-code (first layer at the right temperature)
+LSN-0001,LSN-0001 base rev A,2,B001_print_P1S_3.3mf,-,-,sliced,-,-,sliced for P1S
+LSN-0002,LSN-0002 lid rev A (flipped),2,B001_print_P1S_3.3mf,-,-,sliced,-,-,sliced for P1S
