@@ -13,6 +13,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Merged** on kc's words, 2026-11-30 ("Yes, merge them"): locker room #23, private library #4,
   playbook #18, private playbook #13, rulebook #55. Checks on main after the merges: `check.py --repo`
   0 errors; `sync_template.py --check` current.
+- **Merged later** on kc's words ("yes merge both"): LSN #18 (template update to minimalQMS 9cdd78e) and
+  lab repository #4 (P1S PLA test print and photo; not yet qualified).
+- **Insert tool (B001-C2):** kc measured the iron: "the soldering iron diamter is 8.5mm lets round up to
+  9mm. so one of them needs to be moved its too close to a wall". Checked on the released base STL
+  against a 9 mm tube: all four BME280 bosses are 3.8 mm from a wall (0.7 mm short), and the two that
+  take inserts are a diagonal pair, one beside each wall. They cannot be shifted inside the 28 mm
+  sensor bay (board 25.4 mm). Pi port-side bosses are 0.5 mm clear and cannot move (the ports). Finding
+  updated with kc's decision to move them; proposed: housing depth 68 to 72 mm. No CAD changed yet.
 - **LSN:** its nine off-the-shelf designs (ECM-0001 to 0004, ECP-0001, ECW-0001, ECX-0001,
   HWB-0036, HWN-0006) stay in the product folder's `OTS parts` until
   build B001 is closed, then move to the shared folder. No LSN design, BOM or record changed.
