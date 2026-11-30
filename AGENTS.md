@@ -7,9 +7,9 @@ Instructions for any AI agent (Claude Code, Codex, Cowork, …) working in this 
 
 **Lab sensor node** (project code `LSN`): Pilot lab sensor node, used to run minimalQMS end to end before QMS-rev A.
 
-This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms),
-revision `9a38e8f` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
-- The procedures (SOPs) are in the minimal-qms repo, `sops/`. Shared names, IDs and the
+This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook),
+revision `9cdd78e` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
+- The procedures (SOPs) are in the minimal-qms-rulebook repo, `sops/`. Shared names, IDs and the
   layout of this repo are defined in its `docs/INTERFACES.md`.
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
   do not edit `qms/forms/` (it is replaced by `copier update`). Findings about minimalQMS
@@ -19,8 +19,11 @@ revision `9a38e8f` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml
 - Folders such as `purchasing/`, `builds/`, `deviations/` and `nonconformance/`
   do not exist until their first record: create them then, with the names in minimalQMS
   `docs/INTERFACES.md`, from the form in `qms/forms/`.
+- Work instructions (skills) for the tools are in the playbook, cloned beside this repo:
+  `../minimal-qms-playbook/skills/` (CAD, design rules, assembly instructions, purchasing,
+  3D printing). Read the matching `SKILL.md` before tool-specific work.
 - Off-the-shelf parts, project codes and purchasing tools are in
-  [minimal-qms-ots-library](https://github.com/kelvinchow23/minimal-qms-ots-library).
+  [minimal-qms-locker-room](https://github.com/kelvinchow23/minimal-qms-locker-room).
 
 The human does not need to read the SOPs. Your job is to follow them on the human's behalf:
 ask the right questions at the right time, keep the records, and bring decisions to the
@@ -46,6 +49,11 @@ human for approval.
    date in `plan.yaml`.
 5. **At G0 approval,** register `LSN` in the OTS library's `projects.csv`
    (a PR in that repo).
+6. **If `plan.yaml` says `origin: existing`,** this is an existing design being adopted (SOP-004
+   section 7a). Record the design as found in `02_design/as_found/` before changing anything,
+   start the inventory (`qms/forms/SOP-004-A07-as-found-inventory.csv`) at G0, and work in this
+   order: complete the CAD, then identify everything that must be bought, then write the build
+   document. Rebuild the design; do not improve it. Note improvements for a later iteration.
 
 ## Hard rules
 
@@ -59,11 +67,15 @@ human for approval.
    (the BOM, the build document and its appendices, document headers).
 5. **Every commit names what it changes:** `[PN] revX: summary (ECR #n)` for parts, or
    `[DOC] summary` for plans, requirements and reviews.
-6. **Run the checks before finishing,** and report failures honestly.
+6. **Run the checks before finishing,** and report failures honestly: the OTS library's
+   `tools/check.py --repo <this repo>` (part numbers and BOM), the CAD skill's BOM check when
+   the CAD or the BOM changed, and that every YAML and CSV record still parses. minimalQMS ships
+   no automatic checks: you run them, and the human sees the result before approving.
 7. **No secrets in the repo:** no API keys, tokens, passwords, Wi-Fi credentials or personal data.
    No price that is not public (a quote, a discount): it stays in the private OTS library,
    and this repo says `on request` (SOP-005 section 6).
-8. **AI output is input, not a decision.** List each finding so the human can accept or
+8. **AI output is input, not a decision.** List each finding in
+   `02_design/reviews/findings.csv` with a recommendation, so the human can accept or
    reject it. Don't resolve findings yourself.
 9. **Work on the current gate only.** Exploring and discussing later work is fine; acting on
    it is not. Do not register the project before G0, choose parts or allocate part numbers

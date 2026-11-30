@@ -2,11 +2,40 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-30: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **Changed (outside LSN, affects its CAD later):** kc asked for one shared Fusion library of
+  off-the-shelf models, shown in the parts catalogue ("Yes, set it up"). The hub already had a shared
+  folder `OTS library` beside the LSN folder, with ten McMaster-Carr designs used by another assembly,
+  so nothing was created or moved in Fusion. PRs: locker room #23 (`model` and
+  `model_source` columns, site column and filter), private library #4 (`models.csv`: where each design
+  is in the hub), playbook #18 (fusion-cad rev G: off-the-shelf designs live once in the shared
+  folder; `fusion_ots_models.py`), private playbook #13, rulebook #55 (column definition).
+- **Merged** on kc's words, 2026-11-30 ("Yes, merge them"): locker room #23, private library #4,
+  playbook #18, private playbook #13, rulebook #55. Checks on main after the merges: `check.py --repo`
+  0 errors; `sync_template.py --check` current.
+- **LSN:** its nine off-the-shelf designs (ECM-0001 to 0004, ECP-0001, ECW-0001, ECX-0001,
+  HWB-0036, HWN-0006) stay in the product folder's `OTS parts` until
+  build B001 is closed, then move to the shared folder. No LSN design, BOM or record changed.
+  `check.py --repo`: 58 library parts, 3 custom parts, 0 errors.
+- **Next:** unchanged: Monday bench items (cube readings, insert tool measurement B001-C2, M2 screw
+  on a BME280 boss), NC dispositions, Mouser receipt. After B001: move the nine designs and check the
+  assembly's references.
+- **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
+  tested. The address of the GrabCAD model behind ECM-0004 is not recorded.
+- **Time:** agent about 1 h (documentation 1); human: not yet given.
+
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **Changed:** kc: "yes merge prs". Merged in order: minimal-qms #49 and #50, lab repository #2, LSN #15
   and #16, playbook #12 and #14, private playbook #11. Before that, playbook #13 (design-for-x skill:
   design for manufacture, assembly and service) on kc's "go ahead". copier update to minimalQMS 9a38e8f
   (this PR): new forms SOP-006-A07 and A08, build record fields; Q33, Q35 and Q36 marked fixed.
+- **Later:** kc renamed the repos: minimal-qms is now minimal-qms-rulebook, and minimal-qms-ots-library is
+  minimal-qms-locker-room (old addresses redirect; records keep the old names as written). Merged on kc's
+  words: the rename PRs, the path for adopting an existing design (rulebook #51), the second-project
+  fixes (#53: stock from an unknown source, one findings list, substitutes, template rules), the process
+  figure (#54), playbook #15 and #17, lab repository #3 (P1S PETG test printed, cube not measured; PLA
+  plate sliced). copier update to minimalQMS 9cdd78e (this PR): template source renamed, new forms
+  SOP-003-A04 and SOP-004-A07, plan `origin: new`. LSN's findings list keeps its own IDs.
 - **Next:** unchanged from 2026-11-28 (parked until Monday 2026-11-30): insert tool measurement
   (B001-C2), P1S qualification plate, NC dispositions, receipt of the Mouser order. Outside LSN: kc wants
   minimalQMS ready to adopt an existing design as a second project.

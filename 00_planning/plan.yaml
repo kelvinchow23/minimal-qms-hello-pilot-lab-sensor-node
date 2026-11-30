@@ -4,7 +4,8 @@
 involvement: balanced      # kc, 2026-11-26: "im ok going with balanced right now". G0 and G1 were passed one at a time; next G2, then G3 + G4 together (minimal-qms PR #43)
 product: LSN-A-0001        # top assembly, allocated 2026-11-24 in the design stage
 iteration: 1
-qms_rev: "9a38e8f"   # the minimalQMS revision this project runs under (copier update 2026-11-29; earlier f4d60f4 -> f0ba1f4 -> 3c041ac -> 349de64)
+origin: new                 # a new design (SOP-004 section 7a covers adopting an existing one)
+qms_rev: "9cdd78e"   # the minimalQMS revision this project runs under (copier update 2026-11-29; earlier f4d60f4 -> f0ba1f4 -> 3c041ac -> 349de64 -> 9a38e8f)
 # LSN is the pilot used to build minimalQMS: records follow the rules in force when they were made;
 # gaps against later rules are logged as NCs (nonconformance/), not backfilled (kc, 2026-11-28).
 goal: >-

@@ -1,6 +1,7 @@
 # SOP-004-A01 Development plan (appendix to SOP-004; revised with it)
 product: PRX-A-0001        # top-level part number
 iteration: 2
+origin: new                 # new, or existing: an existing design being adopted (SOP-004 section 7a)
 qms_rev: QMS-rev-A          # the minimalQMS release this product is run under
 goal: "<one or two sentences>"
 scope:
