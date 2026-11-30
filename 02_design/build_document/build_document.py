@@ -125,14 +125,21 @@ def title_block(which=None):
 
 
 def source_rule(r):
-    """Where a part may be bought, from its class (SOP-002): A from an approved supplier, B/C anywhere."""
+    """Where a part may be bought and what must match (SOP-002 sections 4 and 6): class A from an
+    approved supplier, B/C from any; match 'mpn' = only this MPN (or a library alternate), 'spec' =
+    any part to the description, with match_check the feature to check if the part differs."""
     if r["category"].startswith("Custom"):
         return "Custom"
+    match, check = r.get("match", ""), r.get("match_check", "")
     if r.get("class") == "A":
-        return "Approved supplier, exact part"
-    if r.get("exact_part") == "yes":
-        return "Any supplier, exact part"
-    return "Any supplier, any matching part"
+        if match != "mpn":
+            sys.exit(f"bom.csv {r['ref']}: a class A line is match 'mpn' (SOP-002 section 4)")
+        return "Approved supplier, this MPN"
+    if match == "mpn":
+        return "Any supplier, this MPN"
+    if match == "spec":
+        return f"Any supplier, to spec: check {check}" if check and check != "-" else "Any supplier, to spec"
+    sys.exit(f"bom.csv {r['ref']}: match must be 'mpn' or 'spec', not {match!r}")
 
 
 def write_appendix_a():

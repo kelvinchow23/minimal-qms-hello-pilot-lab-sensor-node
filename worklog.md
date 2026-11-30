@@ -55,6 +55,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Next:** unchanged: Monday bench items (cube readings, insert tool measurement B001-C2, M2 screw
   on a BME280 boss), NC dispositions, Mouser receipt. After B001: move the nine designs and check the
   assembly's references.
+- **BOM match columns (ahead of the template):** at the request of the rulebook session (kc there: "Yes,
+  send it"), `bom.csv` replaces `exact_part` with `match` (`mpn` or `spec`) and `match_check`, and
+  `build_document.py` writes the new A01 Purchasing values. This follows rulebook PR #59, locker room PR #25
+  and playbook PR #24, none merged yet: the pilot is ahead of the template, and `qms/forms/` still has the
+  old BOM form until a `copier update` after #59 is merged. The `match` values are the agent's
+  recommendation until kc chooses them. LSN is approved for build, not released, so the issued A01 changes
+  by pull request (rev A kept, no ECR).
 - **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
   tested. The address of the GrabCAD model behind ECM-0004 is not recorded. The iron's tip reach is not
   measured (8.5 mm was read as the heated tube).
