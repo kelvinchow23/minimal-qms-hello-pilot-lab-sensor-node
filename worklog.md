@@ -2,6 +2,24 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-11-30 (BOM sync): ots-library-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed:** at kc's request ("Yes, fix the LSN BOM"), the off-the-shelf rows of
+  `02_design/build_document/bom.csv` now copy the OTS library's purchasing columns exactly.
+  - H2 (HWB-0036) broke the McMaster rule: `manufacturer` and `manufacturer_pn` were
+    `McMaster-Carr` / `92492A702`; both are now blank (the number stays in `supplier_pn`).
+  - Descriptions follow the library's one-line pattern (e.g. "Screw, M2 x 5 mm, pan head
+    Phillips, black nylon"; ECX-0001 is SanDisk Extreme PRO, which SDSQXCU is).
+  - Prices re-checked 2026-11-30; no price changed, two blanks filled: ECM-0004 25.95 CAD
+    (PiShop), ECX-0001 51.53 CAD (Amazon.ca).
+  - Part numbers, quantities, refs and notes are unchanged, so the CAD BOM check is not affected.
+- **Build package:** regenerated with `build_document.py`, keeping rev A (a documentation
+  correction, no change to form, fit or function); A01, the instructions, A03 and A04 PDFs
+  rewritten, A02 make files unchanged. B001 was ordered before this; its parts are the same.
+- **Checks:** locker room `check.py --repo`: 58 library parts, 3 custom parts, 0 errors; every
+  CSV and YAML parses.
+- **Next:** none from this change.
+- **Time:** agent 0.25 h on documentation; human hands-on: not asked.
+
 ## 2026-11-30: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **Changed (outside LSN, affects its CAD later):** kc asked for one shared Fusion library of
   off-the-shelf models, shown in the parts catalogue ("Yes, set it up"). The hub already had a shared
