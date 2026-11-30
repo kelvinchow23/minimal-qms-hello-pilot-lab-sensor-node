@@ -29,8 +29,9 @@ made_in_house:                 # print_log.csv
   # printer as an alternative; they were never sent (Bambu task history) and are not needed. All plates kept here.
   # Build fix 2026-11-30 (finding B001-C2, kc: "Yes, 72 mm"): the housing is now 72 mm wide (Fusion LSN-A-0001
   # v32, LSN-0001 Base v8, LSN-0002 Lid v7). The housings printed 2026-11-28 are from Base v7 and Lid v6
-  # (68 mm wide) and are superseded; what happens to them is not decided. Not yet reprinted: when they
-  # are, add the print here and in print_log.csv and update built_from.
+  # (68 mm wide) and are superseded; they are discarded (kc 2026-11-30: "i wil lthrow away my previous prints").
+  # Not yet reprinted: when they are, add the print here and in print_log.csv and update built_from.
+  # The reprint waits for the printer's PETG qualification (lab repository qualifications.csv).
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
   - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)

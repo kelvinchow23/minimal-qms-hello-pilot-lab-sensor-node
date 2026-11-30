@@ -39,7 +39,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   assembly's references.
 - **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
   tested. The address of the GrabCAD model behind ECM-0004 is not recorded. The iron's tip reach is not
-  measured (8.5 mm was read as the heated tube). What happens to the four 68 mm housings is not decided.
+  measured (8.5 mm was read as the heated tube).
+- **Later:** kc reviewed the fix ("looks good to me") and discards the four 68 mm housings ("i wil lthrow
+  away my previous prints"). The reprint waits for the P1S PETG qualification: kc measures the test cube.
 - **Time:** agent about 1 h (documentation 1); human: not yet given.
 
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
