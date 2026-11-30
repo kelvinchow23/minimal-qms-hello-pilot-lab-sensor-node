@@ -52,7 +52,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   it". Whether it was started is not known yet.
 - **Step 1 wording:** the Kapton shield the agent had written into step 1 is removed (kc: "lets do
   without kapton"). The step keeps the tool's 9 mm width and says to keep it upright at the 2 Pi bosses
-  by the port wall (0.5 mm clear). Build package regenerated.
+  by the port wall (0.5 mm clear). kc then: "add a note about being careful or soemthing to monitor": the
+  note now says to take care and watch the wall there, and the step's check adds "walls beside the
+  bosses not melted or marked" (it is on the traveller). Build package regenerated.
 - **Time:** agent about 1 h (documentation 1); human: not yet given.
 
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
