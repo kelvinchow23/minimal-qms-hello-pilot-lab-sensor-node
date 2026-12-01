@@ -59,8 +59,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   send it"), `bom.csv` replaces `exact_part` with `match` (`mpn` or `spec`) and `match_check`, and
   `build_document.py` writes the new A01 Purchasing values. This follows rulebook PR #59, locker room PR #25
   and playbook PR #24, none merged yet: the pilot is ahead of the template, and `qms/forms/` still has the
-  old BOM form until a `copier update` after #59 is merged. The `match` values are the agent's
-  recommendation until kc chooses them. LSN is approved for build, not released, so the issued A01 changes
+  old BOM form until a `copier update` after #59 is merged. The `match` values were the agent's
+  recommendation; kc chose them as recommended on 2026-12-01 ("Yes, use them"). LSN is approved for build, not released, so the issued A01 changes
   by pull request (rev A kept, no ECR).
 - **Blocked / unsure:** moving a design between Fusion folders and the references afterwards is not
   tested. The address of the GrabCAD model behind ECM-0004 is not recorded. The iron's tip reach is not
