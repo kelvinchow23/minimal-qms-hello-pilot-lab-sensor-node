@@ -302,7 +302,9 @@
      ]
     }
    ],
-   "notes": [],
+   "notes": [
+    "Either way round: each board fits two ways, turned end for end, and both work. Turn it so its screw holes sit over the 2 inserts (one corner of B4 has no hole)."
+   ],
    "w": 1136,
    "h": 722,
    "check": "Each board sits on its 2 inserts; screws snug"

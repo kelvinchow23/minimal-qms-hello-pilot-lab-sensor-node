@@ -11,6 +11,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Serial numbers are written in at assembly. `build.yaml`: `built_from` now e6772d1 / v32, reprint listed.
   Finding B001-C2 closed as verified on B001.
 - **2026-12-01:** kc chose the BOM `match` values as recommended (LSN PR #22, open).
+- **Step 4 note:** kc, building: "i would make a note in the assembly instruction that orinetation shouldnt
+  matter for the sensor boards. at least i dont think it does because theres symmetry and were not using the
+  header pins". Checked in Fusion LSN-A-0001 v32: both boards fit two ways, turned end for end (180 degrees):
+  the SGP40's 4 holes are symmetric and its sensor is at the board's centre; the BME280 has 3 holes, and its
+  2 holes over the inserts are the diagonal pair that has holes both ways round (turned a quarter turn, one
+  insert has no hole over it). Step 4 now says so.
 - **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
   order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
   NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
