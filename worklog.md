@@ -11,8 +11,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Serial numbers are written in at assembly. `build.yaml`: `built_from` now e6772d1 / v32, reprint listed.
   Finding B001-C2 closed as verified on B001.
 - **2026-12-01:** kc chose the BOM `match` values as recommended (LSN PR #22, open).
-- **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
-  order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
+- **Later:** lid dry-fitted on an empty 72 mm base, kc: "dry fit good" (an early look, not traveller step 6).
+  Mouser order received, kc: "Mouser parts recieved looks good", with a photo. `purchases.csv` P-0001 to P-0004:
+  received 2026-12-02 in full as ordered (quantities from the order, not counted line by line); SGP40 lot
+  W48392-B from the Adafruit label; PO/SO and order date read from Airtable (read only; the Airtable "Received"
+  box is not ticked by the agent). Every B001 part is now on hand: steps 2 to 7 can go ahead.
+- **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
   NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
 - **Blocked / unsure:** step 1 says "flush and square; none pushed through the floor": kc said "installed
   fine" and the photo shows the inserts seated; the separate points were not stated.

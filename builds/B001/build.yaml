@@ -16,7 +16,7 @@ units: []                      # 2 units; serial numbers given at assembly (SOP-
 
 # The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
 # (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
-purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); not yet received
+purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243, PO/SO AC-99-20261127A; received 2026-12-02 (purchases.csv)
 from_stock:                    # parts from kc's stock, not bought for this build (order_sheet.md, stock.csv)
   - {pn: ECM-0004, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
   - {pn: ECP-0001, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
@@ -35,6 +35,7 @@ made_in_house:                 # print_log.csv
   - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_3.3mf, machine: EQ-004, printed: "2026-11-30 14:10 to 16:56",
      process: "Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate"}
      # the 72 mm housings, from Base v8 and Lid v7. P1S qualified for PETG 2026-11-30 (lab repository qualifications.csv).
+     # Lid dry-fitted on an empty base 2026-12-02, kc: "dry fit good" (an early look; traveller step 6 is signed at assembly).
      # Traveller step 1 (inserts) passed on both bases: kc 2026-12-02: "heat set inserts installed fine no melted walls"; photo B001_step1_inserts.jpg
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
