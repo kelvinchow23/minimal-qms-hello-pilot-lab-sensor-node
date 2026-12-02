@@ -26,6 +26,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   or software listed at the end). Started
   with RL-001 (the step 4 note, made in this PR) and RL-002 to RL-005 (SD card size, wall supply to spec,
   hostname in lower case, Imager settings in the software README), all open.
+- **Assembly, unit 1 (fit check):** kc: "Physically housing is good ports are open lid closes mounting holes in
+  right locations wires all reach and can fit inside housing", with 3 photos; "i just installed 2 as a fit check"
+  (2 of the 4 Pi screws). Steps 2 to 6 look met on unit 1; recorded on the travellers with the rest of the
+  build, not yet. Unit 2 not assembled yet.
+- **Redlines RL-006 to RL-008:** kc: "the sparkfun red board we should instlal all4 heat set inserts because there are 3 mounting holes. we dont want ambiguity". B4 gets inserts in all 4 bosses
+  (step 1 note, step 4 note, BOM H1 8 to 10; the CAD gets 2 more inserts when they are folded in).
+- **Next iteration (finding B001-C3, not now):** kc: "dont do this now but i dont like how the lid has 2
+  orientations. we should somehow indicate the orientation of the lid. like  a mating notch and tab on one edge?"
 - **Follow-up (tool):** `build_document.py`'s lock check is wrong both ways: it printed "wrote" for PDFs a viewer
   held open, and "LOCKED" for PDFs it had rewritten. Check the PDF text after a run until it is fixed.
 - **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
