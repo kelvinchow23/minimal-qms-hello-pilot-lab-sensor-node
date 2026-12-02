@@ -20,7 +20,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Redlines:** kc: "after this you dont have to regenerate each time i might have other fixes to make based on
   the build. it would be nice to keep a running log of the changes with like redlines". From here, fixes found
   in a build go into `02_design/build_document/redlines.csv` and the documents are regenerated once, in one
-  PR, when the build is done. `python redlines.py` shows them as red strike-through and underline. Started
+  PR, when the build is done. kc: "my redlines are like the initial assembly instructions but just crossed
+  out and commented on like a side panel": `python redlines.py` writes a marked-up copy of the issued
+  instruction (red strike-through and underline in place, comments in the right margin; changes to the BOM
+  or software listed at the end). Started
   with RL-001 (the step 4 note, made in this PR) and RL-002 to RL-005 (SD card size, wall supply to spec,
   hostname in lower case, Imager settings in the software README), all open.
 - **Follow-up (tool):** `build_document.py`'s lock check is wrong both ways: it printed "wrote" for PDFs a viewer

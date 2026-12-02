@@ -4,4 +4,3 @@ __pycache__/
 *.tmp
 .DS_Store
 02_design/build_document/*.html
-02_design/build_document/redlines.html
