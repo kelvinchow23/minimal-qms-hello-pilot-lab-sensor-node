@@ -2,6 +2,24 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-02: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed (build):** the 72 mm housings printed on EQ-004 2026-11-30 14:10 to 16:56 (Bambu task history,
+  `B001_print_P1S_3.3mf`, 2 bases and 2 lids). kc pressed the inserts: "heat set inserts installed fine no
+  melted walls", with a photo (`builds/B001/B001_step1_inserts.jpg`: 4 Pi and 2 per sensor on each base).
+  Travellers started, one per unit (`traveller_unit1.csv`, `traveller_unit2.csv`): build B001, commit
+  e6772d1, CAD v32, step 1 passed on kc's words, with the reason for the reprint (B001-C2) in its comment.
+  Serial numbers are written in at assembly. `build.yaml`: `built_from` now e6772d1 / v32, reprint listed.
+  Finding B001-C2 closed as verified on B001.
+- **2026-12-01:** kc chose the BOM `match` values as recommended (LSN PR #22, open).
+- **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
+  order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
+  NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
+- **Blocked / unsure:** step 1 says "flush and square; none pushed through the floor": kc said "installed
+  fine" and the photo shows the inserts seated; the separate points were not stated.
+- **Time** (estimated from chat message times, plus bench time kc gave): human about 15 min, LSN
+  (2026-12-01: 5 in chat; 2026-12-02: 5 in chat, build 5 at the bench, kc: "like 5 minutes to install
+  both"). Agent about 0.6 h, LSN (documentation 0.3 on 2026-12-01, build 0.3).
+
 ## 2026-11-30 (BOM sync): ots-library-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** at kc's request ("Yes, fix the LSN BOM"), the off-the-shelf rows of
   `02_design/build_document/bom.csv` now copy the OTS library's purchasing columns exactly.
@@ -73,7 +91,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   by the port wall (0.5 mm clear). kc then: "add a note about being careful or soemthing to monitor": the
   note now says to take care and watch the wall there, and the step's check adds "walls beside the
   bosses not melted or marked" (it is on the traveller). Build package regenerated.
-- **Time:** agent about 1 h (documentation 1); human: not yet given.
+- **Time** (estimated from the chat's message times, as kc asked on 2026-11-30; split LSN / minimalQMS by
+  topic, the agent's reading): human about 47 min: LSN about 25 (design 10: iron size, 72 mm decision,
+  review; test 10: cube readings, Benchy; build 5: print hand-off, Kapton note), `qms` about 22 (Fusion parts
+  library and catalogue, time-tracking rule, agent-made model list). kc's own guess at 14:29 was "probably
+  like 10 minutes". Agent about 4.5 h: LSN 2.5 (design 1.5: widening base, lid and assembly; documentation
+  1: make files, build package, records), `qms` 2 (parts library columns and site, Fusion skill rev G,
+  time-tracking rule, agent-made list).
 
 ## 2026-11-29: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **Changed:** kc: "yes merge prs". Merged in order: minimal-qms #49 and #50, lab repository #2, LSN #15
