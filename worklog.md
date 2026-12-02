@@ -15,10 +15,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
   NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
 - **Blocked / unsure:** step 1 says "flush and square; none pushed through the floor": kc said "installed
-  fine" and the photo shows the inserts seated; the separate points were not stated. Bench time for
-  pressing the 16 inserts was not given.
-- **Time** (estimated from chat message times): human about 10 min, LSN (2026-12-01: 5, 2026-12-02: 5),
-  plus bench time not given. Agent about 0.6 h, LSN (documentation 0.3 on 2026-12-01, build 0.3).
+  fine" and the photo shows the inserts seated; the separate points were not stated.
+- **Time** (estimated from chat message times, plus bench time kc gave): human about 15 min, LSN
+  (2026-12-01: 5 in chat; 2026-12-02: 5 in chat, build 5 at the bench, kc: "like 5 minutes to install
+  both"). Agent about 0.6 h, LSN (documentation 0.3 on 2026-12-01, build 0.3).
 
 ## 2026-11-30 (BOM sync): ots-library-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** at kc's request ("Yes, fix the LSN BOM"), the off-the-shelf rows of
