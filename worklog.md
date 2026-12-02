@@ -17,6 +17,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   the SGP40's 4 holes are symmetric and its sensor is at the board's centre; the BME280 has 3 holes, and its
   2 holes over the inserts are the diagonal pair that has holes both ways round (turned a quarter turn, one
   insert has no hole over it). Step 4 now says so.
+- **Redlines:** kc: "after this you dont have to regenerate each time i might have other fixes to make based on
+  the build. it would be nice to keep a running log of the changes with like redlines". From here, fixes found
+  in a build go into `02_design/build_document/redlines.csv` and the documents are regenerated once, in one
+  PR, when the build is done. `python redlines.py` shows them as red strike-through and underline. Started
+  with RL-001 (the step 4 note, made in this PR) and RL-002 to RL-005 (SD card size, wall supply to spec,
+  hostname in lower case, Imager settings in the software README), all open.
+- **Follow-up (tool):** `build_document.py`'s lock check is wrong both ways: it printed "wrote" for PDFs a viewer
+  held open, and "LOCKED" for PDFs it had rewritten. Check the PDF text after a run until it is fixed.
 - **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
   order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
   NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
