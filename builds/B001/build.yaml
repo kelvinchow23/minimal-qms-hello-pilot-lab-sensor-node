@@ -5,12 +5,14 @@ build: B001
 started: 2026-11-27            # order sheet drawn up and Mouser req 4243 submitted; housings printed 2026-11-28
 builder: kc
 assembly: {pn: LSN-A-0001, rev: A, state: approved-for-build}   # G2, DR-003, kc 2026-11-27; not released
-built_from: {commit: a152ac4, cad: "Fusion LSN-A-0001 v31 (LSN-0001 Base v7, LSN-0002 Lid v6)"}   # main at G2 approval; A02 README
+built_from: {commit: e6772d1, cad: "Fusion LSN-A-0001 v32 (LSN-0001 Base v8, LSN-0002 Lid v7)"}   # main when the 72 mm
+                               # housings were printed and step 1 reworded (B001-C2); was a152ac4 / v31 at G2
 qms_rev: "349de64"             # minimalQMS revision at the time of printing (plan.yaml)
 config:                        # made parts; software lsn-node is its own item (ECR-003), not part of this build
   LSN-0001: A
   LSN-0002: A
 units: []                      # 2 units; serial numbers given at assembly (SOP-002 section 7)
+                               # travellers started: traveller_unit1.csv, traveller_unit2.csv (serial written in at assembly)
 
 # The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
 # (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
@@ -30,9 +32,10 @@ made_in_house:                 # print_log.csv
   # Build fix 2026-11-30 (finding B001-C2, kc: "Yes, 72 mm"): the housing is now 72 mm wide (Fusion LSN-A-0001
   # v32, LSN-0001 Base v8, LSN-0002 Lid v7). The housings printed 2026-11-28 are from Base v7 and Lid v6
   # (68 mm wide) and are superseded; they are discarded (kc 2026-11-30: "i wil lthrow away my previous prints").
-  # Reprint sliced 2026-11-30, not printed yet: B001_print_P1S_3.3mf (LSN-0001 x2, LSN-0002 x2 from Base v8 and
-  # Lid v7; Bambu PETG HF, 0.20mm Standard; about 2.6 h, 102 g). When it is printed, add it here and update
-  # built_from. The P1S passed its PETG test parts on 2026-11-30 (lab repository qualifications.csv).
+  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_3.3mf, machine: EQ-004, printed: "2026-11-30 14:10 to 16:56",
+     process: "Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate"}
+     # the 72 mm housings, from Base v8 and Lid v7. P1S qualified for PETG 2026-11-30 (lab repository qualifications.csv).
+     # Traveller step 1 (inserts) passed on both bases: kc 2026-12-02: "heat set inserts installed fine no melted walls"; photo B001_step1_inserts.jpg
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
   - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)
