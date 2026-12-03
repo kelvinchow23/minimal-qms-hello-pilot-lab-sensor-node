@@ -1,0 +1,83 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>build.yaml</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd;--red:#b3261e;--redbg:#fbe4e2;--bluebg:#e1ecfd}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d;--red:#ff8a80;--redbg:#40191a;--bluebg:#16294a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
+.crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}h1.rec{font-size:22px}
+.goal{margin:0 0 6px;max-width:75ch}.meta,.note,.who,footer{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.tile,section{background:var(--card);border:1px solid var(--line);border-radius:10px}.tile{padding:12px 14px}
+.tl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.tv{font-size:21px;font-weight:650;margin:2px 0}.ts{font-size:12px;color:var(--mut)}
+section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px;color:var(--mut)}
+.gates{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0;margin:8px 0 0}
+.gates li{border:1px solid var(--line);border-radius:8px;padding:10px;border-top:4px solid var(--todo)}
+.gates li.done{border-top-color:var(--ok)}.gates li.now{border-top-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.dot{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
+.gstat{font-size:13px;margin:6px 0 4px;font-weight:600}.gev{font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.done{background:var(--okbg);color:var(--ok)}.pill.open{background:var(--warnbg);color:var(--warn)}
+.pill.decide{background:var(--redbg);color:var(--red)}.pill.later{background:var(--bluebg);color:var(--acc)}.pill.dropped{background:var(--line);color:var(--mut)}
+.legend{margin:0 0 8px;font-size:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:3px;min-width:90px}.bar i{display:block;height:6px;background:var(--ok);border-radius:3px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}.none{color:var(--mut);margin:4px 0}footer{margin-top:20px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs a{display:block;font-size:11px;color:var(--mut);text-decoration:none;max-width:150px}
+.thumbs img{display:block;width:150px;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.doc h1{font-size:20px}.doc h2{margin-top:20px}.doc p,.doc li{max-width:85ch}.doc li.sub{margin-left:22px}
+.doc code,.meta code{background:color-mix(in srgb,var(--line) 60%,transparent);padding:0 4px;border-radius:4px;font-size:13px}
+pre{background:color-mix(in srgb,var(--line) 45%,transparent);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mut)}
+table.kv{width:auto;min-width:50%}table.kv>tbody>tr>th{white-space:nowrap;text-transform:none;font-size:13px;letter-spacing:0;padding-right:18px}
+table.kv table.kv{min-width:0}.summary{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:14px;background:color-mix(in srgb,var(--line) 25%,transparent)}
+table.data td{min-width:90px;max-width:520px;overflow-wrap:anywhere}
+.filter{width:100%;max-width:360px;padding:7px 10px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}.filter{display:none}}
+</style></head><body><main><div class='crumb'><a href='../lifecycle.html'>Lifecycle tracker</a> / <a href='builds.html'>builds</a> / <a href='builds__B001.html'>B001</a></div><h1 class='rec'>build.yaml</h1><p class='meta'>Structured record (YAML) · <code>builds/B001/build.yaml</code> · <a href='https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/blob/b26c7765f86258e2da0a4535a81ba014549b22ce/builds/B001/build.yaml'>original in the repository (commit b26c776)</a>. The original file is the record; this page is a view of it.</p><section class='doc'><table class='kv'><tr><th>build</th><td>B001</td></tr><tr><th>started</th><td>2026-11-27</td></tr><tr><th>builder</th><td>kc</td></tr><tr><th>assembly</th><td><table class='kv'><tr><th>pn</th><td>LSN-A-0001</td></tr><tr><th>rev</th><td>A</td></tr><tr><th>state</th><td><span class='pill done' title='approved-for-build'>approved-for-build</span></td></tr></table></td></tr><tr><th>built_from</th><td><table class='kv'><tr><th>commit</th><td>e6772d1</td></tr><tr><th>cad</th><td>Fusion LSN-A-0001 v32 (LSN-0001 Base v8, LSN-0002 Lid v7)</td></tr></table></td></tr><tr><th>qms_rev</th><td>349de64</td></tr><tr><th>config</th><td><table class='kv'><tr><th>LSN-0001</th><td>A</td></tr><tr><th>LSN-0002</th><td>A</td></tr></table></td></tr><tr><th>units</th><td><div class='tw'><table class=''><thead><tr><th>serial</th><th>traveller</th><th>hostname</th></tr></thead><tbody><tr><td>LSN-A-0001-261202A</td><td>traveller_unit1.csv</td><td>lsn-a-0001-261202a</td></tr><tr><td>LSN-A-0001-261202B</td><td>traveller_unit2.csv</td><td>lsn-a-0001-261202b</td></tr></tbody></table></div></td></tr><tr><th>purchases</th><td><ul><li>P-0001</li><li>P-0002</li><li>P-0003</li><li>P-0004</li></ul></td></tr><tr><th>from_stock</th><td><div class='tw'><table class=''><thead><tr><th>pn</th><th>qty</th><th>source</th></tr></thead><tbody><tr><td>ECM-0004</td><td>2</td><td>not recorded: kc's stock, bought before the project (NC-002)</td></tr><tr><td>ECP-0001</td><td>2</td><td>not recorded: kc's stock, bought before the project (NC-002)</td></tr><tr><td>ECX-0001</td><td>2</td><td>kc's stock (Class B, any equivalent card; source not needed)</td></tr><tr><td>HWN-0006</td><td>16</td><td>kc's stock; exact part Tri-Star M20X100C confirmed by kc 2026-11-27</td></tr><tr><td>HWB-0036</td><td>16</td><td>kc's stock (Class B)</td></tr></tbody></table></div></td></tr><tr><th>made_in_house</th><td><div class='tw'><table class=''><thead><tr><th>pns</th><th>file</th><th>machine</th><th>printed</th><th>process</th></tr></thead><tbody><tr><td><ul><li>LSN-0001 x2</li><li>LSN-0002 x2</li></ul></td><td>B001_print_P1S_2.3mf</td><td>EQ-004</td><td>2026-11-28 15:29 to 18:07</td><td>Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate</td></tr><tr><td><ul><li>LSN-0001 x2</li><li>LSN-0002 x2</li></ul></td><td>B001_print_P1S_3.3mf</td><td>EQ-004</td><td>2026-11-30 14:10 to 16:56</td><td>Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate</td></tr></tbody></table></div></td></tr><tr><th>equipment</th><td><ul><li>EQ-004</li><li>EQ-002</li><li>EQ-003</li></ul></td></tr><tr><th>deviations</th><td><span class='none'>none</span></td></tr><tr><th>nonconformances</th><td><ul><li>NC-001</li><li>NC-002</li><li>NC-003</li><li>NC-004</li><li>NC-005</li></ul></td></tr></table><details class='raw'><summary>Original text, with its comments</summary><pre># Build record header (SOP-006-A01). Opened 2026-11-28 after the housings had already been printed,
+# when the independent compliance check found it missing (NC-001). Nothing in it is backdated: dates
+# are when things happened, taken from purchases.csv, print_log.csv and git.
+build: B001
+started: 2026-11-27            # order sheet drawn up and Mouser req 4243 submitted; housings printed 2026-11-28
+builder: kc
+assembly: {pn: LSN-A-0001, rev: A, state: approved-for-build}   # G2, DR-003, kc 2026-11-27; not released
+built_from: {commit: e6772d1, cad: &quot;Fusion LSN-A-0001 v32 (LSN-0001 Base v8, LSN-0002 Lid v7)&quot;}   # main when the 72 mm
+                               # housings were printed and step 1 reworded (B001-C2); was a152ac4 / v31 at G2
+qms_rev: &quot;349de64&quot;             # minimalQMS revision at the time of printing (plan.yaml)
+config:                        # made parts; software lsn-node is its own item (ECR-003), not part of this build
+  LSN-0001: A
+  LSN-0002: A
+units:                         # serial date = the day the unit&#x27;s build started (step 1, 2026-12-02); QMS finding Q37
+  - {serial: LSN-A-0001-261202A, traveller: traveller_unit1.csv, hostname: lsn-a-0001-261202a}   # started 2026-12-02, finished 2026-12-03
+  - {serial: LSN-A-0001-261202B, traveller: traveller_unit2.csv, hostname: lsn-a-0001-261202b}   # started 2026-12-02, finished 2026-12-03
+
+# The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
+# (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
+purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); not yet received
+from_stock:                    # parts from kc&#x27;s stock, not bought for this build (order_sheet.md, stock.csv)
+  - {pn: ECM-0004, qty: 2, source: &quot;not recorded: kc&#x27;s stock, bought before the project (NC-002)&quot;}
+  - {pn: ECP-0001, qty: 2, source: &quot;not recorded: kc&#x27;s stock, bought before the project (NC-002)&quot;}
+  - {pn: ECX-0001, qty: 2, source: &quot;kc&#x27;s stock (Class B, any equivalent card; source not needed)&quot;}
+  - {pn: HWN-0006, qty: 16, source: &quot;kc&#x27;s stock; exact part Tri-Star M20X100C confirmed by kc 2026-11-27&quot;}
+  - {pn: HWB-0036, qty: 16, source: &quot;kc&#x27;s stock (Class B)&quot;}
+made_in_house:                 # print_log.csv
+  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_2.3mf, machine: EQ-004, printed: &quot;2026-11-28 15:29 to 18:07&quot;,
+     process: &quot;Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate&quot;}
+     # visual check by kc 2026-11-28: &quot;the print came out fine&quot;; build checks (traveller steps 1, 4, 6) not done yet
+  # B001_print_P1S.3mf failed at layer 1 (NC-004). The H2S plates are the same parts sliced for the other
+  # printer as an alternative; they were never sent (Bambu task history) and are not needed. All plates kept here.
+  # Build fix 2026-11-30 (finding B001-C2, kc: &quot;Yes, 72 mm&quot;): the housing is now 72 mm wide (Fusion LSN-A-0001
+  # v32, LSN-0001 Base v8, LSN-0002 Lid v7). The housings printed 2026-11-28 are from Base v7 and Lid v6
+  # (68 mm wide) and are superseded; they are discarded (kc 2026-11-30: &quot;i wil lthrow away my previous prints&quot;).
+  - {pns: [LSN-0001 x2, LSN-0002 x2], file: B001_print_P1S_3.3mf, machine: EQ-004, printed: &quot;2026-11-30 14:10 to 16:56&quot;,
+     process: &quot;Bambu Lab P1S, Bambu PETG HF (orange, AMS 1 slot 1), 0.20mm Standard, 0.4 mm nozzle, Textured PEI plate&quot;}
+     # the 72 mm housings, from Base v8 and Lid v7. P1S qualified for PETG 2026-11-30 (lab repository qualifications.csv).
+     # Traveller step 1 (inserts) passed on both bases: kc 2026-12-02: &quot;heat set inserts installed fine no melted walls&quot;; photo B001_step1_inserts.jpg
+equipment:                     # lab repository equipment.csv
+  - EQ-004                     # 3D printer &#x27;headache&#x27; (makes the housings; no calibration)
+  - EQ-002                     # calipers: REQ-007 size check, first unit, passed 2026-12-03 (the traveller does not name them: NC-003)
+  - EQ-003                     # weather station reference: TP-002 pressure check
+deviations: []
+nonconformances: [NC-001, NC-002, NC-003, NC-004, NC-005]
+</pre></details></section></main><script>
+function flt(q){q=q.toLowerCase();for(const r of document.querySelectorAll('table.data tbody tr'))r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'}
+</script></body></html>

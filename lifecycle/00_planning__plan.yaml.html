@@ -1,0 +1,74 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>plan.yaml</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd;--red:#b3261e;--redbg:#fbe4e2;--bluebg:#e1ecfd}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d;--red:#ff8a80;--redbg:#40191a;--bluebg:#16294a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
+.crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}h1.rec{font-size:22px}
+.goal{margin:0 0 6px;max-width:75ch}.meta,.note,.who,footer{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.tile,section{background:var(--card);border:1px solid var(--line);border-radius:10px}.tile{padding:12px 14px}
+.tl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.tv{font-size:21px;font-weight:650;margin:2px 0}.ts{font-size:12px;color:var(--mut)}
+section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px;color:var(--mut)}
+.gates{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0;margin:8px 0 0}
+.gates li{border:1px solid var(--line);border-radius:8px;padding:10px;border-top:4px solid var(--todo)}
+.gates li.done{border-top-color:var(--ok)}.gates li.now{border-top-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.dot{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
+.gstat{font-size:13px;margin:6px 0 4px;font-weight:600}.gev{font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.done{background:var(--okbg);color:var(--ok)}.pill.open{background:var(--warnbg);color:var(--warn)}
+.pill.decide{background:var(--redbg);color:var(--red)}.pill.later{background:var(--bluebg);color:var(--acc)}.pill.dropped{background:var(--line);color:var(--mut)}
+.legend{margin:0 0 8px;font-size:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:3px;min-width:90px}.bar i{display:block;height:6px;background:var(--ok);border-radius:3px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}.none{color:var(--mut);margin:4px 0}footer{margin-top:20px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs a{display:block;font-size:11px;color:var(--mut);text-decoration:none;max-width:150px}
+.thumbs img{display:block;width:150px;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.doc h1{font-size:20px}.doc h2{margin-top:20px}.doc p,.doc li{max-width:85ch}.doc li.sub{margin-left:22px}
+.doc code,.meta code{background:color-mix(in srgb,var(--line) 60%,transparent);padding:0 4px;border-radius:4px;font-size:13px}
+pre{background:color-mix(in srgb,var(--line) 45%,transparent);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mut)}
+table.kv{width:auto;min-width:50%}table.kv>tbody>tr>th{white-space:nowrap;text-transform:none;font-size:13px;letter-spacing:0;padding-right:18px}
+table.kv table.kv{min-width:0}.summary{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:14px;background:color-mix(in srgb,var(--line) 25%,transparent)}
+table.data td{min-width:90px;max-width:520px;overflow-wrap:anywhere}
+.filter{width:100%;max-width:360px;padding:7px 10px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}.filter{display:none}}
+</style></head><body><main><div class='crumb'><a href='../lifecycle.html'>Lifecycle tracker</a> / <a href='00_planning.html'>00_planning</a></div><h1 class='rec'>plan.yaml</h1><p class='meta'>Structured record (YAML) · <code>00_planning/plan.yaml</code> · <a href='https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/blob/b26c7765f86258e2da0a4535a81ba014549b22ce/00_planning/plan.yaml'>original in the repository (commit b26c776)</a>. The original file is the record; this page is a view of it.</p><section class='doc'><table class='kv'><tr><th>involvement</th><td>balanced</td></tr><tr><th>product</th><td>LSN-A-0001</td></tr><tr><th>iteration</th><td>1</td></tr><tr><th>origin</th><td>new</td></tr><tr><th>qms_rev</th><td>9cdd78e</td></tr><tr><th>goal</th><td>A minimal hardware unit that can be deployed in self-driving labs, used as a hardware pilot to run design iterations through minimalQMS. Each iteration should produce a working unit and a list of QMS fixes. When the two conflict, the product comes first.</td></tr><tr><th>scope</th><td><table class='kv'><tr><th>in</th><td><ul><li>Design, build and test a minimal sensing hardware unit deployable in a self-driving lab</li><li>Iterate the unit through minimalQMS (G0 to G4, then further iterations)</li><li>Build and test 2 units in iteration 1</li></ul></td></tr><tr><th>out</th><td><ul><li>Recovering readings lost while the network or server is down</li></ul></td></tr></table></td></tr><tr><th>make_buy</th><td><div class='tw'><table class=''><thead><tr><th>item</th><th>decision</th><th>note</th></tr></thead><tbody><tr><td>electronics</td><td>buy</td><td>off-the-shelf boards; parts chosen in the design stage</td></tr><tr><td>assembly</td><td>make</td><td>in-house: wiring the bought boards together and fitting them in the enclosure</td></tr><tr><td>software</td><td>make</td><td>in-house</td></tr><tr><td>enclosure</td><td>make</td><td>in-house, if one is needed</td></tr></tbody></table></div></td></tr><tr><th>roles</th><td>roles.yaml</td></tr><tr><th>gates</th><td><div class='tw'><table class=''><thead><tr><th>gate</th><th>target</th><th>actual</th><th>approval</th></tr></thead><tbody><tr><td>Gate 0: Scope approved</td><td>2026-11-23</td><td>2026-11-23</td><td>02_design/reviews/DR-001/minutes.md (kc, 2026-11-23 01:40 EST)</td></tr><tr><td>Gate 1: Requirements reviewed</td><td>2026-11-24</td><td>2026-11-24</td><td>02_design/reviews/DR-002/minutes.md (kc, 2026-11-24 10:01 EST)</td></tr><tr><td>Gate 2: Design freeze</td><td>2026-11-26</td><td>2026-11-27</td><td>02_design/reviews/DR-003/minutes.md (kc, 2026-11-27 16:27 EST): approved for build, not released</td></tr><tr><td>Gate 3: Verified</td><td>2026-11-28</td><td><span class='none'>–</span></td><td><span class='none'>–</span></td></tr><tr><td>Gate 4: Released</td><td>2026-11-30</td><td><span class='none'>–</span></td><td><span class='none'>–</span></td></tr></tbody></table></div></td></tr><tr><th>skipped_gates</th><td><span class='none'>none</span></td></tr></table><details class='raw'><summary>Original text, with its comments</summary><pre># Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
+# G0 scope as restated by kc on 2026-11-23 (earlier, more detailed drafts are in git history;
+# that detail is kept in worklog.md as input for G1). &quot;open&quot; marks what is not yet answered.
+involvement: balanced      # kc, 2026-11-26: &quot;im ok going with balanced right now&quot;. G0 and G1 were passed one at a time; next G2, then G3 + G4 together (minimal-qms PR #43)
+product: LSN-A-0001        # top assembly, allocated 2026-11-24 in the design stage
+iteration: 1
+origin: new                 # a new design (SOP-004 section 7a covers adopting an existing one)
+qms_rev: &quot;9cdd78e&quot;   # the minimalQMS revision this project runs under (copier update 2026-11-29; earlier f4d60f4 -&gt; f0ba1f4 -&gt; 3c041ac -&gt; 349de64 -&gt; 9a38e8f)
+# LSN is the pilot used to build minimalQMS: records follow the rules in force when they were made;
+# gaps against later rules are logged as NCs (nonconformance/), not backfilled (kc, 2026-11-28).
+goal: &gt;-
+  A minimal hardware unit that can be deployed in self-driving labs, used as a hardware
+  pilot to run design iterations through minimalQMS. Each iteration should produce a
+  working unit and a list of QMS fixes. When the two conflict, the product comes first.
+scope:
+  in:
+    - &quot;Design, build and test a minimal sensing hardware unit deployable in a self-driving lab&quot;
+    - &quot;Iterate the unit through minimalQMS (G0 to G4, then further iterations)&quot;
+    - &quot;Build and test 2 units in iteration 1&quot;   # added 2026-11-24 at G1 (kc chose &quot;Every 10 s, 2 units&quot;)
+  out:
+    - &quot;Recovering readings lost while the network or server is down&quot;   # added 2026-11-24 at G1 (kc: &quot;that should be out of scope&quot;)
+make_buy:
+  - {item: electronics, decision: buy, note: &quot;off-the-shelf boards; parts chosen in the design stage&quot;}
+  - {item: assembly, decision: make, note: &quot;in-house: wiring the bought boards together and fitting them in the enclosure&quot;}
+  - {item: software, decision: make, note: &quot;in-house&quot;}
+  - {item: enclosure, decision: make, note: &quot;in-house, if one is needed&quot;}
+roles: roles.yaml
+gates:
+  - {gate: G0, target: 2026-11-23, actual: 2026-11-23, approval: &quot;02_design/reviews/DR-001/minutes.md (kc, 2026-11-23 01:40 EST)&quot;}
+  - {gate: G1, target: 2026-11-24, actual: 2026-11-24, approval: &quot;02_design/reviews/DR-002/minutes.md (kc, 2026-11-24 10:01 EST)&quot;}
+  - {gate: G2, target: 2026-11-26, actual: 2026-11-27, approval: &quot;02_design/reviews/DR-003/minutes.md (kc, 2026-11-27 16:27 EST): approved for build, not released&quot;}
+  - {gate: G3, target: 2026-11-28, actual: null, approval: null}
+  - {gate: G4, target: 2026-11-30, actual: null, approval: null}
+# Targets changed 2026-11-23 (before G0): kc plans to run iteration 1 in about a week and
+# finish iteration 2 before the Christmas break (iteration 2 gets its own entry when it starts).
+skipped_gates: []
+</pre></details></section></main><script>
+function flt(q){q=q.toLowerCase();for(const r of document.querySelectorAll('table.data tbody tr'))r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'}
+</script></body></html>

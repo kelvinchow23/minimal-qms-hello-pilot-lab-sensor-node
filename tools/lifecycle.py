@@ -1,28 +1,48 @@
 """Project lifecycle tracker: python tools/lifecycle.py
 
-Writes lifecycle.html in the repo root: one page showing where the project is, for a project manager or an
-auditor who does not use git. Nothing is entered here: every number and link is read from the project's own
-records (plan.yaml, reviews, findings, ECRs, nonconformances, builds, purchases, the build package), so the
-page is a view of the records, never a second copy. Regenerate it after any change to them.
+Writes lifecycle.html in the repo root (the dashboard) and one readable page per record in lifecycle/, for a
+project manager or an auditor who does not use git. Nothing is entered here: every number, table and link
+is read from the project's own records (plan.yaml, reviews, findings, ECRs, nonconformances, builds,
+purchases, the build package), so the pages are a view of the records, never a second copy. Regenerate
+after any change to them.
+
+- CSV records become tables with a filter box and coloured statuses.
+- YAML records become labelled fields and tables, with the original text (and its comments) below.
+- Markdown records are rendered, with their header block as a summary box.
+Every page links to the original file in the repository at the commit the page was generated from: that
+file, not the page, is the record.
 
 It works on any minimalQMS product repo (the folder layout of INTERFACES.md); a record that does not exist
-yet is left out. Links go to GitHub at the commit the page was generated from, so they keep pointing at the
-record as it was (pass --local for links to the files on this computer instead).
+yet is left out. Needs only Python and PyYAML. Open lifecycle.html from disk, or serve the repo root with
+GitHub Pages.
 """
 import csv
 import datetime as dt
 import html
+import io
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+OUT = "lifecycle"
 E = html.escape
-GATES = {"G0": "Plan and scope", "G1": "Requirements", "G2": "Design approved for build",
-         "G3": "Built, tested, released", "G4": "Closed, lessons recorded"}
+# Gate names as in SOP-004 (gate checklists), each with what it means in plain words.
+GATES = {"G0": ("Scope approved", "What is being made, and why"),
+         "G1": ("Requirements reviewed", "What it must do, and what could go wrong"),
+         "G2": ("Design freeze", "The design is approved for building"),
+         "G3": ("Verified", "Built units pass their tests"),
+         "G4": ("Released", "Released for use; lessons recorded")}
+SKIP = ("qms/forms/", ".github/", OUT + "/", "tools/")
+PREFIX = ""          # "" while writing the dashboard, "../" while writing a page in lifecycle/
+
+
+def gate(g, title=True):
+    """'G2' -> 'Gate 2: Design freeze'."""
+    n = f"Gate {g[1:]}" if re.fullmatch(r"G\d+", str(g)) else str(g)
+    return f"{n}: {GATES[g][0]}" if title and g in GATES else n
 
 
 def sh(*a):
@@ -34,22 +54,30 @@ def sh(*a):
 
 SHA = sh("git", "rev-parse", "HEAD")
 REMOTE = re.sub(r"\.git$", "", sh("git", "remote", "get-url", "origin"))
-LOCAL = "--local" in sys.argv or not (SHA and REMOTE.startswith("https://"))
+ONLINE = bool(SHA and REMOTE.startswith("https://"))
+TRACKED = [f for f in sh("git", "ls-files").splitlines() if f] or [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and ".git/" not in p.as_posix()]
+FILES = [f for f in TRACKED if not f.startswith(SKIP) and f not in ("lifecycle.html", "AGENTS.md", "CLAUDE.md")]
+PAGED = {f for f in FILES if f.lower().endswith((".csv", ".md", ".yaml", ".yml"))}
+DIRS = sorted({str(Path(f).parent).replace("\\", "/") for f in FILES} - {"."})
+DIRS = sorted(set(DIRS) | {"/".join(d.split("/")[:n]) for d in DIRS for n in range(1, d.count("/") + 1)})
 
 
-def url(path):
-    path = str(path).replace("\\", "/")
-    if LOCAL:
-        return path
-    kind = "tree" if (ROOT / path).is_dir() else "blob"
-    return f"{REMOTE}/{kind}/{SHA}/{path}"
+def page_name(path):
+    return path.strip("/").replace("/", "__") + ".html"
+
+
+def href(path):
+    path = str(path).replace("\\", "/").strip("/")
+    if path in PAGED or path in DIRS:
+        return f"{PREFIX}{OUT}/{page_name(path)}"
+    return PREFIX + path
 
 
 def a(path, text=None):
-    """Link to a record if it exists, plain text if not."""
+    """Link to a record's readable page (or to the file itself) if it exists, plain text if not."""
     if not path or not (ROOT / str(path)).exists():
         return E(text or str(path or ""))
-    return f"<a href='{E(url(path))}'>{E(text or Path(str(path)).name)}</a>"
+    return f"<a href='{E(href(path))}'>{E(text or Path(str(path)).name)}</a>"
 
 
 def rows(path):
@@ -66,13 +94,18 @@ def yml(path):
 
 
 def front(p):
-    """Front matter and first heading of a Markdown record."""
-    t = p.read_text(encoding="utf-8")
+    """Front matter, first heading and body of a Markdown record."""
+    t = p.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.match(r"---\n(.*?)\n---\n", t, re.S)
-    meta = (yaml.safe_load(m.group(1)) or {}) if m else {}
+    meta = {}
+    if m:
+        try:
+            meta = yaml.safe_load(m.group(1)) or {}
+        except yaml.YAMLError:
+            meta = {}
     h = re.search(r"^# (.+)$", t, re.M)
     meta["_title"] = h.group(1).strip() if h else p.stem
-    meta["_text"] = t
+    meta["_body"] = t[m.end():] if m else t
     return meta
 
 
@@ -86,27 +119,24 @@ def pill(text, kind=None):
     done (green), open (amber), needs a decision (red), later or waiting (blue), dropped (grey)."""
     full = str(text or "").strip()
     s = full.lower()
-    if s.startswith(("closed", "approved", "incorporated", "fixed", "done", "accepted", "complete", "decided", "passed", "released")):
+    if s in ("p", "pass") or s.startswith(("closed", "approved", "incorporated", "fixed", "done", "accepted", "complete", "decided", "passed", "released")):
         cls = "done"
-    elif s.startswith(("superseded", "rejected", "dropped", "cancelled")):
+    elif s in ("n/a", "na") or s.startswith(("superseded", "rejected", "dropped", "cancelled")):
         cls = "dropped"
-    elif s.startswith(("needs", "not decided", "none")) or not s:
+    elif s in ("f", "fail") or s.startswith(("needs", "not decided", "none", "failed")) or not s:
         cls, full = "decide", full or "not decided"
     elif "next iteration" in s or s.startswith(("waiting", "after", "later", "not now", "deferred")):
         cls = "later"
     else:
         cls = "open"
-    short = re.split(r":| \(| by ", full, maxsplit=1)[0]
+    short = {"p": "pass", "f": "fail"}.get(s) or re.split(r":| \(| by ", full, maxsplit=1)[0]
     return f"<span class='pill {cls}' title='{E(full)}'>{E(short)}</span>"
-
-
-LEGEND = ("<p class='legend'>" + " ".join(pill(t) for t in ("done", "open", "needs a decision", "later", "dropped")) + "</p>")
 
 
 def table(head, body, cls=""):
     if not body:
         return "<p class='none'>None recorded.</p>"
-    return (f"<div class='tw'><table class='{cls}'><thead><tr>" + "".join(f"<th>{E(h)}</th>" for h in head) +
+    return (f"<div class='tw'><table class='{cls}'><thead><tr>" + "".join(f"<th>{E(str(h))}</th>" for h in head) +
             "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in body) +
             "</tbody></table></div>")
 
@@ -114,6 +144,193 @@ def table(head, body, cls=""):
 def section(sid, title, inner, note=""):
     return f"<section id='{sid}'><h2>{E(title)}</h2>{f'<p class=note>{note}</p>' if note else ''}{inner}</section>"
 
+
+# ---------------------------------------------------------------- readable pages
+
+def inline(t):
+    """Inline Markdown: code, bold, italic, links; a quoted repo path becomes a link to its page."""
+    out, pos = [], 0
+    for m in re.finditer(r"`([^`]+)`", t):
+        out.append(_emph(t[pos:m.start()]))
+        code = m.group(1)
+        target = code.strip("/")
+        out.append(f"<a href='{E(href(target))}'><code>{E(code)}</code></a>" if (target in PAGED or target in DIRS or target in FILES)
+                   else f"<code>{E(code)}</code>")
+        pos = m.end()
+    out.append(_emph(t[pos:]))
+    return "".join(out)
+
+
+def _emph(t):
+    t = E(t, quote=False)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f"<a href='{_mdlink(m.group(2))}'>{m.group(1)}</a>", t)
+    t = re.sub(r"(?<![\w\"'=/])(https?://[^\s<)]+)", r"<a href='\1'>\1</a>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?!\w)", r"<i>\1</i>", t)
+
+
+def _mdlink(u):
+    if re.match(r"[a-z]+:|#", u):
+        return u
+    u = u.split("#")[0].lstrip("./")
+    return E(href(u)) if (ROOT / u).exists() else E(u)
+
+
+def markdown(text):
+    lines, out, i = text.split("\n"), [], 0
+    para = []
+
+    def flush():
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para.clear()
+
+    def cells(s):
+        return [c.strip() for c in s.strip().strip("|").split("|")]
+
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("```"):
+            flush()
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append("<pre>" + E("\n".join(lines[i + 1:j])) + "</pre>")
+            i = j + 1
+            continue
+        h = re.match(r"(#{1,4}) (.+)", ln)
+        if h:
+            flush()
+            n = len(h.group(1))
+            out.append(f"<h{n}>{inline(h.group(2))}</h{n}>")
+        elif ln.startswith("|") and i + 1 < len(lines) and re.match(r"\|[\s:|-]+\|?\s*$", lines[i + 1]):
+            flush()
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                j += 1
+            out.append(table(cells(ln), [[inline(c) for c in cells(r)] for r in lines[i + 2:j]]))
+            i = j
+            continue
+        elif re.match(r"\s*([-*]|\d+\.) ", ln):
+            flush()
+            tag = "ol" if re.match(r"\s*\d+\. ", ln) else "ul"
+            items = []
+            while i < len(lines) and (re.match(r"\s*([-*]|\d+\.) ", lines[i]) or (lines[i].startswith(("  ", "\t")) and lines[i].strip())):
+                m = re.match(r"(\s*)([-*]|\d+\.) (.*)", lines[i])
+                if m:
+                    items.append([len(m.group(1)), m.group(3)])
+                elif items:
+                    items[-1][1] += " " + lines[i].strip()
+                i += 1
+            base = min(d for d, _ in items)
+            out.append(f"<{tag}>" + "".join(f"<li class='{'sub' if d > base else ''}'>{inline(t)}</li>" for d, t in items) + f"</{tag}>")
+            continue
+        elif ln.startswith(">"):
+            flush()
+            out.append("<blockquote>" + inline(ln.lstrip("> ")) + "</blockquote>")
+        elif not ln.strip():
+            flush()
+        else:
+            para.append(ln.strip())
+        i += 1
+    flush()
+    return "".join(out)
+
+
+def value(v):
+    """A YAML value as HTML: mappings as labelled fields, lists of mappings as tables."""
+    if isinstance(v, dict):
+        return "<table class='kv'>" + "".join(f"<tr><th>{E(str(k))}</th><td>{cell(k, x)}</td></tr>" for k, x in v.items()) + "</table>"
+    if isinstance(v, list):
+        if v and all(isinstance(x, dict) for x in v):
+            keys = list(dict.fromkeys(k for x in v for k in x))
+            return table(keys, [[cell(k, x.get(k)) for k in keys] for x in v])
+        return "<ul>" + "".join(f"<li>{value(x)}</li>" for x in v) + "</ul>" if v else "<span class='none'>none</span>"
+    if v is None or v == "":
+        return "<span class='none'>–</span>"
+    return inline(str(v))
+
+
+def cell(col, v):
+    c = str(col).lower()
+    if isinstance(v, (dict, list)):
+        return value(v)
+    if c in ("status", "pass_fail", "state") and str(v or "").strip():
+        return pill(v)
+    if c == "gate" and str(v) in GATES:
+        return E(gate(str(v)))
+    return value(v)
+
+
+def csv_page(text):
+    """A CSV as tables. Blank rows split it into blocks: a block of 1 or 2 columns is shown as fields."""
+    blocks, cur = [], []
+    for r in csv.reader(io.StringIO(text)):
+        if any(c.strip() for c in r):
+            cur.append(r)
+        elif cur:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    out = []
+    for b in blocks:
+        if all(len([c for c in r if c.strip()]) <= 2 for r in b) and max(len(r) for r in b) <= 3 or max(len(r) for r in b) <= 2:
+            out.append("<table class='kv'>" + "".join(f"<tr><th>{E(r[0])}</th><td>{inline(r[1] if len(r) > 1 else '')}</td></tr>" for r in b) + "</table>")
+        else:
+            head = b[0]
+            out.append(f"<p class='note'>{len(b) - 1} rows</p>" +
+                       table(head, [[cell(head[n] if n < len(head) else "", c) for n, c in enumerate(r)] for r in b[1:]], "data"))
+    return "<input class='filter' placeholder='Filter rows…' oninput='flt(this.value)'>" + "".join(out)
+
+
+def write_page(path, title, inner, kind):
+    crumbs, parts = ["<a href='../lifecycle.html'>Lifecycle tracker</a>"], path.split("/")
+    for n in range(1, len(parts)):
+        crumbs.append(f"<a href='{page_name('/'.join(parts[:n]))}'>{E(parts[n - 1])}</a>")
+    orig = (f"<a href='{E(REMOTE)}/{'tree' if kind == 'Folder' else 'blob'}/{SHA}/{E(path)}'>original in the repository (commit {SHA[:7]})</a>"
+            if ONLINE else f"<a href='../{E(path)}'>original file</a>")
+    (ROOT / OUT / page_name(path)).write_text(
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+        f"<title>{E(title)}</title><style>{CSS}</style></head><body><main><div class='crumb'>{' / '.join(crumbs)}</div>"
+        f"<h1 class='rec'>{E(title)}</h1><p class='meta'>{E(kind)} · <code>{E(path)}</code> · {orig}. The original file is the record; this page is a view of it.</p>"
+        f"<section class='doc'>{inner}</section></main><script>{JS}</script></body></html>", encoding="utf-8")
+
+
+def write_pages():
+    global PREFIX
+    PREFIX = "../"
+    out = ROOT / OUT
+    out.mkdir(exist_ok=True)
+    for old in out.glob("*.html"):
+        old.unlink()
+    for f in sorted(PAGED):
+        text = (ROOT / f).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+        raw = f"<details class='raw'><summary>Original text, with its comments</summary><pre>{E(text)}</pre></details>"
+        try:
+            if f.lower().endswith(".csv"):
+                write_page(f, Path(f).name, csv_page(text), "Table (CSV)")
+            elif f.lower().endswith(".md"):
+                meta = front(ROOT / f)
+                body, title = meta.pop("_body"), meta.pop("_title")
+                write_page(f, title, (f"<div class='summary'>{value(meta)}</div>" if meta else "") + markdown(body), "Document")
+            else:
+                write_page(f, Path(f).name, value(yaml.safe_load(text)) + raw, "Structured record (YAML)")
+        except Exception as err:      # a record this script cannot lay out is still shown, as text
+            write_page(f, Path(f).name, f"<p class='note'>Shown as text ({E(type(err).__name__)}).</p><pre>{E(text)}</pre>", "Record")
+    for d in DIRS:
+        subs = [x for x in DIRS if x.startswith(d + "/") and "/" not in x[len(d) + 1:]]
+        files = [f for f in FILES if f.startswith(d + "/") and "/" not in f[len(d) + 1:]]
+        imgs = [f for f in files if f.lower().endswith((".jpg", ".jpeg", ".png"))]
+        inner = table(["Name", "Kind"], [(a(x, Path(x).name + "/"), "folder") for x in subs] +
+                      [(a(f), E(Path(f).suffix.lstrip(".").upper() or "file")) for f in files])
+        inner += "<div class='thumbs'>" + "".join(f"<a href='../{E(f)}'><img loading='lazy' src='../{E(f)}' alt='{E(Path(f).name)}'><span>{E(Path(f).name)}</span></a>" for f in imgs) + "</div>"
+        write_page(d, d + "/", inner, "Folder")
+    PREFIX = ""
+    return len(PAGED) + len(DIRS)
+
+
+# ---------------------------------------------------------------- dashboard
 
 def traveller(p):
     """(serial, passed, total, open checks) of one traveller CSV."""
@@ -125,32 +342,39 @@ def traveller(p):
     return serial, len(done), len(checks), [f"{r[0]}: {r[1]}" for r in checks if not r[2].strip()]
 
 
+LEGEND = ("<p class='legend'>" + " ".join(pill(t) for t in ("done", "open", "needs a decision", "later", "dropped")) + "</p>")
+APPROVAL = r"(\S+\.md)\s*\((.*?)\)(.*)$"
+
+
 def main():
     today = dt.date.today()
+    npages = write_pages()
     plan = yml("00_planning/plan.yaml") or {}
     copier = yml(".copier-answers.yml") or {}
     name = copier.get("project_name") or (front(ROOT / "README.md")["_title"] if (ROOT / "README.md").exists() else ROOT.name)
     pn = plan.get("product", "")
 
-    # ---- gates
     gates = plan.get("gates") or []
     current = next((g["gate"] for g in gates if not g.get("actual")), None)
+    gate_of = {}                                   # review folder -> gate it approved
     steps = []
     for g in gates:
         ap = g.get("approval") or ""
-        m = re.match(r"(\S+\.md)\s*\((.*?)\)(.*)$", ap)
+        m = re.match(APPROVAL, ap)
+        if m:
+            gate_of[str(Path(m.group(1)).parent).replace("\\", "/")] = g["gate"]
         if g.get("actual"):
             state, label = "done", f"Passed {g['actual']}"
         elif g["gate"] == current:
             late = g.get("target") and str(g["target"]) < str(today)
             state, label = "now", f"In progress · target {g.get('target', '-')}" + (" (past)" if late else "")
         else:
-            state, label = "todo", f"Target {g.get('target', '-')}"
+            state, label = "todo", f"Not started · target {g.get('target', '-')}"
         ev = (a(m.group(1), "approval record") + f"<div class='who'>{E(m.group(2) + m.group(3))}</div>") if m else E(ap)
-        steps.append(f"<li class='{state}'><div class='dot'>{E(g['gate'])}</div><div class='gname'>{E(GATES.get(g['gate'], ''))}</div>"
-                     f"<div class='gstat'>{E(label)}</div><div class='gev'>{ev}</div></li>")
+        title, plain = GATES.get(g["gate"], ("", ""))
+        steps.append(f"<li class='{state}'><div class='dot'>{E(gate(g['gate'], False))}</div><div class='gname'>{E(title)}</div>"
+                     f"<div class='gplain'>{E(plain)}</div><div class='gstat'>{E(label)}</div><div class='gev'>{ev}</div></li>")
 
-    # ---- records
     reviews = [front(p) | {"_dir": p.parent.relative_to(ROOT).as_posix()} for p in sorted(ROOT.glob("02_design/reviews/*/minutes.md"))]
     findings = rows("02_design/reviews/findings.csv")
     ecrs = rows("00_planning/ecrs.csv")
@@ -168,7 +392,6 @@ def main():
     open_risk = [r for r in risks if is_open(r.get("status"))]
     not_rcvd = [p for p in purchases if not (p.get("received_date") or "").strip()]
 
-    # ---- builds
     builds = []
     for b in sorted(ROOT.glob("builds/*/build.yaml")):
         d = yaml.safe_load(b.read_text(encoding="utf-8")) or {}
@@ -180,12 +403,10 @@ def main():
         builds.append((d, folder, units, sorted(p.relative_to(ROOT).as_posix() for p in b.parent.glob("*.jpg"))))
     checks_done = sum(u[1] for b in builds for u in b[2])
     checks_all = sum(u[2] for b in builds for u in b[2])
-
     asm = (builds[-1][0].get("assembly") or {}) if builds else {}
-    state = asm.get("state") or ("released" if any(g["gate"] == "G3" and g.get("actual") for g in gates) else "in design")
-    rev = asm.get("rev", "")
+    state = asm.get("state") or ("released" if any(g["gate"] == "G4" and g.get("actual") for g in gates) else "in design")
+    rev = asm.get("rev", "–")
 
-    # ---- needs attention
     todo = []
     for n in open_nc:
         todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()), "needs a disposition"))
@@ -204,27 +425,27 @@ def main():
     if not_rcvd:
         todo.append(("Purchasing", a("purchasing/purchases.csv", f"{len(not_rcvd)} purchase lines") + " not yet received", "waiting"))
 
-    tiles = [("Stage", current or "Closed", GATES.get(current, "All gates passed")),
-             ("Design", f"{pn} rev {rev}".strip(), str(state).replace("-", " ")),
+    tiles = [("Current stage", gate(current, False) if current else "Closed", " · ".join(GATES.get(current, ("All gates passed",)))),
+             ("Product", str(pn or "–"), "top assembly part number"),
+             ("Revision", str(rev), str(state).replace("-", " ")),
              ("Build checks", f"{checks_done} / {checks_all}" if checks_all else "–", f"{len(builds)} build(s), {sum(len(b[2]) for b in builds)} unit(s)"),
              ("Open items", str(len(open_nc) + len(open_f) + len(open_ecr)), f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
              ("Document fixes", str(len(open_rl)), "open redlines"),
              ("Risks", f"{len(open_risk)} / {len(risks)}", "open / identified")]
 
-    # ---- approvals register (auditor view): who, what, decision, when, evidence
-    appr = []
+    appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
         if g.get("actual"):
-            m = re.match(r"(\S+\.md)\s*\((.*?)\)(.*)$", g.get("approval") or "")
-            appr.append((str(g["actual"]), E(f"Gate {g['gate']}: {GATES.get(g['gate'], '')}"), "approved",
+            m = re.match(APPROVAL, g.get("approval") or "")
+            appr.append((str(g["actual"]), E(gate(g["gate"])), "approved",
                          E(m.group(2)) if m else "", a(m.group(1), "minutes") if m else E(g.get("approval") or "")))
     for e in ecrs:
         if e.get("approval"):
-            ev = f"<a href='{E(REMOTE)}/pull/{E(e['eco_pr'])}'>PR #{E(e['eco_pr'])}</a>" if e.get("eco_pr") and not LOCAL else a("00_planning/ecrs.csv")
-            appr.append((e.get("raised", ""), E(f"{e['id']}: {e['title']}"), E(e.get("status", "")), E(e["approval"]), ev))
+            ev = f"<a href='{E(REMOTE)}/pull/{E(e['eco_pr'])}'>pull request {E(e['eco_pr'])}</a>" if e.get("eco_pr") and ONLINE else a("00_planning/ecrs.csv")
+            appr.append((e.get("raised", ""), E(f"Change request {e['id']}: {e['title']}"), e.get("status", ""), E(e["approval"]), ev))
     for n in ncs:
         if n.get("decided_by"):
-            appr.append((str(n.get("raised", "")), E(f"{n.get('id')}: disposition {n.get('disposition')}"), "decided", E(str(n["decided_by"])), a(n["_path"])))
+            appr.append((str(n.get("raised", "")), E(f"Nonconformance {n.get('id')}: disposition {n.get('disposition')}"), "decided", E(str(n["decided_by"])), a(n["_path"])))
     appr.sort(key=lambda r: r[0])
 
     docs = []
@@ -232,7 +453,8 @@ def main():
         kind = ("Bill of materials" if "A01" in p.name else "Make files (print and CAD)" if "A02" in p.name else "Test procedure" if "A03" in p.name
                 else "Build traveller" if "A04" in p.name else "Incoming inspection" if "A05" in p.name else "Software" if "A06" in p.name
                 else "Assembly instructions" if "assembly_instructions" in p.name else "Build document")
-        docs.append((E(kind), a(p.relative_to(ROOT).as_posix())))
+        r = re.search(r"_rev_([A-Z]+)", p.name)
+        docs.append((E(kind), E(r.group(1) if r else "–"), E(p.suffix.lstrip(".").upper()), a(p.relative_to(ROOT).as_posix())))
     src = [(E(t), a(p)) for t, p in [("Requirements", "01_requirements/requirements.yaml"), ("Risk register", "01_requirements/risks.csv"),
            ("BOM source (from the CAD)", "02_design/build_document/bom.csv"), ("Make files", "02_design/build_document/make_files"),
            ("Design notes and build-document sources", "02_design/build_document"), ("Test procedures and analyses", "02_design/test_procedures"),
@@ -243,86 +465,101 @@ def main():
             ("Deviations", "deviations"), ("Time and cost scorecard", "00_planning/scorecard.csv"), ("Findings about the QMS itself", "qms/qms-findings.csv"),
             ("Project overview", "README.md")] if (ROOT / p).exists()]
 
+    commit = f"<a href='{E(REMOTE)}/commit/{SHA}'>{SHA[:7]}</a>" if ONLINE else E(SHA[:7])
     body = [
         f"<header><div class='crumb'>Project lifecycle tracker</div><h1>{E(str(name))}</h1>"
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
         f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
-        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit "
-        f"{'<a href=' + repr(REMOTE + '/commit/' + SHA) + '>' + SHA[:7] + '</a>' if not LOCAL else E(SHA[:7])}</p></header>",
+        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p></header>",
         "<div class='tiles'>" + "".join(f"<div class='tile'><div class='tl'>{E(t)}</div><div class='tv'>{E(v)}</div><div class='ts'>{E(s)}</div></div>"
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Where the project is", f"<ol class='gates'>{''.join(steps)}</ol>",
-                "Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed."),
+                "A project passes five gates in order. Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed."),
         section("attention", "What needs attention", LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
         section("approvals", "Approvals", table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
-                [(E(d), w, pill(s, "ok"), who, ev) for d, w, s, who, ev in appr]),
+                [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]),
                 "Every approval is a person's own words, quoted in the linked record."),
-        section("reviews", "Design reviews", table(["Review", "Date", "Decision", "Minutes", "Review package"],
-                [(E(r["_title"]), E(str(r.get("date", ""))), pill(r.get("decision", ""), "ok" if r.get("decision") == "approved" else "warn"),
-                  a(r["_dir"] + "/minutes.md", "minutes"), a(r["_dir"] + "/package.md", "package")) for r in reviews])),
+        section("reviews", "Design reviews", table(["Review", "For", "Date", "Decision", "Minutes", "Review package"],
+                [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else "–"), E(str(r.get("date", ""))),
+                  pill(r.get("decision", "")), a(r["_dir"] + "/minutes.md", "minutes"), a(r["_dir"] + "/package.md", "package")) for r in reviews])),
         section("design", "Design and build documents",
-                "<h3>Build package (what a builder follows)</h3>" + table(["Document", "File"], docs) +
+                "<h3>Build package (what a builder follows)</h3>" + table(["Document", "Revision", "Format", "File"], docs) +
                 "<h3>Design sources</h3>" + table(["What", "Where"], src) +
                 (f"<p class='note'>CAD the current build was made from: {E(str((builds[-1][0].get('built_from') or {}).get('cad', '-')))}</p>" if builds else "")),
     ]
     for d, folder, units, photos in builds:
-        inner = table(["Unit (serial number)", "Checks passed", "Still open", "Traveller"],
-                      [(E(s), f"<div class='bar'><i style='width:{100 * dn // max(tt, 1)}%'></i></div>{dn} of {tt}",
-                        E("; ".join(m.split(":")[0] for m in ms)) or pill("complete", "ok"), a(p, "traveller")) for s, dn, tt, ms, p in units])
+        inner = table(["Unit (serial number)", "Revision", "Checks passed", "Still open", "Traveller"],
+                      [(E(s), E(str((d.get("assembly") or {}).get("rev", "–"))), f"<div class='bar'><i style='width:{100 * dn // max(tt, 1)}%'></i></div>{dn} of {tt}",
+                        E("; ".join(m.split(":")[0] for m in ms)) or pill("complete"), a(p, "traveller")) for s, dn, tt, ms, p in units])
         inner += (f"<p class='note'>Builder: {E(str(d.get('builder', '-')))} · started {E(str(d.get('started', '-')))} · "
-                  f"{a(folder + '/build.yaml', 'build record')} · {a(folder, 'all build files')}"
-                  + (" · photos: " + ", ".join(a(p, f"{n + 1}") for n, p in enumerate(photos)) if photos else "") + "</p>")
+                  f"{a(folder + '/build.yaml', 'build record')} · {a(folder, 'all build files')}</p>")
+        inner += "<div class='thumbs'>" + "".join(f"<a href='{E(p)}'><img loading='lazy' src='{E(p)}' alt='{E(Path(p).name)}'></a>" for p in photos) + "</div>"
         body.append(section("build-" + str(d.get("build", "")), f"Build {d.get('build', '')}", inner))
     body += [
         section("changes", "Changes and problems",
-                "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]),
-                                                    pill(e["status"], "warn" if is_open(e["status"]) else "ok")) for e in ecrs]) +
-                "<h3>Nonconformances</h3>" + table(["ID", "What", "Raised", "Status", "Disposition"],
+                "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]) +
+                "<h3>Nonconformances (something did not follow the rules or the design)</h3>" + table(["ID", "What", "Raised", "Status", "Disposition"],
                                                    [(a(n["_path"], str(n.get("id"))), E(n["_title"].split(":", 1)[-1].strip()), E(str(n.get("raised", ""))),
-                                                     pill(n.get("status"), "warn" if is_open(str(n.get("status"))) else "ok"), pill(n.get("disposition") or "not decided")) for n in ncs]) +
+                                                     pill(n.get("status")), pill(n.get("disposition") or "not decided")) for n in ncs]) +
                 ("<h3>Deviations</h3>" + table(["Record", "What"], [(a(x["_path"]), E(x["_title"])) for x in devs]) if devs else "") +
                 "<h3>Document fixes found while building (redlines)</h3>" +
-                table(["ID", "Where", "Change", "Status"], [(E(r["id"]), E(r["where"]), E(r["reason"][:160]),
-                                                             pill(r["status"], "warn" if is_open(r["status"]) else "ok")) for r in redlines])),
+                table(["ID", "Where", "Why", "Status"], [(E(r["id"]), E(r["where"]), E(r["reason"][:160]), pill(r["status"])) for r in redlines])),
         section("reqs", "Requirements and risks",
                 f"<details><summary>{len(reqs)} requirements</summary>" + table(["ID", "Requirement", "Verified by"],
                     [(E(r.get("id", "")), E(r.get("statement", "")), E(f"{r.get('verification', '')}: {r.get('verified_by', '')}")) for r in reqs]) + "</details>" +
                 f"<details><summary>{len(risks)} risks ({len(open_risk)} open)</summary>" + table(["ID", "What could go wrong", "Control", "Status"],
-                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"], "warn" if is_open(r["status"]) else "ok")) for r in risks]) + "</details>"),
-        section("records", "All records", table(["Record", "File"], recs),
+                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"])) for r in risks]) + "</details>"),
+        section("records", "All records", table(["Record", "File"], recs) +
+                "<p class='note'>Browse everything: " + " · ".join(a(d, d + "/") for d in DIRS if "/" not in d) + "</p>",
                 "Everything on this page is read from these files. Their full history, with who changed what and when, is in the repository."),
     ]
-    out = ROOT / "lifecycle.html"
-    out.write_text("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-                   f"<title>{E(str(name))}: lifecycle</title><style>{CSS}</style></head><body><main>{''.join(body)}"
-                   "<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></body></html>",
-                   encoding="utf-8")
-    print(f"wrote {out.name}: stage {current}, {len(todo)} items needing attention, {checks_done}/{checks_all} build checks")
+    (ROOT / "lifecycle.html").write_text(
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+        f"<title>{E(str(name))}: lifecycle</title><style>{CSS}</style></head><body><main>{''.join(body)}"
+        "<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></body></html>",
+        encoding="utf-8")
+    print(f"wrote lifecycle.html and {npages} pages in {OUT}/: stage {current}, {len(todo)} items needing attention, {checks_done}/{checks_all} build checks")
 
+
+JS = """
+function flt(q){q=q.toLowerCase();for(const r of document.querySelectorAll('table.data tbody tr'))r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'}
+"""
 
 CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd;--red:#b3261e;--redbg:#fbe4e2;--bluebg:#e1ecfd}
 @media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d;--red:#ff8a80;--redbg:#40191a;--bluebg:#16294a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
-.crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}
+.crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}h1.rec{font-size:22px}
 .goal{margin:0 0 6px;max-width:75ch}.meta,.note,.who,footer{color:var(--mut);font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
 .tile,section{background:var(--card);border:1px solid var(--line);border-radius:10px}.tile{padding:12px 14px}
-.tl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.tv{font-size:22px;font-weight:650;margin:2px 0}.ts{font-size:12px;color:var(--mut)}
+.tl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.tv{font-size:21px;font-weight:650;margin:2px 0}.ts{font-size:12px;color:var(--mut)}
 section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px;color:var(--mut)}
 .gates{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0;margin:8px 0 0}
 .gates li{border:1px solid var(--line);border-radius:8px;padding:10px;border-top:4px solid var(--todo)}
 .gates li.done{border-top-color:var(--ok)}.gates li.now{border-top-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
-.dot{font-weight:700}.gname{font-weight:600}.gstat{font-size:13px;margin:4px 0}.gev{font-size:13px}
+.dot{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
+.gstat{font-size:13px;margin:6px 0 4px;font-weight:600}.gev{font-size:13px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}.pill.done{background:var(--okbg);color:var(--ok)}.pill.open{background:var(--warnbg);color:var(--warn)}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.done{background:var(--okbg);color:var(--ok)}.pill.open{background:var(--warnbg);color:var(--warn)}
 .pill.decide{background:var(--redbg);color:var(--red)}.pill.later{background:var(--bluebg);color:var(--acc)}.pill.dropped{background:var(--line);color:var(--mut)}
 .legend{margin:0 0 8px;font-size:12px}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:3px;min-width:90px}.bar i{display:block;height:6px;background:var(--ok);border-radius:3px}
 details{margin:8px 0}summary{cursor:pointer;font-weight:600}.none{color:var(--mut);margin:4px 0}footer{margin-top:20px}
-@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs a{display:block;font-size:11px;color:var(--mut);text-decoration:none;max-width:150px}
+.thumbs img{display:block;width:150px;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.doc h1{font-size:20px}.doc h2{margin-top:20px}.doc p,.doc li{max-width:85ch}.doc li.sub{margin-left:22px}
+.doc code,.meta code{background:color-mix(in srgb,var(--line) 60%,transparent);padding:0 4px;border-radius:4px;font-size:13px}
+pre{background:color-mix(in srgb,var(--line) 45%,transparent);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mut)}
+table.kv{width:auto;min-width:50%}table.kv>tbody>tr>th{white-space:nowrap;text-transform:none;font-size:13px;letter-spacing:0;padding-right:18px}
+table.kv table.kv{min-width:0}.summary{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:14px;background:color-mix(in srgb,var(--line) 25%,transparent)}
+table.data td{min-width:90px;max-width:520px;overflow-wrap:anywhere}
+.filter{width:100%;max-width:360px;padding:7px 10px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}.filter{display:none}}
 """
 
 if __name__ == "__main__":
