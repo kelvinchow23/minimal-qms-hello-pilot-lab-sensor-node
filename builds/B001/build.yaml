@@ -12,8 +12,8 @@ config:                        # made parts; software lsn-node is its own item (
   LSN-0001: A
   LSN-0002: A
 units:                         # serial date = the day the unit's build started (step 1, 2026-12-02); QMS finding Q37
-  - {serial: LSN-A-0001-261202A, traveller: traveller_unit1.csv, hostname: lsn-a-0001-261202a}   # assembled 2026-12-02
-  - {serial: LSN-A-0001-261202B, traveller: traveller_unit2.csv}   # assembled 2026-12-03
+  - {serial: LSN-A-0001-261202A, traveller: traveller_unit1.csv, hostname: lsn-a-0001-261202a}   # started 2026-12-02, finished 2026-12-03
+  - {serial: LSN-A-0001-261202B, traveller: traveller_unit2.csv, hostname: lsn-a-0001-261202b}   # started 2026-12-02, finished 2026-12-03
 
 # The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
 # (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
@@ -39,7 +39,7 @@ made_in_house:                 # print_log.csv
      # Traveller step 1 (inserts) passed on both bases: kc 2026-12-02: "heat set inserts installed fine no melted walls"; photo B001_step1_inserts.jpg
 equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
-  - EQ-002                     # calipers: REQ-007 size check, first unit (the traveller does not name them: NC-003)
+  - EQ-002                     # calipers: REQ-007 size check, first unit, passed 2026-12-03 (the traveller does not name them: NC-003)
   - EQ-003                     # weather station reference: TP-002 pressure check
 deviations: []
 nonconformances: [NC-001, NC-002, NC-003, NC-004, NC-005]
