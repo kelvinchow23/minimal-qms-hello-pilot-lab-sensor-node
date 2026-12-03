@@ -12,7 +12,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **SD cards:** first flashed with Raspberry Pi Imager; SSH failed until kc's laptop stopped routing 192.168.1.x
   into Tailscale (an accepted subnet route) and the Pi was on a 2.4 GHz network. I2C turned on, i2c-tools
   installed. `i2cdetect -y 1` hides the SGP40 (it does not answer the default read probe at 0x59);
-  `i2cdetect -y -q 1` lists both. kc then reimaged with the lab's provisioning tool (not in this repo).
+  `i2cdetect -y -q 1` lists both. kc then reimaged with the lab's provisioning tool (not in this repo). After reimaging, the agent rechecked both
+  units over Tailscale SSH with the same quick-write probe from Python (no i2c-tools, sudo needs a password): 0x59 and
+  0x77 on both.
 - **Redlines RL-009 to RL-012:** TP-002 step 1 command; label shortened to the serial and "Monitoring only",
   on the bottom (kc: "I'm shortening it please update assembly instructions to match"). RL-005 now also says
   Wi-Fi must be 2.4 GHz WPA2.
