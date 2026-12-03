@@ -2,6 +2,23 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-03: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed (build):** both B001 units assembled (unit 1 2026-12-02, unit 2 2026-12-03). kc 2026-12-03: "Both units done everything looks good"; kc 2026-12-03: "Pis are both images and i2c detects the two sensors".
+  Serials `LSN-A-0001-261202A` and `LSN-A-0001-261202B`, dated from the day each build started (step 1, inserts,
+  2026-12-02; QMS finding Q37: SOP-002 section 7 does not say which day when a build spans days). Travellers:
+  steps 2 to 7, lid and label passed on kc's words and photos (`builds/B001/B001_*.jpg`). Still open on both: the
+  8 screws (unit 1 had 2 Pi screws in as a fit check on 2026-12-02), REQ-007 size (first unit, calipers EQ-002),
+  REQ-005 UL or CSA mark on the wall supply, and TP-002 steps 2 to 7.
+- **SD cards:** first flashed with Raspberry Pi Imager; SSH failed until kc's laptop stopped routing 192.168.1.x
+  into Tailscale (an accepted subnet route) and the Pi was on a 2.4 GHz network. I2C turned on, i2c-tools
+  installed. `i2cdetect -y 1` hides the SGP40 (it does not answer the default read probe at 0x59);
+  `i2cdetect -y -q 1` lists both. kc then reimaged with the lab's provisioning tool (not in this repo).
+- **Redlines RL-009 to RL-012:** TP-002 step 1 command; label shortened to the serial and "Monitoring only",
+  on the bottom (kc: "I'm shortening it please update assembly instructions to match"). RL-005 now also says
+  Wi-Fi must be 2.4 GHz WPA2.
+- **Next:** screws, size check, supply mark, TP-002 (both units side by side, 1 h warm-up). Then fold the open
+  redlines in with one PR and regenerate the build documents once.
+
 ## 2026-12-02: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed (build):** the 72 mm housings printed on EQ-004 2026-11-30 14:10 to 16:56 (Bambu task history,
   `B001_print_P1S_3.3mf`, 2 bases and 2 lids). kc pressed the inserts: "heat set inserts installed fine no
