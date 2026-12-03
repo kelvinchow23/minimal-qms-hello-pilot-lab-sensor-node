@@ -81,8 +81,26 @@ def is_open(status):
     return not s.startswith(("closed", "incorporated", "fixed", "approved", "superseded", "rejected", "done", "accepted"))
 
 
-def pill(text, kind):
-    return f"<span class='pill {kind}'>{E(str(text))}</span>"
+def pill(text, kind=None):
+    """Status badge. Every status maps to one of five colours, whatever its exact wording:
+    done (green), open (amber), needs a decision (red), later or waiting (blue), dropped (grey)."""
+    full = str(text or "").strip()
+    s = full.lower()
+    if s.startswith(("closed", "approved", "incorporated", "fixed", "done", "accepted", "complete", "decided", "passed", "released")):
+        cls = "done"
+    elif s.startswith(("superseded", "rejected", "dropped", "cancelled")):
+        cls = "dropped"
+    elif s.startswith(("needs", "not decided", "none")) or not s:
+        cls, full = "decide", full or "not decided"
+    elif "next iteration" in s or s.startswith(("waiting", "after", "later", "not now", "deferred")):
+        cls = "later"
+    else:
+        cls = "open"
+    short = re.split(r":| \(| by ", full, maxsplit=1)[0]
+    return f"<span class='pill {cls}' title='{E(full)}'>{E(short)}</span>"
+
+
+LEGEND = ("<p class='legend'>" + " ".join(pill(t) for t in ("done", "open", "needs a decision", "later", "dropped")) + "</p>")
 
 
 def table(head, body, cls=""):
@@ -172,14 +190,14 @@ def main():
     for n in open_nc:
         todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()), "needs a disposition"))
     for e in open_ecr:
-        todo.append(("Change request", E(f"{e['id']} {e['title']}"), E(e.get("status", ""))))
+        todo.append(("Change request", E(f"{e['id']} {e['title']}"), e.get("status", "")))
     for f in open_f:
         todo.append(("Review finding", a("02_design/reviews/findings.csv", f["id"]) + " " + E(f["finding"][:140] + ("…" if len(f["finding"]) > 140 else "")),
-                     E(f.get("decision") or f.get("status") or "")))
+                     f.get("status") or "open"))
     for b in builds:
         for serial, done, total, missing, path in b[2]:
             if missing:
-                todo.append(("Build check", a(path, serial) + f" {total - done} of {total} checks open: " + E("; ".join(m.split(":")[0] for m in missing)), "to do"))
+                todo.append(("Build check", a(path, serial) + f" {total - done} of {total} checks open: " + E("; ".join(m.split(":")[0] for m in missing)), "open"))
     if open_rl:
         todo.append(("Document fixes", a("02_design/build_document/redlines.csv", f"{len(open_rl)} open redlines") +
                      " to fold into the build documents: " + E(", ".join(r["id"] for r in open_rl)), "after the build"))
@@ -235,7 +253,7 @@ def main():
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Where the project is", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed."),
-        section("attention", "What needs attention", table(["Kind", "Item", "Status"], [(E(k), i, pill(s, "warn")) for k, i, s in todo])),
+        section("attention", "What needs attention", LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
         section("approvals", "Approvals", table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
                 [(E(d), w, pill(s, "ok"), who, ev) for d, w, s, who, ev in appr]),
                 "Every approval is a person's own words, quoted in the linked record."),
@@ -261,7 +279,7 @@ def main():
                                                     pill(e["status"], "warn" if is_open(e["status"]) else "ok")) for e in ecrs]) +
                 "<h3>Nonconformances</h3>" + table(["ID", "What", "Raised", "Status", "Disposition"],
                                                    [(a(n["_path"], str(n.get("id"))), E(n["_title"].split(":", 1)[-1].strip()), E(str(n.get("raised", ""))),
-                                                     pill(n.get("status"), "warn" if is_open(str(n.get("status"))) else "ok"), E(str(n.get("disposition") or "not decided"))) for n in ncs]) +
+                                                     pill(n.get("status"), "warn" if is_open(str(n.get("status"))) else "ok"), pill(n.get("disposition") or "not decided")) for n in ncs]) +
                 ("<h3>Deviations</h3>" + table(["Record", "What"], [(a(x["_path"]), E(x["_title"])) for x in devs]) if devs else "") +
                 "<h3>Document fixes found while building (redlines)</h3>" +
                 table(["ID", "Where", "Change", "Status"], [(E(r["id"]), E(r["where"]), E(r["reason"][:160]),
@@ -283,8 +301,8 @@ def main():
 
 
 CSS = """
-:root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd}
-@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d}}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd;--red:#b3261e;--redbg:#fbe4e2;--bluebg:#e1ecfd}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d;--red:#ff8a80;--redbg:#40191a;--bluebg:#16294a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
 .crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}
@@ -299,7 +317,9 @@ section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font
 .dot{font-weight:700}.gname{font-weight:600}.gstat{font-size:13px;margin:4px 0}.gev{font-size:13px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}.pill.done{background:var(--okbg);color:var(--ok)}.pill.open{background:var(--warnbg);color:var(--warn)}
+.pill.decide{background:var(--redbg);color:var(--red)}.pill.later{background:var(--bluebg);color:var(--acc)}.pill.dropped{background:var(--line);color:var(--mut)}
+.legend{margin:0 0 8px;font-size:12px}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:3px;min-width:90px}.bar i{display:block;height:6px;background:var(--ok);border-radius:3px}
 details{margin:8px 0}summary{cursor:pointer;font-weight:600}.none{color:var(--mut);margin:4px 0}footer{margin-top:20px}
 @media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}}
