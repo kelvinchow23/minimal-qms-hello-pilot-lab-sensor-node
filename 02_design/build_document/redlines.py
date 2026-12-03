@@ -86,8 +86,10 @@ def main():
     doc = bd.page()
     placed, other = [], []
     for r in open_rows:
-        old = html.escape(r["was"], quote=False)
-        if r["was"] and doc.count(old) == 1:
+        # the page may escape quotes or not; use whichever form appears exactly once
+        old = next((o for o in (html.escape(r["was"], quote=False), html.escape(r["was"]))
+                    if r["was"] and doc.count(o) == 1), None)
+        if old:
             doc = doc.replace(old, f"<span id='m-{r['id']}'>{redline(r['was'], r['now'])}"
                                    f"<sup class='rlm'>{html.escape(r['id'])}</sup></span>")
             placed.append(r)
