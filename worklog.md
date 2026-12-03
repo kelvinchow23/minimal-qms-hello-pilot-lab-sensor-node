@@ -18,6 +18,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Redlines RL-009 to RL-012:** TP-002 step 1 command; label shortened to the serial and "Monitoring only",
   on the bottom (kc: "I'm shortening it please update assembly instructions to match"). RL-005 now also says
   Wi-Fi must be 2.4 GHz WPA2.
+- **Lifecycle tracker (kc: "i want it today to have a good lifecycle tracker ... for a nontechncial project manager type
+  person ... also auditor friendly"):** `tools/lifecycle.py` writes a dashboard (`lifecycle.html`) and a readable page
+  per record (`lifecycle/`) from the project records: gates, what needs attention, approvals, reviews, documents,
+  builds, changes. Five status colours; gates spelled out with their SOP-004 names; revision in its own column (kc).
+  Generated pages are not kept in the repo; `.github/workflows/lifecycle.yml` publishes them with GitHub Pages on
+  every change to main (kc: "Yes, use Pages"). To go into the minimalQMS template for every project.
 - **Next:** TP-002 (both units side by side, 1 h warm-up). Then fold the open
   redlines in with one PR and regenerate the build documents once.
 
