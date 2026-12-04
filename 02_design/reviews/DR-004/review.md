@@ -4,12 +4,12 @@ gate: G3 + G4            # passed together at involvement "balanced" (plan.yaml)
 ecrs: [ECR-003, ECR-004]
 prepared_by: design-agent (Claude Code, Claude Fable 5.2)
 prepared_on: 2026-12-04
-date: null                # the date of kc's decision
+date: 2026-12-04          # the date of kc's decision
 participants:
   humans: [kc]
   agents: ["design-agent (Claude Code, Claude Fable 5.2)"]
 transcript: null          # not archived; decisions are quoted below
-decision: pending         # approved / rejected / approved-with-actions, quoted below
+decision: approved        # approved / rejected / approved-with-actions, quoted below
 ---
 
 # DR-004: G3 verified and G4 released, LSN-A-0001 rev A, build B001
@@ -74,7 +74,7 @@ the decisions pre-filled in this review?*
 | Anything pass but behave unexpectedly? | Yes, recorded: the sensor reads 4.5 to 6 C above the room (guide, FI-002); a VOC rise on both units at 07:41 on 2026-12-04 with no known cause (worklog) |
 | Every build fix in the build document; units match it? | Fixes: yes (RL-002 to RL-016). Units differ in three recorded ways: DEV-001 (test), DEV-002 (steel screws), DEV-003 (heat sinks) |
 | Released and tagged? | After approval: status "Released", Fusion milestones, tag `LSN-A-0001-revA` (asked separately) |
-| Cost | CA$66.23 per unit before tax, prices of 2026-11-24 to 2026-11-30; refreshed at release |
+| Cost | CA$143.71 per unit before tax (the library's `bom_cost.py`, public prices, none older than 2026-11-24; checked at release 2026-12-04, not fetched again). **Corrected after the approval:** this row said CA$66.23 when kc approved; that figure was the agent's error and has no source. The cost is not one of the decisions |
 | Units released and labelled? | Both labelled (serial number and "Monitoring only"). Release record drafted: `builds/B001/release.yaml` |
 | What went well / wrong / where was the AI wrong? | Well: two working units in 11 days from scope; the documents were corrected from the build. Wrong: test limits were set at G1 without a basis (Q39); the first print failed on a slicer script error by the agent (NC-004); the housing was 4 mm too narrow for the insert tool (B001-C2); the agent's records missed the screw substitution and the heat sinks until kc said so |
 | What should the next iteration change? | `02_design/future_improvements.csv`: FI-001 lid key, FI-002 sensor away from the Pi, FI-003 calibration offsets, FI-004 spike warning |
@@ -106,13 +106,17 @@ the decisions pre-filled in this review?*
 ## Minutes
 | # | Decision | Disposition | kc's words |
 |---|---|---|---|
-| 1 | Release with DEV-002 and DEV-003 | pending | |
-| 2 | Hardware only | pending | |
-| 3 | NC-001 to NC-005 | pending | |
-| 4 | Open findings | pending | |
-| 5 | Guide and future improvements | pending | |
+| 1 | Release with DEV-002 and DEV-003 | accepted as recommended | "I approve dr-004i have made my comments that's you have address" (the question names the pre-filled decisions) |
+| 2 | Hardware only | accepted as recommended | as above |
+| 3 | NC-001 to NC-005 | dispositions accepted as proposed | as above |
+| 4 | Open findings | accepted as recommended | as above |
+| 5 | Guide and future improvements | issued as drafted, two items unconfirmed | as above |
 
 ## Approval (SOP-001 §7)
 - **Question asked:** see "Approval question" above.
-- **Answer:** pending
-- **By / when:** pending
+- **Answer:** approved. kc: "I approve dr-004i have made my comments that's you have address"
+- **By / when:** kc, 2026-12-04, about 15:53 EST, in the chat session with the design agent, after his three
+  comments on the review copy were answered (open items above). Recorded by the agent; kc approves this record by
+  merging PR #25.
+- **Not done by this approval, asked separately:** Fusion milestones, the tag `LSN-A-0001-revA` with its GitHub
+  Release, and merging.

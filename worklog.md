@@ -72,9 +72,21 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   dashboard"): "What needs attention" now says how many items need a person's decision (one: DR-004) and shows the
   nonconformances and findings that the pending review names as "waiting on DR-004", with the proposed disposition,
   instead of each as its own open job. To go into the minimalQMS template with the tracker.
+- **G3 and G4 approved (DR-004).** kc, 2026-12-04, about 15:53 EST: "I approve dr-004i have made my comments that's
+  you have address". Recorded in `DR-004/review.md` (minutes, decision), `plan.yaml` (G3 and G4 dated 2026-12-04),
+  `builds/B001/release.yaml` (released, hardware only) and `build.yaml`. NC-002, NC-004, NC-005 closed; NC-001 and
+  NC-003 dispositioned, open until the next build shows the fix works. DEV-001 to DEV-003 closed with the build.
+  Findings: G2R-7 closed, B001-C3 carried as FI-001, B001-C1 at the traveller's next revision, G2R-3 stays with the
+  software item. Build documents regenerated with status Released; file names now end `_rev_A_261204`. Guide issued
+  as drafted. **Error found after the approval:** the review gave the cost as CA$66.23 per unit; the library's
+  `bom_cost.py` gives CA$143.71 (the SD card alone is 51.53). Corrected in the record with a note; told to kc.
+  Prices were checked for age (none older than 30 days), not fetched again.
+  Not done, each asked of kc separately: Fusion milestones (`<PN> rev A`, G3 released), the tag `LSN-A-0001-revA`
+  with a GitHub Release, merging PR #25. The exports were not compared again with the latest Fusion versions.
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
-- **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
+- **Next:** kc's word on merging PR #25, the Fusion milestones and the tag; unit B's switch to the new logger;
+  a power-cut check when kc is at the units; then minimalQMS rev A.
 
 ## 2026-12-03: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed (build):** both B001 units assembled, started 2026-12-02 and finished 2026-12-03 (kc: "they were both

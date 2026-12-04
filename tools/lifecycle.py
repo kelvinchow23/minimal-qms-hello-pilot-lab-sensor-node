@@ -435,7 +435,7 @@ def main():
         prop = re.search(r"^disposition:[^#\n]*#\s*proposed:\s*(.+)$", (ROOT / n["_path"]).read_text(encoding="utf-8"), re.M)
         todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()) +
                      (E(f" (proposed: {prop.group(1).strip()})") if prop else ""),
-                     f"waiting on {rid}" if rid else "needs a disposition"))
+                     f"waiting on {rid}" if rid else ("later: decided, closes at the next build" if str(n.get("status", "")).startswith("dispositioned") else "needs a disposition")))
     for e in open_ecr:
         todo.append(("Change request", E(f"{e['id']} {e['title']}"), e.get("status", "")))
     for f in open_f:

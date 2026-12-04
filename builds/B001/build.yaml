@@ -4,7 +4,7 @@
 build: B001
 started: 2026-11-27            # order sheet drawn up and Mouser req 4243 submitted; housings printed 2026-11-28
 builder: kc
-assembly: {pn: LSN-A-0001, rev: A, state: approved-for-build}   # G2, DR-003, kc 2026-11-27; not released
+assembly: {pn: LSN-A-0001, rev: A, state: released}   # G2, DR-003, kc 2026-11-27; released at G3, DR-004, kc 2026-12-04
 built_from: {commit: e6772d1, cad: "Fusion LSN-A-0001 v32 (LSN-0001 Base v8, LSN-0002 Lid v7)"}   # main when the 72 mm
                                # housings were printed and step 1 reworded (B001-C2); was a152ac4 / v31 at G2
 qms_rev: "349de64"             # minimalQMS revision at the time of printing (plan.yaml)

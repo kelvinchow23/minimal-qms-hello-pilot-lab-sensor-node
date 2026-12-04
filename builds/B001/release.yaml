@@ -1,4 +1,4 @@
-# SOP-007-A04 Release record. Drafted 2026-12-04 for DR-004; decision and approval are filled in from kc's answer.
+# SOP-007-A04 Release record. Drafted 2026-12-04 for DR-004; decision and approval filled in the same day from kc's answer.
 build: B001
 units:
   - sn: LSN-A-0001-261202A
@@ -12,8 +12,8 @@ units:
     trace_complete: n/a
     deviations: [DEV-001, DEV-002, DEV-003]
 scope: hardware only; the product software lsn-node is its own item (ECR-003) and is not released
-decision: pending              # released / not-released, set from the approval
+decision: released             # released / not-released, set from the approval
 approval:                      # SOP-001 section 7
-  by: null
-  when: null
-  evidence: null               # 02_design/reviews/DR-004/review.md
+  by: kc
+  when: "2026-12-04, about 15:53 EST"
+  evidence: "02_design/reviews/DR-004/review.md: \"I approve dr-004i have made my comments that's you have address\""

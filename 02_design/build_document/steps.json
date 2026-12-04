@@ -474,8 +474,8 @@
   "build": []
  },
  "document": {
-  "status": "Approved for build",
-  "approval": "DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30; redlines RL-002 to RL-015 from build B001 folded in 2026-12-04 (kc approves by merging PR #25)",
+  "status": "Released",
+  "approval": "Approved for build: DR-003, kc 2026-11-27. Released: DR-004 (G3 and G4), kc 2026-12-04, after build B001",
   "print_note": "PETG, any colour, standard print profile.",
   "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-12-04\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v34)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all (assembly v33). Assembly v34 only shows the base and lid in orange, as printed for build B001; any colour is still allowed. The printed parts are unchanged (Base v8, Lid v7).\n",
   "tp_briefs": {
