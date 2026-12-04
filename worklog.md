@@ -25,6 +25,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   5 s (`--every`), appends to a file (`--out`) and can send each reading to a server (`--url`); not yet run on a unit.
   The assembly-instruction PDF in `03_build_package/` could not be overwritten (open in another program on kc's
   computer): it is still the 2026-12-02 copy until that is closed and the generator is run again.
+  Later the same day kc closed it ("Closed, regenerate") and the PDF was regenerated, with the redlines folded in and
+  the orange pictures.
 - **Housing shown in orange** (kc: "i happened to print my case in orange can you update that?"): base and lid given
   an orange appearance (#F75403, the filament in `print_log.csv`) in the assembly only, Fusion LSN-A-0001 v34; part
   designs, STLs and the BOM's "any colour" unchanged; assembly STEP exported again; sources cite v34. Then (kc: "Yes, re-render")
