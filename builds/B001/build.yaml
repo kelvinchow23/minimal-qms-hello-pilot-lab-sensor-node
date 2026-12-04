@@ -41,5 +41,5 @@ equipment:                     # lab repository equipment.csv
   - EQ-004                     # 3D printer 'headache' (makes the housings; no calibration)
   - EQ-002                     # calipers: REQ-007 size check, first unit, passed 2026-12-03 (the traveller does not name them: NC-003)
   - EQ-003                     # weather station reference: TP-002 pressure check
-deviations: [DEV-001, DEV-002]
+deviations: [DEV-001, DEV-002, DEV-003]
 nonconformances: [NC-001, NC-002, NC-003, NC-004, NC-005]

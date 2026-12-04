@@ -39,7 +39,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   fact as DEV-002, approved in kc's words; travellers' notes and `build.yaml` cite it; the BOM note for H2 names the
   substitute (RL-016); H2 stays HWB-0036 and the nylon screw has not yet been fitted to a unit. Seen in the same
   photo and not on the BOM: heat sinks on both Pis. kc: "no heat sinks are optional i just threw them for fun": not added to the design; noted on both
-  travellers as fitted, since the B001 test data was taken with them on.
+  travellers as fitted, since the B001 test data was taken with them on. Then kc: "maybe  adeviation is needed too":
+  DEV-003 written (open, not yet approved).
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
