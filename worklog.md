@@ -44,6 +44,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **G3 + G4 review prepared** (kc: "Yes, Gate 3"): `02_design/reviews/DR-004/review.md` (package and minutes in one
   file, decision pending) and a draft `builds/B001/release.yaml`. Five decisions pre-filled; software requirements
   shown as not verified; scorecard not compiled (NC-005). `build.yaml` now lists HWB-0001 as fitted.
+  kc could not find DR-004 in the lifecycle tracker ("that is the place i want to see it and make coments"): the
+  tracker now lists one-file reviews, shows a review waiting for a decision under "What needs attention", and links
+  each review's commentable copy; DR-004 has one (link in the record).
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.

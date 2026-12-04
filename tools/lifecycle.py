@@ -375,7 +375,16 @@ def main():
         steps.append(f"<li class='{state}'><div class='dot'>{E(gate(g['gate'], False))}</div><div class='gname'>{E(title)}</div>"
                      f"<div class='gplain'>{E(plain)}</div><div class='gstat'>{E(label)}</div><div class='gev'>{ev}</div></li>")
 
-    reviews = [front(p) | {"_dir": p.parent.relative_to(ROOT).as_posix()} for p in sorted(ROOT.glob("02_design/reviews/*/minutes.md"))]
+    # A review is minutes.md with package.md, or one review.md holding both (SOP-004 section 3a, "balanced").
+    reviews = []
+    for d in sorted(p for p in (ROOT / "02_design/reviews").glob("*") if p.is_dir()):
+        rec = next((d / n for n in ("minutes.md", "review.md") if (d / n).exists()), None)
+        if rec is None:
+            continue
+        r = front(rec) | {"_dir": d.relative_to(ROOT).as_posix(), "_rec": rec.name}
+        m = re.search(r"https://claude\.ai/artifact/\w+", rec.read_text(encoding="utf-8"))
+        r["_copy"] = m.group(0) if m else ""
+        reviews.append(r)
     findings = rows("02_design/reviews/findings.csv")
     ecrs = rows("00_planning/ecrs.csv")
     ncs = [front(p) | {"_path": p.relative_to(ROOT).as_posix()} for p in sorted(ROOT.glob("nonconformance/NC-*.md"))]
@@ -408,6 +417,10 @@ def main():
     rev = asm.get("rev", "–")
 
     todo = []
+    for r in reviews:
+        if str(r.get("decision", "")).strip().lower().startswith("pending"):
+            where = f"<a href='{E(r['_copy'])}'>review copy (comment here)</a>" if r["_copy"] else a(r["_dir"] + "/" + r["_rec"], "record")
+            todo.append(("Review", E(str(r.get("id") or Path(r["_dir"]).name)) + " waiting for a decision: " + where, "needs a decision"))
     for n in open_nc:
         todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()), "needs a disposition"))
     for e in open_ecr:
@@ -479,9 +492,11 @@ def main():
         section("approvals", "Approvals", table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
                 [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]),
                 "Every approval is a person's own words, quoted in the linked record."),
-        section("reviews", "Design reviews", table(["Review", "For", "Date", "Decision", "Minutes", "Review package"],
-                [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else "–"), E(str(r.get("date", ""))),
-                  pill(r.get("decision", "")), a(r["_dir"] + "/minutes.md", "minutes"), a(r["_dir"] + "/package.md", "package")) for r in reviews])),
+        section("reviews", "Design reviews", table(["Review", "For", "Date", "Decision", "Minutes", "Review package", "Review copy (comment here)"],
+                [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else str(r.get("gate") or "–")), E(str(r.get("date") or "")),
+                  pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes"),
+                  a(r["_dir"] + "/" + ("package.md" if r["_rec"] == "minutes.md" else r["_rec"]), "package"),
+                  f"<a href='{E(r['_copy'])}'>open</a>" if r["_copy"] else "–") for r in reviews])),
         section("design", "Design and build documents",
                 "<h3>Build package (what a builder follows)</h3>" + table(["Document", "Revision", "Format", "File"], docs) +
                 "<h3>Design sources</h3>" + table(["What", "Where"], src) +

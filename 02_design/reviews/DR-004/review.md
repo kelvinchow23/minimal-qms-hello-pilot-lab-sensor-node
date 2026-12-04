@@ -14,6 +14,8 @@ decision: pending         # approved / rejected / approved-with-actions, quoted 
 
 # DR-004: G3 verified and G4 released, LSN-A-0001 rev A, build B001
 
+Review copy (Claude Docs, commentable): https://claude.ai/artifact/RvRAr3aHdsobX3KitzBQet. This file is the record.
+
 Drafted in one pass from the build records, at research/hobby rigour. No independent (fresh
 agent) review was run for this gate.
 
