@@ -34,6 +34,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   72 mm housing with 10 inserts; callouts and cable paths placed again; step 2 (the Pi alone) kept. Nothing was saved
   in Fusion for this (parts hidden and the joints folder switched off for the renders, then restored; v34 stays the
   saved state).
+- **Screw substitution recorded (DEV-002):** kc reported that both B001 units were built with HWB-0001 (M2 x 6 socket
+  head cap screw, stainless) in all 8 positions, because the nylon screws (HWB-0036) arrived late. Written after the
+  fact as DEV-002, approved in kc's words; travellers' notes and `build.yaml` cite it; the BOM note for H2 names the
+  substitute (RL-016); H2 stays HWB-0036 and the nylon screw has not yet been fitted to a unit. Seen in the same
+  photo and not on the BOM: heat sinks on both Pis (not acted on; for kc).
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
