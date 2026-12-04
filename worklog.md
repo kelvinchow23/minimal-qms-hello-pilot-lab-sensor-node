@@ -83,6 +83,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Prices were checked for age (none older than 30 days), not fetched again.
   Not done, each asked of kc separately: Fusion milestones (`<PN> rev A`, G3 released), the tag `LSN-A-0001-revA`
   with a GitHub Release, merging PR #25. The exports were not compared again with the latest Fusion versions.
+- **Unit B switched to the new logger** at 21:24 UTC by the timed job: log gap 21:24:48 to 21:24:58 (10 s), same
+  file and columns, 5 s log; its VOC index started again from 0. Unit A's index had settled by then (70). Start at
+  boot is now set on both units (crontab `@reboot`); still not tried with a power cut.
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's word on merging PR #25, the Fusion milestones and the tag; unit B's switch to the new logger;
