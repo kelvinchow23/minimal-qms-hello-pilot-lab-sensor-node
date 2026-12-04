@@ -57,6 +57,17 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   new script was started in a second step). The VOC index starts again from 0 at a restart (its baseline lives in
   the running script) and takes about an hour to settle, so unit B is switched about an hour after A. The script
   is started by hand (`nohup`): it does not start again by itself after a power cut.
+- **Human time filled in** from kc's answer ("3 was like 0 minutes 4 was like 15. 24 and 29 idk just put 30 each"):
+  see the Time lines of 2026-11-24, 2026-11-29 and 2026-12-03. kc: "what happens if someone forgets can you not look
+  htrough my chat": yes, and that is how 2026-11-30 to 2026-12-02 were filled; raised for minimalQMS as Q40.
+- **Logger starts at boot** (kc: "yes you can power cut if thats a test we havent done yet"): `~/start_bringup.sh`
+  on each unit, run by the `ac` user's crontab (`@reboot`); it waits for the clock to be set from the network, then
+  appends to the same log. Set on unit A; unit B gets it when it is switched. Not yet tried: nobody has cut the
+  power. Restart after a power cut is REQ-009, which belongs to the software item, so this is not a test for DR-004.
+- **Units renamed** on the network during this session (by the Pi set-up session, at kc's keyboard): now
+  `sdl99-pi0-lsn-a-0001-261202a` and `...b`. `build.yaml` updated. The guide and the build document still say the
+  hostname is the serial number in lower case: for kc to decide whether they change.
+- **Time:** agent: not tallied; human about 15 min (kc: "4 was like 15").
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
@@ -85,6 +96,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   every change to main (kc: "Yes, use Pages"). To go into the minimalQMS template for every project.
 - **Next:** TP-002 (both units side by side, 1 h warm-up). Then fold the open
   redlines in with one PR and regenerate the build documents once.
+- **Time:** agent: not tallied; human 0 min (kc, 2026-12-04: "3 was like 0 minutes"; given a day later).
 
 ## 2026-12-02: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed (build):** the 72 mm housings printed on EQ-004 2026-11-30 14:10 to 16:56 (Bambu task history,
@@ -224,7 +236,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   (B001-C2), P1S qualification plate, NC dispositions, receipt of the Mouser order. Outside LSN: kc wants
   minimalQMS ready to adopt an existing design as a second project.
 - **Blocked / unsure:** nothing new.
-- **Time:** agent about 1.5 h (documentation 1, review 0.5); human: not yet given.
+- **Time:** agent about 1.5 h (documentation 1, review 0.5); human about 30 min (kc, 2026-12-04: "24 and 29 idk just put 30 each"; a guess given later, not split by activity).
 
 ## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
@@ -442,7 +454,7 @@ pre-rev A for this pilot.
   Agent lesson: part copies opened through the assembly cannot be saved; open parts directly.
 - **Next:** software, test procedures TP-001..004, assembly instructions, inspection checks,
   then the G2 review (DR-003).
-- **Time:** agent about 2.5 h on design and part selection; human hands-on: not asked yet.
+- **Time:** agent about 2.5 h on design and part selection; human: in the day's 30 min (see the first 2026-11-24 entry).
 
 ## 2026-11-24: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G1 started on branch `docs/g1-requirements`. kc answered: "Every 10 s,
@@ -464,7 +476,7 @@ pre-rev A for this pilot.
 - **G1 approved:** kc, 2026-11-24 10:01 EST: "i have reviewed and made my comments, which have
   been updated. approve and continue". Recorded in DR-002 minutes and plan.yaml.
 - **Next:** design stage (G2 target 2026-11-26). A-004: kc confirms device onboarding with lab IT.
-- **Time:** agent 1.5 h on requirements and review; human hands-on: not asked yet.
+- **Time:** agent 1.5 h on requirements and review; human about 30 min for the whole of 2026-11-24 (kc, 2026-12-04: "24 and 29 idk just put 30 each"; a guess given later, not split by activity).
 
 ## 2026-11-23: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G0 scope records drafted from kc's answers: `00_planning/plan.yaml` (goal,

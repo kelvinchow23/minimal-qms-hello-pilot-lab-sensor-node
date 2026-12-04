@@ -12,8 +12,8 @@ config:                        # made parts; software lsn-node is its own item (
   LSN-0001: A
   LSN-0002: A
 units:                         # serial date = the day the unit's build started (step 1, 2026-12-02); QMS finding Q37
-  - {serial: LSN-A-0001-261202A, traveller: traveller_unit1.csv, hostname: lsn-a-0001-261202a}   # started 2026-12-02, finished 2026-12-03
-  - {serial: LSN-A-0001-261202B, traveller: traveller_unit2.csv, hostname: lsn-a-0001-261202b}   # started 2026-12-02, finished 2026-12-03
+  - {serial: LSN-A-0001-261202A, traveller: traveller_unit1.csv, hostname: sdl99-pi0-lsn-a-0001-261202a}   # started 2026-12-02, finished 2026-12-03
+  - {serial: LSN-A-0001-261202B, traveller: traveller_unit2.csv, hostname: sdl99-pi0-lsn-a-0001-261202b}   # started 2026-12-02, finished 2026-12-03
 
 # The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
 # (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
