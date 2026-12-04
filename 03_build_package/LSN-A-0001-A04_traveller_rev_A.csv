@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Approved for build
 Date,2026-12-04
 Approval,"DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30; redlines RL-002 to RL-015 from build B001 folded in 2026-12-04 (kc approves by merging PR #25)"
-Design source,Fusion LSN-A-0001 v33
+Design source,Fusion LSN-A-0001 v34
 
 serial_number,
 build_number,

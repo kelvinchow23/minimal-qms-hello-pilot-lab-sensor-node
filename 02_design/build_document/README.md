@@ -3,7 +3,7 @@ assembly: LSN-A-0001
 rev: A
 status: approved for build   # G2, DR-003, kc 2026-11-27; released at G3 + G4
 time_estimate: 40 min    # per unit, hands-on, plus SD card preparation; correct after the first build
-source: "Fusion: LSN-A-0001 v33"   # redline RL-008, 2026-12-04 (v32 build fix B001-C2; v31 at G2)
+source: "Fusion: LSN-A-0001 v34"   # v33 redline RL-008, v34 base and lid shown in orange; 2026-12-04 (v32 build fix B001-C2; v31 at G2)
 ---
 
 # Assembly instruction: LSN-A-0001 Lab Sensor Node
@@ -87,6 +87,9 @@ RL-002 to RL-015 (`redlines.csv`) are in the sources and the documents were rege
 under the BME280 board in the assembly (v33): 23 joints healthy, BOM read from the CAD equals `bom.csv` (HWN-0006 ×10),
 nothing hidden, no new interference (the 2 new inserts in their holes are intended). Step 1 has a new render from v33;
 the other step pictures are unchanged.
+v34 (same day) only gives the base and lid an orange appearance in the assembly, as printed for build B001 (kc: "i happened
+to print my case in orange can you update that?"); the part designs, the STLs and the pictures are unchanged, and the
+assembly STEP was exported again from v34. The step pictures still show a grey housing.
 Interference: the intended ones (8 inserts in their holes, 8 screws in inserts, SHIM on the header
 pins, overlaps inside the imported board models), and one 0.2 mm3 sliver 0.01 mm thick where the Pi
 board seats on its 4 bosses (the board's height did not change; the widening is in y only). The step

@@ -2,7 +2,7 @@
  "assembly": "LSN-A-0001",
  "rev": "A",
  "title": "Lab Sensor Node",
- "source": "Fusion: LSN-A-0001 v33 (v32 plus 2 inserts under B4, redline RL-008), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; step 1 render from v33; steps 2 to 7 renders from v28, when the housing was 68 mm wide)",
+ "source": "Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; step 1 render from v33, before the colour change; steps 2 to 7 renders from v28, when the housing was 68 mm wide)",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -481,7 +481,7 @@
   "status": "Approved for build",
   "approval": "DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30; redlines RL-002 to RL-015 from build B001 folded in 2026-12-04 (kc approves by merging PR #25)",
   "print_note": "PETG, any colour, standard print profile.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-12-04\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v33)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all (assembly v33). The printed parts are unchanged (Base v8, Lid v7).\n",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-12-04\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v34)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all (assembly v33). Assembly v34 only shows the base and lid in orange, as printed for build B001; any colour is still allowed. The printed parts are unchanged (Base v8, Lid v7).\n",
   "tp_briefs": {
    "TP-002": "i2cdetect -y -q 1: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Settled after 1 h (last 10 min within 0.3 °C of the 10 min before), offset from the room recorded; Hand over the vents: temperature, humidity and VOC index rise, then fall back within 15 min; Pressure within ±5 hPa of the weather station; More than one unit: difference between units recorded"
   },
@@ -489,7 +489,7 @@
   "date": "2026-12-04",
   "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015)."
  },
- "source_top": "Fusion LSN-A-0001 v33",
+ "source_top": "Fusion LSN-A-0001 v34",
  "name": "Lab Sensor Node",
  "first_unit_checks": [
   "Assembled unit within 100 × 100 × 100 mm (REQ-007)",
