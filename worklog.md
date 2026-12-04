@@ -12,6 +12,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   to relative monitoring (respond and recover; difference between units recorded), as kc asked on 2026-12-03 ("yes
   relax the requirmeents please i just want it to capture relative measurmeents"). Requirements, RISK-001 and
   redline RL-015 are changed on this branch; they are in force only when kc approves.
+- **Operating and service guide and future improvements list** (kc: "sure draft at gat 2"; "k so no classes"):
+  `04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md` drafted in one pass from the requirements,
+  risks, build and test records (LSN is past G2, so there was no outline stage); `02_design/future_improvements.csv`
+  started with FI-001 to FI-004. The forms are proposed in rulebook PR #61 (QMS finding Q38). Not yet reviewed by kc.
 - **Blocked / unsure:** the travellers' TP-002 line has no result until kc decides ECR-004 and DEV-001. Cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
