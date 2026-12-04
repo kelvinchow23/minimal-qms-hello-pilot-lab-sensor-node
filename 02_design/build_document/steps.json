@@ -2,7 +2,7 @@
  "assembly": "LSN-A-0001",
  "rev": "A",
  "title": "Lab Sensor Node",
- "source": "Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; step 1 render from v33, before the colour change; steps 2 to 7 renders from v28, when the housing was 68 mm wide)",
+ "source": "Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; cover, part pictures A1 and A2 and steps 1 and 3 to 7 rendered from v34; step 2, the Pi alone, from v28)",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -62,13 +62,13 @@
      "action": "Base",
      "pts": [
       [
-       514.5,
-       452.6
+       465.1,
+       585.9
       ]
      ],
      "label_at": [
-      960,
-      560
+      1100,
+      760
      ]
     },
     {
@@ -77,49 +77,49 @@
      "action": "Press flush; 4 Pi bay, 4 under B4, 2 under B5",
      "pts": [
       [
-       463.9,
-       120.5
+       399.6,
+       156.0
       ],
       [
-       577.0,
-       171.9
+       546.0,
+       222.5
       ],
       [
-       411.8,
-       232.4
+       332.1,
+       300.9
       ],
       [
-       524.7,
-       284.2
+       478.3,
+       367.9
       ],
       [
-       721.7,
-       263.6
+       733.3,
+       341.3
       ],
       [
-       802.1,
-       385.5
+       837.4,
+       499.1
       ],
       [
-       382.4,
-       311.9
+       294.1,
+       403.8
       ],
       [
-       323.2,
-       438.8
+       217.4,
+       568.1
       ],
       [
-       705.8,
-       459.6
+       712.8,
+       595.0
       ],
       [
-       646.7,
-       586.2
+       636.2,
+       758.9
       ]
      ],
      "label_at": [
-      150,
-      150
+      125,
+      120
      ]
     }
    ],
@@ -127,8 +127,8 @@
     "Only the bosses shown: all 4 under B4, 2 under B5. The other 2 sensor bosses stay empty.",
     "Tool at most 9 mm wide. Careful at the 2 Pi bosses by the port wall: the tool clears the wall by 0.5 mm. Keep it upright, go slowly and watch the wall."
    ],
-   "w": 1120,
-   "h": 706,
+   "w": 1300,
+   "h": 914,
    "check": "Every insert flush and square; none pushed through the floor; walls beside the bosses not melted or marked"
   },
   {
@@ -204,13 +204,13 @@
      "action": "Ports to the front-wall openings",
      "pts": [
       [
-       638.7,
-       439.0
+       490,
+       610
       ]
      ],
      "label_at": [
-      489,
-      329
+      170,
+      790
      ]
     },
     {
@@ -219,31 +219,31 @@
      "action": "Snug, do not overtighten",
      "pts": [
       [
-       420.4,
-       466.2
+       294.1,
+       403.8
       ],
       [
-       483.5,
-       589.3
+       217.4,
+       568.1
       ],
       [
-       738.9,
-       311.0
+       712.8,
+       595.0
       ],
       [
-       802.1,
-       434.1
+       636.2,
+       758.9
       ]
      ],
      "label_at": [
-      611,
-      680
+      1100,
+      760
      ]
     }
    ],
    "notes": [],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "Ports line up with the front-wall openings; screws snug"
   },
   {
@@ -258,13 +258,13 @@
      "action": "End-wall side",
      "pts": [
       [
-       408.0,
-       319.9
+       440,
+       262
       ]
      ],
      "label_at": [
-      258,
-      210
+      125,
+      120
      ]
     },
     {
@@ -273,13 +273,13 @@
      "action": "Other side",
      "pts": [
       [
-       671.6,
-       195.5
+       785,
+       420
       ]
      ],
      "label_at": [
-      822,
-      86
+      1140,
+      230
      ]
     },
     {
@@ -288,33 +288,33 @@
      "action": "2 per board, diagonal",
      "pts": [
       [
-       491.7,
-       348.9
+       399.6,
+       156.0
       ],
       [
-       324.3,
-       294.6
+       478.3,
+       367.9
       ],
       [
-       598.4,
-       186.5
+       733.3,
+       341.3
       ],
       [
-       744.9,
-       200.1
+       837.4,
+       499.1
       ]
      ],
      "label_at": [
-      540,
-      30
+      710,
+      55
      ]
     }
    ],
    "notes": [
     "Either way round: each board fits two ways, turned end for end, and both work. B5: turn it so its screw holes sit over its 2 inserts. B4 sits on 4 inserts: screw it down through 2 holes on a diagonal."
    ],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "B4 sits on its 4 inserts and B5 on its 2, each held by 2 snug screws"
   },
   {
@@ -329,81 +329,77 @@
      "action": "B3 to B4 through the partition notch; B4 to B5",
      "pts": [
       [
-       484.4,
-       469.9
+       337,
+       469
       ],
       [
-       342.1,
-       352.7
+       366,
+       225
       ],
       [
-       471.2,
-       289.9
+       515,
+       294
       ],
       [
-       605.7,
-       224.3
+       710,
+       384
       ]
      ],
      "label_at": [
-      277,
-      473
+      100,
+      330
      ],
      "paths": [
       [
        [
-        484.4,
-        469.9
+        337,
+        469
        ],
        [
-        432.8,
-        468.9
+        285,
+        470
        ],
        [
-        372.3,
-        483.6
+        237,
+        440
        ],
        [
-        336.6,
-        472.9
+        212,
+        380
        ],
        [
-        325.7,
-        451.5
+        218,
+        305
        ],
        [
-        311.9,
-        422.1
+        248,
+        255
        ],
        [
-        322.9,
-        380.8
+        310,
+        226
        ],
        [
-        342.1,
-        352.7
+        366,
+        225
        ]
       ],
       [
        [
-        471.2,
-        289.9
+        515,
+        294
        ],
        [
-        495.9,
-        248.3
+        568,
+        330
        ],
        [
-        539.8,
-        226.9
+        640,
+        368
        ],
        [
-        586.5,
-        226.3
-       ],
-       [
-        605.7,
-        224.3
+        710,
+        384
        ]
       ]
      ]
@@ -412,8 +408,8 @@
    "notes": [
     "Keep the spare cable below the rim and off the B5 sensor opening."
    ],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "Both cables latched at each end; the cable lies in the notch, below the rim"
   },
   {
@@ -445,21 +441,21 @@
      "action": "Plug into PWR IN: the micro-USB nearest the corner",
      "pts": [
       [
-       952.9,
-       698.4
+       738,
+       517
       ]
      ],
      "label_at": [
-      803,
-      588
+      558,
+      718
      ]
     }
    ],
    "notes": [
     "Label on the bottom of the base: the serial number and \"Monitoring only\". Then run TP-002 (hardware bring-up)."
    ],
-   "w": 1648,
-   "h": 914,
+   "w": 1244,
+   "h": 763,
    "check": "Green LED on the Pi lights; TP-002 step 1 finds both sensors"
   }
  ],

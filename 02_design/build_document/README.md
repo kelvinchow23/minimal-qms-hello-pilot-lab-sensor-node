@@ -89,12 +89,12 @@ nothing hidden, no new interference (the 2 new inserts in their holes are intend
 the other step pictures are unchanged.
 v34 (same day) only gives the base and lid an orange appearance in the assembly, as printed for build B001 (kc: "i happened
 to print my case in orange can you update that?"); the part designs, the STLs and the pictures are unchanged, and the
-assembly STEP was exported again from v34. The step pictures still show a grey housing.
+assembly STEP was exported again from v34. The cover, the A1 and A2 part pictures and steps 1 and 3 to 7 were rendered again from v34 (orange, 72 mm housing,
+10 inserts); step 2 shows the Pi alone and is unchanged.
 Interference: the intended ones (8 inserts in their holes, 8 screws in inserts, SHIM on the header
 pins, overlaps inside the imported board models), and one 0.2 mm3 sliver 0.01 mm thick where the Pi
 board seats on its 4 bosses (the board's height did not change; the widening is in y only). The step
-pictures are still the v28
-renders: the housing in them is 4 mm narrower; no step changed.
+pictures were the v28 renders until 2026-12-04 (see above).
 
 ## Record
 

@@ -27,8 +27,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   computer): it is still the 2026-12-02 copy until that is closed and the generator is run again.
 - **Housing shown in orange** (kc: "i happened to print my case in orange can you update that?"): base and lid given
   an orange appearance (#F75403, the filament in `print_log.csv`) in the assembly only, Fusion LSN-A-0001 v34; part
-  designs, STLs and the BOM's "any colour" unchanged; assembly STEP exported again; sources cite v34. The step pictures
-  still show a grey housing (steps 2 to 7 are also still the 68 mm renders from v28).
+  designs, STLs and the BOM's "any colour" unchanged; assembly STEP exported again; sources cite v34. Then (kc: "Yes, re-render")
+  the cover, the A1 and A2 part pictures and steps 1 and 3 to 7 were rendered again from v34, so they show the orange
+  72 mm housing with 10 inserts; callouts and cable paths placed again; step 2 (the Pi alone) kept. Nothing was saved
+  in Fusion for this (parts hidden and the joints folder switched off for the renders, then restored; v34 stays the
+  saved state).
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
