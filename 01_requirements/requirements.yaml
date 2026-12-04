@@ -17,8 +17,8 @@
   verified_by: "Software item lsn-node: TP-001 and TP-004; hardware capability AN-002"
   item: software   # verified with the software item, not the hardware release (ECR-003)
 - id: REQ-003
-  statement: "Readings respond to real changes: cupping the sensor in a hand raises temperature by at least 1 °C within 60 s; breathing on it raises relative humidity by at least 5 %RH within 60 s; pressure is within ±5 hPa of a nearby public weather station, compared at the same altitude (station or sea-level pressure); after 1 h of running, an open isopropyl alcohol wipe held 10 cm from the VOC sensor raises the VOC index by at least 100 within 60 s (ECR-002)."
-  source: "internal (kc, 2026-11-24: used \"for reference not absolute values\"; no calibration to lab equipment; \"i like the weather station\")"
+  statement: "Readings respond to real changes, for relative monitoring: with a hand held over the sensor vents for about a minute, temperature, relative humidity and the VOC index each rise visibly in the log, and fall back toward their earlier values after the hand is taken away; pressure is within ±5 hPa of a nearby public weather station, compared at the same altitude (station or sea-level pressure). No absolute accuracy is claimed for temperature, humidity or the VOC index."
+  source: "internal (kc, 2026-11-24: used \"for reference not absolute values\"; no calibration to lab equipment; \"i like the weather station\"). ECR-004 (kc, 2026-12-03: \"this should be a relative lab monitoring device i wouldnt make it so strict yet\") replaced the timed limits (+1 °C, +5 %RH, VOC +100, each within 60 s) and the breath and isopropyl tests, which were proposed by the agent."
   verification: test
   verified_by: TP-002
 - id: REQ-004
@@ -75,8 +75,8 @@
   verified_by: "Software item lsn-node: TP-004"
   item: software   # verified with the software item, not the hardware release (ECR-003)
 - id: REQ-013
-  statement: "The 2 units, side by side in the same room, agree within ±1 °C, ±5 %RH and ±2 hPa, and both units' VOC index rises in response to the same REQ-003 test. The VOC index is relative, so it has no agreement limit."
-  source: "internal (kc, 2026-11-24; ECR-002)"
+  statement: "Every unit built passes the REQ-003 response test by itself. Where more than one unit is built together, the difference between their settled readings, side by side in the same room, is recorded; it has no limit."
+  source: "internal (kc, 2026-11-24; ECR-002). ECR-004 (kc, 2026-12-03: \"im not guranteed to have more than one unit in a build\") replaced the agreement limits (±1 °C, ±5 %RH, ±2 hPa)."
   verification: test
   verified_by: TP-002
 - id: REQ-014

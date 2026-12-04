@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-04: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **TP-002 finished from the logs** (kc: "i didnt do the test last night can you do it now"): both units logged
+  17.7 h (`builds/B001/bringup_<serial>.csv`); results in `builds/B001/test_results.csv`, judged against the limits
+  as approved. Steps 1, 2, 3, 6 pass. Step 4 fails on both (+1 °C took 80 to 100 s, limit 60 s). Step 8 fails on
+  temperature in the first hours (B 1.27 °C above A), passes overnight (0.40 °C). Steps 5, 7, 9 (breath, isopropyl)
+  not run: hand test used instead. Both units read 4.5 to 5.8 °C above the room thermostat.
+- **DEV-001** (open): the test was not run as written. **ECR-004** (raised, issue #26): REQ-003 and REQ-013 changed
+  to relative monitoring (respond and recover; difference between units recorded), as kc asked on 2026-12-03 ("yes
+  relax the requirmeents please i just want it to capture relative measurmeents"). Requirements, RISK-001 and
+  redline RL-015 are changed on this branch; they are in force only when kc approves.
+- **Blocked / unsure:** the travellers' TP-002 line has no result until kc decides ECR-004 and DEV-001. Cause of the
+  VOC rise on both units at 12:41 UTC (07:41 local) not known.
+- **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
+
 ## 2026-12-03: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed (build):** both B001 units assembled, started 2026-12-02 and finished 2026-12-03 (kc: "they were both
   finished assembly today, both started yesteray"); all 8 screws in on both, REQ-007 size and REQ-005 supply mark
