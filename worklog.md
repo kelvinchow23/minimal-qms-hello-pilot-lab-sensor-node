@@ -16,7 +16,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   `04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md` drafted in one pass from the requirements,
   risks, build and test records (LSN is past G2, so there was no outline stage); `02_design/future_improvements.csv`
   started with FI-001 to FI-004. The forms are proposed in rulebook PR #61 (QMS finding Q38). Not yet reviewed by kc.
-- **Blocked / unsure:** the travellers' TP-002 line has no result until kc decides ECR-004 and DEV-001. Cause of the
+- **ECR-004 and DEV-001 approved:** kc, 2026-12-04, in the build session: "yes relax requirmeents approve cr-004 and dev-001". TP-002 entered as passed on both travellers, with the first results kept
+  in `test_results.csv`. QMS finding Q39: limits need a stated basis at G1.
+- **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
 
