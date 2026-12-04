@@ -47,6 +47,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   kc could not find DR-004 in the lifecycle tracker ("that is the place i want to see it and make coments"): the
   tracker now lists one-file reviews, shows a review waiting for a decision under "What needs attention", and links
   each review's commentable copy; DR-004 has one (link in the record).
+- **kc's comments on the DR-004 review copy, acted on:** (1) purchase lines: Airtable has the four Mouser lines
+  (ordered 2026-11-27) with no received date; `purchases.csv` now says received 2026-12-01 from kc's recollection
+  ("i think it was received on tuesday this week"), marked as such. (2) "what days am i missing?": human time is
+  missing for 2026-11-24, 2026-11-29, 2026-12-03 and 2026-12-04; no entry for 2026-11-25. (3) "then we should run
+  the new script. please make sure we still have a continous log": unit A switched to the 2026-12-04 `bringup.py`
+  (5 s log, same file and columns; the earlier script kept on the unit as `bringup_old.py`). Log gap on A:
+  20:19:15 to 20:19:33 UTC (18 s; longer than needed: the agent's stop command also ended its own session, and the
+  new script was started in a second step). The VOC index starts again from 0 at a restart (its baseline lives in
+  the running script) and takes about an hour to settle, so unit B is switched about an hour after A. The script
+  is started by hand (`nohup`): it does not start again by itself after a power cut.
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.

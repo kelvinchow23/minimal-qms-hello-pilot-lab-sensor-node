@@ -17,7 +17,7 @@ units:                         # serial date = the day the unit's build started 
 
 # The fields below follow the build record as revised in minimal-qms PR #50, which this pilot prompted
 # (merged 2026-11-29; in qms/forms/ from minimalQMS 9a38e8f).
-purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); not yet received
+purchases: [P-0001, P-0002, P-0003, P-0004]   # Mouser, req 4243 (purchasing/purchases.csv); received 2026-12-01 (kc's recollection)
 from_stock:                    # parts from kc's stock, not bought for this build (order_sheet.md, stock.csv)
   - {pn: ECM-0004, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}
   - {pn: ECP-0001, qty: 2, source: "not recorded: kc's stock, bought before the project (NC-002)"}

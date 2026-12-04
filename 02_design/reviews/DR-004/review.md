@@ -90,11 +90,17 @@ the decisions pre-filled in this review?*
 | 5 | Operating and service guide and the future improvements list: issue as drafted | Yes, with two items marked unconfirmed in the guide | Not confirmed: whether the green light shows with the lid on; replacing a sensor board has not been tried |
 
 ## Open items (not decisions)
-- **Purchase lines P-0001 to P-0004** (Mouser, sensors, SHIM, cables) still show as not received,
-  though the parts are in the units. kc to give the date received.
-- **Scorecard** not compiled (see above).
-- **`bringup.py`** as rewritten on 2026-12-04 has not been run on a unit; the units still run the
-  earlier version.
+- **Purchase lines P-0001 to P-0004** (Mouser, sensors, SHIM, cables): recorded as received
+  2026-12-01, from kc's recollection (review copy, 2026-12-04: "i think it was received on tuesday
+  this week"). Airtable has the four lines, ordered 2026-11-27, with no received date, so nothing
+  confirms the day.
+- **Scorecard** not compiled (optional at "balanced"). The work log has no human time for
+  2026-11-24, 2026-11-29, 2026-12-03 and 2026-12-04, and no entry at all for 2026-11-25.
+- **`bringup.py`** (kc, review copy: "then we should run the new script. please make sure we still
+  have a continous log"): the 2026-12-04 version runs on unit A since 20:19 UTC on 2026-12-04,
+  appending to the same log file. Unit B follows about an hour later, so one unit's VOC index stays
+  valid through the change (the index starts again from 0 at a restart and takes about an hour to
+  settle). See the work log for the gap in each log.
 
 ## Minutes
 | # | Decision | Disposition | kc's words |
