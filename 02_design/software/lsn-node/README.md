@@ -6,9 +6,11 @@ sends a JSON reading to a server every 5 s.
 **Monitoring only. The lab sensor node is not a certified safety or gas alarm.** (REQ-015)
 
 ## Install (per unit, during the build)
-1. Flash Raspberry Pi OS Lite (64-bit) to the SD card (ECX-0001) with Raspberry Pi Imager.
-   Set the hostname to the unit's serial number. Enter Wi-Fi details in Imager or on the unit,
-   never in this repo (REQ-010).
+1. Flash Raspberry Pi OS Lite (64-bit) to the SD card (ECX-0001) with Raspberry Pi Imager: hostname as in
+   the build document (the serial number in lower case), SSH on with your own user, Wi-Fi only for a plain
+   password network on 2.4 GHz with WPA2 (the Pi Zero 2 W has no 5 GHz radio). A phone hotspot is enough
+   for TP-002; enterprise Wi-Fi is set up after boot (step 3). Enter Wi-Fi details in Imager or on the
+   unit, never in this repo (REQ-010).
 2. Boot, then enable I2C: `sudo raspi-config nonint do_i2c 0`.
 3. Join the lab network (enterprise login) and Tailscale, following lab IT's instructions.
 4. Install:

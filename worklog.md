@@ -18,6 +18,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   started with FI-001 to FI-004. The forms are proposed in rulebook PR #61 (QMS finding Q38). Not yet reviewed by kc.
 - **ECR-004 and DEV-001 approved:** kc, 2026-12-04, in the build session: "yes relax requirmeents approve cr-004 and dev-001". TP-002 entered as passed on both travellers, with the first results kept
   in `test_results.csv`. QMS finding Q39: limits need a stated basis at G1.
+- **Redlines RL-002 to RL-015 folded in** (kc: "Fusion is open"): 2 inserts added under the BME280 in Fusion
+  (LSN-A-0001 v33: 23 joints healthy, BOM read from the CAD equals `bom.csv` with HWN-0006 x10, nothing hidden, no new
+  interference); step 1 re-rendered from v33 with 10 inserts; BOM, steps, TP-002 (6 steps, was 9), software README and
+  RISK-014 wording changed; documents regenerated once; all redlines marked incorporated. `bringup.py` now logs every
+  5 s (`--every`), appends to a file (`--out`) and can send each reading to a server (`--url`); not yet run on a unit.
+  The assembly-instruction PDF in `03_build_package/` could not be overwritten (open in another program on kc's
+  computer): it is still the 2026-12-02 copy until that is closed and the generator is run again.
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.
