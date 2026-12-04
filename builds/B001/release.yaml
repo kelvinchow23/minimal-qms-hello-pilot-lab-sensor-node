@@ -1,0 +1,19 @@
+# SOP-007-A04 Release record. Drafted 2026-12-04 for DR-004; decision and approval are filled in from kc's answer.
+build: B001
+units:
+  - sn: LSN-A-0001-261202A
+    config_ok: true            # LSN-0001 rev A, LSN-0002 rev A (build.yaml), except as in the deviations
+    tests: all-pass            # TP-002 as changed by ECR-004; first results against the G2 limits are kept in test_results.csv
+    trace_complete: n/a        # no per-unit trace for LSN (DR-003)
+    deviations: [DEV-001, DEV-002, DEV-003]
+  - sn: LSN-A-0001-261202B
+    config_ok: true
+    tests: all-pass
+    trace_complete: n/a
+    deviations: [DEV-001, DEV-002, DEV-003]
+scope: hardware only; the product software lsn-node is its own item (ECR-003) and is not released
+decision: pending              # released / not-released, set from the approval
+approval:                      # SOP-001 section 7
+  by: null
+  when: null
+  evidence: null               # 02_design/reviews/DR-004/review.md
