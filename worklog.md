@@ -68,6 +68,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   `sdl99-pi0-lsn-a-0001-261202a` and `...b`. `build.yaml` updated. The guide and the build document still say the
   hostname is the serial number in lower case: for kc to decide whether they change.
 - **Time:** agent: not tallied; human about 15 min (kc: "4 was like 15").
+- **Tracker made clearer** (kc: "It just feels unclear that it's finished because of the status in the lifecycle
+  dashboard"): "What needs attention" now says how many items need a person's decision (one: DR-004) and shows the
+  nonconformances and findings that the pending review names as "waiting on DR-004", with the proposed disposition,
+  instead of each as its own open job. To go into the minimalQMS template with the tracker.
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's decision on ECR-004 and DEV-001; then fold in the redlines and bring G3.

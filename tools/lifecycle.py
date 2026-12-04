@@ -417,17 +417,31 @@ def main():
     rev = asm.get("rev", "–")
 
     todo = []
-    for r in reviews:
-        if str(r.get("decision", "")).strip().lower().startswith("pending"):
-            where = f"<a href='{E(r['_copy'])}'>review copy (comment here)</a>" if r["_copy"] else a(r["_dir"] + "/" + r["_rec"], "record")
-            todo.append(("Review", E(str(r.get("id") or Path(r["_dir"]).name)) + " waiting for a decision: " + where, "needs a decision"))
+    # A review that waits for a decision usually carries other open items with it (nonconformances to
+    # disposition, findings to close). Those are not separate jobs: they are settled by that one decision,
+    # so they are shown as waiting on the review, with what the review proposes.
+    pending = [r for r in reviews if str(r.get("decision", "")).strip().lower().startswith("pending")]
+    pend_text = {str(r.get("id") or Path(r["_dir"]).name): (ROOT / r["_dir"] / r["_rec"]).read_text(encoding="utf-8") for r in pending}
+
+    def carried(item_id):
+        """The pending review that names this item, or None."""
+        return next((rid for rid, t in pend_text.items() if re.search(r"(?<![A-Za-z0-9-])" + re.escape(str(item_id)) + r"(?![A-Za-z0-9])", t)), None)
+
+    for r in pending:
+        where = f"<a href='{E(r['_copy'])}'>review copy (comment here)</a>" if r["_copy"] else a(r["_dir"] + "/" + r["_rec"], "record")
+        todo.append(("Review", E(str(r.get("id") or Path(r["_dir"]).name)) + " waiting for a decision: " + where, "needs a decision"))
     for n in open_nc:
-        todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()), "needs a disposition"))
+        rid = carried(n.get("id", ""))
+        prop = re.search(r"^disposition:[^#\n]*#\s*proposed:\s*(.+)$", (ROOT / n["_path"]).read_text(encoding="utf-8"), re.M)
+        todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()) +
+                     (E(f" (proposed: {prop.group(1).strip()})") if prop else ""),
+                     f"waiting on {rid}" if rid else "needs a disposition"))
     for e in open_ecr:
         todo.append(("Change request", E(f"{e['id']} {e['title']}"), e.get("status", "")))
     for f in open_f:
+        rid = carried(f["id"])
         todo.append(("Review finding", a("02_design/reviews/findings.csv", f["id"]) + " " + E(f["finding"][:140] + ("…" if len(f["finding"]) > 140 else "")),
-                     f.get("status") or "open"))
+                     f"waiting on {rid}" if rid else (f.get("status") or "open")))
     for b in builds:
         for serial, done, total, missing, path in b[2]:
             if missing:
@@ -438,6 +452,17 @@ def main():
     if not_rcvd:
         todo.append(("Purchasing", a("purchasing/purchases.csv", f"{len(not_rcvd)} purchase lines") + " not yet received", "waiting"))
 
+    n_wait = sum(1 for _, _, st in todo if str(st).startswith("waiting on "))
+    n_yours = sum(1 for _, _, st in todo if str(st).startswith("needs"))
+    if pending:
+        ids = ", ".join(pend_text)
+        attention_note = (f"<p><strong>{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person: {E(ids)}.</strong> "
+                          f"{n_wait} of the items below are settled by that decision, as the review proposes (blue, \"waiting on\"). "
+                          "They stay open in the records until the decision is recorded, because only a person can decide them.</p>")
+    elif not todo:
+        attention_note = "<p><strong>Nothing is open.</strong></p>"
+    else:
+        attention_note = ""
     tiles = [("Current stage", gate(current, False) if current else "Closed", " · ".join(GATES.get(current, ("All gates passed",)))),
              ("Product", str(pn or "–"), "top assembly part number"),
              ("Revision", str(rev), str(state).replace("-", " ")),
@@ -488,7 +513,7 @@ def main():
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Where the project is", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "A project passes five gates in order. Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed."),
-        section("attention", "What needs attention", LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
+        section("attention", "What needs attention", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
         section("approvals", "Approvals", table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
                 [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]),
                 "Every approval is a person's own words, quoted in the linked record."),
