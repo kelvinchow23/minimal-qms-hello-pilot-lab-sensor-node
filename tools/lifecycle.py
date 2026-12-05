@@ -503,6 +503,13 @@ def main():
     open_risk = [r for r in risks if is_open(r.get("status"))]
     not_rcvd = [p for p in purchases if not ((p.get("received_date") or "").strip() or (p.get("received_qty") or "").strip())]
 
+    def reopened(e):
+        """What a change request reopened and has not closed again: requirements whose result, and risks whose
+        status, name it, e.g. `not verified (ECR-005)` or `open (ECR-005)` (SOP-001 section 6)."""
+        tag = f"({e.get('id', '')})"
+        out = [str(r.get("id", "")) for r in reqs if tag in str(r.get("result") or "") and not str(r.get("result") or "").lower().startswith("pass")]
+        return out + [str(r.get("id", "")) for r in risks if tag in str(r.get("status") or "") and is_open(r.get("status"))]
+
     builds = []
     for b in sorted(ROOT.glob("builds/*/build.yaml")):
         d = yaml.safe_load(b.read_text(encoding="utf-8")) or {}
@@ -539,7 +546,10 @@ def main():
                      (E(f" (proposed: {prop.group(1).strip()})") if prop else ""),
                      f"waiting on {rid}" if rid else ("later: decided, closes at the next build" if str(n.get("status", "")).startswith("dispositioned") else "needs a disposition")))
     for e in open_ecr:
-        todo.append(("Change request", E(f"{e['id']} {e['title']}"), e.get("status", "")))
+        ro = reopened(e)
+        todo.append(("Change request", a("00_planning/ecrs.csv", e["id"]) + " " + E(e["title"]) +
+                     (E(f" ({e['involvement']})") if e.get("involvement") else "") +
+                     E(" · reopened, not yet verified: " + ", ".join(ro) if ro else " · nothing is waiting to be verified again"), e.get("status", "")))
     for f in open_f:
         rid = carried(f["id"])
         todo.append(("Review finding", a("02_design/reviews/findings.csv", f["id"]) + " " + E(f["finding"][:140] + ("…" if len(f["finding"]) > 140 else "")),
@@ -568,6 +578,9 @@ def main():
         attention_note = "<p><strong>Nothing is open.</strong></p>"
     elif n_yours:
         attention_note = f"<p><strong>{n_yours} item{'s' if n_yours != 1 else ''} below need{'' if n_yours != 1 else 's'} a decision from a person (red).</strong></p>"
+    elif open_ecr:
+        attention_note = ("<p><strong>A change is in progress: " + E(", ".join(e["id"] for e in open_ecr)) + ".</strong> What it reopened is listed with it "
+                          "and is verified again before the change is released. Nothing else was reopened.</p>")
     else:
         attention_note = ("<p><strong>Nothing here needs a decision and nothing blocks the release.</strong> These items were decided at the release review; "
                           "each stays in the records until the next build or revision closes it.</p>")
@@ -598,7 +611,8 @@ def main():
     # Release conditions (SOP-007 section 6): what may not be open when a product is released. An item whose status
     # starts with "later:" was decided and is carried forward; everything else that is listed blocks the release.
     plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(h))).strip()
-    blockers = [(k, plain(i), str(st)) for k, i, st in todo if k != "Purchasing" and not str(st).lower().startswith("later")]
+    blockers = [(k, plain(i), str(st)) for k, i, st in todo if k != "Purchasing" and not str(st).lower().startswith("later")
+                and not (k == "Change request" and str(st).lower().startswith("in work"))]
     blockers += [("Requirement", f"{r.get('id', '')} {short(r.get('statement'))}", str(r.get("result") or "not verified")) for r in hw_reqs if not passed(r)]
     if not hw_reqs:
         blockers.append(("Requirement", "no requirement of a released item is recorded", "open"))
@@ -610,7 +624,10 @@ def main():
     nxt = [str(x) for x in (plan.get("next") or [])]
     scope_txt = (names(hw_reqs).lower() + (f"; {names(sw_reqs).lower()} ({len(sw_reqs)} requirements) is a separate item and is not released" if sw_reqs else "")) if reqs else ""
     need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
-    if released:
+    changing = released and bool(open_ecr)       # a released design with a change request raised or in work
+    if changing:
+        kind, big = "work", f"Released: {pn} revision {rev}, on {last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
+    elif released:
         kind, big = "", f"Released: {pn} revision {rev}, on {last.get('actual')}."
     elif n_yours:
         kind, big = "decide", need + "."
@@ -620,22 +637,31 @@ def main():
     if not released:
         lines.append(f"{len(blockers)} item{'s' if len(blockers) != 1 else ''} must be closed before the release"
                      + (": " + "; ".join(dict.fromkeys(k.lower() for k, _, _ in blockers)) + "." if blockers else ". Nothing blocks it."))
+    for e in (open_ecr if changing else []):
+        ro = reopened(e)
+        lines.append(f"{e['id']} {e['title']}: {e.get('status') or 'open'}" + (f", {e['involvement']}" if e.get("involvement") else "") + ". " +
+                     (f"Reopened and not yet verified: {', '.join(ro)}." if ro else "Nothing is waiting to be verified again.") +
+                     (f" Affects: {e['affects']}." if e.get("affects") else ""))
+    if changing:
+        lines.append(f"Revision {rev} stays released as it is. {len(blockers)} item{'s' if len(blockers) != 1 else ''} must be closed before the change is released"
+                     + (": " + "; ".join(dict.fromkeys(k.lower() for k, _, _ in blockers)) + "." if blockers else ". Nothing blocks it."))
+    n_carried = len(todo) - n_yours - (len(open_ecr) if changing else 0)     # a change in progress is not "carried forward"
     if released:
         lines.append(f"All five gates are passed. {n_ver} of {len(hw_reqs)} requirements in scope are verified"
                      + (f" (scope: {scope_txt})" if scope_txt else "") + f". {sum(len(b[2]) for b in builds)} unit(s) built, {checks_done} of {checks_all} build checks passed.")
         lines.append((need + " (red, below); it does not undo the release. " if n_yours else "Nothing needs a decision. ") +
-                     (f"{len(todo) - n_yours} item{'s are' if len(todo) - n_yours != 1 else ' is'} carried forward (listed below): decided, and closed at the next build or revision."
-                      if len(todo) > n_yours else "Nothing is carried forward."))
+                     (f"{n_carried} item{'s are' if n_carried != 1 else ' is'} carried forward (listed below): decided, and closed at the next build or revision."
+                      if n_carried > 0 else "Nothing is carried forward."))
     banner = (f"<section class='status {kind}'><p class='big'>{E(big)}</p>" + "".join(f"<p>{E(x)}</p>" for x in lines) +
               ("<p><strong>Next:</strong></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in nxt) + "</ul>" if nxt else
                "<p><strong>Next:</strong> nothing is planned (plan.yaml has no next step).</p>") + "</section>")
-    tiles = [("Status", "Released" if released else (gate(current, False) if current else "–"),
-              f"revision {rev}" if released else " · ".join(GATES.get(current, ("",)))),
+    tiles = [("Status", "Change in progress" if changing else "Released" if released else (gate(current, False) if current else "–"),
+              (f"revision {rev} released · " + ", ".join(e["id"] for e in open_ecr)) if changing else f"revision {rev}" if released else " · ".join(GATES.get(current, ("",)))),
              ("Product", str(pn or "–"), "top assembly part number"),
              ("Revision", str(rev), str(state).replace("-", " ")),
              ("Build checks", f"{checks_done} / {checks_all}" if checks_all else "–", f"{len(builds)} build(s), {sum(len(b[2]) for b in builds)} unit(s)"),
              ("Needs a decision", str(n_yours), "from a person"),
-             ("Carried forward" if released else "Open items", str(len(open_nc) + len(open_f) + len(open_ecr)),
+             ("Carried forward" if released and not changing else "Open items", str(len(open_nc) + len(open_f) + len(open_ecr)),
               f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
              ("Document fixes", str(len(open_rl)), "open redlines"),
              ("Risks open", f"{len(open_risk)} / {len(risks)}", "open / identified")]
@@ -694,14 +720,16 @@ def main():
         section("gates", "Timeline: the five gates", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "Left to right in time. A project passes five gates in order; each is passed by a recorded approval from a named person. "
                 "Each gate's name links to the section that holds its work.", open_=True),
-        section("attention", "What needs attention" if (n_yours or not released) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo]), open_=True),
+        section("attention", "What needs attention" if (n_yours or not released or changing) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo]), open_=True),
         section("planning", "00 Planning: plan, approvals and changes",
                 f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
                 + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
                 "<h3>Approvals</h3><p class='note'>Every approval is a person's own words, quoted in the linked record.</p>" +
                 table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
                       [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]) +
-                "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]),
+                "<h3>Change requests</h3>" + table(["ID", "Change", "Source", "Affects", "Level", "Raised", "Status"],
+                                                   [(E(e["id"]), E(e["title"]), E(e.get("source") or ""), E(e.get("affects") or ""), E(e.get("involvement") or ""),
+                                                     E(e["raised"]), pill(e["status"])) for e in ecrs]),
                 "Folder 00_planning/."),
         section("requirements", "01 Requirements and design verification",
                 "<p>Each requirement is verified by a test, an inspection, an analysis or a review. Each names its item; "
