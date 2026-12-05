@@ -358,16 +358,16 @@ def write_readme_table(ver_rows, ver_note):
 
 
 # Every kind of number used in a project, in plain words. The formats are defined in minimalQMS docs/INTERFACES.md ("IDs",
-# "Part numbers"); this is the reader's copy. (prefix or pattern, what it is, where its list is kept)
+# "Part numbers"); this is the reader's copy. (prefix or pattern, what it is, where its list is kept). {C} is the project code.
 KEY = [
     ("Product and parts", [
-        ("LSN", "Project code: three letters, one per project. Every number of this product starts with it", ""),
-        ("LSN-A-0001", "Assembly part number: the product, or a sub-assembly (the A means assembly)", "02_design/build_document/bom.csv"),
-        ("LSN-0001", "Custom part number: a part made for this product (printed, machined, a PCB)", "02_design/build_document/bom.csv"),
+        ("{C}", "Project code: three letters, one per project. Every number of this product starts with it", ""),
+        ("{C}-A-0001", "Assembly part number: the product, or a sub-assembly (the A means assembly)", "02_design/build_document/bom.csv"),
+        ("{C}-0001", "Custom part number: a part made for this product (printed, machined, a PCB)", "02_design/build_document/bom.csv"),
         ("ECM-0004, HWB-0036", "Bought part number: three letters for the kind of part (ECM electronics module, HWB bolt or screw, ...), from the shared parts library", "02_design/build_document/bom.csv"),
         ("rev A", "Revision of a part or document: a letter, raised when a released design changes", ""),
-        ("LSN-A-0001-261202A", "Serial number of one built unit: assembly number, the date its build started (YYMMDD) and a letter", "builds/"),
-        ("LSN-A-0001-revA", "Release tag: the released revision of the whole product", ""),
+        ("{C}-A-0001-YYMMDDA", "Serial number of one built unit: assembly number, the date its build started (YYMMDD) and a letter", "builds/"),
+        ("{C}-A-0001-revA", "Release tag: the released revision of the whole product", ""),
         ("A1, B4, H2, W1", "Line on the bill of materials: A custom part, B bought part, H hardware, W wire. Used in the assembly pictures", "02_design/build_document/bom.csv"),
     ]),
     ("Plan and requirements", [
@@ -400,11 +400,11 @@ KEY = [
 ]
 
 
-def key_section():
+def key_section(code):
     out = "<p>Every kind of number used on this page and in the repository. A number is never reused.</p>"
     for title, items in KEY:
         out += f"<h3>{E(title)}</h3>" + table(["Looks like", "What it is", "Where its list is kept"],
-                                              [(f"<code>{E(k)}</code>", E(d), a(w) if w and (ROOT / w).exists() else "–") for k, d, w in items])
+                                              [(f"<code>{E(k.replace('{C}', code))}</code>", E(d), a(w) if w and (ROOT / w).exists() else "–") for k, d, w in items])
     return out
 
 
@@ -576,11 +576,15 @@ def main():
     passed = lambda r: str(r.get("result", "")).lower().startswith("pass")
     row = lambda r: (r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
                      str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or ""))
-    hw_reqs = [r for r in reqs if str(r.get("item") or "hardware") != "software"]
-    sw_reqs = [r for r in reqs if str(r.get("item") or "") == "software"]
+    item_of = lambda r: str(r.get("item") or "hardware")
+    all_items = list(dict.fromkeys([str(x) for x in (plan.get("items") or [])] + [item_of(r) for r in reqs]))
+    rel_items = [str(x) for x in (plan.get("releases") or [])] or [x for x in all_items if x != "software"] or all_items
+    hw_reqs = [r for r in reqs if item_of(r) in rel_items]          # in scope of this release
+    sw_reqs = [r for r in reqs if item_of(r) not in rel_items]      # belongs to an item released by itself
     n_ver, n_sw = sum(1 for r in hw_reqs if passed(r)), sum(1 for r in sw_reqs if passed(r))
-    hw_title = f"Hardware: in scope of this release. {n_ver} of {len(hw_reqs)} verified."
-    sw_title = f"Software: not in scope of this release (a separate software item). {n_sw} of {len(sw_reqs)} verified."
+    names = lambda rs: ", ".join(dict.fromkeys(item_of(r) for r in rs)).capitalize()
+    hw_title = f"{names(hw_reqs) or 'Requirements'}: in scope of this release. {n_ver} of {len(hw_reqs)} verified."
+    sw_title = f"{names(sw_reqs)}: not in scope of this release (a separate item). {n_sw} of {len(sw_reqs)} verified."
     ver_rows = [(hw_title, [row(r) for r in hw_reqs]), (sw_title, [row(r) for r in sw_reqs])]
     ver_note = hw_title + (" " + sw_title if sw_reqs else "")
     write_readme_table(ver_rows, ver_note)
@@ -588,7 +592,7 @@ def main():
     released = current is None and bool(gates)
     last = gates[-1] if gates else {}
     nxt = [str(x) for x in (plan.get("next") or [])]
-    scope_txt = ("hardware" + (f"; software ({len(sw_reqs)} requirements) is a separate item and is not released" if sw_reqs else "")) if reqs else ""
+    scope_txt = (names(hw_reqs).lower() + (f"; {names(sw_reqs).lower()} ({len(sw_reqs)} requirements) is a separate item and is not released" if sw_reqs else "")) if reqs else ""
     need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
     if released:
         kind, big = "", f"Released: {pn} revision {rev}, on {last.get('actual')}."
@@ -617,8 +621,8 @@ def main():
              ("Document fixes", str(len(open_rl)), "open redlines"),
              ("Risks open", f"{len(open_risk)} / {len(risks)}", "open / identified")]
     if any(r.get("result") for r in reqs):
-        tiles.insert(4, ("Hardware requirements verified", f"{n_ver} / {len(hw_reqs)}",
-                         "in scope of this release" + (f" · {len(sw_reqs)} software requirements are out of scope" if sw_reqs else "")))
+        tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(hw_reqs)}",
+                         "in scope of this release" + (f" · {len(sw_reqs)} of another item are out of scope" if sw_reqs else "")))
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -682,8 +686,8 @@ def main():
                 "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]),
                 "Folder 00_planning/."),
         section("requirements", "01 Requirements and design verification",
-                "<p>Each requirement is verified by a test, an inspection, an analysis or a review. The requirements are split into "
-                "hardware and software: this project releases the hardware; software is a separate item with its own release.</p>" +
+                "<p>Each requirement is verified by a test, an inspection, an analysis or a review. Each names its item; "
+                "the plan says which items this project releases, and an item outside that is released by itself.</p>" +
                 "".join(f"<h3>{E(title)}</h3>" + table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
                       [(E(i), E(st), E(me), E(by), pill(res if res.lower().startswith("pass") or n == 0 else "out of scope"), E(note), a(ev, "record") if ev else "–")
                        for i, st, me, by, res, note, ev in rows_]) for n, (title, rows_) in enumerate(ver_rows) if rows_) +
@@ -735,7 +739,7 @@ def main():
                                                      pill(n.get("status")), pill(n.get("disposition") or "not decided")) for n in ncs]) +
                 ("<h3>Deviations</h3>" + table(["Record", "What", "Status"], [(a(x["_path"]), E(x["_title"]), pill(str(x.get("status") or ""))) for x in devs]) if devs else ""),
                 "Folders nonconformance/ and deviations/."),
-        section("key", "Key to the numbers", key_section(), "The formats are defined once, in minimalQMS docs/INTERFACES.md."),
+        section("key", "Key to the numbers", key_section(str(copier.get("project_code") or str(pn)[:3] or "PRX")), "The formats are defined once, in minimalQMS docs/INTERFACES.md."),
         section("records", "All records", table(["Record", "File"], recs) +
                 "<p class='note'>Browse everything: " + " · ".join(a(d, d + "/") for d in DIRS if "/" not in d) + "</p>",
                 "Everything on this page is read from these files. Their full history, with who changed what and when, is in the repository."),

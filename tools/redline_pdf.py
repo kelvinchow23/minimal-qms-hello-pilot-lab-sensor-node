@@ -1,39 +1,39 @@
-"""Mark up the build documents as they stood before build B001's corrections, from redlines.csv.
+"""Mark up the build documents as they stood before a build's corrections (SOP-004 section 10, redlines).
 
-Run from the LSN repo root. Inputs: the three PDFs as approved for build (taken from git), redlines.csv.
-Outputs: 02_design/build_document/redlines/<name>_redlined.pdf, one per document.
-Each correction is struck through in red where its old text is found, with its number beside it; the last
-pages list every correction for that document: where, the old text, the new text and the reason.
+    python tools/redline_pdf.py <folder of the PDFs as the build started from them> [note]
+
+Run from the repo root. Inputs: the PDFs as approved for build (taken from git, e.g. `git show <commit>:<path>`),
+and 02_design/build_document/redlines.csv (SOP-004-A10). Output: one <name>_redlined.pdf per document in
+02_design/build_document/redlines/.
+
+Each correction is struck through in red where its old text is printed, with its number and date in the left margin
+and the new text in red under the page's content. Where the old text is not printed as written, the words in the
+`find` column are boxed instead. The last pages list every correction: where, old text, new text, reason, who.
+`document` in redlines.csv names the documents a correction marks (part of the file name, several separated by ;
+"-" for none); when it is empty, every document that prints the old text is marked.
+The optional note is printed in the introduction (e.g. who made the marks and when).
+Needs PyMuPDF (pip install pymupdf).
 """
 import csv
 import re
 import sys
 import textwrap
+from pathlib import Path
 
 import pymupdf
 
-OLD = sys.argv[1]
-OUT = "02_design/build_document/redlines/"
+OLD = Path(sys.argv[1])
+NOTE = sys.argv[2] if len(sys.argv) > 2 else ""
+OUT = Path("02_design/build_document/redlines")
 RED = (0.8, 0, 0)
-DOCS = {
-    "ins": ("LSN-A-0001_assembly_instructions_rev_A.pdf", "Assembly instructions"),
-    "A03": ("LSN-A-0001-A03_test_rev_A.pdf", "A03 Test procedure"),
-    "A04": ("LSN-A-0001-A04_traveller_rev_A.pdf", "A04 Build traveller"),
-}
-# Which document each correction belongs to, and words to look for when the old text is not printed as written.
-HOME = {"RL-001": ("ins", ["Step 4"]), "RL-002": ("ins", ["ECX-0001", "SanDisk"]), "RL-003": ("ins", ["ECP-0001", "5.1 V"]),
-        "RL-004": ("ins", []), "RL-005": (None, []), "RL-006": ("ins", []), "RL-007": ("ins", []),
-        "RL-008": ("ins", ["HWN-0006"]), "RL-009": ("A03", []), "RL-010": ("ins", []), "RL-011": ("ins", []),
-        "RL-012": ("A04", []), "RL-013": ("A03", []), "RL-014": (None, []), "RL-015": ("A03", ["Step 4 (temperature)", "Step 4"]),
-        "RL-016": ("ins", ["HWB-0036"]), "RL-017": ("ins", ["Hostname = serial number"])}
-ALSO = {"RL-012": ["ins", "A03"], "RL-015": ["A04"]}
 
 reds = list(csv.DictReader(open("02_design/build_document/redlines.csv", encoding="utf-8")))
 clean = lambda t: re.sub(r"[*`]", "", t or "").strip()
+split = lambda t: [x.strip() for x in (t or "").split(";") if x.strip()]
 
 
 def find(doc, text, extra):
-    """(page index, rects) of the old text: the whole sentence if it can be found, else its first words, else a keyword."""
+    """(page index, rects, exact): the old text if it is printed, else its first words, else a keyword."""
     words = clean(text).split()
     tries = []
     if words:
@@ -54,17 +54,20 @@ def find(doc, text, extra):
     return None, [], False
 
 
+OUT.mkdir(parents=True, exist_ok=True)
 report = []
-for key, (name, title) in DOCS.items():
-    doc = pymupdf.open(OLD + "/" + name)
-    listed = []
-    notes = {}
-    taken = set()
+for src in sorted(OLD.glob("*.pdf")):
+    name = src.name
+    title = re.sub(r"_rev_.*", "", src.stem).replace("_", " ")
+    doc = pymupdf.open(src)
+    listed, notes, taken = [], {}, set()
     for r in reds:
-        home, extra = HOME[r["id"]]
-        if home != key and key not in ALSO.get(r["id"], []):
+        docs = split(r.get("document"))
+        if docs == ["-"] or (docs and not any(d.lower() in name.lower() for d in docs)):
             continue
-        i, rects, exact = find(doc, r["was"], extra)
+        i, rects, exact = find(doc, r["was"], split(r.get("find")))
+        if not rects and not docs:
+            continue          # no document named, and this one does not print the old text
         where = "not marked on a page"
         if rects:
             pg = doc[i]
@@ -99,7 +102,9 @@ for key, (name, title) in DOCS.items():
             notes.setdefault(i, []).append(f"{r['id']} ({r['raised']})  now:  " + clean(r["now"]))
             where = f"page {i + 1}, " + ("old text struck through" if exact else "line boxed")
         listed.append((r, where))
-        report.append((r["id"], key, where))
+        report.append((r["id"], name, where))
+    if not listed:
+        continue
     # the new text, in red, in the free space under the page's content (where there is room)
     for i, items in notes.items():
         pg = doc[i]
@@ -135,24 +140,23 @@ for key, (name, title) in DOCS.items():
                 y += size + 3
         y += gap
 
-    put(f"Redlines: {title}, LSN-A-0001 rev A", 14, RED, "hebo", gap=6)
+    put(f"Redlines: {title}", 14, RED, "hebo", gap=6)
     dates = sorted(r["raised"] for r, _ in listed)
-    if dates:
-        put(f"{len(listed)} corrections, raised {dates[0]} to {dates[-1]}. Each mark on the pages carries its number and the date it was raised.", 9, RED, gap=6)
-    put("This is the document as it stood on 2026-12-02, approved for build at G2, before build B001. The red marks are the "
-        "corrections found while building and testing the two units. They were added to this copy afterwards by the AI agent, "
-        "from 02_design/build_document/redlines.csv; they are not hand markup by the builder. Each number is listed below with "
-        "the old text, the new text and the reason. All corrections are in the released document "
-        "(03_build_package/, file names ending _rev_A_261204). Pictures were also rendered again for the released document "
-        "(orange housing, 72 mm wide, 10 inserts); those are not marked here.", 9, gap=10)
+    builds = ", ".join(dict.fromkeys(r["build"] for r, _ in listed if r.get("build")))
+    put(f"{len(listed)} corrections, raised {dates[0]} to {dates[-1]}. Each mark on the pages carries its number and the date it was raised.", 9, RED, gap=6)
+    put("This is the document as the build started from it" + (f" (build {builds})" if builds else "") + ". The red marks are the corrections found "
+        "while building and testing. They were added to this copy afterwards from 02_design/build_document/redlines.csv; they are not hand "
+        "markup by the builder. Each number is listed below with the old text, the new text and the reason. The released document in "
+        "03_build_package/ includes every correction whose status is incorporated; changes to pictures are not marked here."
+        + (" " + NOTE if NOTE else ""), 9, gap=10)
     for r, where in listed:
         put(f"{r['id']}   {r['raised']}   {r['where']}   ({where})", 9.5, RED, "hebo")
         if clean(r["was"]):
             put("Was:  " + clean(r["was"]), 8.5, (0.35, 0.35, 0.35), indent=12)
         put("Now:  " + clean(r["now"]), 8.5, indent=12)
-        put("Why:  " + clean(r["reason"]) + "   Raised by: " + clean(r["raised_by"]), 8.5, (0.35, 0.35, 0.35), indent=12, gap=9)
-    out = OUT + name.replace(".pdf", "_redlined.pdf")
+        put("Why:  " + clean(r["reason"]) + "   Raised by: " + clean(r["raised_by"]) + "   Status: " + clean(r.get("status")), 8.5, (0.35, 0.35, 0.35), indent=12, gap=9)
+    out = OUT / name.replace(".pdf", "_redlined.pdf")
     doc.save(out, garbage=3, deflate=True)
-    print(out, doc.page_count, "pages,", len(listed), "corrections")
+    print(out.as_posix(), doc.page_count, "pages,", len(listed), "corrections")
 for row in report:
     print(row)

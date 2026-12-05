@@ -85,7 +85,7 @@ for completeness and are not claimed by this release.
 | REQ-014 | The Wi-Fi radio is on a board that carries ISED (Canada) and FCC certification. | review: documents: FCC grant 2ABCB-RPIZ2 and ISED certificate 20953-RPIZ2 (AN-001 sources, DR-003) | pass: By review of the radio's certificates at G2 |
 | REQ-015 | The README and the build package state that the unit is a monitoring device and not a certified safety or gas alarm. | review: DR-003 | pass: By review at G2; the label and the guide carry the statement |
 
-**Software: not in scope of this release (a separate software item). 0 of 5 verified.**
+**Software: not in scope of this release (a separate item). 0 of 5 verified.**
 
 | ID | Requirement | Verified by | Result |
 |---|---|---|---|
