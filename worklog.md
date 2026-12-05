@@ -70,7 +70,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Risk register brought up to date** (agent, from the records; for kc to check): 7 closed with their evidence, 4
   transferred to the software item, RISK-001 accepted (DR-004, ECR-004: the sensor reads warm, a stated limit).
   **RISK-012 (sensor drift over time) is left open for kc**: a build cannot show it; proposed: accept as a limit of
-  relative monitoring. G2R-3 marked later (software item).  has , written by the agent.
+  relative monitoring. G2R-3 marked later (software item). plan.yaml has a "next" list, written by the agent.
 - **Raised for minimalQMS rev A:** https://github.com/kelvinchow23/minimal-qms-rulebook/issues/64 (findings Q44 to Q47).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
