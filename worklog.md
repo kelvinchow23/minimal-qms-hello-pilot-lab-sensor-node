@@ -112,6 +112,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Rulebook PR #71 and LSN PR #35 merged on kc's word:** "Yes, merge both" (2026-12-05), answering "Merge rulebook PR #71 and LSN PR #35?".
 - **Tracker: build package table (agent, on kc's word), 2026-12-05:** "make this one line csv and pdf refer to thte same doc its confusing" and "assembly goes before test?". One row per document with its formats side by side (the traveller's PDF and CSV), and the assembly instructions first, then A01 to A04. Same file in rulebook PR #72.
 - **Rulebook PR #72 and LSN PR #36 merged on kc's word:** "yes merge both" (2026-12-05), answering "Merge rulebook PR #72 and LSN PR #36?".
+- **Quotes are proofread from here on (kc, 2026-12-05):** kc asked that his spelling be corrected when he is quoted, without changing his meaning. Rulebook PR #73. Earlier quotes in this log stay as typed.
+- **Tracker: photos named in a traveller (agent), 2026-12-05:** kc: "traveller seems to reference jpgs but I don't see any in the actual traveller". The filled travellers of B001 name photos in their evidence column as plain file names; the photos are in `builds/B001/`, but the traveller's page did not link or show them. `tools/lifecycle.py` now links each named photo and shows them below the record (unit 1: 6 photos, unit 2: 3). Same file in rulebook PR #74. Not changed: the `photos` row at the end of both travellers is empty; it is left as recorded.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.

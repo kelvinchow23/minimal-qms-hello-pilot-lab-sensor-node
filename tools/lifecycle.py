@@ -269,8 +269,9 @@ def cell(col, v):
     return value(v)
 
 
-def csv_page(text):
-    """A CSV as tables. Blank rows split it into blocks: a block of 1 or 2 columns is shown as fields."""
+def csv_page(text, folder=""):
+    """A CSV as tables. Blank rows split it into blocks: a block of 1 or 2 columns is shown as fields.
+    Photos the record names that are kept in its own folder are linked where they are named and shown below it."""
     blocks, cur = [], []
     for r in csv.reader(io.StringIO(text)):
         if any(c.strip() for c in r):
@@ -288,7 +289,17 @@ def csv_page(text):
             head = b[0]
             out.append(f"<p class='note'>{len(b) - 1} rows</p>" +
                        table(head, [[cell(head[n] if n < len(head) else "", c) for n, c in enumerate(r)] for r in b[1:]], "data"))
-    return "<input class='filter' placeholder='Filter rows…' oninput='flt(this.value)'>" + "".join(out)
+    html = "".join(out)
+    named = [f for f in FILES if f.startswith(folder + "/") and "/" not in f[len(folder) + 1:]
+             and f.lower().endswith((".jpg", ".jpeg", ".png")) and Path(f).name in text] if folder else []
+    if named:
+        parts = re.split(r"(<[^>]+>)", html)        # link the names in the text only, never inside a tag
+        for n in range(0, len(parts), 2):
+            for f in named:
+                parts[n] = parts[n].replace(E(Path(f).name), f"<a href='../{E(f)}'>{E(Path(f).name)}</a>")
+        html = "".join(parts) + (f"<h3>Photos named in this record</h3><p class='note'>{len(named)} photo{'s' if len(named) != 1 else ''}, kept in <code>{E(folder)}/</code>.</p>"
+                                 "<div class='thumbs'>" + "".join(f"<a href='../{E(f)}'><img loading='lazy' src='../{E(f)}' alt='{E(Path(f).name)}'><span>{E(Path(f).name)}</span></a>" for f in named) + "</div>")
+    return "<input class='filter' placeholder='Filter rows…' oninput='flt(this.value)'>" + html
 
 
 def write_page(path, title, inner, kind):
@@ -316,7 +327,7 @@ def write_pages():
         raw = f"<details class='raw'><summary>Original text, with its comments</summary><pre>{E(text)}</pre></details>"
         try:
             if f.lower().endswith(".csv"):
-                write_page(f, Path(f).name, csv_page(text), "Table (CSV)")
+                write_page(f, Path(f).name, csv_page(text, str(Path(f).parent).replace("\\", "/")), "Table (CSV)")
             elif f.lower().endswith(".md"):
                 meta = front(ROOT / f)
                 body, title = meta.pop("_body"), meta.pop("_title")
