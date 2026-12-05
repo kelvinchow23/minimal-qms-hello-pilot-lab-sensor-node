@@ -4,6 +4,8 @@ iteration: 2
 origin: new                 # new, or existing: an existing design being adopted (SOP-004 section 7a)
 qms_rev: QMS-rev-A          # the minimalQMS release this product is run under
 goal: "<one or two sentences>"
+problem: "<what problem it solves, and for whom>"
+addresses: []                # after the first release: the ECRs in work, by ID
 scope:
   in: []
   out: []
@@ -17,3 +19,8 @@ gates:
   - {gate: G3, target: YYYY-MM-DD, actual: null, approval: null}
   - {gate: G4, target: YYYY-MM-DD, actual: null, approval: null}
 skipped_gates: []            # e.g. [{gate: G1, reason: "..."}]
+# Items the product is made of, and which ones this project releases (SOP-004 section 5). One item is the usual case.
+items: [hardware]            # e.g. [hardware, software]
+releases: [hardware]         # an item not listed here is released by itself; its requirements are not counted at G3
+# Written at G4 (SOP-004 section 10a): what comes next, in plain sentences. Shown at the top of the project tracker.
+next: []                     # e.g. ["Tag the release PRX-A-0001-revA", "Iteration 2, not started: FI-001 to FI-003"]

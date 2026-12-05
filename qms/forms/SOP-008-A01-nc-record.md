@@ -23,7 +23,7 @@ corrective_action_needed: null   # yes / no
 <decision, reason, who decided and when; customer agreement if needed>
 
 ## Cause and corrective action (SOP-008 §5)
-<needed? if no, one-line reason. If yes: root cause, action (ECR #n / supplier review), owner>
+<needed? if no, one-line reason. If yes: root cause, action (ECR-n / supplier review), owner>
 
 ## Effectiveness check and closure
 <date, evidence that the action worked>

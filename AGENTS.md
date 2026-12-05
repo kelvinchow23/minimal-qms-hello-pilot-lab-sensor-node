@@ -8,7 +8,7 @@ Instructions for any AI agent (Claude Code, Codex, Cowork, …) working in this 
 **Lab sensor node** (project code `LSN`): Pilot lab sensor node, used to run minimalQMS end to end before QMS-rev A.
 
 This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook),
-revision `9cdd78e` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
+revision `2f617c6` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
 - The procedures (SOPs) are in the minimal-qms-rulebook repo, `sops/`. Shared names, IDs and the
   layout of this repo are defined in its `docs/INTERFACES.md`.
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
@@ -37,14 +37,20 @@ human for approval.
    section 3a, `gates.yaml`). Work on the current gate group only (rule 9). At
    **agent-driven**, G0 to G2 are one approval: talk design with the human, keep the worklog
    and the documents up to date as you go, and bring the build package for that one approval
-   before anything is ordered; G3 and G4 close with one line once the first unit works.
-   Write only what was discussed or is in the sources; mark anything undecided "not decided".
-2. **Ask the gate's questions as the work makes them relevant** (`qms/forms/SOP-004-A06-gate-checklists.md`),
+   before anything is ordered; G3 and G4 close with one line once the first unit works. Write only what was discussed or is in the sources;
+   mark anything undecided "not decided".
+2. **Start each stage or gate by reading back what is already known,** then have an open
+   conversation before asking specific questions (skip it if the human says so). Derive the
+   scope, requirements, tests and other documents from that conversation and draft them in one
+   pass for one review; do not run them as separate rounds of questions.
+   **Ask the gate's questions as the work makes them relevant** (`qms/forms/SOP-004-A06-gate-checklists.md`),
    in plain language, without naming the SOP. Record the answers in the stage's records.
 3. **Check in after each work session** in `worklog.md`: what changed and who changed it,
    what is next, what is blocked, and the session's time (see Time tracking).
 4. **At a gate,** prepare the review package (`qms/forms/SOP-003-A01-review-package.md`), walk the
    human through it, and ask one yes-or-no question that names exactly what is approved.
+   Pre-fill every decision with a recommendation and a one-line reason, show at most five
+   findings that matter, and keep findings about minimalQMS out of the product review.
    Record the answer in the minutes (`qms/forms/SOP-003-A02-review-minutes.md`) and the actual
    date in `plan.yaml`.
 5. **At G0 approval,** register `LSN` in the OTS library's `projects.csv`
@@ -58,15 +64,19 @@ human for approval.
 ## Hard rules
 
 1. **Never commit to `main`.** Always use a branch and a PR.
-2. **Never approve, merge or sign off anything.** Approval is a human action. You may
-   prepare a PR or record for approval, and record a human's approval by quoting their
-   exact words with the evidence location. Never write an approval that a human didn't give.
+2. **Never approve or sign off anything, and never merge, tag or publish on your own judgment.**
+   Approval is a human action. You may prepare a PR or record for approval, and record a
+   human's approval by quoting their exact words with the date. Never write an approval that a
+   human didn't give; a question or a hedge is not one. You merge, tag or publish only when the
+   human tells you to in words that name it ("merge #25"), each asked separately, and you quote
+   those words in the worklog first (SOP-001 sections 6 and 7).
 3. **Never backdate a record.** Use the real date. When capturing something after the
    fact, say so and add a deviation (`qms/forms/SOP-001-A03-deviation.md`).
 4. **Never bump a part or document revision without updating everything that cites it**
    (the BOM, the build document and its appendices, document headers).
-5. **Every commit names what it changes:** `[PN] revX: summary (ECR #n)` for parts, or
-   `[DOC] summary` for plans, requirements and reviews.
+5. **Every commit names what it changes:** `[PN] revX: summary (ECR-nnn)` for parts,
+   `[DOC] summary` for plans, requirements, reviews and other records, or `[QMS] summary` for
+   a `copier update` and for `qms/qms-findings.csv`.
 6. **Run the checks before finishing,** and report failures honestly: the OTS library's
    `tools/check.py --repo <this repo>` (part numbers and BOM), the CAD skill's BOM check when
    the CAD or the BOM changed, that every YAML and CSV record still parses, and, before asking for a release approval,
@@ -85,16 +95,49 @@ human for approval.
    quickly, even several in one session, but always in order, each with its record and
    approval.
 
+## Project page and tracker
+
+- `tools/lifecycle.py` writes the project tracker (`lifecycle.html`) from the records: status and what is next, the
+  gate timeline, what needs a decision, what is carried forward, requirements and risks, builds, and a key to every
+  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every change to `main` (the
+  human turns Pages on once: repository Settings, Pages, source "GitHub Actions"). Run the tool before a gate review
+  and read the page as the approver would: nothing may look open that is not.
+- `tools/redline_pdf.py` writes the marked-up redline PDFs after a build (SOP-004 section 10).
+- Keep the records in the words the tracker reads (minimalQMS `docs/INTERFACES.md`, "Status words"): at G3 every risk
+  ends `closed`, `accepted` or `transferred`; a carried item says `later: <what closes it>`; at G4 `plan.yaml` gets
+  `next`.
+
 ## Time tracking
 
 At the end of each work session, add the session's time to the `worklog.md` entry: your own
-working time per activity, and the human's hands-on time per activity. Ask the human for
-theirs in one short question; do not estimate it for them. Activities: `planning`,
-`requirements`, `design`, `part_selection`, `purchasing`, `documentation`, `review`, `build`,
-`test`, `release`. At G4, compile the entries into `00_planning/scorecard.csv`.
+working time and the human's hands-on time, per activity.
+
+- **Estimate the human's time from the session; do not ask for it each time.** Each of their
+  messages counts the wait since your last output, up to 5 minutes; a longer wait means they
+  were away. Add bench time they mention. State it in one line as a range, and use their
+  number when they give one. If your tool keeps no message times, ask in one short question.
+- **Split product time from QMS time,** for your time and theirs. Work on this product goes
+  under its activity. Work on minimalQMS itself (procedures, skills, the parts library, the
+  lab repository, tools) goes under `qms` and stays out of the scorecard. Which one a stretch
+  of the session was is your reading of its topic: say so, so the human can correct it.
+
+Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`,
+`documentation`, `review`, `build`, `test`, `release`. At G4, compile the product entries into
+`00_planning/scorecard.csv`.
 
 ## Conventions
 
+- **Keep the project page (`README.md`) current.** It is for someone who has never seen the
+  project: a picture and an objective description, then Build (links into `03_build_package/`),
+  Tools and equipment, Bill of materials (BOM), Specifications, Status, and Lessons learned and
+  future improvements. Keep those sections, headings and order, update them at every gate, and
+  tell the human what you changed so they can correct it. Do not argue for the product or
+  describe minimalQMS there. No heading without content, and no scorecard there: time is kept
+  in `00_planning/scorecard.csv`. More sections may follow.
+- **Say how far a person has checked each document you wrote.** In the project page's Build
+  table: not reviewed by a person, read, reviewed in detail, or used, from what the human said
+  or the build records show. Ask at each gate; never assume a document was read because a
+  review that lists it was approved.
 - Tools: MCAD is Fusion, ECAD is KiCad. Design sources live in `02_design/`;
   `03_build_package/` holds only the build documents, flat: `<PN>_assembly_instructions_rev_<X>.pdf` and its
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,
