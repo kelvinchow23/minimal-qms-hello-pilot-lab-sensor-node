@@ -93,6 +93,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   public GitHub Release carrying the six build-package files and the operating and service guide
   (https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/releases/tag/LSN-A-0001-revA). Asset sizes checked against the
   files. Not done: the Fusion milestones (Fusion must be open; waits for kc's word).
+- **SD card swap looked at and dropped** (kc: "want to swap sd card to lower cost if pssible", then "nah fuck it"): the
+  BOM already allows any 16 GB or larger A1 card; the listed example stays. Nothing changed.
+- **PR #30 merged on kc's word:** "yes merge and do fusion milestones" (2026-12-05).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
