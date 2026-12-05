@@ -34,6 +34,9 @@ gates:
 # Targets changed 2026-11-23 (before G0): kc plans to run iteration 1 in about a week and
 # finish iteration 2 before the Christmas break (iteration 2 gets its own entry when it starts).
 skipped_gates: []
+# Items and the scope of the release (ECR-003, kc 2026-11-26: "software should be its own thing").
+items: [hardware, software]
+releases: [hardware]         # the software item lsn-node is released by itself, later
 # What comes next, in plain words; shown at the top of the project tracker. Written by the agent 2026-12-05 from what is
 # on record; kc corrects it. Iteration 2 has not been started or approved.
 next:

@@ -76,6 +76,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   proposed by the agent, not from data; results kept in `builds/unit_history.csv`) and says when a sensor board is replaced. RISK-012 closed on
   that control; long-term tracking against a known environment is FI-006 (with FI-003). All 14 risks now have an end status.
 - **PR #27 merged on kc's word:** "merge can i see the updated?" (2026-12-05).
+- **PR #27 merged** (after kc's word above); the published tracker shows "Released: LSN-A-0001 revision A, on 2026-12-04".
+- **Rulebook gaps fixed** (kc: "so the open rulebook gaps can you fix that now?"): rulebook PR #65 (closes issue #64) and
+  playbook PR #27, neither merged. The tracker and redline tools were made project-neutral here first (the key uses
+  the project code; the release scope is read from plan.yaml "items" and "releases"; redlines.csv gained "document"
+  and "find" columns that replace a table hard-coded in the tool) and then copied into the product template. Output
+  for LSN is unchanged: same marks, same counts.
+- **Merged on kc's word** ("yes merge the rest", 2026-12-05): rulebook PR #65, playbook PR #27, LSN PR #28.
+- **PR #24 closed, not merged** (kc: "do we need to be so strict about received dates and pos. i know theres no po. and
+  the receive date for like an academic project who cares"): the received date stays as recorded (2026-12-01, kc's
+  recollection); no PO number is recorded.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
