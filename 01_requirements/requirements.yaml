@@ -8,43 +8,44 @@
 # result, result_note, evidence: added at G3 (2026-12-05, from DR-004 as approved on 2026-12-04). They record how each
 # requirement was verified and what came of it; the requirements themselves are unchanged. The project tracker and
 # the README table are written from these fields (tools/lifecycle.py).
+#
+# SCOPE (kc, 2026-12-05: "split requirements into hardwar e and software. state whats in scope of this").
+# Each requirement has `item: hardware` or `item: software`. The split was decided by ECR-003 (kc, 2026-11-26:
+# "i would do a hardware bring up test as whats needed to check hardware. software should be its own thing.").
+# IDs are unchanged; only the order in this file changed, so the two groups read as two lists.
+#
+# HARDWARE: in scope of this project's release, LSN-A-0001 rev A (released 2026-12-04, DR-004).
+#   The assembled unit: sensors, boards, power supply, enclosure, and what the documents must state.
+#   Verified by the hardware bring-up test (TP-002), inspections, analysis and design review.
+# SOFTWARE: NOT in scope of this release. These belong to the software item lsn-node, which is its own item with
+#   its own release and is not released. They stay here so the split is visible; none was verified, and the
+#   hardware release does not claim them.
+
+# ---- Hardware requirements: in scope of the LSN-A-0001 rev A release ---------------------------------------
 - id: REQ-001
   statement: "The unit measures air temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air quality index."
   source: "internal (kc, 2026-11-23; ECR-001 added light, ECR-002 replaced it with VOC: kc, \"this is a more relevant sensor than the light\")"
   verification: test
   verified_by: "TP-002 (hardware bring-up: sensors found, readings)"
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "Both units, TP-002 steps 1 to 3"
   evidence: builds/B001/test_results.csv
-- id: REQ-002
-  statement: "The unit takes a reading of each quantity in REQ-001 at least every 10 s, with no gap longer than 10 s over a 1 h continuous run."
-  source: "internal (kc, 2026-11-24)"
-  verification: test
-  verified_by: "Software item lsn-node: TP-001 and TP-004; hardware capability AN-002"
-  result: not verified                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
-  item: software   # verified with the software item, not the hardware release (ECR-003)
 - id: REQ-003
   statement: "Readings respond to real changes, for relative monitoring: with a hand held over the sensor vents for about a minute, temperature, relative humidity and the VOC index each rise visibly in the log, and fall back toward their earlier values after the hand is taken away; pressure is within ±5 hPa of a nearby public weather station, compared at the same altitude (station or sea-level pressure). No absolute accuracy is claimed for temperature, humidity or the VOC index."
   source: "internal (kc, 2026-11-24: used \"for reference not absolute values\"; no calibration to lab equipment; \"i like the weather station\"). ECR-004 (kc, 2026-12-03: \"this should be a relative lab monitoring device i wouldnt make it so strict yet\") replaced the timed limits (+1 °C, +5 %RH, VOC +100, each within 60 s) and the breath and isopropyl tests, which were proposed by the agent."
   verification: test
   verified_by: TP-002
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "Both units, TP-002 as changed by ECR-004; the first results against the stricter G2 limits failed and are kept (DEV-001)"
   evidence: builds/B001/test_results.csv
-- id: REQ-004
-  statement: "The unit sends every reading over the lab Wi-Fi (which uses an enterprise login; Tailscale is available) to a server (local or cloud, chosen in design), with its quantity, unit and timestamp. The history is kept on the server, not on the unit."
-  source: "internal (kc, 2026-11-24: \"logged to a server ... on the node itself is not a good idea\")"
-  verification: test
-  verified_by: "Software item lsn-node: TP-001; hardware capability AN-002 (certified Wi-Fi radio)"
-  result: not verified                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
-  item: software   # verified with the software item, not the hardware release (ECR-003)
 - id: REQ-005
   statement: "The unit runs from wall (mains) power through a plug-in supply that is CSA or UL listed, and has no battery. The type of supply, connector, voltage and maximum current are chosen in design."
   source: "internal (kc, 2026-11-23; \"USB\" removed 2026-11-24: kc, \"it should just specify wall power\")"
   verification: inspection
   verified_by: 'A04 first-unit check: UL or CSA mark on the wall supply (supplier listing: PiShop SKU 1260 "UL listed")'
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "cULus mark seen on the supply, kc 2026-12-03"
   evidence: builds/B001/traveller_unit1.csv
@@ -55,6 +56,7 @@
   note: "Source corrected 2026-11-25 at kc's request; it had read 'internal (kc, 2026-11-24)'. Statement unchanged."
   verification: analysis
   verified_by: AN-001 (component ratings)
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "By analysis of component ratings, at G2"
   evidence: 02_design/test_procedures/AN-001.md
@@ -63,6 +65,7 @@
   source: "internal (kc, 2026-11-23; size kc, 2026-11-24)"
   verification: inspection
   verified_by: "A04 first-unit check: assembled unit within 100 x 100 x 100 mm (calipers)"
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "Measured with calipers EQ-002, first unit"
   evidence: builds/B001/traveller_unit1.csv
@@ -72,10 +75,66 @@
   source: "internal (kc, 2026-11-23; no soldering kc, 2026-11-24)"
   verification: review
   verified_by: "DR-003: BOM all off-the-shelf boards; no soldering step in the assembly instructions"
+  item: hardware
   result: pass                # as of G3, 2026-12-04 (DR-004)
   result_note: "By review at G2"
   evidence: 02_design/reviews/DR-003/minutes.md
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to design review."
+- id: REQ-010
+  statement: "No Wi-Fi password or other credential is stored in the product repo or the build package; it is entered on each unit."
+  source: "internal (agent-proposed; AGENTS.md hard rule 7; controls RISK-006)"
+  verification: review
+  verified_by: DR-003
+  item: hardware
+  result: pass                # as of G3, 2026-12-04 (DR-004)
+  result_note: "By review at G2"
+  evidence: 02_design/reviews/DR-003/minutes.md
+- id: REQ-013
+  statement: "Every unit built passes the REQ-003 response test by itself. Where more than one unit is built together, the difference between their settled readings, side by side in the same room, is recorded; it has no limit."
+  source: "internal (kc, 2026-11-24; ECR-002). ECR-004 (kc, 2026-12-03: \"im not guranteed to have more than one unit in a build\") replaced the agreement limits (±1 °C, ±5 %RH, ±2 hPa)."
+  verification: test
+  verified_by: TP-002
+  item: hardware
+  result: pass                # as of G3, 2026-12-04 (DR-004)
+  result_note: "Both units, TP-002 as changed by ECR-004 (DEV-001)"
+  evidence: builds/B001/test_results.csv
+- id: REQ-014
+  statement: "The Wi-Fi radio is on a board that carries ISED (Canada) and FCC certification."
+  source: "internal (G1-F1, accepted by kc 2026-11-24)"
+  verification: review
+  verified_by: "documents: FCC grant 2ABCB-RPIZ2 and ISED certificate 20953-RPIZ2 (AN-001 sources, DR-003)"
+  item: hardware
+  result: pass                # as of G3, 2026-12-04 (DR-004)
+  result_note: "By review of the radio's certificates at G2"
+  evidence: 02_design/test_procedures/AN-001.md
+  note: "Verification changed 2026-11-25 at DR-003 (kc: incoming inspection only for critical parts)."
+- id: REQ-015
+  statement: "The README and the build package state that the unit is a monitoring device and not a certified safety or gas alarm."
+  source: "internal (ECR-002, agent-proposed; controls RISK-014)"
+  verification: review
+  verified_by: DR-003
+  item: hardware
+  result: pass                # as of G3, 2026-12-04 (DR-004)
+  result_note: "By review at G2; the label and the guide carry the statement"
+  evidence: 02_design/reviews/DR-003/minutes.md
+
+# ---- Software requirements: software item lsn-node, NOT in scope of this release ------------------------
+- id: REQ-002
+  statement: "The unit takes a reading of each quantity in REQ-001 at least every 10 s, with no gap longer than 10 s over a 1 h continuous run."
+  source: "internal (kc, 2026-11-24)"
+  verification: test
+  verified_by: "Software item lsn-node: TP-001 and TP-004; hardware capability AN-002"
+  result: not verified                # as of G3, 2026-12-04 (DR-004)
+  result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
+  item: software   # verified with the software item, not the hardware release (ECR-003)
+- id: REQ-004
+  statement: "The unit sends every reading over the lab Wi-Fi (which uses an enterprise login; Tailscale is available) to a server (local or cloud, chosen in design), with its quantity, unit and timestamp. The history is kept on the server, not on the unit."
+  source: "internal (kc, 2026-11-24: \"logged to a server ... on the node itself is not a good idea\")"
+  verification: test
+  verified_by: "Software item lsn-node: TP-001; hardware capability AN-002 (certified Wi-Fi radio)"
+  result: not verified                # as of G3, 2026-12-04 (DR-004)
+  result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
+  item: software   # verified with the software item, not the hardware release (ECR-003)
 - id: REQ-009
   statement: "After power is applied, after a power cut, or after a Wi-Fi drop, the unit resumes REQ-002 and REQ-004 within 2 min without anyone touching it, each time over 3 power cuts and 3 Wi-Fi drops."
   source: "internal (kc, 2026-11-24: useless \"if it frequently needed user assistance\"; first proposed by the agent)"
@@ -84,14 +143,6 @@
   result: not verified                # as of G3, 2026-12-04 (DR-004)
   result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
   item: software   # verified with the software item, not the hardware release (ECR-003)
-- id: REQ-010
-  statement: "No Wi-Fi password or other credential is stored in the product repo or the build package; it is entered on each unit."
-  source: "internal (agent-proposed; AGENTS.md hard rule 7; controls RISK-006)"
-  verification: review
-  verified_by: DR-003
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "By review at G2"
-  evidence: 02_design/reviews/DR-003/minutes.md
 - id: REQ-011
   statement: "Each reading's timestamp is within 1 s of network time."
   source: "internal (kc, 2026-11-24)"
@@ -108,28 +159,3 @@
   result: not verified                # as of G3, 2026-12-04 (DR-004)
   result_note: "Belongs to the software item lsn-node, which is not released (ECR-003)"
   item: software   # verified with the software item, not the hardware release (ECR-003)
-- id: REQ-013
-  statement: "Every unit built passes the REQ-003 response test by itself. Where more than one unit is built together, the difference between their settled readings, side by side in the same room, is recorded; it has no limit."
-  source: "internal (kc, 2026-11-24; ECR-002). ECR-004 (kc, 2026-12-03: \"im not guranteed to have more than one unit in a build\") replaced the agreement limits (±1 °C, ±5 %RH, ±2 hPa)."
-  verification: test
-  verified_by: TP-002
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Both units, TP-002 as changed by ECR-004 (DEV-001)"
-  evidence: builds/B001/test_results.csv
-- id: REQ-014
-  statement: "The Wi-Fi radio is on a board that carries ISED (Canada) and FCC certification."
-  source: "internal (G1-F1, accepted by kc 2026-11-24)"
-  verification: review
-  verified_by: "documents: FCC grant 2ABCB-RPIZ2 and ISED certificate 20953-RPIZ2 (AN-001 sources, DR-003)"
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "By review of the radio's certificates at G2"
-  evidence: 02_design/test_procedures/AN-001.md
-  note: "Verification changed 2026-11-25 at DR-003 (kc: incoming inspection only for critical parts)."
-- id: REQ-015
-  statement: "The README and the build package state that the unit is a monitoring device and not a certified safety or gas alarm."
-  source: "internal (ECR-002, agent-proposed; controls RISK-014)"
-  verification: review
-  verified_by: DR-003
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "By review at G2; the label and the guide carry the statement"
-  evidence: 02_design/reviews/DR-003/minutes.md

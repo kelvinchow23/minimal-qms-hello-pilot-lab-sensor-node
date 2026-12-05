@@ -37,6 +37,21 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   has nothing to publish until PR #25 is merged.
 - **PR #25 merged on kc's word:** "Yes, merge #25" (2026-12-05). Not yet done, each to be asked: the tag
   `LSN-A-0001-revA` with a GitHub Release, and the Fusion milestones.
+- **PR #25 merged** (merge commit ee533d8); the tracker is published and the README's links load.
+- **minimalQMS PRs merged on kc's word** ("merge minimalqms prs first and playbook and everything honestly do a
+  cleanup", 2026-12-05): rulebook #58, #59, #61, #62, #63 (#63 after a conflict in the README template was resolved);
+  playbook #23, #24, #25, #26; private playbook #17; locker room #25.
+- **Not merged, and why:** PR #22 (BOM `match` / `match_check` columns) was written against the BOM before release;
+  it rewords the parts list of the released assembly instructions and A01. Closed, and carried as FI-005 for the next
+  revision. PR #24 (Mouser order received) is left open for kc: it gives the received date as 2026-12-02 with a photo,
+  where main has 2026-12-01 from kc's recollection, and it carries the order's PO number, which kc has not decided
+  to publish.
+- **Requirements split into hardware and software** (kc: "split requirements into hardwar e and software. state whats
+  in scope of this"): every requirement has `item: hardware` or `item: software`; the file lists the 10 hardware
+  requirements first (in scope of the LSN-A-0001 rev A release, all verified), then the 5 software requirements
+  (item lsn-node, not in scope, not verified). IDs and statements unchanged. The tracker and the README show two
+  tables and count only the hardware. Same rule proposed for every project in rulebook PR #63 (`item` in the
+  requirements form; two tables in the README template).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.

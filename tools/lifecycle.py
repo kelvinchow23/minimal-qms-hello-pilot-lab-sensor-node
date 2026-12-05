@@ -342,10 +342,16 @@ def write_readme_table(ver_rows, ver_note):
     if a0 not in t or a1 not in t:
         return
     md = lambda x: str(x).replace("|", "/").replace("\n", " ")
-    body = [ver_note, "", "| ID | Requirement | Verified by | Result |", "|---|---|---|---|"]
-    for i, st, me, by, res, note, ev in ver_rows:
-        r = ("**" + res + "**" if not res.lower().startswith("pass") else res) + (": " + note if note else "")
-        body.append(f"| {md(i)} | {md(st)} | {md(me)}: {md(by)} | {md(r)} |")
+    body = []
+    for title, rows_ in ver_rows:
+        if not rows_:
+            continue
+        body += ["**" + title + "**", "", "| ID | Requirement | Verified by | Result |", "|---|---|---|---|"]
+        for i, st, me, by, res, note, ev in rows_:
+            r = ("**" + res + "**" if not res.lower().startswith("pass") else res) + (": " + note if note else "")
+            body.append(f"| {md(i)} | {md(st)} | {md(me)}: {md(by)} | {md(r)} |")
+        body.append("")
+    body = body[:-1]
     new = t[:t.index(a0) + len(a0)] + "\n" + "\n".join(body) + "\n" + t[t.index(a1):]
     if new != t:
         p.write_text(new, encoding="utf-8", newline="\n")
@@ -490,11 +496,18 @@ def main():
         m = re.match(r"(.+?[.])(?= [A-Z(]|$)", t)
         return m.group(1) if m else t
 
-    n_ver = sum(1 for r in reqs if str(r.get("result", "")).lower().startswith("pass"))
-    n_not = len(reqs) - n_ver
-    ver_rows = [(r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
-                 str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or "")) for r in reqs]
-    ver_note = (f"{n_ver} of {len(reqs)} requirements verified" + (f"; {n_not} not verified" if n_not else "") + ".") if reqs else ""
+    # Requirements carry `item: hardware` or `item: software`. Hardware is in scope of this product's release;
+    # a software item is released by itself, so its requirements are listed apart and not counted.
+    passed = lambda r: str(r.get("result", "")).lower().startswith("pass")
+    row = lambda r: (r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
+                     str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or ""))
+    hw_reqs = [r for r in reqs if str(r.get("item") or "hardware") != "software"]
+    sw_reqs = [r for r in reqs if str(r.get("item") or "") == "software"]
+    n_ver, n_sw = sum(1 for r in hw_reqs if passed(r)), sum(1 for r in sw_reqs if passed(r))
+    hw_title = f"Hardware: in scope of this release. {n_ver} of {len(hw_reqs)} verified."
+    sw_title = f"Software: not in scope of this release (a separate software item). {n_sw} of {len(sw_reqs)} verified."
+    ver_rows = [(hw_title, [row(r) for r in hw_reqs]), (sw_title, [row(r) for r in sw_reqs])]
+    ver_note = hw_title + (" " + sw_title if sw_reqs else "")
     write_readme_table(ver_rows, ver_note)
     tiles = [("Current stage", gate(current, False) if current else "Closed", " · ".join(GATES.get(current, ("All gates passed",)))),
              ("Product", str(pn or "–"), "top assembly part number"),
@@ -504,7 +517,8 @@ def main():
              ("Document fixes", str(len(open_rl)), "open redlines"),
              ("Risks", f"{len(open_risk)} / {len(risks)}", "open / identified")]
     if any(r.get("result") for r in reqs):
-        tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(reqs)}", "pass / all requirements"))
+        tiles.insert(4, ("Hardware requirements verified", f"{n_ver} / {len(hw_reqs)}",
+                         "in scope of this release" + (f" · {len(sw_reqs)} software requirements are out of scope" if sw_reqs else "")))
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -566,10 +580,11 @@ def main():
                 "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]),
                 "Folder 00_planning/."),
         section("requirements", "01 Requirements and design verification",
-                f"<p><strong>{E(ver_note)}</strong> Each requirement is verified by a test, an inspection, an analysis or a review.</p>" +
-                table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
-                      [(E(i), E(st), E(me), E(by), pill(res), E(note), a(ev, "record") if ev else "–")
-                       for i, st, me, by, res, note, ev in ver_rows]) +
+                "<p>Each requirement is verified by a test, an inspection, an analysis or a review. The requirements are split into "
+                "hardware and software: this project releases the hardware; software is a separate item with its own release.</p>" +
+                "".join(f"<h3>{E(title)}</h3>" + table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
+                      [(E(i), E(st), E(me), E(by), pill(res if res.lower().startswith("pass") or n == 0 else "out of scope"), E(note), a(ev, "record") if ev else "–")
+                       for i, st, me, by, res, note, ev in rows_]) for n, (title, rows_) in enumerate(ver_rows) if rows_) +
                 f"<details><summary>{len(risks)} risks ({len(open_risk)} open)</summary>" + table(["ID", "What could go wrong", "Control", "Status"],
                     [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"])) for r in risks]) + "</details>",
                 "Folder 01_requirements/. The verification table is read from requirements.yaml; the same table is in the README."),
