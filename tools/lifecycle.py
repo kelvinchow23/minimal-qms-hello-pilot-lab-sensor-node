@@ -123,7 +123,7 @@ def pill(text, kind=None):
         cls = "done"
     elif s in ("n/a", "na") or s.startswith(("superseded", "rejected", "dropped", "cancelled")):
         cls = "dropped"
-    elif s in ("f", "fail") or s.startswith(("needs", "not decided", "none", "failed")) or not s:
+    elif s in ("f", "fail") or s.startswith(("needs", "not decided", "not verified", "none", "failed")) or not s:
         cls, full = "decide", full or "not decided"
     elif "next iteration" in s or s.startswith(("waiting", "after", "later", "not now", "deferred")):
         cls = "later"
@@ -564,7 +564,7 @@ def main():
                 f"<p><strong>{E(ver_note)}</strong> Verification: each requirement is checked by a test, an inspection, an analysis or a review. "
                 "Validation: the built units work in their intended use, decided at the release review.</p>" +
                 table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
-                      [(E(i), E(st), E(me), E(by), pill("needs: not verified" if not res.lower().startswith("pass") else res), E(note), a(ev, "record") if ev else "–")
+                      [(E(i), E(st), E(me), E(by), pill(res), E(note), a(ev, "record") if ev else "–")
                        for i, st, me, by, res, note, ev in ver_rows]) +
                 (f"<p class='note'>Validation: units released for use at {a(val_rec, 'the release review')}.</p>" if val_rec else
                  "<p class='note'>Validation: no unit has been released for use yet.</p>"),
