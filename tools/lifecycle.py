@@ -494,7 +494,7 @@ def main():
     open_rl = [r for r in redlines if is_open(r.get("status"))]
     open_ecr = [e for e in ecrs if is_open(e.get("status"))]
     open_risk = [r for r in risks if is_open(r.get("status"))]
-    not_rcvd = [p for p in purchases if not (p.get("received_date") or "").strip()]
+    not_rcvd = [p for p in purchases if not ((p.get("received_date") or "").strip() or (p.get("received_qty") or "").strip())]
 
     builds = []
     for b in sorted(ROOT.glob("builds/*/build.yaml")):
