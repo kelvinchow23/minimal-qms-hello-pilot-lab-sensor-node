@@ -86,6 +86,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **PR #24 closed, not merged** (kc: "do we need to be so strict about received dates and pos. i know theres no po. and
   the receive date for like an academic project who cares"): the received date stays as recorded (2026-12-01, kc's
   recollection); no PO number is recorded.
+- **Purchasing rule relaxed, drafted** (same words of kc's): rulebook PR #66 makes the PO number, received date and lot
+  optional except for class A parts and traced builds; the tracker counts a line as received when it has a quantity.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
