@@ -63,9 +63,8 @@ Suppliers and part numbers are in [A01](03_build_package/LSN-A-0001-A01_bom_rev_
 
 Requirements: `01_requirements/requirements.yaml`.
 
-## Verification and validation
-Each requirement and how it was verified. Validation: both units were released for use at review
-[DR-004](02_design/reviews/DR-004/review.md) and have logged room air in the lab since 2026-12-03.
+## Design verification
+Each requirement, how it was verified and the result. Source: `01_requirements/requirements.yaml`.
 
 <!-- verification:start (written by tools/lifecycle.py from requirements.yaml; do not edit by hand) -->
 10 of 15 requirements verified; 5 not verified.
@@ -97,7 +96,7 @@ Each requirement and how it was verified. Validation: both units were released f
 | Units built | 2 (build B001, `builds/B001/`) |
 | Scope of the release | Hardware. The units run the test tool [`bringup.py`](02_design/test_procedures/tools/bringup.py); the product software `lsn-node` is a draft |
 | Known limits | Restart after a power cut has not been tested. Build B001 used steel screws in place of the nylon screws of rev A (`deviations/DEV-002.md`) |
-| Project tracker | https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/ |
+| Project tracker | [Project lifecycle tracker](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/) |
 
 ![Units LSN-A-0001-261202A and LSN-A-0001-261202B, build B001](builds/B001/B001_both_units_labelled.jpg)
 
@@ -112,24 +111,35 @@ From build B001 and its tests. The list, with sources, is [`02_design/future_imp
 | FI-004 | The unit records changes but does not report them | A warning when a reading changes sharply (software) |
 
 ## Repository contents
-| What | Where |
+The folders are numbered in the order the work is done. The [project tracker](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/) shows the same
+content in the same order, read from these files.
+
+| Folder | Contents | In the tracker |
+|---|---|---|
+| [`00_planning/`](00_planning/) | Development plan and gate dates (`plan.yaml`), gate requirements, change requests (`ecrs.csv`), time scorecard (`scorecard.csv`) | [00 Planning](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#planning) |
+| [`01_requirements/`](01_requirements/) | Requirements with their verification results (`requirements.yaml`), risk register (`risks.csv`) | [01 Requirements](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#requirements) |
+| [`02_design/`](02_design/) | Design reviews and their findings (`reviews/`), sources of the build document (`build_document/`), redlines (`build_document/redlines/`), test procedures, analyses and test tools (`test_procedures/`), software draft (`software/`), future improvements | [02 Design](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#design) |
+| [`03_build_package/`](03_build_package/) | The released build documents: assembly instructions, A01 to A04 | [03 Build package](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#package) |
+| [`04_user_documents/`](04_user_documents/) | Operating and service guide | [04 User documents](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#user) |
+| [`builds/`](builds/) | One folder per build: build record, order sheet, travellers, test results, logs, photos, release record | [Builds](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#builds) |
+| [`purchasing/`](purchasing/) | Orders as placed and their requisitions | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
+| [`nonconformance/`](nonconformance/), [`deviations/`](deviations/) | What did not follow the design or the procedures, and what was decided | [Nonconformances and deviations](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#problems) |
+| [`qms/`](qms/) | Forms the records are made from; findings about the procedures themselves | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
+| [`tools/`](tools/) | Scripts that write the tracker and the marked-up redline documents | |
+| [`worklog.md`](worklog.md) | Session log | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
+
+Approved suppliers, equipment (EQ numbers) and printer qualifications are kept in a private lab
+repository and cited here by name or number.
+
+### Redlines
+Corrections found while building the first two units, marked in red on the documents the build
+started from. The released documents under [Build](#build) include all of them.
+
+| Marked-up document | |
 |---|---|
-| Plan, gates, ECR list | `00_planning/plan.yaml`, `00_planning/ecrs.csv` |
-| Requirements and risks | `01_requirements/` |
-| Redlines: corrections to the build documents found while building | `02_design/build_document/redlines.csv` |
-| **Every review finding and its decision (what is still open)** | `02_design/reviews/findings.csv` |
-| Review packages and minutes | `02_design/reviews/DR-nnn/` |
-| Sources of the build document (steps, pictures, BOM source, make files) | `02_design/build_document/` |
-| Test procedures, analyses, test tools | `02_design/test_procedures/` |
-| Software (its own item) | `02_design/software/lsn-node/` |
-| **The build document to build from** (instructions, A01 BOM, A02 make files, A03 tests, A04 traveller) | `03_build_package/` |
-| **What to order for a build** (reqs per supplier, totals, stock, checklist) | `builds/B00n/order_sheet.md` (upload file per supplier beside it) |
-| Filled travellers and test results | `builds/B00n/` |
-| Orders as placed | `purchasing/purchases.csv`, `purchasing/requisitions/` |
-| Approved suppliers, equipment (EQ-nnn), printer qualifications | the private lab repository (`minimal-qms-lab-private`), cited here by name or EQ number |
-| Nonconformances (including records that missed a rule) | `nonconformance/NC-nnn.md` |
-| Problems with minimalQMS itself | `qms/qms-findings.csv` |
-| Session log and time | `worklog.md` |
+| Assembly instructions | [LSN-A-0001_assembly_instructions_rev_A_redlined.pdf](02_design/build_document/redlines/LSN-A-0001_assembly_instructions_rev_A_redlined.pdf) |
+| A03 Test procedure | [LSN-A-0001-A03_test_rev_A_redlined.pdf](02_design/build_document/redlines/LSN-A-0001-A03_test_rev_A_redlined.pdf) |
+| A04 Build traveller | [LSN-A-0001-A04_traveller_rev_A_redlined.pdf](02_design/build_document/redlines/LSN-A-0001-A04_traveller_rev_A_redlined.pdf) |
 
 ---
 Developed with [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook). Project code `LSN`.

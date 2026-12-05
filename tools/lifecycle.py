@@ -391,7 +391,8 @@ def main():
             state, label = "todo", f"Not started · target {g.get('target', '-')}"
         ev = (a(m.group(1), "approval record") + f"<div class='who'>{E(m.group(2) + m.group(3))}</div>") if m else E(ap)
         title, plain = GATES.get(g["gate"], ("", ""))
-        steps.append(f"<li class='{state}'><div class='dot'>{E(gate(g['gate'], False))}</div><div class='gname'>{E(title)}</div>"
+        target = {"G0": "planning", "G1": "requirements", "G2": "design", "G3": "builds", "G4": "package"}.get(g["gate"], "gates")
+        steps.append(f"<li class='{state}'><div class='dot'>{E(gate(g['gate'], False))}</div><div class='gname'><a href='#{target}'>{E(title)}</a></div>"
                      f"<div class='gplain'>{E(plain)}</div><div class='gstat'>{E(label)}</div><div class='gev'>{ev}</div></li>")
 
     # A review is minutes.md with package.md, or one review.md holding both (SOP-004 section 3a, "balanced").
@@ -505,10 +506,6 @@ def main():
     if any(r.get("result") for r in reqs):
         tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(reqs)}", "pass / all requirements"))
 
-    g4 = next((g for g in gates if g["gate"] == "G4" and g.get("actual")), None)
-    m4 = re.match(APPROVAL, (g4 or {}).get("approval") or "")
-    val_rec = m4.group(1) if m4 else ""
-
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
         if g.get("actual"):
@@ -542,65 +539,84 @@ def main():
             ("Project overview", "README.md")] if (ROOT / p).exists()]
 
     commit = f"<a href='{E(REMOTE)}/commit/{SHA}'>{SHA[:7]}</a>" if ONLINE else E(SHA[:7])
+    fut = rows("02_design/future_improvements.csv") if (ROOT / "02_design/future_improvements.csv").exists() else []
+    marked = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("02_design/build_document/redlines/*_redlined.pdf"))
+    released = {re.sub(r"_rev_.*", "", Path(x).name): x for x in (p.relative_to(ROOT).as_posix() for p in ROOT.glob("03_build_package/*.pdf"))}
+    user_docs = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("04_user_documents/*") if p.is_file())
+    nav = [("planning", "00 Planning"), ("requirements", "01 Requirements"), ("design", "02 Design"), ("package", "03 Build package"),
+           ("user", "04 User documents"), ("builds", "Builds"), ("problems", "Nonconformances and deviations"), ("records", "All records")]
     body = [
         f"<header><div class='crumb'>Project lifecycle tracker</div><h1>{E(str(name))}</h1>"
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
         f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
-        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p></header>",
+        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
+        "<p class='meta'>Sections, in the order of the repository's folders: " + " · ".join(f"<a href='#{i}'>{E(t)}</a>" for i, t in nav) + "</p></header>",
         "<div class='tiles'>" + "".join(f"<div class='tile'><div class='tl'>{E(t)}</div><div class='tv'>{E(v)}</div><div class='ts'>{E(s)}</div></div>"
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Where the project is", f"<ol class='gates'>{''.join(steps)}</ol>",
-                "A project passes five gates in order. Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed."),
+                "A project passes five gates in order. Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed. "
+                "Each gate's name links to the section that holds its work."),
         section("attention", "What needs attention", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
-        section("approvals", "Approvals", table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
-                [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]),
-                "Every approval is a person's own words, quoted in the linked record."),
-        section("reviews", "Design reviews", table(["Review", "For", "Date", "Decision", "Minutes", "Review package", "Review copy (comment here)"],
-                [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else str(r.get("gate") or "–")), E(str(r.get("date") or "")),
-                  pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes"),
-                  a(r["_dir"] + "/" + ("package.md" if r["_rec"] == "minutes.md" else r["_rec"]), "package"),
-                  f"<a href='{E(r['_copy'])}'>open</a>" if r["_copy"] else "–") for r in reviews])),
-        section("verification", "Design verification and validation",
-                f"<p><strong>{E(ver_note)}</strong> Verification: each requirement is checked by a test, an inspection, an analysis or a review. "
-                "Validation: the built units work in their intended use, decided at the release review.</p>" +
+        section("planning", "00 Planning: plan, approvals and changes",
+                f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
+                + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
+                "<h3>Approvals</h3><p class='note'>Every approval is a person's own words, quoted in the linked record.</p>" +
+                table(["Date", "What was approved", "Decision", "By whom, when (as recorded)", "Evidence"],
+                      [(E(d), w, pill(s), who, ev) for d, w, s, who, ev in appr]) +
+                "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]),
+                "Folder 00_planning/."),
+        section("requirements", "01 Requirements and design verification",
+                f"<p><strong>{E(ver_note)}</strong> Each requirement is verified by a test, an inspection, an analysis or a review.</p>" +
                 table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
                       [(E(i), E(st), E(me), E(by), pill(res), E(note), a(ev, "record") if ev else "–")
                        for i, st, me, by, res, note, ev in ver_rows]) +
-                (f"<p class='note'>Validation: units released for use at {a(val_rec, 'the release review')}.</p>" if val_rec else
-                 "<p class='note'>Validation: no unit has been released for use yet.</p>"),
-                "Read from 01_requirements/requirements.yaml. The same table is in the README."),
-        section("redlines", "Redlines (corrections to the build documents)",
-                f"<p>{len(redlines)} corrections found while building, {len(redlines) - len(open_rl)} folded into the documents. "
-                f"Full list: {a('02_design/build_document/redlines.csv', 'redlines.csv')}.</p>" +
-                table(["ID", "Date", "Where", "Was", "Now", "Why", "Raised by", "Status"],
-                      [(E(r["id"]), E(r["raised"]), E(r["where"]), E(r["was"][:220]), E(r["now"][:220]), E(r["reason"][:220]), E(r["raised_by"]), pill(r["status"]))
-                       for r in redlines])),
-        section("design", "Design and build documents",
-                "<h3>Build package (what a builder follows)</h3>" + table(["Document", "Revision", "Format", "File"], docs) +
+                f"<details><summary>{len(risks)} risks ({len(open_risk)} open)</summary>" + table(["ID", "What could go wrong", "Control", "Status"],
+                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"])) for r in risks]) + "</details>",
+                "Folder 01_requirements/. The verification table is read from requirements.yaml; the same table is in the README."),
+        section("design", "02 Design: reviews, sources, redlines",
+                "<h3>Design reviews</h3>" +
+                table(["Review", "For", "Date", "Decision", "Minutes", "Review package", "Review copy (comment here)"],
+                [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else str(r.get("gate") or "–")), E(str(r.get("date") or "")),
+                  pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes"),
+                  a(r["_dir"] + "/" + ("package.md" if r["_rec"] == "minutes.md" else r["_rec"]), "package"),
+                  f"<a href='{E(r['_copy'])}'>open</a>" if r["_copy"] else "–") for r in reviews]) +
                 "<h3>Design sources</h3>" + table(["What", "Where"], src) +
-                (f"<p class='note'>CAD the current build was made from: {E(str((builds[-1][0].get('built_from') or {}).get('cad', '-')))}</p>" if builds else "")),
+                (f"<p class='note'>CAD the current build was made from: {E(str((builds[-1][0].get('built_from') or {}).get('cad', '-')))}</p>" if builds else "") +
+                "<h3 id='redlines'>Redlines</h3>" +
+                (f"<p>{len(redlines)} corrections were found while building, {len(redlines) - len(open_rl)} are in the released documents. "
+                 "Each marked-up document is the version the build started from, with the corrections in red; beside it is the released version.</p>" +
+                 table(["Marked-up document (before)", "Released document (after)"],
+                       [(a(m, Path(m).name), a(released[k], Path(released[k]).name) if (k := re.sub(r"_rev_.*", "", Path(m).name)) in released else "–") for m in marked]) +
+                 f"<p class='note'>Source list of the corrections: {a('02_design/build_document/redlines.csv', 'redlines.csv')}.</p>"
+                 if marked else f"<p>{len(redlines)} corrections: {a('02_design/build_document/redlines.csv', 'redlines.csv')}. No marked-up documents yet.</p>") +
+                ("<h3>Lessons learned and future improvements</h3>" +
+                 table(["ID", "Observation", "Suggested change", "Status"], [(E(f["id"]), E(f["observation"]), E(f["suggestion"]), pill(f.get("status") or "open")) for f in fut])
+                 if fut else ""),
+                "Folder 02_design/."),
+        section("package", "03 Build package (what a builder follows)", table(["Document", "Revision", "Format", "File"], docs), "Folder 03_build_package/."),
     ]
+    if user_docs:
+        body.append(section("user", "04 User documents", table(["Document"], [(a(u, Path(u).name),) for u in user_docs]), "Folder 04_user_documents/."))
+    first = True
     for d, folder, units, photos in builds:
         inner = table(["Unit (serial number)", "Revision", "Checks passed", "Still open", "Traveller"],
                       [(E(s), E(str((d.get("assembly") or {}).get("rev", "–"))), f"<div class='bar'><i style='width:{100 * dn // max(tt, 1)}%'></i></div>{dn} of {tt}",
                         E("; ".join(m.split(":")[0] for m in ms)) or pill("complete"), a(p, "traveller")) for s, dn, tt, ms, p in units])
         inner += (f"<p class='note'>Builder: {E(str(d.get('builder', '-')))} · started {E(str(d.get('started', '-')))} · "
-                  f"{a(folder + '/build.yaml', 'build record')} · {a(folder, 'all build files')}</p>")
+                  f"{a(folder + '/build.yaml', 'build record')} · "
+                  + (f"{a(folder + '/test_results.csv', 'test results')} · " if (ROOT / folder / "test_results.csv").exists() else "")
+                  + (f"{a(folder + '/release.yaml', 'release record')} · " if (ROOT / folder / "release.yaml").exists() else "")
+                  + f"{a(folder, 'all build files')}</p>")
         inner += "<div class='thumbs'>" + "".join(f"<a href='{E(p)}'><img loading='lazy' src='{E(p)}' alt='{E(Path(p).name)}'></a>" for p in photos) + "</div>"
-        body.append(section("build-" + str(d.get("build", "")), f"Build {d.get('build', '')}", inner))
+        body.append(section("builds" if first else "build-" + str(d.get("build", "")), f"Build {d.get('build', '')}", inner, "Folder builds/."))
+        first = False
     body += [
-        section("changes", "Changes and problems",
-                "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]) +
+        section("problems", "Nonconformances and deviations",
                 "<h3>Nonconformances (something did not follow the rules or the design)</h3>" + table(["ID", "What", "Raised", "Status", "Disposition"],
                                                    [(a(n["_path"], str(n.get("id"))), E(n["_title"].split(":", 1)[-1].strip()), E(str(n.get("raised", ""))),
                                                      pill(n.get("status")), pill(n.get("disposition") or "not decided")) for n in ncs]) +
-                ("<h3>Deviations</h3>" + table(["Record", "What"], [(a(x["_path"]), E(x["_title"])) for x in devs]) if devs else "") +
-                f"<p class='note'>Document corrections found while building are under <a href='#redlines'>Redlines</a>.</p>"),
-        section("reqs", "Requirements and risks",
-                f"<details><summary>{len(reqs)} requirements</summary>" + table(["ID", "Requirement", "Verified by"],
-                    [(E(r.get("id", "")), E(r.get("statement", "")), E(f"{r.get('verification', '')}: {r.get('verified_by', '')}")) for r in reqs]) + "</details>" +
-                f"<details><summary>{len(risks)} risks ({len(open_risk)} open)</summary>" + table(["ID", "What could go wrong", "Control", "Status"],
-                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"])) for r in risks]) + "</details>"),
+                ("<h3>Deviations</h3>" + table(["Record", "What", "Status"], [(a(x["_path"]), E(x["_title"]), pill(str(x.get("status") or ""))) for x in devs]) if devs else ""),
+                "Folders nonconformance/ and deviations/."),
         section("records", "All records", table(["Record", "File"], recs) +
                 "<p class='note'>Browse everything: " + " · ".join(a(d, d + "/") for d in DIRS if "/" not in d) + "</p>",
                 "Everything on this page is read from these files. Their full history, with who changed what and when, is in the repository."),

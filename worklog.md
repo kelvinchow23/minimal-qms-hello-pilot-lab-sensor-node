@@ -19,6 +19,22 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   approved (10 pass, 5 not verified: the software item). The tracker has a "Design verification and validation"
   section and a "Requirements verified" tile; `tools/lifecycle.py` writes the same table into the README, so the
   two cannot drift. Redlines have their own tracker section with was/now (kc: "where are my redlines document").
+- **Redlines as marked-up PDFs** (kc: "is there no redlines of like an edited pdf doc thats what i really want";
+  "redlines i dont want a table. i want a pdf and the updated version"): `tools/redline_pdf.py` marks the three
+  documents as they stood on 2026-12-02 (from git) with each correction in red: old text struck through, its
+  number beside it, the new text under the page's content, and a list at the end. In
+  `02_design/build_document/redlines/`. The marks were made by the agent from `redlines.csv` after the build; they
+  are not kc's hand markup, and the PDFs say so. Four corrections to the parts list are boxed, not struck through
+  (the old wording is not printed on that page); RL-001 has no mark (it was already in that version); RL-005 and
+  RL-014 are in the software README and the test tool, not in a PDF.
+- **Tracker follows the repo** (kc: "it should follow the order of the repo like 0_planning that should come first.
+  and each gate should be hyperlink to the section"): sections 00 Planning, 01 Requirements, 02 Design, 03 Build
+  package, 04 User documents, Builds, Nonconformances and deviations, All records; each gate links to its section.
+  The README's repository table is in the same order and links each folder and its tracker section.
+- **"Validation" dropped** (kc: "we dont really do any validation right? its all design verifcation? dont use that
+  word if so"): README and tracker say "design verification". No validation activity was defined or run.
+- **Tracker link in the README was broken** because the publishing workflow is only on this branch; GitHub Pages
+  has nothing to publish until PR #25 is merged.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
