@@ -466,7 +466,7 @@ def main():
         ev = ((f"Approved by {E(who)}: " if who else "") + a(m.group(1), "record") + (f"<div class='who'>{E(what[:1].upper() + what[1:])}</div>" if what else "")) if m else E(ap)
         title, plain = GATES.get(g["gate"], ("", ""))
         target = {"G0": "planning", "G1": "requirements", "G2": "design", "G3": "builds", "G4": "package"}.get(g["gate"], "gates")
-        steps.append(f"<li class='{state}'><div class='node'>{mark}</div><div class='dot'>{E(gate(g['gate'], False))}</div>"
+        steps.append(f"<li class='{state}'><div class='gnode'>{mark}</div><div class='gnum'>{E(gate(g['gate'], False))}</div>"
                      f"<div class='gname'><a href='#{target}'>{E(title)}</a></div><div class='gplain'>{E(plain)}</div>"
                      f"<div class='gstat'>{E(label)}</div><div class='gsub'>{E(sub_)}</div><div class='gev'>{ev}</div></li>")
 
@@ -771,14 +771,14 @@ section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font
 .gates li{position:relative;padding:40px 8px 0;text-align:center}
 .gates li::before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:4px;background:var(--todo)}
 .gates li:first-child::before{display:none}.gates li.done::before,.gates li.now::before{background:var(--ok)}
-.node{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--todo);
+.gnode{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--todo);
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;z-index:1}
-.gates li.done .node{background:var(--ok);border-color:var(--ok)}.gates li.now .node{border-color:var(--acc);color:var(--acc)}
+.gates li.done .gnode{background:var(--ok);border-color:var(--ok)}.gates li.now .gnode{border-color:var(--acc);color:var(--acc)}
 .gsub{font-size:12px;color:var(--mut);margin-bottom:6px}
 .status{border-left:6px solid var(--ok);padding:14px 18px}.status.work{border-left-color:var(--acc)}.status.decide{border-left-color:var(--red)}
 .status .big{font-size:20px;font-weight:650;margin:0 0 4px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
-@media(max-width:720px){.gates{grid-auto-flow:row}.gates li{text-align:left;padding:0 0 16px 44px}.gates li::before{top:-50%;left:13px;width:4px;height:100%}.node{left:0;transform:none}}
-.dot{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
+@media(max-width:720px){.gates{grid-auto-flow:row}.gates li{text-align:left;padding:0 0 16px 44px}.gates li::before{top:-50%;left:13px;width:4px;height:100%}.gnode{left:0;transform:none}}
+.gnum{display:block;width:auto;float:none;position:static;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
 .gstat{font-size:14px;margin:6px 0 0;font-weight:650}.gev{font-size:13px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}
