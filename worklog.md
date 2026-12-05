@@ -88,6 +88,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Unit B switched to the new logger** at 21:24 UTC by the timed job: log gap 21:24:48 to 21:24:58 (10 s), same
   file and columns, 5 s log; its VOC index started again from 0. Unit A's index had settled by then (70). Start at
   boot is now set on both units (crontab `@reboot`); still not tried with a power cut.
+- **README structure into minimalQMS** (kc: "this should be structured that goes into the rulebook? or that it gets
+  copied ove rfor every project these key elements"): rulebook PR #63 (template README with the key sections, a G3
+  checklist question, a line in the template's AGENTS.md). Q41. Q40 turned out to be in minimalQMS already (PR #56).
 - **Blocked / unsure:** cause of the
   VOC rise on both units at 12:41 UTC (07:41 local) not known.
 - **Next:** kc's word on merging PR #25, the Fusion milestones and the tag; unit B's switch to the new logger;
