@@ -23,7 +23,7 @@ revision `9cdd78e` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml
   `../minimal-qms-playbook/skills/` (CAD, design rules, assembly instructions, purchasing,
   3D printing). Read the matching `SKILL.md` before tool-specific work.
 - Off-the-shelf parts, project codes and purchasing tools are in
-  [minimal-qms-locker-room](https://github.com/kelvinchow23/minimal-qms-locker-room).
+  [minimal-qms-parts-library](https://github.com/kelvinchow23/minimal-qms-parts-library).
 
 The human does not need to read the SOPs. Your job is to follow them on the human's behalf:
 ask the right questions at the right time, keep the records, and bring decisions to the
