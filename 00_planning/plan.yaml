@@ -40,7 +40,6 @@ releases: [hardware]         # the software item lsn-node is released by itself,
 # What comes next, in plain words; shown at the top of the project tracker. Written by the agent 2026-12-05 from what is
 # on record; kc corrects it. Iteration 2 has not been started or approved.
 next:
-  - "Tag the release LSN-A-0001-revA and publish the build package as a GitHub Release (waits for kc's word)"
   - "Mark the released CAD versions as milestones in Fusion (waits for kc's word)"
   - "Iteration 2, not started: the improvements FI-001 to FI-005, and the software item lsn-node with its 5 requirements"
 
