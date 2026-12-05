@@ -332,6 +332,25 @@ def write_pages():
 
 # ---------------------------------------------------------------- dashboard
 
+def write_readme_table(ver_rows, ver_note):
+    """Keep the README's verification table the same as the tracker's: rewrite what is between the markers."""
+    p = ROOT / "README.md"
+    if not p.exists():
+        return
+    t = p.read_text(encoding="utf-8")
+    a0, a1 = "<!-- verification:start (written by tools/lifecycle.py from requirements.yaml; do not edit by hand) -->", "<!-- verification:end -->"
+    if a0 not in t or a1 not in t:
+        return
+    md = lambda x: str(x).replace("|", "/").replace("\n", " ")
+    body = [ver_note, "", "| ID | Requirement | Verified by | Result |", "|---|---|---|---|"]
+    for i, st, me, by, res, note, ev in ver_rows:
+        r = ("**" + res + "**" if not res.lower().startswith("pass") else res) + (": " + note if note else "")
+        body.append(f"| {md(i)} | {md(st)} | {md(me)}: {md(by)} | {md(r)} |")
+    new = t[:t.index(a0) + len(a0)] + "\n" + "\n".join(body) + "\n" + t[t.index(a1):]
+    if new != t:
+        p.write_text(new, encoding="utf-8", newline="\n")
+
+
 def traveller(p):
     """(serial, passed, total, open checks) of one traveller CSV."""
     lines = list(csv.reader(open(p, encoding="utf-8", newline="")))
@@ -463,6 +482,19 @@ def main():
         attention_note = "<p><strong>Nothing is open.</strong></p>"
     else:
         attention_note = ""
+    # Design verification: one row per requirement, with how it was verified and what came of it.
+    def short(t):
+        """First sentence of a requirement, for a table."""
+        t = str(t or "").strip()
+        m = re.match(r"(.+?[.])(?= [A-Z(]|$)", t)
+        return m.group(1) if m else t
+
+    n_ver = sum(1 for r in reqs if str(r.get("result", "")).lower().startswith("pass"))
+    n_not = len(reqs) - n_ver
+    ver_rows = [(r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
+                 str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or "")) for r in reqs]
+    ver_note = (f"{n_ver} of {len(reqs)} requirements verified" + (f"; {n_not} not verified" if n_not else "") + ".") if reqs else ""
+    write_readme_table(ver_rows, ver_note)
     tiles = [("Current stage", gate(current, False) if current else "Closed", " · ".join(GATES.get(current, ("All gates passed",)))),
              ("Product", str(pn or "–"), "top assembly part number"),
              ("Revision", str(rev), str(state).replace("-", " ")),
@@ -470,6 +502,12 @@ def main():
              ("Open items", str(len(open_nc) + len(open_f) + len(open_ecr)), f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
              ("Document fixes", str(len(open_rl)), "open redlines"),
              ("Risks", f"{len(open_risk)} / {len(risks)}", "open / identified")]
+    if any(r.get("result") for r in reqs):
+        tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(reqs)}", "pass / all requirements"))
+
+    g4 = next((g for g in gates if g["gate"] == "G4" and g.get("actual")), None)
+    m4 = re.match(APPROVAL, (g4 or {}).get("approval") or "")
+    val_rec = m4.group(1) if m4 else ""
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -522,6 +560,21 @@ def main():
                   pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes"),
                   a(r["_dir"] + "/" + ("package.md" if r["_rec"] == "minutes.md" else r["_rec"]), "package"),
                   f"<a href='{E(r['_copy'])}'>open</a>" if r["_copy"] else "–") for r in reviews])),
+        section("verification", "Design verification and validation",
+                f"<p><strong>{E(ver_note)}</strong> Verification: each requirement is checked by a test, an inspection, an analysis or a review. "
+                "Validation: the built units work in their intended use, decided at the release review.</p>" +
+                table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
+                      [(E(i), E(st), E(me), E(by), pill("needs: not verified" if not res.lower().startswith("pass") else res), E(note), a(ev, "record") if ev else "–")
+                       for i, st, me, by, res, note, ev in ver_rows]) +
+                (f"<p class='note'>Validation: units released for use at {a(val_rec, 'the release review')}.</p>" if val_rec else
+                 "<p class='note'>Validation: no unit has been released for use yet.</p>"),
+                "Read from 01_requirements/requirements.yaml. The same table is in the README."),
+        section("redlines", "Redlines (corrections to the build documents)",
+                f"<p>{len(redlines)} corrections found while building, {len(redlines) - len(open_rl)} folded into the documents. "
+                f"Full list: {a('02_design/build_document/redlines.csv', 'redlines.csv')}.</p>" +
+                table(["ID", "Date", "Where", "Was", "Now", "Why", "Raised by", "Status"],
+                      [(E(r["id"]), E(r["raised"]), E(r["where"]), E(r["was"][:220]), E(r["now"][:220]), E(r["reason"][:220]), E(r["raised_by"]), pill(r["status"]))
+                       for r in redlines])),
         section("design", "Design and build documents",
                 "<h3>Build package (what a builder follows)</h3>" + table(["Document", "Revision", "Format", "File"], docs) +
                 "<h3>Design sources</h3>" + table(["What", "Where"], src) +
@@ -542,8 +595,7 @@ def main():
                                                    [(a(n["_path"], str(n.get("id"))), E(n["_title"].split(":", 1)[-1].strip()), E(str(n.get("raised", ""))),
                                                      pill(n.get("status")), pill(n.get("disposition") or "not decided")) for n in ncs]) +
                 ("<h3>Deviations</h3>" + table(["Record", "What"], [(a(x["_path"]), E(x["_title"])) for x in devs]) if devs else "") +
-                "<h3>Document fixes found while building (redlines)</h3>" +
-                table(["ID", "Where", "Why", "Status"], [(E(r["id"]), E(r["where"]), E(r["reason"][:160]), pill(r["status"])) for r in redlines])),
+                f"<p class='note'>Document corrections found while building are under <a href='#redlines'>Redlines</a>.</p>"),
         section("reqs", "Requirements and risks",
                 f"<details><summary>{len(reqs)} requirements</summary>" + table(["ID", "Requirement", "Verified by"],
                     [(E(r.get("id", "")), E(r.get("statement", "")), E(f"{r.get('verification', '')}: {r.get('verified_by', '')}")) for r in reqs]) + "</details>" +

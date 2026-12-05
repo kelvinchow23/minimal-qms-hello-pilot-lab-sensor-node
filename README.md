@@ -63,6 +63,32 @@ Suppliers and part numbers are in [A01](03_build_package/LSN-A-0001-A01_bom_rev_
 
 Requirements: `01_requirements/requirements.yaml`.
 
+## Verification and validation
+Each requirement and how it was verified. Validation: both units were released for use at review
+[DR-004](02_design/reviews/DR-004/review.md) and have logged room air in the lab since 2026-12-03.
+
+<!-- verification:start (written by tools/lifecycle.py from requirements.yaml; do not edit by hand) -->
+10 of 15 requirements verified; 5 not verified.
+
+| ID | Requirement | Verified by | Result |
+|---|---|---|---|
+| REQ-001 | The unit measures air temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air quality index. | test: TP-002 (hardware bring-up: sensors found, readings) | pass: Both units, TP-002 steps 1 to 3 |
+| REQ-002 | The unit takes a reading of each quantity in REQ-001 at least every 10 s, with no gap longer than 10 s over a 1 h continuous run. | test: Software item lsn-node: TP-001 and TP-004; hardware capability AN-002 | **not verified**: Belongs to the software item lsn-node, which is not released (ECR-003) |
+| REQ-003 | Readings respond to real changes, for relative monitoring: with a hand held over the sensor vents for about a minute, temperature, relative humidity and the VOC index each rise visibly in the log, and fall back toward their earlier values after the hand is taken away; pressure is within ±5 hPa of a nearby public weather station, compared at the same altitude (station or sea-level pressure). | test: TP-002 | pass: Both units, TP-002 as changed by ECR-004; the first results against the stricter G2 limits failed and are kept (DEV-001) |
+| REQ-004 | The unit sends every reading over the lab Wi-Fi (which uses an enterprise login; Tailscale is available) to a server (local or cloud, chosen in design), with its quantity, unit and timestamp. | test: Software item lsn-node: TP-001; hardware capability AN-002 (certified Wi-Fi radio) | **not verified**: Belongs to the software item lsn-node, which is not released (ECR-003) |
+| REQ-005 | The unit runs from wall (mains) power through a plug-in supply that is CSA or UL listed, and has no battery. | inspection: A04 first-unit check: UL or CSA mark on the wall supply (supplier listing: PiShop SKU 1260 "UL listed") | pass: cULus mark seen on the supply, kc 2026-12-03 |
+| REQ-006 | The unit works indoors at 15 to 35 °C and 20 to 80 %RH non-condensing, free-standing on a bench or shelf, without fixing. | analysis: AN-001 (component ratings) | pass: By analysis of component ratings, at G2 |
+| REQ-007 | An enclosure holds all boards and cables so the unit can be picked up and moved as one piece, with the sensors open to room air. | inspection: A04 first-unit check: assembled unit within 100 x 100 x 100 mm (calipers) | pass: Measured with calipers EQ-002, first unit |
+| REQ-008 | The unit is assembled from off-the-shelf boards with no custom PCB and no soldering. | review: DR-003: BOM all off-the-shelf boards; no soldering step in the assembly instructions | pass: By review at G2 |
+| REQ-009 | After power is applied, after a power cut, or after a Wi-Fi drop, the unit resumes REQ-002 and REQ-004 within 2 min without anyone touching it, each time over 3 power cuts and 3 Wi-Fi drops. | test: Software item lsn-node: TP-003 | **not verified**: Belongs to the software item lsn-node, which is not released (ECR-003) |
+| REQ-010 | No Wi-Fi password or other credential is stored in the product repo or the build package; it is entered on each unit. | review: DR-003 | pass: By review at G2 |
+| REQ-011 | Each reading's timestamp is within 1 s of network time. | test: Software item lsn-node: TP-001 | **not verified**: Belongs to the software item lsn-node, which is not released (ECR-003) |
+| REQ-012 | The unit runs for 72 h continuously with no gap longer than 10 s in the readings received by the server and no one touching it. | test: Software item lsn-node: TP-004 | **not verified**: Belongs to the software item lsn-node, which is not released (ECR-003) |
+| REQ-013 | Every unit built passes the REQ-003 response test by itself. | test: TP-002 | pass: Both units, TP-002 as changed by ECR-004 (DEV-001) |
+| REQ-014 | The Wi-Fi radio is on a board that carries ISED (Canada) and FCC certification. | review: documents: FCC grant 2ABCB-RPIZ2 and ISED certificate 20953-RPIZ2 (AN-001 sources, DR-003) | pass: By review of the radio's certificates at G2 |
+| REQ-015 | The README and the build package state that the unit is a monitoring device and not a certified safety or gas alarm. | review: DR-003 | pass: By review at G2; the label and the guide carry the statement |
+<!-- verification:end -->
+
 ## Status
 
 | | |
@@ -90,6 +116,7 @@ From build B001 and its tests. The list, with sources, is [`02_design/future_imp
 |---|---|
 | Plan, gates, ECR list | `00_planning/plan.yaml`, `00_planning/ecrs.csv` |
 | Requirements and risks | `01_requirements/` |
+| Redlines: corrections to the build documents found while building | `02_design/build_document/redlines.csv` |
 | **Every review finding and its decision (what is still open)** | `02_design/reviews/findings.csv` |
 | Review packages and minutes | `02_design/reviews/DR-nnn/` |
 | Sources of the build document (steps, pictures, BOM source, make files) | `02_design/build_document/` |

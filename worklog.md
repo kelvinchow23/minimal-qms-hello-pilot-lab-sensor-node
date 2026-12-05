@@ -13,6 +13,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Scorecard compiled** (`00_planning/scorecard.csv`) from this log: human 6.8 h, agent at least 28.6 h, 12 days
   from scope to release. Gaps are stated in the file: human time is per day, not per activity; agent time for
   2026-12-03 and 2026-12-04 was not tallied; both include minimalQMS work.
+- **Verification made visible** (kc: "it should be design verification/validation. specs and tests that validate it.
+  this is not clearly stated anywhere in the project lifecycle dashboard. this should be a table in the readme"):
+  each requirement in `requirements.yaml` now carries `result`, `result_note` and `evidence`, taken from DR-004 as
+  approved (10 pass, 5 not verified: the software item). The tracker has a "Design verification and validation"
+  section and a "Requirements verified" tile; `tools/lifecycle.py` writes the same table into the README, so the
+  two cannot drift. Redlines have their own tracker section with was/now (kc: "where are my redlines document").
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
