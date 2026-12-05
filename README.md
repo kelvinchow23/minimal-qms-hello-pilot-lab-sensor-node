@@ -139,6 +139,10 @@ content in the same order, read from these files.
 Approved suppliers, equipment (EQ numbers) and printer qualifications are kept in a private lab
 repository and cited here by name or number.
 
+The records use many kinds of numbers (REQ, RISK, DR, NC, RL, ...). The
+[key to the numbers](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#key)
+says what each one is and where its list is kept.
+
 ### Redlines
 Corrections found while building the first two units, marked in red on the documents the build
 started from. The released documents under [Build](#build) include all of them.

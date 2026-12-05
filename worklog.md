@@ -62,6 +62,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Dates on the redlines** (kc: "can we add dates to redlines?"): each mark in the marked-up PDFs now carries its
   number and the date it was raised, in the left margin level with the mark; the notes under the page and the list at
   the end carry the dates too, and the list states the date range.
+- **Tracker made to read as released** (kc: "to me looking at the dashboard, it cant possibly be ready for release this
+  needs to get cleaned up"): a status statement first ("Released: LSN-A-0001 revision A, on 2026-12-04", what is in
+  scope, what is carried forward, what is next); the gates as a dated timeline with target against actual; "needs a
+  decision" separated from "carried forward"; software requirements shown as out of scope; a key to every kind of
+  number (kc: "there are so many different types of numbers ... is this at all defined anywhere?").
+- **Risk register brought up to date** (agent, from the records; for kc to check): 7 closed with their evidence, 4
+  transferred to the software item, RISK-001 accepted (DR-004, ECR-004: the sensor reads warm, a stated limit).
+  **RISK-012 (sensor drift over time) is left open for kc**: a build cannot show it; proposed: accept as a limit of
+  relative monitoring. G2R-3 marked later (software item).  has , written by the agent.
+- **Raised for minimalQMS rev A:** https://github.com/kelvinchow23/minimal-qms-rulebook/issues/64 (findings Q44 to Q47).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
