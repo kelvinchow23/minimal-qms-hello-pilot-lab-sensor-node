@@ -73,7 +73,8 @@ explain a result.
 |---|---|---|---|
 | Set the SD card up again (operating system and network) | Card failed, or the network changed | Follow the software README in the build package (appendix A06); enter network details on the unit, never in the repo. Done on both units in build B001 | TP-002 step 1: both sensors answer (0x59 and 0x77), then step 2: readings in range |
 | Reseat a sensor cable | A sensor does not answer | Unplug the supply. Unsnap the lid, noting which way round it was (it fits two ways, finding B001-C3). Push the cable connectors home at both ends. Refit the lid | TP-002 steps 1 and 2 |
-| Replace a sensor board or the controller | Board failed | Not tried on a unit. The assembly instruction steps 2 to 5 in reverse, then forward; 2 screws per sensor board | All of TP-002 |
+| Check the sensors for drift (lab vapours and dust change them slowly; RISK-012) | Every 6 months, and whenever a reading stops making sense. The interval is a first proposal, not from data | Put the unit beside a second unit or a room reference for 30 min and note the differences in temperature and humidity. Compare pressure with a nearby weather station (TP-002 step 6). Hold a hand over the vents for a minute (TP-002 step 4): temperature, humidity and the VOC index must rise and fall back. Write the date and the numbers in `builds/unit_history.csv` | A sensor that no longer responds, or whose difference from the reference has grown since the last check, is replaced (next row). There is no calibration against a known environment yet (future improvements FI-003, FI-006) |
+| Replace a sensor board or the controller | Board failed, or the drift check says so | Not tried on a unit. The assembly instruction steps 2 to 5 in reverse, then forward; 2 screws per sensor board | All of TP-002 |
 
 A change to a unit after release is entered in `builds/unit_history.csv`.
 
