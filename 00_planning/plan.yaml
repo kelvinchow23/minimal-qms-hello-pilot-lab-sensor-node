@@ -38,7 +38,7 @@ skipped_gates: []
 items: [hardware, software]
 releases: [hardware]         # the software item lsn-node is released by itself, later
 # What comes next, in plain words; shown at the top of the project tracker. Written by the agent 2026-12-05 from what is
-# on record; kc corrects it. Iteration 2 has not been started or approved.
+# on record; kc corrects it. Reworded 2026-12-05: after release every change is a change request (rulebook PR #69).
 next:
-  - "Iteration 2, not started: the improvements FI-001 to FI-005, and the software item lsn-node with its 5 requirements"
+  - "No change request is open. Candidates, none started or approved: the improvements FI-001 to FI-005, and the software item lsn-node with its 5 requirements"
 
