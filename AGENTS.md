@@ -69,7 +69,8 @@ human for approval.
    `[DOC] summary` for plans, requirements and reviews.
 6. **Run the checks before finishing,** and report failures honestly: the OTS library's
    `tools/check.py --repo <this repo>` (part numbers and BOM), the CAD skill's BOM check when
-   the CAD or the BOM changed, and that every YAML and CSV record still parses. minimalQMS ships
+   the CAD or the BOM changed, that every YAML and CSV record still parses, and, before asking for a release approval,
+   `python tools/lifecycle.py --release-check` (it lists what may not be open at release). minimalQMS ships
    no automatic checks: you run them, and the human sees the result before approving.
 7. **No secrets in the repo:** no API keys, tokens, passwords, Wi-Fi credentials or personal data.
    No price that is not public (a quote, a discount): it stays in the private OTS library,
