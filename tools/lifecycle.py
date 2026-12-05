@@ -81,6 +81,59 @@ def a(path, text=None):
     return f"<a href='{E(href(path))}'>{E(text or Path(str(path)).name)}</a>"
 
 
+# Numbers that are named in a record's text and can be followed: where each kind is kept.
+ID_LISTS = {"REQ": "01_requirements/requirements.yaml", "RISK": "01_requirements/risks.csv", "ECR": "00_planning/ecrs.csv",
+            "FI": "02_design/future_improvements.csv", "RL": "02_design/build_document/redlines.csv"}
+ID_FILES = {"NC": "nonconformance/{id}.md", "DEV": "deviations/{id}.md", "DR": "02_design/reviews/{id}"}
+ID_RE = re.compile(r"(?<![\w/.-])(REQ|RISK|ECR|FI|RL|NC|DEV|DR|TP|AN)-(\d{3})(?![\w-])|(?<![\w/.-])(B\d{3})(?![\w-])")
+COMMIT_RE = re.compile(r"\b(commits?:? )([0-9a-f]{7,40})\b")
+PR_RE = re.compile(r"(?<!rulebook )(?<!playbook )(?<!library )(?<!private )\b(PR #|pull request #?)(\d+)\b", re.I)
+NO_LINK = ("a", "pre", "code", "script", "style", "title", "h1", "h2", "summary", "button", "textarea")
+_known = {}
+
+
+def _commit(m):
+    h = m.group(2)
+    if h not in _known:
+        _known[h] = bool(sh("git", "cat-file", "-t", h))        # only a commit of this repository is linked
+    return f"{m.group(1)}<a href='{E(REMOTE)}/commit/{h}'>{h}</a>" if _known[h] else m.group(0)
+
+
+def _id(m, here):
+    if m.group(3):                                               # a build, B001
+        path = f"builds/{m.group(3)}"
+    else:
+        kind, rid = m.group(1), f"{m.group(1)}-{m.group(2)}"
+        if kind in ID_LISTS:
+            path = ID_LISTS[kind]
+        elif kind in ID_FILES:
+            path = ID_FILES[kind].format(id=rid)
+        else:                                                    # a test procedure or an analysis: the file named after it
+            hit = sorted(f for f in FILES if f.startswith("02_design/test_procedures/") and rid in Path(f).name)
+            path = hit[0] if hit else ""
+    if not path or path == here or here.startswith(path + "/") or not (ROOT / path).exists():
+        return m.group(0)
+    return f"<a href='{E(href(path))}'>{m.group(0)}</a>"
+
+
+def autolink(html, here=""):
+    """Link what a reader would want to follow, in the text only (never inside a tag, a link, code or a heading):
+    a commit of this repository, a pull request of this repository, and a record number to where that record is kept."""
+    parts, skip = re.split(r"(<[^>]+>)", html), 0
+    for n, part in enumerate(parts):
+        if n % 2:
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m and m.group(2).lower() in NO_LINK and not part.endswith("/>"):
+                skip = max(0, skip + (-1 if m.group(1) else 1))
+        elif not skip and part.strip():
+            if ONLINE:
+                part = COMMIT_RE.sub(_commit, part)
+                part = PR_RE.sub(lambda m: f"<a href='{E(REMOTE)}/pull/{m.group(2)}'>{m.group(0)}</a>", part)
+            pieces = re.split(r"(<a .*?</a>)", part)             # leave the links just made alone
+            parts[n] = "".join(x if i % 2 else ID_RE.sub(lambda m: _id(m, here), x) for i, x in enumerate(pieces))
+    return "".join(parts)
+
+
 def rows(path):
     p = ROOT / path
     if not p.exists():
@@ -269,8 +322,9 @@ def cell(col, v):
     return value(v)
 
 
-def csv_page(text):
-    """A CSV as tables. Blank rows split it into blocks: a block of 1 or 2 columns is shown as fields."""
+def csv_page(text, folder=""):
+    """A CSV as tables. Blank rows split it into blocks: a block of 1 or 2 columns is shown as fields.
+    Photos the record names that are kept in its own folder are linked where they are named and shown below it."""
     blocks, cur = [], []
     for r in csv.reader(io.StringIO(text)):
         if any(c.strip() for c in r):
@@ -288,7 +342,17 @@ def csv_page(text):
             head = b[0]
             out.append(f"<p class='note'>{len(b) - 1} rows</p>" +
                        table(head, [[cell(head[n] if n < len(head) else "", c) for n, c in enumerate(r)] for r in b[1:]], "data"))
-    return "<input class='filter' placeholder='Filter rows…' oninput='flt(this.value)'>" + "".join(out)
+    html = "".join(out)
+    named = [f for f in FILES if f.startswith(folder + "/") and "/" not in f[len(folder) + 1:]
+             and f.lower().endswith((".jpg", ".jpeg", ".png")) and Path(f).name in text] if folder else []
+    if named:
+        parts = re.split(r"(<[^>]+>)", html)        # link the names in the text only, never inside a tag
+        for n in range(0, len(parts), 2):
+            for f in named:
+                parts[n] = parts[n].replace(E(Path(f).name), f"<a href='../{E(f)}'>{E(Path(f).name)}</a>")
+        html = "".join(parts) + (f"<h3>Photos named in this record</h3><p class='note'>{len(named)} photo{'s' if len(named) != 1 else ''}, kept in <code>{E(folder)}/</code>.</p>"
+                                 "<div class='thumbs'>" + "".join(f"<a href='../{E(f)}'><img loading='lazy' src='../{E(f)}' alt='{E(Path(f).name)}'><span>{E(Path(f).name)}</span></a>" for f in named) + "</div>")
+    return "<input class='filter' placeholder='Filter rows…' oninput='flt(this.value)'>" + html
 
 
 def write_page(path, title, inner, kind):
@@ -301,7 +365,7 @@ def write_page(path, title, inner, kind):
         "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>{E(title)}</title><style>{CSS}</style></head><body><main><div class='crumb'>{' / '.join(crumbs)}</div>"
         f"<h1 class='rec'>{E(title)}</h1><p class='meta'>{E(kind)} · <code>{E(path)}</code> · {orig}. The original file is the record; this page is a view of it.</p>"
-        f"<section class='doc'>{inner}</section></main><script>{JS}</script></body></html>", encoding="utf-8")
+        f"<section class='doc'>{autolink(inner, path)}</section></main><script>{JS}{NEWTAB_JS}</script></body></html>", encoding="utf-8")
 
 
 def write_pages():
@@ -316,7 +380,7 @@ def write_pages():
         raw = f"<details class='raw'><summary>Original text, with its comments</summary><pre>{E(text)}</pre></details>"
         try:
             if f.lower().endswith(".csv"):
-                write_page(f, Path(f).name, csv_page(text), "Table (CSV)")
+                write_page(f, Path(f).name, csv_page(text, str(Path(f).parent).replace("\\", "/")), "Table (CSV)")
             elif f.lower().endswith(".md"):
                 meta = front(ROOT / f)
                 body, title = meta.pop("_body"), meta.pop("_title")
@@ -807,8 +871,8 @@ def main():
         "<nav class='toc' aria-label='Contents'><div class='toct'>Contents</div><a href='#top'>Status</a>"
         + "".join(f"<a href='#{i}'>{E(t.split(':')[0])}</a>" for i, t in TOC) +
         "<div class='tocb'><button type='button' onclick='fold(true)'>Open all</button><button type='button' onclick='fold(false)'>Close all</button></div></nav>"
-        f"<main id='top'>{''.join(body)}"
-        f"<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></div><script>{FOLD_JS}</script></body></html>",
+        f"<main id='top'>{autolink(''.join(body))}"
+        f"<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></div><script>{FOLD_JS}{NEWTAB_JS}</script></body></html>",
         encoding="utf-8")
     print(f"wrote lifecycle.html and {npages} pages in {OUT}/: stage {current}, {len(todo)} items needing attention, {checks_done}/{checks_all} build checks")
     if "--release-check" in sys.argv:
@@ -818,6 +882,11 @@ def main():
         print(f"release check: {len(blockers)} item(s) block the release" if blockers else "release check: nothing blocks the release")
         sys.exit(1 if blockers else 0)
 
+
+NEWTAB_JS = """
+for(const a of document.querySelectorAll('a[href]')){const h=a.getAttribute('href');
+ if(!h.startsWith('#')&&!a.closest('.crumb')&&!a.closest('.toc')){a.target='_blank';a.rel='noopener'}}
+"""
 
 FOLD_JS = """
 function fold(o){for(const d of document.querySelectorAll('section>details'))d.open=o}
