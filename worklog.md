@@ -82,6 +82,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   the project code; the release scope is read from plan.yaml "items" and "releases"; redlines.csv gained "document"
   and "find" columns that replace a table hard-coded in the tool) and then copied into the product template. Output
   for LSN is unchanged: same marks, same counts.
+- **Merged on kc's word** ("yes merge the rest", 2026-12-05): rulebook PR #65, playbook PR #27, LSN PR #28.
+- **PR #24 closed, not merged** (kc: "do we need to be so strict about received dates and pos. i know theres no po. and
+  the receive date for like an academic project who cares"): the received date stays as recorded (2026-12-01, kc's
+  recollection); no PO number is recorded.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
