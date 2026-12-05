@@ -684,13 +684,24 @@ def main():
             appr.append((str(n.get("raised", "")), E(f"Nonconformance {n.get('id')}: disposition {n.get('disposition')}"), "decided", E(str(n["decided_by"])), a(n["_path"])))
     appr.sort(key=lambda r: r[0])
 
-    docs = []
+    # One row per document of the build package. The same document in two formats (a PDF to read, a CSV for an agent
+    # to fill) is one row with both files. The assembly instructions come first, then the appendices A01, A02, ...
+    by_doc = {}
     for p in sorted(ROOT.glob("03_build_package/*")):
-        kind = ("Bill of materials" if "A01" in p.name else "Make files (print and CAD)" if "A02" in p.name else "Test procedure" if "A03" in p.name
-                else "Build traveller" if "A04" in p.name else "Incoming inspection" if "A05" in p.name else "Software" if "A06" in p.name
-                else "Assembly instructions" if "assembly_instructions" in p.name else "Build document")
-        r = re.search(r"_rev_([A-Z]+)", p.name)
-        docs.append((E(kind), E(r.group(1) if r else "–"), E(p.suffix.lstrip(".").upper()), a(p.relative_to(ROOT).as_posix())))
+        if p.is_file():
+            by_doc.setdefault(p.stem, []).append(p)
+    def doc_order(stem):
+        m = re.search(r"[-_]A(\d\d)_", stem)
+        return (1, int(m.group(1)), stem) if m else (0, 0, stem)
+    docs = []
+    for stem in sorted(by_doc, key=doc_order):
+        kind = ("Bill of materials" if "A01" in stem else "Make files (print and CAD)" if "A02" in stem else "Test procedure" if "A03" in stem
+                else "Build traveller" if "A04" in stem else "Incoming inspection" if "A05" in stem else "Software" if "A06" in stem
+                else "Assembly instructions" if "assembly_instructions" in stem else "Build document")
+        r = re.search(r"_rev_([A-Z]+)", stem)
+        files = sorted(by_doc[stem], key=lambda f: (f.suffix.lower() != ".pdf", f.suffix.lower()))     # the PDF first
+        docs.append((E(kind), E(r.group(1) if r else "–"), E(stem),
+                     " · ".join(a(f.relative_to(ROOT).as_posix(), f.suffix.lstrip(".").upper()) for f in files)))
     src = [(E(t), a(p)) for t, p in [("Requirements", "01_requirements/requirements.yaml"), ("Risk register", "01_requirements/risks.csv"),
            ("BOM source (from the CAD)", "02_design/build_document/bom.csv"), ("Make files", "02_design/build_document/make_files"),
            ("Design notes and build-document sources", "02_design/build_document"), ("Test procedures and analyses", "02_design/test_procedures"),
@@ -761,7 +772,7 @@ def main():
                  table(["ID", "Observation", "Suggested change", "Status"], [(E(f["id"]), E(f["observation"]), E(f["suggestion"]), pill(f.get("status") or "open")) for f in fut])
                  if fut else ""),
                 "Folder 02_design/."),
-        section("package", "03 Build package (what a builder follows)", table(["Document", "Revision", "Format", "File"], docs), "Folder 03_build_package/."),
+        section("package", "03 Build package (what a builder follows)", table(["Document", "Revision", "File", "Open as"], docs), "Folder 03_build_package/."),
     ]
     if user_docs:
         body.append(section("user", "04 User documents", table(["Document"], [(a(u, Path(u).name),) for u in user_docs]), "Folder 04_user_documents/."))
