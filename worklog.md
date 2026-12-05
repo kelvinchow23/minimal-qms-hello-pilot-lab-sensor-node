@@ -75,6 +75,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **RISK-012 addressed** (kc, 2026-12-05: "risk-012 is something to conisder tracking over a long period of time. maybbe this is where user/servicing needs to come into play about replacing sensors or having a calibration against a known enviornment. i want all risks to be addressed before releasing"): the operating and service guide, section 7, has a drift check (every 6 months, an interval
   proposed by the agent, not from data; results kept in `builds/unit_history.csv`) and says when a sensor board is replaced. RISK-012 closed on
   that control; long-term tracking against a known environment is FI-006 (with FI-003). All 14 risks now have an end status.
+- **PR #27 merged on kc's word:** "merge can i see the updated?" (2026-12-05).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
