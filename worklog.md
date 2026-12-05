@@ -88,6 +88,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   recollection); no PO number is recorded.
 - **Purchasing rule relaxed, drafted** (same words of kc's): rulebook PR #66 makes the PO number, received date and lot
   optional except for class A parts and traced builds; the tracker counts a line as received when it has a quantity.
+- **Merged on kc's word** ("Yes, merge both", 2026-12-05): rulebook PR #66 and LSN PR #29.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
