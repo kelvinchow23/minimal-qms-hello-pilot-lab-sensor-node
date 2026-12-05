@@ -1,6 +1,8 @@
-<!-- ECO: engineering change order (SOP-001 §6). One ECR per PR. -->
+<!-- ECO: engineering change order (SOP-001 §6). One ECR per PR.
+     A PR that only adds or corrects records (a plan, requirements, a review, a build record, the worklog) is not an
+     ECO: delete everything below and write what the PR holds, what was checked, and what waits for the approver. -->
 
-## ECO for ECR #<!-- number -->
+## ECO for ECR-<!-- nnn -->
 
 **Items and revisions**
 <!-- e.g. PRX-0002 rev A → rev B; PRX-0005 rev B → rev C (Fusion version 52) -->
@@ -20,7 +22,7 @@
 
 **Review**
 - [ ] PR review (small change)
-- [ ] Formal design review: DR-<!-- n --> (SOP-003). Minutes and transcript linked.
+- [ ] Formal design review: DR-<!-- n --> (SOP-003). Minutes linked.
 
 **Approval** (SOP-001 §7)
 <!-- Filled in by the approver, or quoted from the formal review minutes.

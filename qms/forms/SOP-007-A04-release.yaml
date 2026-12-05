@@ -10,4 +10,4 @@ decision: pending              # released / not-released, set from the approval
 approval:                      # SOP-001 §7, filled in from the approval evidence
   by: null
   when: null
-  evidence: null               # PR link or transcript location
+  evidence: null               # PR link, or where the quoted approval is recorded
