@@ -39,8 +39,9 @@ explain a result.
 1. Put the unit on a bench or shelf near what you want to watch, lid on, vents clear.
 2. Plug in its wall supply. There is no switch. The green light on the controller comes on (seen with the
    lid off during the build; not confirmed that it shows with the lid on).
-3. The unit joins the network it was set up with during the build. Its network name is its serial
-   number in lower case (for example `lsn-a-0001-261202a`).
+3. The unit joins the network it was set up with during the build. Its network name ends with its
+   serial number in lower case, after the organization's prefix for its computers (the units of build B001:
+   `sdl99-pi0-lsn-a-0001-261202a` and `sdl99-pi0-lsn-a-0001-261202b`).
 4. Wait about 1 hour before using the readings.
 
 ## 5. Normal operation

@@ -52,6 +52,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   (item lsn-node, not in scope, not verified). IDs and statements unchanged. The tracker and the README show two
   tables and count only the hardware. Same rule proposed for every project in rulebook PR #63 (`item` in the
   requirements form; two tables in the README template).
+- **Hostname wording corrected, RL-017** (kc: "the hostname we have sincem odified the format did we not?"; "in the
+  assembly instructions its still the old one"): the units were renamed on 2026-12-04 to the lab's computer naming
+  (`sdl99-pi0-<serial number in lower case>`), but the assembly instructions, the operating guide and the software
+  README still said the hostname is the serial number alone. All three now say: the organization's prefix, if it has
+  one, then the serial number in lower case, with B001's names as the example. The build package was regenerated on
+  2026-12-05 under the same released names (`_rev_A_261204`): this is a correction after the G3 approval and before
+  the release is tagged; the revision stays A. Only the preparation note of the instructions changed in content.
+- **Dates on the redlines** (kc: "can we add dates to redlines?"): each mark in the marked-up PDFs now carries its
+  number and the date it was raised, in the left margin level with the mark; the notes under the page and the list at
+  the end carry the dates too, and the list states the date range.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
