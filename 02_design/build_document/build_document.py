@@ -425,6 +425,10 @@ if __name__ == "__main__":
             started = time.time()
             subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                             f"--print-to-pdf={pdf}", out.resolve().as_uri()], capture_output=True, timeout=120)
+            for _ in range(40):  # Edge can return before the file is written, above all when Edge is already open
+                if pdf.exists() and pdf.stat().st_mtime >= started - 1:
+                    break
+                time.sleep(0.5)
             if not pdf.exists() or pdf.stat().st_mtime < started - 1:
                 print(f"LOCKED (close it and run again): {pdf.name}")
         return pdf.name

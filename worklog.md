@@ -2,6 +2,165 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-05: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **README, as kc asked** (session ran past midnight; messages quoted in Q41 and Q42): picture and an objective
+  description first, then Build, Tools and equipment, Bill of materials (BOM), Specifications with links to the
+  boards, Status, Lessons learned and future improvements; no "why build one", no minimalQMS description, no
+  empty headings, no scorecard heading. The Build table has a "Human review" column: how far a person checked
+  each document, from what kc said and the build records. The operating and service guide is marked not reviewed
+  by a person (kc: "i just opened the operating/servce manual for the first time (didnt even know it existed)"),
+  although DR-004 issued it as drafted.
+- **Scorecard compiled** (`00_planning/scorecard.csv`) from this log: human 6.8 h, agent at least 28.6 h, 12 days
+  from scope to release. Gaps are stated in the file: human time is per day, not per activity; agent time for
+  2026-12-03 and 2026-12-04 was not tallied; both include minimalQMS work.
+- **Verification made visible** (kc: "it should be design verification/validation. specs and tests that validate it.
+  this is not clearly stated anywhere in the project lifecycle dashboard. this should be a table in the readme"):
+  each requirement in `requirements.yaml` now carries `result`, `result_note` and `evidence`, taken from DR-004 as
+  approved (10 pass, 5 not verified: the software item). The tracker has a "Design verification and validation"
+  section and a "Requirements verified" tile; `tools/lifecycle.py` writes the same table into the README, so the
+  two cannot drift. Redlines have their own tracker section with was/now (kc: "where are my redlines document").
+- **Redlines as marked-up PDFs** (kc: "is there no redlines of like an edited pdf doc thats what i really want";
+  "redlines i dont want a table. i want a pdf and the updated version"): `tools/redline_pdf.py` marks the three
+  documents as they stood on 2026-12-02 (from git) with each correction in red: old text struck through, its
+  number beside it, the new text under the page's content, and a list at the end. In
+  `02_design/build_document/redlines/`. The marks were made by the agent from `redlines.csv` after the build; they
+  are not kc's hand markup, and the PDFs say so. Four corrections to the parts list are boxed, not struck through
+  (the old wording is not printed on that page); RL-001 has no mark (it was already in that version); RL-005 and
+  RL-014 are in the software README and the test tool, not in a PDF.
+- **Tracker follows the repo** (kc: "it should follow the order of the repo like 0_planning that should come first.
+  and each gate should be hyperlink to the section"): sections 00 Planning, 01 Requirements, 02 Design, 03 Build
+  package, 04 User documents, Builds, Nonconformances and deviations, All records; each gate links to its section.
+  The README's repository table is in the same order and links each folder and its tracker section.
+- **"Validation" dropped** (kc: "we dont really do any validation right? its all design verifcation? dont use that
+  word if so"): README and tracker say "design verification". No validation activity was defined or run.
+- **Tracker link in the README was broken** because the publishing workflow is only on this branch; GitHub Pages
+  has nothing to publish until PR #25 is merged.
+- **PR #25 merged on kc's word:** "Yes, merge #25" (2026-12-05). Not yet done, each to be asked: the tag
+  `LSN-A-0001-revA` with a GitHub Release, and the Fusion milestones.
+- **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
+- **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
+- **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
+
+## 2026-12-04: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **TP-002 finished from the logs** (kc: "i didnt do the test last night can you do it now"): both units logged
+  17.7 h (`builds/B001/bringup_<serial>.csv`); results in `builds/B001/test_results.csv`, judged against the limits
+  as approved. Steps 1, 2, 3, 6 pass. Step 4 fails on both (+1 °C took 80 to 100 s, limit 60 s). Step 8 fails on
+  temperature in the first hours (B 1.27 °C above A), passes overnight (0.40 °C). Steps 5, 7, 9 (breath, isopropyl)
+  not run: hand test used instead. Both units read 4.5 to 5.8 °C above the room thermostat.
+- **DEV-001** (open): the test was not run as written. **ECR-004** (raised, issue #26): REQ-003 and REQ-013 changed
+  to relative monitoring (respond and recover; difference between units recorded), as kc asked on 2026-12-03 ("yes
+  relax the requirmeents please i just want it to capture relative measurmeents"). Requirements, RISK-001 and
+  redline RL-015 are changed on this branch; they are in force only when kc approves.
+- **Operating and service guide and future improvements list** (kc: "sure draft at gat 2"; "k so no classes"):
+  `04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md` drafted in one pass from the requirements,
+  risks, build and test records (LSN is past G2, so there was no outline stage); `02_design/future_improvements.csv`
+  started with FI-001 to FI-004. The forms are proposed in rulebook PR #61 (QMS finding Q38). Not yet reviewed by kc.
+- **ECR-004 and DEV-001 approved:** kc, 2026-12-04, in the build session: "yes relax requirmeents approve cr-004 and dev-001". TP-002 entered as passed on both travellers, with the first results kept
+  in `test_results.csv`. QMS finding Q39: limits need a stated basis at G1.
+- **Redlines RL-002 to RL-015 folded in** (kc: "Fusion is open"): 2 inserts added under the BME280 in Fusion
+  (LSN-A-0001 v33: 23 joints healthy, BOM read from the CAD equals `bom.csv` with HWN-0006 x10, nothing hidden, no new
+  interference); step 1 re-rendered from v33 with 10 inserts; BOM, steps, TP-002 (6 steps, was 9), software README and
+  RISK-014 wording changed; documents regenerated once; all redlines marked incorporated. `bringup.py` now logs every
+  5 s (`--every`), appends to a file (`--out`) and can send each reading to a server (`--url`); not yet run on a unit.
+  The assembly-instruction PDF in `03_build_package/` could not be overwritten (open in another program on kc's
+  computer): it is still the 2026-12-02 copy until that is closed and the generator is run again.
+  Later the same day kc closed it ("Closed, regenerate") and the PDF was regenerated, with the redlines folded in and
+  the orange pictures.
+- **Housing shown in orange** (kc: "i happened to print my case in orange can you update that?"): base and lid given
+  an orange appearance (#F75403, the filament in `print_log.csv`) in the assembly only, Fusion LSN-A-0001 v34; part
+  designs, STLs and the BOM's "any colour" unchanged; assembly STEP exported again; sources cite v34. Then (kc: "Yes, re-render")
+  the cover, the A1 and A2 part pictures and steps 1 and 3 to 7 were rendered again from v34, so they show the orange
+  72 mm housing with 10 inserts; callouts and cable paths placed again; step 2 (the Pi alone) kept. Nothing was saved
+  in Fusion for this (parts hidden and the joints folder switched off for the renders, then restored; v34 stays the
+  saved state).
+- **Screw substitution recorded (DEV-002):** kc reported that both B001 units were built with HWB-0001 (M2 x 6 socket
+  head cap screw, stainless) in all 8 positions, because the nylon screws (HWB-0036) arrived late. Written after the
+  fact as DEV-002, approved in kc's words; travellers' notes and `build.yaml` cite it; the BOM note for H2 names the
+  substitute (RL-016); H2 stays HWB-0036 and the nylon screw has not yet been fitted to a unit. Seen in the same
+  photo and not on the BOM: heat sinks on both Pis. kc: "no heat sinks are optional i just threw them for fun": not added to the design; noted on both
+  travellers as fitted, since the B001 test data was taken with them on. Then kc: "maybe  adeviation is needed too":
+  DEV-003 written, then approved by kc: "Yes, approve DEV-003".
+- **G3 + G4 review prepared** (kc: "Yes, Gate 3"): `02_design/reviews/DR-004/review.md` (package and minutes in one
+  file, decision pending) and a draft `builds/B001/release.yaml`. Five decisions pre-filled; software requirements
+  shown as not verified; scorecard not compiled (NC-005). `build.yaml` now lists HWB-0001 as fitted.
+  kc could not find DR-004 in the lifecycle tracker ("that is the place i want to see it and make coments"): the
+  tracker now lists one-file reviews, shows a review waiting for a decision under "What needs attention", and links
+  each review's commentable copy; DR-004 has one (link in the record).
+- **kc's comments on the DR-004 review copy, acted on:** (1) purchase lines: Airtable has the four Mouser lines
+  (ordered 2026-11-27) with no received date; `purchases.csv` now says received 2026-12-01 from kc's recollection
+  ("i think it was received on tuesday this week"), marked as such. (2) "what days am i missing?": human time is
+  missing for 2026-11-24, 2026-11-29, 2026-12-03 and 2026-12-04; no entry for 2026-11-25. (3) "then we should run
+  the new script. please make sure we still have a continous log": unit A switched to the 2026-12-04 `bringup.py`
+  (5 s log, same file and columns; the earlier script kept on the unit as `bringup_old.py`). Log gap on A:
+  20:19:15 to 20:19:33 UTC (18 s; longer than needed: the agent's stop command also ended its own session, and the
+  new script was started in a second step). The VOC index starts again from 0 at a restart (its baseline lives in
+  the running script) and takes about an hour to settle, so unit B is switched about an hour after A. The script
+  is started by hand (`nohup`): it does not start again by itself after a power cut.
+- **Human time filled in** from kc's answer ("3 was like 0 minutes 4 was like 15. 24 and 29 idk just put 30 each"):
+  see the Time lines of 2026-11-24, 2026-11-29 and 2026-12-03. kc: "what happens if someone forgets can you not look
+  htrough my chat": yes, and that is how 2026-11-30 to 2026-12-02 were filled; raised for minimalQMS as Q40.
+- **Logger starts at boot** (kc: "yes you can power cut if thats a test we havent done yet"): `~/start_bringup.sh`
+  on each unit, run by the `ac` user's crontab (`@reboot`); it waits for the clock to be set from the network, then
+  appends to the same log. Set on unit A; unit B gets it when it is switched. Not yet tried: nobody has cut the
+  power. Restart after a power cut is REQ-009, which belongs to the software item, so this is not a test for DR-004.
+- **Units renamed** on the network during this session (by the Pi set-up session, at kc's keyboard): now
+  `sdl99-pi0-lsn-a-0001-261202a` and `...b`. `build.yaml` updated. The guide and the build document still say the
+  hostname is the serial number in lower case: for kc to decide whether they change.
+- **Time:** agent: not tallied; human about 15 min (kc: "4 was like 15").
+- **Tracker made clearer** (kc: "It just feels unclear that it's finished because of the status in the lifecycle
+  dashboard"): "What needs attention" now says how many items need a person's decision (one: DR-004) and shows the
+  nonconformances and findings that the pending review names as "waiting on DR-004", with the proposed disposition,
+  instead of each as its own open job. To go into the minimalQMS template with the tracker.
+- **G3 and G4 approved (DR-004).** kc, 2026-12-04, about 15:53 EST: "I approve dr-004i have made my comments that's
+  you have address". Recorded in `DR-004/review.md` (minutes, decision), `plan.yaml` (G3 and G4 dated 2026-12-04),
+  `builds/B001/release.yaml` (released, hardware only) and `build.yaml`. NC-002, NC-004, NC-005 closed; NC-001 and
+  NC-003 dispositioned, open until the next build shows the fix works. DEV-001 to DEV-003 closed with the build.
+  Findings: G2R-7 closed, B001-C3 carried as FI-001, B001-C1 at the traveller's next revision, G2R-3 stays with the
+  software item. Build documents regenerated with status Released; file names now end `_rev_A_261204`. Guide issued
+  as drafted. **Error found after the approval:** the review gave the cost as CA$66.23 per unit without saying that it left out
+  the Pi and the SD card (from kc's stock); with every part bought it is CA$143.71 (`bom_cost.py`). Corrected in
+  the record with a note; told to kc. (The agent first called 66.23 a figure with no source; that was wrong too.)
+  README rewritten as kc asked: what it is, why build one, picture, build package, cost table.
+  Prices were checked for age (none older than 30 days), not fetched again.
+  Not done, each asked of kc separately: Fusion milestones (`<PN> rev A`, G3 released), the tag `LSN-A-0001-revA`
+  with a GitHub Release, merging PR #25. The exports were not compared again with the latest Fusion versions.
+- **Unit B switched to the new logger** at 21:24 UTC by the timed job: log gap 21:24:48 to 21:24:58 (10 s), same
+  file and columns, 5 s log; its VOC index started again from 0. Unit A's index had settled by then (70). Start at
+  boot is now set on both units (crontab `@reboot`); still not tried with a power cut.
+- **README structure into minimalQMS** (kc: "this should be structured that goes into the rulebook? or that it gets
+  copied ove rfor every project these key elements"): rulebook PR #63 (template README with the key sections, a G3
+  checklist question, a line in the template's AGENTS.md). Q41. Q40 turned out to be in minimalQMS already (PR #56).
+- **Blocked / unsure:** cause of the
+  VOC rise on both units at 12:41 UTC (07:41 local) not known.
+- **Next:** kc's word on merging PR #25, the Fusion milestones and the tag; unit B's switch to the new logger;
+  a power-cut check when kc is at the units; then minimalQMS rev A.
+
+## 2026-12-03: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Changed (build):** both B001 units assembled, started 2026-12-02 and finished 2026-12-03 (kc: "they were both
+  finished assembly today, both started yesteray"); all 8 screws in on both, REQ-007 size and REQ-005 supply mark
+  passed on unit 1 (kc: "100mm caliper check is good. ul is on power supply"). kc 2026-12-03: "Both units done everything looks good"; kc 2026-12-03: "Pis are both images and i2c detects the two sensors".
+  Serials `LSN-A-0001-261202A` and `LSN-A-0001-261202B`, dated from the day each build started (step 1, inserts,
+  2026-12-02; QMS finding Q37: SOP-002 section 7 does not say which day when a build spans days). Travellers:
+  steps 2 to 7, lid and label passed on kc's words and photos (`builds/B001/B001_*.jpg`). Still open: TP-002 steps 2 to 7.
+- **SD cards:** first flashed with Raspberry Pi Imager; SSH failed until kc's laptop stopped routing 192.168.1.x
+  into Tailscale (an accepted subnet route) and the Pi was on a 2.4 GHz network. I2C turned on, i2c-tools
+  installed. `i2cdetect -y 1` hides the SGP40 (it does not answer the default read probe at 0x59);
+  `i2cdetect -y -q 1` lists both. kc then reimaged with the lab's provisioning tool (not in this repo). After reimaging, the agent rechecked both
+  units over Tailscale SSH with the same quick-write probe from Python (no i2c-tools, sudo needs a password): 0x59 and
+  0x77 on both.
+- **Redlines RL-009 to RL-012:** TP-002 step 1 command; label shortened to the serial and "Monitoring only",
+  on the bottom (kc: "I'm shortening it please update assembly instructions to match"). RL-005 now also says
+  Wi-Fi must be 2.4 GHz WPA2.
+- **Lifecycle tracker (kc: "i want it today to have a good lifecycle tracker ... for a nontechncial project manager type
+  person ... also auditor friendly"):** `tools/lifecycle.py` writes a dashboard (`lifecycle.html`) and a readable page
+  per record (`lifecycle/`) from the project records: gates, what needs attention, approvals, reviews, documents,
+  builds, changes. Five status colours; gates spelled out with their SOP-004 names; revision in its own column (kc).
+  Generated pages are not kept in the repo; `.github/workflows/lifecycle.yml` publishes them with GitHub Pages on
+  every change to main (kc: "Yes, use Pages"). To go into the minimalQMS template for every project.
+- **Next:** TP-002 (both units side by side, 1 h warm-up). Then fold the open
+  redlines in with one PR and regenerate the build documents once.
+- **Time:** agent: not tallied; human 0 min (kc, 2026-12-04: "3 was like 0 minutes"; given a day later).
+
 ## 2026-12-02: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed (build):** the 72 mm housings printed on EQ-004 2026-11-30 14:10 to 16:56 (Bambu task history,
   `B001_print_P1S_3.3mf`, 2 bases and 2 lids). kc pressed the inserts: "heat set inserts installed fine no
@@ -11,6 +170,31 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Serial numbers are written in at assembly. `build.yaml`: `built_from` now e6772d1 / v32, reprint listed.
   Finding B001-C2 closed as verified on B001.
 - **2026-12-01:** kc chose the BOM `match` values as recommended (LSN PR #22, open).
+- **Step 4 note:** kc, building: "i would make a note in the assembly instruction that orinetation shouldnt
+  matter for the sensor boards. at least i dont think it does because theres symmetry and were not using the
+  header pins". Checked in Fusion LSN-A-0001 v32: both boards fit two ways, turned end for end (180 degrees):
+  the SGP40's 4 holes are symmetric and its sensor is at the board's centre; the BME280 has 3 holes, and its
+  2 holes over the inserts are the diagonal pair that has holes both ways round (turned a quarter turn, one
+  insert has no hole over it). Step 4 now says so.
+- **Redlines:** kc: "after this you dont have to regenerate each time i might have other fixes to make based on
+  the build. it would be nice to keep a running log of the changes with like redlines". From here, fixes found
+  in a build go into `02_design/build_document/redlines.csv` and the documents are regenerated once, in one
+  PR, when the build is done. kc: "my redlines are like the initial assembly instructions but just crossed
+  out and commented on like a side panel": `python redlines.py` writes a marked-up copy of the issued
+  instruction (red strike-through and underline in place, comments in the right margin; changes to the BOM
+  or software listed at the end). Started
+  with RL-001 (the step 4 note, made in this PR) and RL-002 to RL-005 (SD card size, wall supply to spec,
+  hostname in lower case, Imager settings in the software README), all open.
+- **Assembly, unit 1 (fit check):** kc: "Physically housing is good ports are open lid closes mounting holes in
+  right locations wires all reach and can fit inside housing", with 3 photos; "i just installed 2 as a fit check"
+  (2 of the 4 Pi screws). Steps 2 to 6 look met on unit 1; recorded on the travellers with the rest of the
+  build, not yet. Unit 2 not assembled yet.
+- **Redlines RL-006 to RL-008:** kc: "the sparkfun red board we should instlal all4 heat set inserts because there are 3 mounting holes. we dont want ambiguity". B4 gets inserts in all 4 bosses
+  (step 1 note, step 4 note, BOM H1 8 to 10; the CAD gets 2 more inserts when they are folded in).
+- **Next iteration (finding B001-C3, not now):** kc: "dont do this now but i dont like how the lid has 2
+  orientations. we should somehow indicate the orientation of the lid. like  a mating notch and tab on one edge?"
+- **Follow-up (tool):** `build_document.py`'s lock check is wrong both ways: it printed "wrote" for PDFs a viewer
+  held open, and "LOCKED" for PDFs it had rewritten. Check the PDF text after a run until it is fixed.
 - **Next:** traveller steps 2 to 7 (Pi with SD card and SHIM, sensors, cables, lid, power) when the Mouser
   order arrives (not yet received); G2R-7 (M2 screw head on the BME280's 3.3 mm holes) is checked at step 4.
   NC-001 to NC-005 dispositions still open. LSN PR #22 waits for locker room PR #25.
@@ -115,7 +299,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   (B001-C2), P1S qualification plate, NC dispositions, receipt of the Mouser order. Outside LSN: kc wants
   minimalQMS ready to adopt an existing design as a second project.
 - **Blocked / unsure:** nothing new.
-- **Time:** agent about 1.5 h (documentation 1, review 0.5); human: not yet given.
+- **Time:** agent about 1.5 h (documentation 1, review 0.5); human about 30 min (kc, 2026-12-04: "24 and 29 idk just put 30 each"; a guess given later, not split by activity).
 
 ## 2026-11-28: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** B001 housings printed on EQ-004 (headache, P1S). The first plate failed at layer 1
@@ -333,7 +517,7 @@ pre-rev A for this pilot.
   Agent lesson: part copies opened through the assembly cannot be saved; open parts directly.
 - **Next:** software, test procedures TP-001..004, assembly instructions, inspection checks,
   then the G2 review (DR-003).
-- **Time:** agent about 2.5 h on design and part selection; human hands-on: not asked yet.
+- **Time:** agent about 2.5 h on design and part selection; human: in the day's 30 min (see the first 2026-11-24 entry).
 
 ## 2026-11-24: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G1 started on branch `docs/g1-requirements`. kc answered: "Every 10 s,
@@ -355,7 +539,7 @@ pre-rev A for this pilot.
 - **G1 approved:** kc, 2026-11-24 10:01 EST: "i have reviewed and made my comments, which have
   been updated. approve and continue". Recorded in DR-002 minutes and plan.yaml.
 - **Next:** design stage (G2 target 2026-11-26). A-004: kc confirms device onboarding with lab IT.
-- **Time:** agent 1.5 h on requirements and review; human hands-on: not asked yet.
+- **Time:** agent 1.5 h on requirements and review; human about 30 min for the whole of 2026-11-24 (kc, 2026-12-04: "24 and 29 idk just put 30 each"; a guess given later, not split by activity).
 
 ## 2026-11-23: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Changed:** G0 scope records drafted from kc's answers: `00_planning/plan.yaml` (goal,

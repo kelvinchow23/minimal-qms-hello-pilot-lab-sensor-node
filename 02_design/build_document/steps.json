@@ -2,7 +2,7 @@
  "assembly": "LSN-A-0001",
  "rev": "A",
  "title": "Lab Sensor Node",
- "source": "Fusion: LSN-A-0001 v32 (build fix B001-C2: housing 72 mm wide), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; step renders from v28, when the housing was 68 mm wide)",
+ "source": "Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; cover, part pictures A1 and A2 and steps 1 and 3 to 7 rendered from v34; step 2, the Pi alone, from v28)",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -41,13 +41,13 @@
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
   "consumables": [
-   "Label with the serial number and \"Monitoring only, not a safety or gas alarm\" (printed or hand-written)"
+   "Label with the serial number and \"Monitoring only\" (printed or hand-written)"
   ],
   "safety": [
    "Insert tool is hot: let the base cool.",
    "Hold boards by the edges."
   ],
-  "prep": "Prepare B2 (SD card) with Raspberry Pi OS, I2C enabled (not part of this document). Hostname = serial number. No Wi-Fi passwords or server addresses in the repo (REQ-010)."
+  "prep": "Prepare B2 (SD card) with Raspberry Pi OS, I2C enabled (not part of this document). Hostname = serial number in lower case (e.g. lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
  },
  "steps": [
   {
@@ -62,65 +62,73 @@
      "action": "Base",
      "pts": [
       [
-       863.9,
-       333.4
+       465.1,
+       585.9
       ]
      ],
      "label_at": [
-      714,
-      223
+      1100,
+      760
      ]
     },
     {
      "id": "H1",
-     "qty": 8,
-     "action": "Press flush; 4 Pi bay, 2 per sensor",
+     "qty": 10,
+     "action": "Press flush; 4 Pi bay, 4 under B4, 2 under B5",
      "pts": [
       [
-       744.9,
-       204.5
+       399.6,
+       156.0
       ],
       [
-       598.4,
-       190.9
+       546.0,
+       222.5
       ],
       [
-       491.7,
-       353.3
+       332.1,
+       300.9
       ],
       [
-       324.3,
-       299.0
+       478.3,
+       367.9
       ],
       [
-       420.4,
-       470.6
+       733.3,
+       341.3
       ],
       [
-       483.5,
-       593.7
+       837.4,
+       499.1
       ],
       [
-       738.9,
-       315.4
+       294.1,
+       403.8
       ],
       [
-       802.1,
-       438.5
+       217.4,
+       568.1
+      ],
+      [
+       712.8,
+       595.0
+      ],
+      [
+       636.2,
+       758.9
       ]
      ],
      "label_at": [
-      576,
-      588
+      125,
+      120
      ]
     }
    ],
    "notes": [
-    "Only the bosses shown. The other 4 sensor bosses stay empty.",
-  "Tool at most 9 mm wide. Careful at the 2 Pi bosses by the port wall: the tool clears the wall by 0.5 mm. Keep it upright, go slowly and watch the wall."
+    "Only the bosses shown: all 4 under B4, 2 under B5. The other 2 sensor bosses stay empty.",
+    "Tool at most 9 mm wide. Careful at the 2 Pi bosses by the port wall: the tool clears the wall by 0.5 mm. Keep it upright, go slowly and watch the wall."
    ],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "Every insert flush and square; none pushed through the floor; walls beside the bosses not melted or marked"
   },
   {
@@ -196,13 +204,13 @@
      "action": "Ports to the front-wall openings",
      "pts": [
       [
-       638.7,
-       439.0
+       490,
+       610
       ]
      ],
      "label_at": [
-      489,
-      329
+      170,
+      790
      ]
     },
     {
@@ -211,31 +219,31 @@
      "action": "Snug, do not overtighten",
      "pts": [
       [
-       420.4,
-       466.2
+       294.1,
+       403.8
       ],
       [
-       483.5,
-       589.3
+       217.4,
+       568.1
       ],
       [
-       738.9,
-       311.0
+       712.8,
+       595.0
       ],
       [
-       802.1,
-       434.1
+       636.2,
+       758.9
       ]
      ],
      "label_at": [
-      611,
-      680
+      1100,
+      760
      ]
     }
    ],
    "notes": [],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "Ports line up with the front-wall openings; screws snug"
   },
   {
@@ -250,13 +258,13 @@
      "action": "End-wall side",
      "pts": [
       [
-       408.0,
-       319.9
+       440,
+       262
       ]
      ],
      "label_at": [
-      258,
-      210
+      125,
+      120
      ]
     },
     {
@@ -265,13 +273,13 @@
      "action": "Other side",
      "pts": [
       [
-       671.6,
-       195.5
+       785,
+       420
       ]
      ],
      "label_at": [
-      822,
-      86
+      1140,
+      230
      ]
     },
     {
@@ -280,32 +288,34 @@
      "action": "2 per board, diagonal",
      "pts": [
       [
-       491.7,
-       348.9
+       399.6,
+       156.0
       ],
       [
-       324.3,
-       294.6
+       478.3,
+       367.9
       ],
       [
-       598.4,
-       186.5
+       733.3,
+       341.3
       ],
       [
-       744.9,
-       200.1
+       837.4,
+       499.1
       ]
      ],
      "label_at": [
-      540,
-      30
+      710,
+      55
      ]
     }
    ],
-   "notes": [],
-   "w": 1136,
-   "h": 722,
-   "check": "Each board sits on its 2 inserts; screws snug"
+   "notes": [
+    "Either way round: each board fits two ways, turned end for end, and both work. B5: turn it so its screw holes sit over its 2 inserts. B4 sits on 4 inserts: screw it down through 2 holes on a diagonal."
+   ],
+   "w": 1300,
+   "h": 914,
+   "check": "B4 sits on its 4 inserts and B5 on its 2, each held by 2 snug screws"
   },
   {
    "n": 5,
@@ -319,81 +329,77 @@
      "action": "B3 to B4 through the partition notch; B4 to B5",
      "pts": [
       [
-       484.4,
-       469.9
+       337,
+       469
       ],
       [
-       342.1,
-       352.7
+       366,
+       225
       ],
       [
-       471.2,
-       289.9
+       515,
+       294
       ],
       [
-       605.7,
-       224.3
+       710,
+       384
       ]
      ],
      "label_at": [
-      277,
-      473
+      100,
+      330
      ],
      "paths": [
       [
        [
-        484.4,
-        469.9
+        337,
+        469
        ],
        [
-        432.8,
-        468.9
+        285,
+        470
        ],
        [
-        372.3,
-        483.6
+        237,
+        440
        ],
        [
-        336.6,
-        472.9
+        212,
+        380
        ],
        [
-        325.7,
-        451.5
+        218,
+        305
        ],
        [
-        311.9,
-        422.1
+        248,
+        255
        ],
        [
-        322.9,
-        380.8
+        310,
+        226
        ],
        [
-        342.1,
-        352.7
+        366,
+        225
        ]
       ],
       [
        [
-        471.2,
-        289.9
+        515,
+        294
        ],
        [
-        495.9,
-        248.3
+        568,
+        330
        ],
        [
-        539.8,
-        226.9
+        640,
+        368
        ],
        [
-        586.5,
-        226.3
-       ],
-       [
-        605.7,
-        224.3
+        710,
+        384
        ]
       ]
      ]
@@ -402,8 +408,8 @@
    "notes": [
     "Keep the spare cable below the rim and off the B5 sensor opening."
    ],
-   "w": 1136,
-   "h": 722,
+   "w": 1300,
+   "h": 914,
    "check": "Both cables latched at each end; the cable lies in the notch, below the rim"
   },
   {
@@ -435,28 +441,28 @@
      "action": "Plug into PWR IN: the micro-USB nearest the corner",
      "pts": [
       [
-       952.9,
-       698.4
+       738,
+       517
       ]
      ],
      "label_at": [
-      803,
-      588
+      558,
+      718
      ]
     }
    ],
    "notes": [
-    "Label on the base: the serial number and \"Monitoring only, not a safety or gas alarm\". Then run TP-002 (hardware bring-up)."
+    "Label on the bottom of the base: the serial number and \"Monitoring only\". Then run TP-002 (hardware bring-up)."
    ],
-   "w": 1648,
-   "h": 914,
+   "w": 1244,
+   "h": 763,
    "check": "Green LED on the Pi lights; TP-002 step 1 finds both sensors"
   }
  ],
  "final_checks": [
   "8 screws fitted and snug (4 Pi, 2 per sensor board)",
   "Lid snapped on all four sides",
-  "Label applied: serial number and \"Monitoring only, not a safety or gas alarm\""
+  "Label applied: serial number and \"Monitoring only\""
  ],
  "credits": [
   "B2: \"MicroSD card 2GB focus-stacked\" by Afrank99, CC BY-SA 3.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:MicroSD_card_2GB_focus-stacked.jpg); resized. Placeholder: the build uses the card listed in A01.",
@@ -468,18 +474,18 @@
   "build": []
  },
  "document": {
-  "status": "Approved for build",
-  "approval": "DR-003, kc 2026-11-27; build fix B001-C2, kc 2026-11-30",
+  "status": "Released",
+  "approval": "Approved for build: DR-003, kc 2026-11-27. Released: DR-004 (G3 and G4), kc 2026-12-04, after build B001",
   "print_note": "PETG, any colour, standard print profile.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-11-30\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v32)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-12-04\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v34)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all (assembly v33). Assembly v34 only shows the base and lid in orange, as printed for build B001; any colour is still allowed. The printed parts are unchanged (Base v8, Lid v7).\n",
   "tp_briefs": {
-   "TP-002": "i2cdetect: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Warm-up: rise at most 2 °C after 1 h; Within 60 s: hand +1 °C, breath +5 %RH, isopropyl wipe VOC +100; Pressure within ±5 hPa of the weather station; Two units agree within ±1 °C, ±5 %RH, ±2 hPa"
+   "TP-002": "i2cdetect -y -q 1: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Settled after 1 h (last 10 min within 0.3 °C of the 10 min before), offset from the room recorded; Hand over the vents: temperature, humidity and VOC index rise, then fall back within 15 min; Pressure within ±5 hPa of the weather station; More than one unit: difference between units recorded"
   },
   "no_incoming": "Every part is off the shelf, bought as the A01 Purchasing column says, or printed in house; problems show up in the build and tests. Printed parts are checked at steps 1 and 6.",
-  "date": "2026-11-30",
+  "date": "2026-12-04",
   "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015)."
  },
- "source_top": "Fusion LSN-A-0001 v32",
+ "source_top": "Fusion LSN-A-0001 v34",
  "name": "Lab Sensor Node",
  "first_unit_checks": [
   "Assembled unit within 100 × 100 × 100 mm (REQ-007)",
