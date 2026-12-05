@@ -47,7 +47,7 @@
    "Insert tool is hot: let the base cool.",
    "Hold boards by the edges."
   ],
-  "prep": "Prepare B2 (SD card) with Raspberry Pi OS, I2C enabled (not part of this document). Hostname = serial number in lower case (e.g. lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
+  "prep": "Prepare B2 (SD card) with Raspberry Pi OS, I2C enabled (not part of this document). Hostname = your organization's prefix for its computers, if it has one, then the serial number in lower case (build B001: sdl99-pi0-lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
  },
  "steps": [
   {

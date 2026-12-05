@@ -111,7 +111,7 @@ def front(p):
 
 def is_open(status):
     s = (status or "").strip().lower()
-    return not s.startswith(("closed", "incorporated", "fixed", "approved", "superseded", "rejected", "done", "accepted"))
+    return not s.startswith(("closed", "incorporated", "fixed", "approved", "superseded", "rejected", "done", "accepted", "transferred"))
 
 
 def pill(text, kind=None):
@@ -121,7 +121,7 @@ def pill(text, kind=None):
     s = full.lower()
     if s in ("p", "pass") or s.startswith(("closed", "approved", "incorporated", "fixed", "done", "accepted", "complete", "decided", "passed", "released")):
         cls = "done"
-    elif s in ("n/a", "na") or s.startswith(("superseded", "rejected", "dropped", "cancelled")):
+    elif s in ("n/a", "na") or s.startswith(("superseded", "rejected", "dropped", "cancelled", "out of scope", "transferred")):
         cls = "dropped"
     elif s in ("f", "fail") or s.startswith(("needs", "not decided", "not verified", "none", "failed")) or not s:
         cls, full = "decide", full or "not decided"
@@ -129,7 +129,7 @@ def pill(text, kind=None):
         cls = "later"
     else:
         cls = "open"
-    short = {"p": "pass", "f": "fail"}.get(s) or re.split(r":| \(| by ", full, maxsplit=1)[0]
+    short = {"p": "pass", "f": "fail"}.get(s) or re.split(r":| \(| by | \d{4}-\d\d-\d\d", full, maxsplit=1)[0]
     return f"<span class='pill {cls}' title='{E(full)}'>{E(short)}</span>"
 
 
@@ -342,13 +342,70 @@ def write_readme_table(ver_rows, ver_note):
     if a0 not in t or a1 not in t:
         return
     md = lambda x: str(x).replace("|", "/").replace("\n", " ")
-    body = [ver_note, "", "| ID | Requirement | Verified by | Result |", "|---|---|---|---|"]
-    for i, st, me, by, res, note, ev in ver_rows:
-        r = ("**" + res + "**" if not res.lower().startswith("pass") else res) + (": " + note if note else "")
-        body.append(f"| {md(i)} | {md(st)} | {md(me)}: {md(by)} | {md(r)} |")
+    body = []
+    for title, rows_ in ver_rows:
+        if not rows_:
+            continue
+        body += ["**" + title + "**", "", "| ID | Requirement | Verified by | Result |", "|---|---|---|---|"]
+        for i, st, me, by, res, note, ev in rows_:
+            r = ("**" + res + "**" if not res.lower().startswith("pass") else res) + (": " + note if note else "")
+            body.append(f"| {md(i)} | {md(st)} | {md(me)}: {md(by)} | {md(r)} |")
+        body.append("")
+    body = body[:-1]
     new = t[:t.index(a0) + len(a0)] + "\n" + "\n".join(body) + "\n" + t[t.index(a1):]
     if new != t:
         p.write_text(new, encoding="utf-8", newline="\n")
+
+
+# Every kind of number used in a project, in plain words. The formats are defined in minimalQMS docs/INTERFACES.md ("IDs",
+# "Part numbers"); this is the reader's copy. (prefix or pattern, what it is, where its list is kept)
+KEY = [
+    ("Product and parts", [
+        ("LSN", "Project code: three letters, one per project. Every number of this product starts with it", ""),
+        ("LSN-A-0001", "Assembly part number: the product, or a sub-assembly (the A means assembly)", "02_design/build_document/bom.csv"),
+        ("LSN-0001", "Custom part number: a part made for this product (printed, machined, a PCB)", "02_design/build_document/bom.csv"),
+        ("ECM-0004, HWB-0036", "Bought part number: three letters for the kind of part (ECM electronics module, HWB bolt or screw, ...), from the shared parts library", "02_design/build_document/bom.csv"),
+        ("rev A", "Revision of a part or document: a letter, raised when a released design changes", ""),
+        ("LSN-A-0001-261202A", "Serial number of one built unit: assembly number, the date its build started (YYMMDD) and a letter", "builds/"),
+        ("LSN-A-0001-revA", "Release tag: the released revision of the whole product", ""),
+        ("A1, B4, H2, W1", "Line on the bill of materials: A custom part, B bought part, H hardware, W wire. Used in the assembly pictures", "02_design/build_document/bom.csv"),
+    ]),
+    ("Plan and requirements", [
+        ("G0 to G4", "Gates: scope approved, requirements reviewed, design freeze, verified, released", "00_planning/plan.yaml"),
+        ("REQ-001", "Requirement: one thing the product must do or be", "01_requirements/requirements.yaml"),
+        ("RISK-001", "Risk: one thing that could go wrong, with its control", "01_requirements/risks.csv"),
+        ("ECR-001", "Engineering change request: a change to something already approved", "00_planning/ecrs.csv"),
+    ]),
+    ("Design, reviews and tests", [
+        ("DR-001", "Design review: a formal review with a recorded decision; one per gate or gate group", "02_design/reviews/"),
+        ("G1-F1, G2R-3, B001-C1", "Review finding: something a review or check raised. The first part says where it came from (G1 review, G2 review, build B001's check)", "02_design/reviews/findings.csv"),
+        ("TP-001", "Test procedure", "02_design/test_procedures/"),
+        ("AN-001", "Analysis: a requirement shown by calculation or from datasheets, not by a test", "02_design/test_procedures/"),
+        ("RL-001", "Redline: a correction to a build document found while building", "02_design/build_document/redlines.csv"),
+        ("FI-001", "Future improvement: an idea or lesson for a later revision", "02_design/future_improvements.csv"),
+        ("A01 to A06", "Appendix of the build document: A01 bill of materials, A02 make files, A03 test procedure, A04 build traveller, A05 incoming inspection, A06 software", "03_build_package/"),
+    ]),
+    ("Building and buying", [
+        ("B001", "Build: one batch of units built together", "builds/"),
+        ("P-0001", "Purchase line: one part on one order", "purchasing/purchases.csv"),
+        ("NC-001", "Nonconformance: something that did not follow the design or the procedures", "nonconformance/"),
+        ("DEV-001", "Deviation: a planned, approved departure from a procedure or the design, for a stated scope", "deviations/"),
+        ("EQ-001", "Equipment: a test or measuring tool, listed in the lab's own repository", ""),
+        ("QUAL-001", "Process qualification, e.g. a printer and material shown to make good parts; in the lab's own repository", ""),
+    ]),
+    ("About the procedures themselves", [
+        ("SOP-001 to SOP-008", "Procedures of minimalQMS; SOP-004-A06 is appendix 6 of SOP-004 (a form or template)", "qms/forms/"),
+        ("Q1, Q2, ...", "Finding about minimalQMS itself, raised by this project", "qms/qms-findings.csv"),
+    ]),
+]
+
+
+def key_section():
+    out = "<p>Every kind of number used on this page and in the repository. A number is never reused.</p>"
+    for title, items in KEY:
+        out += f"<h3>{E(title)}</h3>" + table(["Looks like", "What it is", "Where its list is kept"],
+                                              [(f"<code>{E(k)}</code>", E(d), a(w) if w and (ROOT / w).exists() else "–") for k, d, w in items])
+    return out
 
 
 def traveller(p):
@@ -382,18 +439,36 @@ def main():
         m = re.match(APPROVAL, ap)
         if m:
             gate_of[str(Path(m.group(1)).parent).replace("\\", "/")] = g["gate"]
+        def day(d):
+            """2026-12-04 -> '4 Dec 2026'."""
+            try:
+                x = dt.date.fromisoformat(str(d))
+                return f"{x.day} {x.strftime('%b %Y')}"
+            except ValueError:
+                return str(d or "-")
+
+        sub_ = ""
         if g.get("actual"):
-            state, label = "done", f"Passed {g['actual']}"
+            state, label, mark = "done", day(g["actual"]), "✓"
+            try:
+                late = (dt.date.fromisoformat(str(g["actual"])) - dt.date.fromisoformat(str(g["target"]))).days
+                sub_ = "on the target date" if late == 0 else f"{abs(late)} day{'s' if abs(late) != 1 else ''} {'after' if late > 0 else 'before'} the target ({day(g['target'])})"
+            except (ValueError, KeyError, TypeError):
+                pass
         elif g["gate"] == current:
             late = g.get("target") and str(g["target"]) < str(today)
-            state, label = "now", f"In progress · target {g.get('target', '-')}" + (" (past)" if late else "")
+            state, label, mark = "now", "In progress", "●"
+            sub_ = f"target {day(g.get('target'))}" + (", now past" if late else "")
         else:
-            state, label = "todo", f"Not started · target {g.get('target', '-')}"
-        ev = (a(m.group(1), "approval record") + f"<div class='who'>{E(m.group(2) + m.group(3))}</div>") if m else E(ap)
+            state, label, mark, sub_ = "todo", "Not started", "", f"target {day(g.get('target'))}"
+        who = (m.group(2).split(",")[0].strip() if m else "")
+        what = (m.group(3).lstrip(": ").strip() if m else "")
+        ev = ((f"Approved by {E(who)}: " if who else "") + a(m.group(1), "record") + (f"<div class='who'>{E(what[:1].upper() + what[1:])}</div>" if what else "")) if m else E(ap)
         title, plain = GATES.get(g["gate"], ("", ""))
         target = {"G0": "planning", "G1": "requirements", "G2": "design", "G3": "builds", "G4": "package"}.get(g["gate"], "gates")
-        steps.append(f"<li class='{state}'><div class='dot'>{E(gate(g['gate'], False))}</div><div class='gname'><a href='#{target}'>{E(title)}</a></div>"
-                     f"<div class='gplain'>{E(plain)}</div><div class='gstat'>{E(label)}</div><div class='gev'>{ev}</div></li>")
+        steps.append(f"<li class='{state}'><div class='node'>{mark}</div><div class='dot'>{E(gate(g['gate'], False))}</div>"
+                     f"<div class='gname'><a href='#{target}'>{E(title)}</a></div><div class='gplain'>{E(plain)}</div>"
+                     f"<div class='gstat'>{E(label)}</div><div class='gsub'>{E(sub_)}</div><div class='gev'>{ev}</div></li>")
 
     # A review is minutes.md with package.md, or one review.md holding both (SOP-004 section 3a, "balanced").
     reviews = []
@@ -466,6 +541,9 @@ def main():
         for serial, done, total, missing, path in b[2]:
             if missing:
                 todo.append(("Build check", a(path, serial) + f" {total - done} of {total} checks open: " + E("; ".join(m.split(":")[0] for m in missing)), "open"))
+    for r in open_risk:
+        todo.append(("Risk", a("01_requirements/risks.csv", r["id"]) + " " + E(r["hazard_or_failure"]) +
+                     (E(" (" + r["status"].split(":", 1)[1].strip() + ")") if ":" in r["status"] else ""), "needs a decision"))
     if open_rl:
         todo.append(("Document fixes", a("02_design/build_document/redlines.csv", f"{len(open_rl)} open redlines") +
                      " to fold into the build documents: " + E(", ".join(r["id"] for r in open_rl)), "after the build"))
@@ -481,8 +559,11 @@ def main():
                           "They stay open in the records until the decision is recorded, because only a person can decide them.</p>")
     elif not todo:
         attention_note = "<p><strong>Nothing is open.</strong></p>"
+    elif n_yours:
+        attention_note = f"<p><strong>{n_yours} item{'s' if n_yours != 1 else ''} below need{'' if n_yours != 1 else 's'} a decision from a person (red).</strong></p>"
     else:
-        attention_note = ""
+        attention_note = ("<p><strong>Nothing here needs a decision and nothing blocks the release.</strong> These items were decided at the release review; "
+                          "each stays in the records until the next build or revision closes it.</p>")
     # Design verification: one row per requirement, with how it was verified and what came of it.
     def short(t):
         """First sentence of a requirement, for a table."""
@@ -490,21 +571,54 @@ def main():
         m = re.match(r"(.+?[.])(?= [A-Z(]|$)", t)
         return m.group(1) if m else t
 
-    n_ver = sum(1 for r in reqs if str(r.get("result", "")).lower().startswith("pass"))
-    n_not = len(reqs) - n_ver
-    ver_rows = [(r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
-                 str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or "")) for r in reqs]
-    ver_note = (f"{n_ver} of {len(reqs)} requirements verified" + (f"; {n_not} not verified" if n_not else "") + ".") if reqs else ""
+    # Requirements carry `item: hardware` or `item: software`. Hardware is in scope of this product's release;
+    # a software item is released by itself, so its requirements are listed apart and not counted.
+    passed = lambda r: str(r.get("result", "")).lower().startswith("pass")
+    row = lambda r: (r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
+                     str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or ""))
+    hw_reqs = [r for r in reqs if str(r.get("item") or "hardware") != "software"]
+    sw_reqs = [r for r in reqs if str(r.get("item") or "") == "software"]
+    n_ver, n_sw = sum(1 for r in hw_reqs if passed(r)), sum(1 for r in sw_reqs if passed(r))
+    hw_title = f"Hardware: in scope of this release. {n_ver} of {len(hw_reqs)} verified."
+    sw_title = f"Software: not in scope of this release (a separate software item). {n_sw} of {len(sw_reqs)} verified."
+    ver_rows = [(hw_title, [row(r) for r in hw_reqs]), (sw_title, [row(r) for r in sw_reqs])]
+    ver_note = hw_title + (" " + sw_title if sw_reqs else "")
     write_readme_table(ver_rows, ver_note)
-    tiles = [("Current stage", gate(current, False) if current else "Closed", " · ".join(GATES.get(current, ("All gates passed",)))),
+    # One plain statement of where the project stands and what comes next.
+    released = current is None and bool(gates)
+    last = gates[-1] if gates else {}
+    nxt = [str(x) for x in (plan.get("next") or [])]
+    scope_txt = ("hardware" + (f"; software ({len(sw_reqs)} requirements) is a separate item and is not released" if sw_reqs else "")) if reqs else ""
+    need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
+    if released:
+        kind, big = "", f"Released: {pn} revision {rev}, on {last.get('actual')}."
+    elif n_yours:
+        kind, big = "decide", need + "."
+    else:
+        kind, big = "work", f"In progress: {gate(current)}."
+    lines = []
+    if released:
+        lines.append(f"All five gates are passed. {n_ver} of {len(hw_reqs)} requirements in scope are verified"
+                     + (f" (scope: {scope_txt})" if scope_txt else "") + f". {sum(len(b[2]) for b in builds)} unit(s) built, {checks_done} of {checks_all} build checks passed.")
+        lines.append((need + " (red, below); it does not undo the release. " if n_yours else "Nothing needs a decision. ") +
+                     (f"{len(todo) - n_yours} item{'s are' if len(todo) - n_yours != 1 else ' is'} carried forward (listed below): decided, and closed at the next build or revision."
+                      if len(todo) > n_yours else "Nothing is carried forward."))
+    banner = (f"<section class='status {kind}'><p class='big'>{E(big)}</p>" + "".join(f"<p>{E(x)}</p>" for x in lines) +
+              ("<p><strong>Next:</strong></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in nxt) + "</ul>" if nxt else
+               "<p><strong>Next:</strong> nothing is planned (plan.yaml has no next step).</p>") + "</section>")
+    tiles = [("Status", "Released" if released else (gate(current, False) if current else "–"),
+              f"revision {rev}" if released else " · ".join(GATES.get(current, ("",)))),
              ("Product", str(pn or "–"), "top assembly part number"),
              ("Revision", str(rev), str(state).replace("-", " ")),
              ("Build checks", f"{checks_done} / {checks_all}" if checks_all else "–", f"{len(builds)} build(s), {sum(len(b[2]) for b in builds)} unit(s)"),
-             ("Open items", str(len(open_nc) + len(open_f) + len(open_ecr)), f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
+             ("Needs a decision", str(n_yours), "from a person"),
+             ("Carried forward" if released else "Open items", str(len(open_nc) + len(open_f) + len(open_ecr)),
+              f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
              ("Document fixes", str(len(open_rl)), "open redlines"),
-             ("Risks", f"{len(open_risk)} / {len(risks)}", "open / identified")]
+             ("Risks open", f"{len(open_risk)} / {len(risks)}", "open / identified")]
     if any(r.get("result") for r in reqs):
-        tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(reqs)}", "pass / all requirements"))
+        tiles.insert(4, ("Hardware requirements verified", f"{n_ver} / {len(hw_reqs)}",
+                         "in scope of this release" + (f" · {len(sw_reqs)} software requirements are out of scope" if sw_reqs else "")))
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -550,13 +664,15 @@ def main():
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
         f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
         f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
-        "<p class='meta'>Sections, in the order of the repository's folders: " + " · ".join(f"<a href='#{i}'>{E(t)}</a>" for i, t in nav) + "</p></header>",
+        "<p class='meta'>Sections, in the order of the repository's folders: " + " · ".join(f"<a href='#{i}'>{E(t)}</a>" for i, t in nav) +
+        " · <a href='#key'>Key to the numbers</a></p></header>",
+        banner,
         "<div class='tiles'>" + "".join(f"<div class='tile'><div class='tl'>{E(t)}</div><div class='tv'>{E(v)}</div><div class='ts'>{E(s)}</div></div>"
                                         for t, v, s in tiles) + "</div>",
-        section("gates", "Where the project is", f"<ol class='gates'>{''.join(steps)}</ol>",
-                "A project passes five gates in order. Each gate is passed by a recorded approval from a named person. A gate with no date has not been passed. "
+        section("gates", "Timeline: the five gates", f"<ol class='gates'>{''.join(steps)}</ol>",
+                "Left to right in time. A project passes five gates in order; each is passed by a recorded approval from a named person. "
                 "Each gate's name links to the section that holds its work."),
-        section("attention", "What needs attention", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
+        section("attention", "What needs attention" if (n_yours or not released) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
         section("planning", "00 Planning: plan, approvals and changes",
                 f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
                 + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
@@ -566,12 +682,14 @@ def main():
                 "<h3>Change requests</h3>" + table(["ID", "Change", "Raised", "Status"], [(E(e["id"]), E(e["title"]), E(e["raised"]), pill(e["status"])) for e in ecrs]),
                 "Folder 00_planning/."),
         section("requirements", "01 Requirements and design verification",
-                f"<p><strong>{E(ver_note)}</strong> Each requirement is verified by a test, an inspection, an analysis or a review.</p>" +
-                table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
-                      [(E(i), E(st), E(me), E(by), pill(res), E(note), a(ev, "record") if ev else "–")
-                       for i, st, me, by, res, note, ev in ver_rows]) +
-                f"<details><summary>{len(risks)} risks ({len(open_risk)} open)</summary>" + table(["ID", "What could go wrong", "Control", "Status"],
-                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"])) for r in risks]) + "</details>",
+                "<p>Each requirement is verified by a test, an inspection, an analysis or a review. The requirements are split into "
+                "hardware and software: this project releases the hardware; software is a separate item with its own release.</p>" +
+                "".join(f"<h3>{E(title)}</h3>" + table(["ID", "Requirement", "Method", "Verified by", "Result", "Note", "Evidence"],
+                      [(E(i), E(st), E(me), E(by), pill(res if res.lower().startswith("pass") or n == 0 else "out of scope"), E(note), a(ev, "record") if ev else "–")
+                       for i, st, me, by, res, note, ev in rows_]) for n, (title, rows_) in enumerate(ver_rows) if rows_) +
+                f"<h3>Risks: {len(risks)} identified, {len(open_risk)} open</h3>" + table(["ID", "What could go wrong", "Control", "Status", "How it ended"],
+                    [(E(r["id"]), E(r["hazard_or_failure"]), E(r["controls"]), pill(r["status"]), E(r["status"].split(":", 1)[1].strip() if ":" in r["status"] else ""))
+                     for r in risks]),
                 "Folder 01_requirements/. The verification table is read from requirements.yaml; the same table is in the README."),
         section("design", "02 Design: reviews, sources, redlines",
                 "<h3>Design reviews</h3>" +
@@ -617,6 +735,7 @@ def main():
                                                      pill(n.get("status")), pill(n.get("disposition") or "not decided")) for n in ncs]) +
                 ("<h3>Deviations</h3>" + table(["Record", "What", "Status"], [(a(x["_path"]), E(x["_title"]), pill(str(x.get("status") or ""))) for x in devs]) if devs else ""),
                 "Folders nonconformance/ and deviations/."),
+        section("key", "Key to the numbers", key_section(), "The formats are defined once, in minimalQMS docs/INTERFACES.md."),
         section("records", "All records", table(["Record", "File"], recs) +
                 "<p class='note'>Browse everything: " + " · ".join(a(d, d + "/") for d in DIRS if "/" not in d) + "</p>",
                 "Everything on this page is read from these files. Their full history, with who changed what and when, is in the repository."),
@@ -644,11 +763,19 @@ main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
 .tile,section{background:var(--card);border:1px solid var(--line);border-radius:10px}.tile{padding:12px 14px}
 .tl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.tv{font-size:21px;font-weight:650;margin:2px 0}.ts{font-size:12px;color:var(--mut)}
 section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px;color:var(--mut)}
-.gates{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0;margin:8px 0 0}
-.gates li{border:1px solid var(--line);border-radius:8px;padding:10px;border-top:4px solid var(--todo)}
-.gates li.done{border-top-color:var(--ok)}.gates li.now{border-top-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.gates{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0;margin:14px 0 0}
+.gates li{position:relative;padding:40px 8px 0;text-align:center}
+.gates li::before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:4px;background:var(--todo)}
+.gates li:first-child::before{display:none}.gates li.done::before,.gates li.now::before{background:var(--ok)}
+.node{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--todo);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;z-index:1}
+.gates li.done .node{background:var(--ok);border-color:var(--ok)}.gates li.now .node{border-color:var(--acc);color:var(--acc)}
+.gsub{font-size:12px;color:var(--mut);margin-bottom:6px}
+.status{border-left:6px solid var(--ok);padding:14px 18px}.status.work{border-left-color:var(--acc)}.status.decide{border-left-color:var(--red)}
+.status .big{font-size:20px;font-weight:650;margin:0 0 4px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
+@media(max-width:720px){.gates{grid-auto-flow:row}.gates li{text-align:left;padding:0 0 16px 44px}.gates li::before{top:-50%;left:13px;width:4px;height:100%}.node{left:0;transform:none}}
 .dot{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
-.gstat{font-size:13px;margin:6px 0 4px;font-weight:600}.gev{font-size:13px}
+.gstat{font-size:14px;margin:6px 0 0;font-weight:650}.gev{font-size:13px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}
 .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}

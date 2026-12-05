@@ -37,6 +37,45 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   has nothing to publish until PR #25 is merged.
 - **PR #25 merged on kc's word:** "Yes, merge #25" (2026-12-05). Not yet done, each to be asked: the tag
   `LSN-A-0001-revA` with a GitHub Release, and the Fusion milestones.
+- **PR #25 merged** (merge commit ee533d8); the tracker is published and the README's links load.
+- **minimalQMS PRs merged on kc's word** ("merge minimalqms prs first and playbook and everything honestly do a
+  cleanup", 2026-12-05): rulebook #58, #59, #61, #62, #63 (#63 after a conflict in the README template was resolved);
+  playbook #23, #24, #25, #26; private playbook #17; locker room #25.
+- **Not merged, and why:** PR #22 (BOM `match` / `match_check` columns) was written against the BOM before release;
+  it rewords the parts list of the released assembly instructions and A01. Closed, and carried as FI-005 for the next
+  revision. PR #24 (Mouser order received) is left open for kc: it gives the received date as 2026-12-02 with a photo,
+  where main has 2026-12-01 from kc's recollection, and it carries the order's PO number, which kc has not decided
+  to publish.
+- **Requirements split into hardware and software** (kc: "split requirements into hardwar e and software. state whats
+  in scope of this"): every requirement has `item: hardware` or `item: software`; the file lists the 10 hardware
+  requirements first (in scope of the LSN-A-0001 rev A release, all verified), then the 5 software requirements
+  (item lsn-node, not in scope, not verified). IDs and statements unchanged. The tracker and the README show two
+  tables and count only the hardware. Same rule proposed for every project in rulebook PR #63 (`item` in the
+  requirements form; two tables in the README template).
+- **Hostname wording corrected, RL-017** (kc: "the hostname we have sincem odified the format did we not?"; "in the
+  assembly instructions its still the old one"): the units were renamed on 2026-12-04 to the lab's computer naming
+  (`sdl99-pi0-<serial number in lower case>`), but the assembly instructions, the operating guide and the software
+  README still said the hostname is the serial number alone. All three now say: the organization's prefix, if it has
+  one, then the serial number in lower case, with B001's names as the example. The build package was regenerated on
+  2026-12-05 under the same released names (`_rev_A_261204`): this is a correction after the G3 approval and before
+  the release is tagged; the revision stays A. Only the preparation note of the instructions changed in content.
+- **Dates on the redlines** (kc: "can we add dates to redlines?"): each mark in the marked-up PDFs now carries its
+  number and the date it was raised, in the left margin level with the mark; the notes under the page and the list at
+  the end carry the dates too, and the list states the date range.
+- **Tracker made to read as released** (kc: "to me looking at the dashboard, it cant possibly be ready for release this
+  needs to get cleaned up"): a status statement first ("Released: LSN-A-0001 revision A, on 2026-12-04", what is in
+  scope, what is carried forward, what is next); the gates as a dated timeline with target against actual; "needs a
+  decision" separated from "carried forward"; software requirements shown as out of scope; a key to every kind of
+  number (kc: "there are so many different types of numbers ... is this at all defined anywhere?").
+- **Risk register brought up to date** (agent, from the records; for kc to check): 7 closed with their evidence, 4
+  transferred to the software item, RISK-001 accepted (DR-004, ECR-004: the sensor reads warm, a stated limit).
+  **RISK-012 (sensor drift over time) is left open for kc**: a build cannot show it; proposed: accept as a limit of
+  relative monitoring. G2R-3 marked later (software item). plan.yaml has a "next" list, written by the agent.
+- **Raised for minimalQMS rev A:** https://github.com/kelvinchow23/minimal-qms-rulebook/issues/64 (findings Q44 to Q47).
+- **RISK-012 addressed** (kc, 2026-12-05: "risk-012 is something to conisder tracking over a long period of time. maybbe this is where user/servicing needs to come into play about replacing sensors or having a calibration against a known enviornment. i want all risks to be addressed before releasing"): the operating and service guide, section 7, has a drift check (every 6 months, an interval
+  proposed by the agent, not from data; results kept in `builds/unit_history.csv`) and says when a sensor board is replaced. RISK-012 closed on
+  that control; long-term tracking against a known environment is FI-006 (with FI-003). All 14 risks now have an end status.
+- **PR #27 merged on kc's word:** "merge can i see the updated?" (2026-12-05).
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.

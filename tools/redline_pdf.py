@@ -25,7 +25,7 @@ HOME = {"RL-001": ("ins", ["Step 4"]), "RL-002": ("ins", ["ECX-0001", "SanDisk"]
         "RL-004": ("ins", []), "RL-005": (None, []), "RL-006": ("ins", []), "RL-007": ("ins", []),
         "RL-008": ("ins", ["HWN-0006"]), "RL-009": ("A03", []), "RL-010": ("ins", []), "RL-011": ("ins", []),
         "RL-012": ("A04", []), "RL-013": ("A03", []), "RL-014": (None, []), "RL-015": ("A03", ["Step 4 (temperature)", "Step 4"]),
-        "RL-016": ("ins", ["HWB-0036"])}
+        "RL-016": ("ins", ["HWB-0036"]), "RL-017": ("ins", ["Hostname = serial number"])}
 ALSO = {"RL-012": ["ins", "A03"], "RL-015": ["A04"]}
 
 reds = list(csv.DictReader(open("02_design/build_document/redlines.csv", encoding="utf-8")))
@@ -59,6 +59,7 @@ for key, (name, title) in DOCS.items():
     doc = pymupdf.open(OLD + "/" + name)
     listed = []
     notes = {}
+    taken = set()
     for r in reds:
         home, extra = HOME[r["id"]]
         if home != key and key not in ALSO.get(r["id"], []):
@@ -83,11 +84,19 @@ for key, (name, title) in DOCS.items():
                 a.set_border(width=1.2)
                 a.set_info(title=r["id"], content="Now: " + clean(r["now"]))
                 a.update()
-            x0 = max(4, min(q.x0 for q in rects) - 34)
+            x0 = 8      # in the left margin, level with the mark, so the label never covers text
             y0 = rects[0].y0
-            pg.insert_text((x0, y0 + 8), r["id"], fontsize=7, color=RED, fontname="hebo")
-            pg.draw_line((x0, y0 + 10), (x0 + 30, y0 + 10), color=RED, width=0.8)
-            notes.setdefault(i, []).append(r["id"] + "  now:  " + clean(r["now"]))
+            while (i, round(y0 / 16)) in taken:      # two corrections at one place: the later label goes below
+                y0 += 16
+            taken.add((i, round(y0 / 16)))
+            pg.insert_text((x0, y0 + 6), r["id"], fontsize=7, color=RED, fontname="hebo")
+            pg.insert_text((x0, y0 + 13), r["raised"], fontsize=5.5, color=RED, fontname="helv")   # the date it was raised
+            pg.draw_line((x0, y0 + 15), (x0 + 30, y0 + 15), color=RED, width=0.8)
+            if not exact:      # a boxed mark also carries its number under the box, where nothing is printed there
+                spot = pymupdf.Rect(rects[0].x0, rects[0].y1 + 2, rects[0].x0 + 22, rects[0].y1 + 8)
+                if not any(pymupdf.Rect(w[:4]).intersects(spot) for w in pg.get_text("words")):
+                    pg.insert_text((spot.x0, spot.y1 - 1), r["id"], fontsize=5, color=RED, fontname="hebo")
+            notes.setdefault(i, []).append(f"{r['id']} ({r['raised']})  now:  " + clean(r["now"]))
             where = f"page {i + 1}, " + ("old text struck through" if exact else "line boxed")
         listed.append((r, where))
         report.append((r["id"], key, where))
@@ -127,6 +136,9 @@ for key, (name, title) in DOCS.items():
         y += gap
 
     put(f"Redlines: {title}, LSN-A-0001 rev A", 14, RED, "hebo", gap=6)
+    dates = sorted(r["raised"] for r, _ in listed)
+    if dates:
+        put(f"{len(listed)} corrections, raised {dates[0]} to {dates[-1]}. Each mark on the pages carries its number and the date it was raised.", 9, RED, gap=6)
     put("This is the document as it stood on 2026-12-02, approved for build at G2, before build B001. The red marks are the "
         "corrections found while building and testing the two units. They were added to this copy afterwards by the AI agent, "
         "from 02_design/build_document/redlines.csv; they are not hand markup by the builder. Each number is listed below with "
