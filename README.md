@@ -116,17 +116,17 @@ content in the same order, read from these files.
 
 | Folder | Contents | In the tracker |
 |---|---|---|
-| [`00_planning/`](00_planning/) | Development plan and gate dates (`plan.yaml`), gate requirements, change requests (`ecrs.csv`), time scorecard (`scorecard.csv`) | [00 Planning](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#planning) |
-| [`01_requirements/`](01_requirements/) | Requirements with their verification results (`requirements.yaml`), risk register (`risks.csv`) | [01 Requirements](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#requirements) |
-| [`02_design/`](02_design/) | Design reviews and their findings (`reviews/`), sources of the build document (`build_document/`), redlines (`build_document/redlines/`), test procedures, analyses and test tools (`test_procedures/`), software draft (`software/`), future improvements | [02 Design](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#design) |
-| [`03_build_package/`](03_build_package/) | The released build documents: assembly instructions, A01 to A04 | [03 Build package](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#package) |
-| [`04_user_documents/`](04_user_documents/) | Operating and service guide | [04 User documents](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#user) |
-| [`builds/`](builds/) | One folder per build: build record, order sheet, travellers, test results, logs, photos, release record | [Builds](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#builds) |
-| [`purchasing/`](purchasing/) | Orders as placed and their requisitions | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
-| [`nonconformance/`](nonconformance/), [`deviations/`](deviations/) | What did not follow the design or the procedures, and what was decided | [Nonconformances and deviations](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#problems) |
-| [`qms/`](qms/) | Forms the records are made from; findings about the procedures themselves | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
+| [`00_planning/`](00_planning/) | Development plan and gate dates (`plan.yaml`), gate requirements, change requests (`ecrs.csv`), time scorecard (`scorecard.csv`) | [00 Planning](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#planning) |
+| [`01_requirements/`](01_requirements/) | Requirements with their verification results (`requirements.yaml`), risk register (`risks.csv`) | [01 Requirements](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#requirements) |
+| [`02_design/`](02_design/) | Design reviews and their findings (`reviews/`), sources of the build document (`build_document/`), redlines (`build_document/redlines/`), test procedures, analyses and test tools (`test_procedures/`), software draft (`software/`), future improvements | [02 Design](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#design) |
+| [`03_build_package/`](03_build_package/) | The released build documents: assembly instructions, A01 to A04 | [03 Build package](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#package) |
+| [`04_user_documents/`](04_user_documents/) | Operating and service guide | [04 User documents](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#user) |
+| [`builds/`](builds/) | One folder per build: build record, order sheet, travellers, test results, logs, photos, release record | [Builds](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#builds) |
+| [`purchasing/`](purchasing/) | Orders as placed and their requisitions | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#records) |
+| [`nonconformance/`](nonconformance/), [`deviations/`](deviations/) | What did not follow the design or the procedures, and what was decided | [Nonconformances and deviations](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#problems) |
+| [`qms/`](qms/) | Forms the records are made from; findings about the procedures themselves | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#records) |
 | [`tools/`](tools/) | Scripts that write the tracker and the marked-up redline documents | |
-| [`worklog.md`](worklog.md) | Session log | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/#records) |
+| [`worklog.md`](worklog.md) | Session log | [All records](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/lifecycle.html#records) |
 
 Approved suppliers, equipment (EQ numbers) and printer qualifications are kept in a private lab
 repository and cited here by name or number.
