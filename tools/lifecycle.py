@@ -21,6 +21,7 @@ import datetime as dt
 import html
 import io
 import re
+import sys
 import subprocess
 from pathlib import Path
 
@@ -141,8 +142,14 @@ def table(head, body, cls=""):
             "</tbody></table></div>")
 
 
-def section(sid, title, inner, note=""):
-    return f"<section id='{sid}'><h2>{E(title)}</h2>{f'<p class=note>{note}</p>' if note else ''}{inner}</section>"
+TOC = []      # (id, title) of every section of the dashboard, in order: the contents list is made from it
+
+
+def section(sid, title, inner, note="", open_=False):
+    """A section of the dashboard: its heading is the handle that folds it. Summary sections start open, the rest folded."""
+    TOC.append((sid, title))
+    return (f"<section id='{sid}'><details{' open' if open_ else ''}><summary><h2>{E(title)}</h2></summary>"
+            f"{f'<p class=note>{note}</p>' if note else ''}{inner}</details></section>")
 
 
 # ---------------------------------------------------------------- readable pages
@@ -588,6 +595,15 @@ def main():
     ver_rows = [(hw_title, [row(r) for r in hw_reqs]), (sw_title, [row(r) for r in sw_reqs])]
     ver_note = hw_title + (" " + sw_title if sw_reqs else "")
     write_readme_table(ver_rows, ver_note)
+    # Release conditions (SOP-007 section 6): what may not be open when a product is released. An item whose status
+    # starts with "later:" was decided and is carried forward; everything else that is listed blocks the release.
+    plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(h))).strip()
+    blockers = [(k, plain(i), str(st)) for k, i, st in todo if k != "Purchasing" and not str(st).lower().startswith("later")]
+    blockers += [("Requirement", f"{r.get('id', '')} {short(r.get('statement'))}", str(r.get("result") or "not verified")) for r in hw_reqs if not passed(r)]
+    if not hw_reqs:
+        blockers.append(("Requirement", "no requirement of a released item is recorded", "open"))
+    if not any(b[2] for b in builds):
+        blockers.append(("Build", "no unit has been built and checked", "open"))
     # One plain statement of where the project stands and what comes next.
     released = current is None and bool(gates)
     last = gates[-1] if gates else {}
@@ -601,6 +617,9 @@ def main():
     else:
         kind, big = "work", f"In progress: {gate(current)}."
     lines = []
+    if not released:
+        lines.append(f"{len(blockers)} item{'s' if len(blockers) != 1 else ''} must be closed before the release"
+                     + (": " + "; ".join(dict.fromkeys(k.lower() for k, _, _ in blockers)) + "." if blockers else ". Nothing blocks it."))
     if released:
         lines.append(f"All five gates are passed. {n_ver} of {len(hw_reqs)} requirements in scope are verified"
                      + (f" (scope: {scope_txt})" if scope_txt else "") + f". {sum(len(b[2]) for b in builds)} unit(s) built, {checks_done} of {checks_all} build checks passed.")
@@ -668,15 +687,14 @@ def main():
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
         f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
         f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
-        "<p class='meta'>Sections, in the order of the repository's folders: " + " · ".join(f"<a href='#{i}'>{E(t)}</a>" for i, t in nav) +
-        " · <a href='#key'>Key to the numbers</a></p></header>",
+        "</header>",
         banner,
         "<div class='tiles'>" + "".join(f"<div class='tile'><div class='tl'>{E(t)}</div><div class='tv'>{E(v)}</div><div class='ts'>{E(s)}</div></div>"
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Timeline: the five gates", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "Left to right in time. A project passes five gates in order; each is passed by a recorded approval from a named person. "
-                "Each gate's name links to the section that holds its work."),
-        section("attention", "What needs attention" if (n_yours or not released) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
+                "Each gate's name links to the section that holds its work.", open_=True),
+        section("attention", "What needs attention" if (n_yours or not released) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo]), open_=True),
         section("planning", "00 Planning: plan, approvals and changes",
                 f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
                 + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
@@ -746,11 +764,31 @@ def main():
     ]
     (ROOT / "lifecycle.html").write_text(
         "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>{E(str(name))}: lifecycle</title><style>{CSS}</style></head><body><main>{''.join(body)}"
-        "<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></body></html>",
+        f"<title>{E(str(name))}: lifecycle</title><style>{CSS}</style></head><body><div class='page'>"
+        "<nav class='toc' aria-label='Contents'><div class='toct'>Contents</div><a href='#top'>Status</a>"
+        + "".join(f"<a href='#{i}'>{E(t.split(':')[0])}</a>" for i, t in TOC) +
+        "<div class='tocb'><button type='button' onclick='fold(true)'>Open all</button><button type='button' onclick='fold(false)'>Close all</button></div></nav>"
+        f"<main id='top'>{''.join(body)}"
+        f"<footer>Generated by tools/lifecycle.py from the project records. Not a record itself.</footer></main></div><script>{FOLD_JS}</script></body></html>",
         encoding="utf-8")
     print(f"wrote lifecycle.html and {npages} pages in {OUT}/: stage {current}, {len(todo)} items needing attention, {checks_done}/{checks_all} build checks")
+    if "--release-check" in sys.argv:
+        # The check before the G3 and G4 approvals: exit 1 and list what is still open (SOP-007 section 6).
+        for k, i, st in blockers:
+            print(f"BLOCKS RELEASE  {k}: {i[:120]}  [{st}]".encode("ascii", "replace").decode())
+        print(f"release check: {len(blockers)} item(s) block the release" if blockers else "release check: nothing blocks the release")
+        sys.exit(1 if blockers else 0)
 
+
+FOLD_JS = """
+function fold(o){for(const d of document.querySelectorAll('section>details'))d.open=o}
+function show(){const t=document.getElementById(location.hash.slice(1));if(!t)return;
+ for(let e=t;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;
+ const d=t.querySelector(':scope>details');if(d)d.open=true;t.scrollIntoView()}
+addEventListener('hashchange',show);addEventListener('DOMContentLoaded',show);
+for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',()=>setTimeout(show,0));
+addEventListener('beforeprint',()=>fold(true));
+"""
 
 JS = """
 function flt(q){q=q.toLowerCase();for(const r of document.querySelectorAll('table.data tbody tr'))r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'}
@@ -760,7 +798,17 @@ CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--mut:#5b6876;--line:#dfe4ea;--acc:#1f6feb;--ok:#1a7f4b;--okbg:#e3f4ea;--warn:#9a5b00;--warnbg:#fdf0d5;--todo:#aab3bd;--red:#b3261e;--redbg:#fbe4e2;--bluebg:#e1ecfd}
 @media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#182029;--ink:#e6ebf0;--mut:#9aa7b4;--line:#2a343f;--acc:#6ea8ff;--ok:#5fd39a;--okbg:#143524;--warn:#f0b95a;--warnbg:#3a2c10;--todo:#56616d;--red:#ff8a80;--redbg:#40191a;--bluebg:#16294a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}a{color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;min-width:0}a{color:var(--acc)}
+.page{display:grid;grid-template-columns:200px minmax(0,1100px);justify-content:center;gap:8px}.page>main{margin:0;width:100%}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0 16px 16px;font-size:13px}
+.toct{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.toc a{display:block;padding:4px 8px;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}.toc a:hover{border-left-color:var(--acc);color:var(--acc)}
+.tocb{margin-top:10px;display:flex;gap:6px}.tocb button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+@media(max-width:1000px){.page{display:block}.toc{position:static;max-height:none;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+ .toct{width:100%;margin:0}.toc a{border:1px solid var(--line);border-radius:999px;padding:2px 10px}.tocb{margin:0}.page>main{margin:0 auto}}
+section>details{margin:0}section>details>summary{list-style:none;display:flex;align-items:center;gap:8px}section>details>summary::-webkit-details-marker{display:none}
+section>details>summary::before{content:'▸';color:var(--mut);font-size:14px;width:14px}section>details[open]>summary::before{content:'▾'}
+section>details>summary h2{margin:0}section>details[open]>summary{margin-bottom:8px}
 .crumb{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}h1{margin:2px 0 6px;font-size:28px}h1.rec{font-size:22px}
 .goal{margin:0 0 6px;max-width:75ch}.meta,.note,.who,footer{color:var(--mut);font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
@@ -798,7 +846,7 @@ table.kv{width:auto;min-width:50%}table.kv>tbody>tr>th{white-space:nowrap;text-t
 table.kv table.kv{min-width:0}.summary{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:14px;background:color-mix(in srgb,var(--line) 25%,transparent)}
 table.data td{min-width:90px;max-width:520px;overflow-wrap:anywhere}
 .filter{width:100%;max-width:360px;padding:7px 10px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
-@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}.filter{display:none}}
+@media print{body{background:#fff}section,.tile{break-inside:avoid}details{display:block}.filter,.toc{display:none}.page{display:block}}
 """
 
 if __name__ == "__main__":
