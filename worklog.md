@@ -35,6 +35,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   word if so"): README and tracker say "design verification". No validation activity was defined or run.
 - **Tracker link in the README was broken** because the publishing workflow is only on this branch; GitHub Pages
   has nothing to publish until PR #25 is merged.
+- **PR #25 merged on kc's word:** "Yes, merge #25" (2026-12-05). Not yet done, each to be asked: the tag
+  `LSN-A-0001-revA` with a GitHub Release, and the Fusion milestones.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
