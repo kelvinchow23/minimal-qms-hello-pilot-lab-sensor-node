@@ -10,7 +10,8 @@ The measurements are relative and intended for monitoring: the unit is not calib
 not a safety or gas alarm.
 
 ## Build
-Revision A, released 2026-12-04. The build package is in [`03_build_package/`](03_build_package/).
+Revision A, released 2026-12-04. The build package is in [`03_build_package/`](03_build_package/), and the same
+files are attached to the release [LSN-A-0001-revA](https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/releases/tag/LSN-A-0001-revA).
 The documents were drafted by an AI agent. "Human review" says how far a person has checked each one,
 as that person reported it.
 
