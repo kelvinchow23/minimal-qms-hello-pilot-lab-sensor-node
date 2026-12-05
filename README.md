@@ -10,16 +10,18 @@ The measurements are relative and intended for monitoring: the unit is not calib
 not a safety or gas alarm.
 
 ## Build
-Revision A, released 2026-12-04. The build package is in [`03_build_package/`](03_build_package/):
+Revision A, released 2026-12-04. The build package is in [`03_build_package/`](03_build_package/).
+The documents were drafted by an AI agent. "Human review" says how far a person has checked each one,
+as that person reported it.
 
-| Document | File |
-|---|---|
-| Assembly instructions | [LSN-A-0001_assembly_instructions_rev_A_261204.pdf](03_build_package/LSN-A-0001_assembly_instructions_rev_A_261204.pdf) |
-| A01 Bill of materials | [LSN-A-0001-A01_bom_rev_A_261204.csv](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv) |
-| A02 Make files (STL, Fusion designs, STEP) | [LSN-A-0001-A02_make_files_rev_A_261204.zip](03_build_package/LSN-A-0001-A02_make_files_rev_A_261204.zip) |
-| A03 Test procedure | [LSN-A-0001-A03_test_rev_A_261204.pdf](03_build_package/LSN-A-0001-A03_test_rev_A_261204.pdf) |
-| A04 Build traveller | [LSN-A-0001-A04_traveller_rev_A_261204.pdf](03_build_package/LSN-A-0001-A04_traveller_rev_A_261204.pdf) |
-| Operating and service guide | [LSN-A-0001_operating_and_service_guide_rev_A.md](04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md) |
+| Document | File | Human review |
+|---|---|---|
+| Assembly instructions | [LSN-A-0001_assembly_instructions_rev_A_261204.pdf](03_build_package/LSN-A-0001_assembly_instructions_rev_A_261204.pdf) | Reviewed in detail and used: two units built from it, 16 corrections folded in |
+| A01 Bill of materials | [LSN-A-0001-A01_bom_rev_A_261204.csv](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv) | Used: parts for two units ordered from it. The nylon screws were not fitted (steel used) |
+| A02 Make files (STL, Fusion designs, STEP) | [LSN-A-0001-A02_make_files_rev_A_261204.zip](03_build_package/LSN-A-0001-A02_make_files_rev_A_261204.zip) | Used: both housings printed from the STL files |
+| A03 Test procedure | [LSN-A-0001-A03_test_rev_A_261204.pdf](03_build_package/LSN-A-0001-A03_test_rev_A_261204.pdf) | Not run as written by a person: the agent judged the units from their logs (`deviations/DEV-001.md`). Review not stated |
+| A04 Build traveller | [LSN-A-0001-A04_traveller_rev_A_261204.pdf](03_build_package/LSN-A-0001-A04_traveller_rev_A_261204.pdf) | Used: filled for two units, by the agent from the builder's answers |
+| Operating and service guide | [LSN-A-0001_operating_and_service_guide_rev_A.md](04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md) | **Not reviewed by a person.** Written by the agent from the build and test records |
 
 ## Tools and equipment
 - 3D printer that prints PETG

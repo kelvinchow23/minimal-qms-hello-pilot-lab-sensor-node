@@ -2,6 +2,21 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-05: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **README, as kc asked** (session ran past midnight; messages quoted in Q41 and Q42): picture and an objective
+  description first, then Build, Tools and equipment, Bill of materials (BOM), Specifications with links to the
+  boards, Status, Lessons learned and future improvements; no "why build one", no minimalQMS description, no
+  empty headings, no scorecard heading. The Build table has a "Human review" column: how far a person checked
+  each document, from what kc said and the build records. The operating and service guide is marked not reviewed
+  by a person (kc: "i just opened the operating/servce manual for the first time (didnt even know it existed)"),
+  although DR-004 issued it as drafted.
+- **Scorecard compiled** (`00_planning/scorecard.csv`) from this log: human 6.8 h, agent at least 28.6 h, 12 days
+  from scope to release. Gaps are stated in the file: human time is per day, not per activity; agent time for
+  2026-12-03 and 2026-12-04 was not tallied; both include minimalQMS work.
+- **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
+- **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
+- **Time:** agent: not tallied; human: not yet estimated for 2026-12-05.
+
 ## 2026-12-04: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **TP-002 finished from the logs** (kc: "i didnt do the test last night can you do it now"): both units logged
   17.7 h (`builds/B001/bringup_<serial>.csv`); results in `builds/B001/test_results.csv`, judged against the limits
