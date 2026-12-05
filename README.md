@@ -1,87 +1,89 @@
 # Lab sensor node
 
-![Lab sensor node, rev A](02_design/build_document/images/finished.png)
+![Lab sensor node, LSN-A-0001 rev A](02_design/build_document/images/finished.png)
 
-## What it is
-A small box that sits on a bench or shelf in a lab and logs how the room's air changes over time:
-temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air
-quality index. A Raspberry Pi Zero 2 W reads two sensor boards and logs a reading every 5 seconds.
+The lab sensor node (LSN-A-0001) logs the temperature, relative humidity, barometric pressure and
+VOC (volatile organic compound) index of room air. A Raspberry Pi Zero 2 W reads a BME280 and an
+SGP40 sensor board inside a 3D-printed housing and logs a reading every 5 seconds.
 
-## Why build one
-- **To explain a result.** When an experiment drifts, the log shows whether the room changed at the
-  same time: a temperature swing, a humidity change, a solvent spike near an instrument.
-- **Cheap and quick.** About CA$144 in parts, two printed parts and seven assembly steps.
-- **No soldering.** The boards plug together with ready-made cables; the only tools are a soldering
-  iron for the heat-set inserts, a screwdriver and a 3D printer.
-- **Everything is here.** Instructions, parts list, print files, test procedure and the results from
-  the two units already built.
+The measurements are relative and intended for monitoring: the unit is not calibrated, and it is
+not a safety or gas alarm.
 
-It is for monitoring only. It is not a certified safety or gas alarm, and it is not a calibrated
-instrument: use the change in a reading, not the number (see the
-[operating and service guide](04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md)).
+## Build
+Revision A, released 2026-12-04. The build package is in [`03_build_package/`](03_build_package/):
 
-![The two units from build B001](builds/B001/B001_both_units_labelled.jpg)
-
-*The two units from the first build, B001.*
-
-## Build one
-Revision A was released on 2026-12-04 after two units were built and tested. Everything needed is in
-[`03_build_package/`](03_build_package/):
-
-| Step | File |
+| Document | File |
 |---|---|
-| 1. Order the parts | [Bill of materials (A01)](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv) |
-| 2. Print the housing | [Make files (A02)](03_build_package/LSN-A-0001-A02_make_files_rev_A_261204.zip): STL for the base and lid, plus the Fusion designs and a STEP of the assembly. PETG, any colour |
-| 3. Assemble | [Assembly instructions](03_build_package/LSN-A-0001_assembly_instructions_rev_A_261204.pdf), 7 steps with pictures |
-| 4. Record and test | [Traveller (A04)](03_build_package/LSN-A-0001-A04_traveller_rev_A_261204.pdf) and [test procedure (A03)](03_build_package/LSN-A-0001-A03_test_rev_A_261204.pdf); the test tool is [`bringup.py`](02_design/test_procedures/tools/bringup.py) |
-| 5. Use it | [Operating and service guide](04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md) |
+| Assembly instructions | [LSN-A-0001_assembly_instructions_rev_A_261204.pdf](03_build_package/LSN-A-0001_assembly_instructions_rev_A_261204.pdf) |
+| A01 Bill of materials | [LSN-A-0001-A01_bom_rev_A_261204.csv](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv) |
+| A02 Make files (STL, Fusion designs, STEP) | [LSN-A-0001-A02_make_files_rev_A_261204.zip](03_build_package/LSN-A-0001-A02_make_files_rev_A_261204.zip) |
+| A03 Test procedure | [LSN-A-0001-A03_test_rev_A_261204.pdf](03_build_package/LSN-A-0001-A03_test_rev_A_261204.pdf) |
+| A04 Build traveller | [LSN-A-0001-A04_traveller_rev_A_261204.pdf](03_build_package/LSN-A-0001-A04_traveller_rev_A_261204.pdf) |
+| Operating and service guide | [LSN-A-0001_operating_and_service_guide_rev_A.md](04_user_documents/LSN-A-0001_operating_and_service_guide_rev_A.md) |
 
-## What it costs
-Per unit, before tax and shipping, at public prices of 2026-11-24 to 2026-11-30, in CAD.
+## Tools and equipment
+- 3D printer that prints PETG
+- Heat-set insert tool with an M2 tip, at most 9 mm wide over the 20 mm above the tip
+- Phillips #0 precision screwdriver
+- Computer with Raspberry Pi Imager and a microSD card reader
+- Wi-Fi network for the unit
+
+No soldering of electronics: the boards connect with ready-made cables.
+
+## Bill of materials (BOM)
+Cost per unit in CAD, before tax and shipping, at public prices of 2026-11-24 to 2026-11-30.
+Suppliers and part numbers are in [A01](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv).
 
 | Part | Qty | Cost |
 |---|---|---|
 | Raspberry Pi Zero 2 W, with header | 1 | 25.95 |
-| microSD card (priced: a 64 GB card; any 16 GB or larger A1 card works and costs less) | 1 | 51.53 |
-| BME280 sensor board (temperature, humidity, pressure), SparkFun Qwiic | 1 | 24.41 |
-| SGP40 sensor board (VOC index), Adafruit | 1 | 21.53 |
-| Qwiic SHIM (connects the sensors to the Pi, push-fit) | 1 | 2.81 |
+| microSD card, 16 GB or larger, A1 or better (priced: 64 GB) | 1 | 51.53 |
+| BME280 sensor board, SparkFun SEN-15440 | 1 | 24.41 |
+| SGP40 sensor board, Adafruit 4829 | 1 | 21.53 |
+| Qwiic SHIM for Raspberry Pi, SparkFun DEV-15794 | 1 | 2.81 |
 | Qwiic cable, 100 mm | 2 | 2.74 |
-| Wall power supply, 5 V, USB Micro-B, UL or CSA listed | 1 | 9.95 |
+| Wall power supply, 5 V, 2.5 A, USB Micro-B, UL or CSA listed | 1 | 9.95 |
 | Heat-set insert, M2, brass | 10 | 3.56 |
-| Screw, M2 x 5 mm, nylon | 8 | 1.23 |
-| Housing base and lid, 3D printed in PETG | 2 | not priced |
+| Screw, M2 x 5 mm, pan head, nylon | 8 | 1.23 |
+| Housing base and lid, 3D printed, PETG | 2 | not priced |
 | **Total** | | **143.71** |
 
-Suppliers, part numbers and links are in the [bill of materials](03_build_package/LSN-A-0001-A01_bom_rev_A_261204.csv).
+## Specifications
+- Temperature, relative humidity and barometric pressure: Bosch BME280 on the
+  [SparkFun SEN-15440](https://www.sparkfun.com/products/15440) board.
+- VOC index: Sensirion SGP40 on the [Adafruit 4829](https://www.adafruit.com/product/4829) board.
+- Controller: Raspberry Pi Zero 2 W, Wi-Fi; sensors connected over I2C through a
+  [SparkFun Qwiic SHIM](https://www.sparkfun.com/products/15794).
+- Power: 5 V wall supply, USB Micro-B.
+- Housing: 3D-printed PETG, about 95 x 72 x 26 mm.
+- Environment: indoor, 15 to 35 °C, 20 to 80 %RH.
+- Temperature reads about 4.5 to 6 °C above room temperature, from the controller's heat inside the housing.
 
-## Key specs
-- Measures temperature, humidity, pressure (BME280) and a VOC air-quality index (SGP40).
-- Raspberry Pi Zero 2 W, Wi-Fi; wall-powered through a UL or CSA listed supply.
-- 3D-printed PETG housing, about 95 x 72 x 26 mm; for indoor use, 15 to 35 °C, 20 to 80 %RH.
-- The temperature reads about 4.5 to 6 °C above the room, because the Pi warms the housing.
-
-Full list: `01_requirements/requirements.yaml`.
+Requirements: `01_requirements/requirements.yaml`.
 
 ## Status
 
 | | |
 |---|---|
 | Released revision | LSN-A-0001 rev A, 2026-12-04 (review [DR-004](02_design/reviews/DR-004/review.md)) |
-| Units built | 2 (build B001, `builds/B001/`), both tested and in use |
-| What is released | The hardware. The units run the bring-up tool `bringup.py`; the product software `lsn-node` is a separate item and is still a draft |
-| Known limits | Restart after a power cut is set up but not yet tried; revision A as written (nylon screws) has not been built: B001 used steel screws (`deviations/DEV-002.md`) |
+| Units built | 2 (build B001, `builds/B001/`) |
+| Scope of the release | Hardware. The units run the test tool [`bringup.py`](02_design/test_procedures/tools/bringup.py); the product software `lsn-node` is a draft |
+| Known limits | Restart after a power cut has not been tested. Build B001 used steel screws in place of the nylon screws of rev A (`deviations/DEV-002.md`) |
 | Project tracker | https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/ |
 
-## This project and minimalQMS
-LSN is also the pilot used to build [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook):
-the procedures were written and rewritten while it ran (`qms_rev` in `00_planning/plan.yaml` shows
-each update). Its records follow the rules in force when they were made and are not reworked each
-time a rule changes. Where a record falls short of a rule, it is logged as a nonconformance
-(`nonconformance/`) instead of being backfilled, and problems with the rules themselves go in
-`qms/qms-findings.csv`. Expect more of both here than in a product started under a finished QMS.
+![Units LSN-A-0001-261202A and LSN-A-0001-261202B, build B001](builds/B001/B001_both_units_labelled.jpg)
 
-## Where things are
+## Lessons learned and future improvements
+From build B001 and its tests. The list, with sources, is [`02_design/future_improvements.csv`](02_design/future_improvements.csv).
+
+| ID | Observation | Suggested change |
+|---|---|---|
+| FI-001 | The lid fits the base in two orientations and nothing shows which is correct | Key the lid to one orientation |
+| FI-002 | The temperature sensor reads 4.5 to 6 °C above room temperature, and humidity reads low, because the controller heats the sensor | Move the sensor away from the controller, or separate it with a wall and its own vent |
+| FI-003 | Readings are relative; a unit cannot be aligned with a reference instrument | Per-unit offsets set against calibrated equipment |
+| FI-004 | The unit records changes but does not report them | A warning when a reading changes sharply (software) |
+
+## Repository contents
 | What | Where |
 |---|---|
 | Plan, gates, ECR list | `00_planning/plan.yaml`, `00_planning/ecrs.csv` |
@@ -99,15 +101,6 @@ time a rule changes. Where a record falls short of a rule, it is logged as a non
 | Nonconformances (including records that missed a rule) | `nonconformance/NC-nnn.md` |
 | Problems with minimalQMS itself | `qms/qms-findings.csv` |
 | Session log and time | `worklog.md` |
-
-## Variants
-<!-- One row per top assembly, once there is more than one. -->
-
-## Scorecard
-<!-- Agent and human time per activity, from 00_planning/scorecard.csv, after each iteration. -->
-
-## History
-<!-- Iterations, with links to their reviews and lessons learned. -->
 
 ---
 Developed with [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook). Project code `LSN`.
