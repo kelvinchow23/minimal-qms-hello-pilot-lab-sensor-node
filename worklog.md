@@ -78,8 +78,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   NC-003 dispositioned, open until the next build shows the fix works. DEV-001 to DEV-003 closed with the build.
   Findings: G2R-7 closed, B001-C3 carried as FI-001, B001-C1 at the traveller's next revision, G2R-3 stays with the
   software item. Build documents regenerated with status Released; file names now end `_rev_A_261204`. Guide issued
-  as drafted. **Error found after the approval:** the review gave the cost as CA$66.23 per unit; the library's
-  `bom_cost.py` gives CA$143.71 (the SD card alone is 51.53). Corrected in the record with a note; told to kc.
+  as drafted. **Error found after the approval:** the review gave the cost as CA$66.23 per unit without saying that it left out
+  the Pi and the SD card (from kc's stock); with every part bought it is CA$143.71 (`bom_cost.py`). Corrected in
+  the record with a note; told to kc. (The agent first called 66.23 a figure with no source; that was wrong too.)
+  README rewritten as kc asked: what it is, why build one, picture, build package, cost table.
   Prices were checked for age (none older than 30 days), not fetched again.
   Not done, each asked of kc separately: Fusion milestones (`<PN> rev A`, G3 released), the tag `LSN-A-0001-revA`
   with a GitHub Release, merging PR #25. The exports were not compared again with the latest Fusion versions.
