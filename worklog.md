@@ -44,7 +44,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   viewer for the agent, so the HTML previews stand in.
 - **Not done:** no `copier update` (the plan still names minimalQMS `2f617c6`, and this change follows the forms
   already here). No scorecard rows: they are added when the change is released.
-- **Next:** kc looks over the pull request and approves or corrects it.
+- **Next:** kc looks over pull request #41 and approves or corrects it.
 - **Time (the agent's estimate; all product work, `documentation`):** agent about 1 h; kc 10 to 20 min, from five
   messages.
 
