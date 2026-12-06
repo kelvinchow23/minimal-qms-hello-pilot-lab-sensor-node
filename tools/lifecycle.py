@@ -793,7 +793,7 @@ def main():
     body = [
         f"<header><div class='crumb'>Project lifecycle tracker</div><h1>{E(str(name))}</h1>"
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
-        f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
+        f"<p class='meta'>Involvement: {E(str(plan.get('involvement', '-')))} · "
         f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
         "</header>",
         banner,
