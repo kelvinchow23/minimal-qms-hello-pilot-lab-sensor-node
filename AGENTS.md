@@ -60,6 +60,19 @@ human for approval.
    start the inventory (`qms/forms/SOP-004-A07-as-found-inventory.csv`) at G0, and work in this
    order: complete the CAD, then identify everything that must be bought, then write the build
    document. Rebuild the design; do not improve it. Note improvements for a later iteration.
+7. **When someone asks to build more units** of the released product ("I want to build 5 more"),
+   walk them through a repeat build. They may be new to this repo and to minimalQMS. A repeat
+   build changes nothing in the design, so it has no gate and no change request; if something
+   must change first, that is a change request (SOP-004 section 7).
+   - Read the playbook's `build-more-units` skill and follow it. It needs the playbook and the
+     parts library cloned beside this repo; say what is missing before starting.
+   - Read back what will be built: the released revision (`README.md`, `03_build_package/`) and
+     what earlier builds left that affects a repeat (a substituted part, a deviation, an open
+     redline, a nonconformance marked `later:`).
+   - Open the next build, `builds/B00n/` (SOP-006 section 5), and take the steps in order: how
+     many units and what is on hand; the order sheet, for their approval before anything is
+     ordered; the released print plates; one traveller per unit; the tests; the release record.
+   - Ask one thing at a time, in plain language, and keep the records for them.
 
 ## Hard rules
 
