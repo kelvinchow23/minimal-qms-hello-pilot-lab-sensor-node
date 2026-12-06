@@ -608,7 +608,9 @@ def main():
         prop = re.search(r"^disposition:[^#\n]*#\s*proposed:\s*(.+)$", (ROOT / n["_path"]).read_text(encoding="utf-8"), re.M)
         todo.append(("Nonconformance", a(n["_path"], n.get("id", "")) + " " + E(n["_title"].split(":", 1)[-1].strip()) +
                      (E(f" (proposed: {prop.group(1).strip()})") if prop else ""),
-                     f"waiting on {rid}" if rid else ("later: decided, closes at the next build" if str(n.get("status", "")).startswith("dispositioned") else "needs a disposition")))
+                     f"waiting on {rid}" if rid else (str(n.get("status")) if str(n.get("status", "")).lower().startswith("later")
+                                                      else "later: decided, closes at the next build" if str(n.get("status", "")).startswith("dispositioned")
+                                                      else "needs a disposition")))
     for e in open_ecr:
         ro = reopened(e)
         todo.append(("Change request", a("00_planning/ecrs.csv", e["id"]) + " " + E(e["title"]) +
@@ -625,6 +627,10 @@ def main():
     for r in open_risk:
         todo.append(("Risk", a("01_requirements/risks.csv", r["id"]) + " " + E(r["hazard_or_failure"]) +
                      (E(" (" + r["status"].split(":", 1)[1].strip() + ")") if ":" in r["status"] else ""), "needs a decision"))
+    for d in devs:                                 # a deviation blocks until a named person approves or rejects it
+        if is_open(str(d.get("status") or "open")):
+            todo.append(("Deviation", a(d["_path"], str(d.get("id") or Path(d["_path"]).stem)) + " " + E(str(d.get("_title", "")).split(":", 1)[-1].strip()),
+                         "needs a decision"))
     if open_rl:
         todo.append(("Document fixes", a("02_design/build_document/redlines.csv", f"{len(open_rl)} open redlines") +
                      " to fold into the build documents: " + E(", ".join(r["id"] for r in open_rl)), "after the build"))
@@ -658,6 +664,7 @@ def main():
     # Requirements carry `item: hardware` or `item: software`. Hardware is in scope of this product's release;
     # a software item is released by itself, so its requirements are listed apart and not counted.
     passed = lambda r: str(r.get("result", "")).lower().startswith("pass")
+    accepted = lambda r: str(r.get("result", "")).lower().startswith("accepted")   # a failure a named person accepted: `accepted: NC-nnn`
     row = lambda r: (r.get("id", ""), short(r.get("statement")), str(r.get("verification", "")), str(r.get("verified_by", "")),
                      str(r.get("result") or "not verified"), str(r.get("result_note") or ""), str(r.get("evidence") or ""))
     item_of = lambda r: str(r.get("item") or "hardware")
@@ -677,7 +684,7 @@ def main():
     plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(h))).strip()
     blockers = [(k, plain(i), str(st)) for k, i, st in todo if k != "Purchasing" and not str(st).lower().startswith("later")
                 and not (k == "Change request" and str(st).lower().startswith("in work"))]
-    blockers += [("Requirement", f"{r.get('id', '')} {short(r.get('statement'))}", str(r.get("result") or "not verified")) for r in hw_reqs if not passed(r)]
+    blockers += [("Requirement", f"{r.get('id', '')} {short(r.get('statement'))}", str(r.get("result") or "not verified")) for r in hw_reqs if not passed(r) and not accepted(r)]
     if not hw_reqs:
         blockers.append(("Requirement", "no requirement of a released item is recorded", "open"))
     if not any(b[2] for b in builds):
@@ -786,7 +793,7 @@ def main():
     body = [
         f"<header><div class='crumb'>Project lifecycle tracker</div><h1>{E(str(name))}</h1>"
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
-        f"<p class='meta'>Iteration {E(str(plan.get('iteration', '-')))} · involvement: {E(str(plan.get('involvement', '-')))} · "
+        f"<p class='meta'>Involvement: {E(str(plan.get('involvement', '-')))} · "
         f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
         "</header>",
         banner,
