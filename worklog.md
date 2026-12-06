@@ -2,6 +2,52 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **Change request ECR-005 raised, on kc's words:** "sure raise ECR-005. address all open issues please and thank
+  you". Before that kc asked whether the 3MF could simply be added to the released A02 ("i do want it part of A02 so
+  can i not just mess with that? just create an ECR i guess but nothing needs to be revved up or does it?"); the
+  agent's answer: a released file is not edited, so the assembly and its build document go from rev A to rev B, and
+  the printed parts stay rev A. Agent-driven: one request, one approval (the pull request). Not approved yet.
+- **What "all open issues" was taken to mean** (the agent's reading; kc corrects it): what the repeat-build trial of
+  2026-12-05 found in this product, plus FI-005 and finding B001-C1. Not the design improvements FI-001 to FI-004 and
+  FI-006, and not the product software lsn-node: each needs a design change or a unit on a bench.
+- **Changed, documents only (no geometry, requirement, test step or limit; nothing built or tested again):**
+  - A02 holds the plate both B001 housings were printed from (`LSN-A-0001_plate_P1S_x2_rev_B.3mf`, a copy of
+    `builds/B001/B001_print_P1S_3.3mf`), with printer, material, process and "lid turned over" in its README. The
+    settings were read from the 3MF itself.
+  - New appendix A06: `card_preparation.md` (flash the card, first boot, I2C, install and run the test tool) with
+    `bringup.py` and `plot_log.py`. It is not the product software and says so. Every command in it was run on the
+    B001 units, but not as one pass on one card; the document says that too.
+  - TP-002 rev B: the setup names A06; the tool paths were wrong. The traveller's size check names the calipers,
+    EQ-002 (finding B001-C1 closed; NC-003 stays open until the next print log entry).
+  - `bom.csv`: `match` and `match_check` replace `exact_part`, with the values kc chose on 2026-12-01 in PR #22
+    ("Yes, use them"); line B6 as redline RL-003 left it (class B, to spec). FI-005 closed. A01's Purchasing column
+    now says "this MPN" or "to spec: check ...".
+  - BOM line H2: any M2 screw 5 to 6 mm long whose head covers the board holes, nylon or stainless, so the stainless
+    screw of DEV-002 meets the line and both B001 units meet rev B. The listed and modelled part is still the nylon
+    screw, which has not been fitted to a unit. Fusion was not open in this session, so the CAD was not changed:
+    finding ECR5-1, for kc to decide.
+  - Operating and service guide rev B: its pointer to A06 now leads somewhere. Project page, build-document README,
+    plan (`next`) updated.
+- **Documents are drafts:** the title blocks say "Draft for approval (ECR-005)" and the files carry no release date.
+  On kc's approval the agent stamps them Released with that day's date and regenerates; the tag `LSN-A-0001-revB`
+  and its GitHub Release are asked for separately.
+- **Not closed, and why:** NC-001 (closes when build B002 has its record before its first order) and the print-log
+  half of NC-003 need a build. Finding ECR5-2: the listed wall supply may be 2.4 A where the line asks for 2.5 A
+  (its web address says so; not checked).
+- **Parts library:** PR #32 there describes ECX-0001 and ECP-0001 as they are bought (to a description), so an
+  order sheet no longer shows one 64 GB card and a class A supply. Not merged.
+- **Checks:** `build_document.py` ran (every BOM line used once by the steps); the A02 zip holds the plate, both
+  STLs, both `.f3d` and the STEP; `requisition.py` on the new `bom.csv` for 5 units gave the same parts plan as on
+  2026-12-05; `check.py --repo` 0 errors (with library PR #32 and without); `lifecycle.py --release-check`:
+  nothing blocks; every CSV and YAML parses. The PDFs were not looked at page by page: this machine has no PDF
+  viewer for the agent, so the HTML previews stand in.
+- **Not done:** no `copier update` (the plan still names minimalQMS `2f617c6`, and this change follows the forms
+  already here). No scorecard rows: they are added when the change is released.
+- **Next:** kc looks over the pull request and approves or corrects it.
+- **Time (the agent's estimate; all product work, `documentation`):** agent about 1 h; kc 10 to 20 min, from five
+  messages.
+
 ## 2026-12-05: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **README, as kc asked** (session ran past midnight; messages quoted in Q41 and Q42): picture and an objective
   description first, then Build, Tools and equipment, Bill of materials (BOM), Specifications with links to the

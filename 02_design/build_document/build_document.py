@@ -5,9 +5,10 @@
 
 Outputs: <PN>_assembly_instructions_rev_<X>.pdf, <PN>-A01_bom_rev_<X>.csv, -A02_make_files, -A03_test,
 -A04_traveller (inspection, in-process and final checks, test procedures, analysis),
-_A04_traveller.pdf. Software is not part of the document (a draft in ../software/). Sources, all in 02_design/: steps.json, images/,
-bom.csv, inspection_checks.csv, make_files/ (CAD exports), ../test_procedures/,
-../software/. Each step's quantities must add up to the BOM and every BOM line must be used.
+-A06_software (card preparation and the hardware test tools; the product software lsn-node is a separate
+item, a draft in ../software/lsn-node/). Sources, all in 02_design/: steps.json, images/,
+bom.csv, inspection_checks.csv, make_files/ (CAD exports, released print plates), ../test_procedures/,
+../software/card_preparation.md. Each step's quantities must add up to the BOM and every BOM line must be used.
 """
 import base64
 import csv
@@ -95,10 +96,14 @@ def fname(which, name, ext):
 
 FILES = {"A01": fname("A01", "bom", "csv"), "A02": fname("A02", "make_files", "zip"),
          "A03": fname("A03", "test", "pdf"), "A04": fname("A04", "traveller", "pdf"),
-         "A05": fname("A05", "incoming", "pdf")}
-NAMES = {"A01": "Bill of materials (for ordering)", "A02": "Make files (STL for printing)",
+         "A05": fname("A05", "incoming", "pdf"), "A06": fname("A06", "software", "zip")}
+NAMES = {"A01": "Bill of materials (for ordering)", "A02": "Make files (STL and print plate for printing)",
          "A03": "Inspection and test procedures", "A04": "Build traveller (one per unit)",
-         "A05": "Incoming inspection record (one per delivery)"}
+         "A05": "Incoming inspection record (one per delivery)",
+         "A06": "SD card preparation and hardware test tools"}
+# A06: what a builder needs on the unit to run TP-002. The product software lsn-node is not in it (ECR-003).
+A06_FILES = [DESIGN / "software" / "card_preparation.md", DESIGN / "test_procedures" / "tools" / "bringup.py",
+             DESIGN / "test_procedures" / "tools" / "plot_log.py"]
 
 
 def tb_fields(which=None):
@@ -125,14 +130,19 @@ def title_block(which=None):
 
 
 def source_rule(r):
-    """Where a part may be bought, from its class (SOP-002): A from an approved supplier, B/C anywhere."""
+    """Where a part may be bought and what must match (SOP-002 section 4): class A from an approved supplier,
+    B and C anywhere; match 'mpn' is this manufacturer part number, 'spec' any part to the description."""
     if r["category"].startswith("Custom"):
         return "Custom"
-    if r.get("class") == "A":
-        return "Approved supplier, exact part"
-    if r.get("exact_part") == "yes":
-        return "Any supplier, exact part"
-    return "Any supplier, any matching part"
+    match, chk = r["match"], r["match_check"]
+    if match not in ("mpn", "spec"):
+        sys.exit(f"bom.csv {r['ref']}: match must be 'mpn' or 'spec', not {match!r}")
+    if r["class"] == "A" and match != "mpn":
+        sys.exit(f"bom.csv {r['ref']}: a class A line is match 'mpn' (SOP-002 section 4)")
+    where = "Approved supplier" if r["class"] == "A" else "Any supplier"
+    if match == "mpn":
+        return f"{where}, this MPN"
+    return f"{where}, to spec" + (f": check {chk}" if chk not in ("", "-") else "")
 
 
 def write_appendix_a():
@@ -239,7 +249,7 @@ def traveller_rows():
 
 def appendix_d():
     return ["<section class='app'>",
-            "<p>One per unit. Keep the filled copy in <code>builds/B001/</code> (first build).</p>",
+            "<p>One per unit. Keep the filled copy in the build's folder, <code>builds/B00n/</code>.</p>",
             f"<table class='tb'><tr><th>Serial number</th><td>{e(data['assembly'])}-{BLANK}</td></tr>"
             f"<tr><th>Build number</th><td>B{BLANK} (B001 = first build)</td></tr>"
             f"<tr><th>Built from</th><td>git commit {BLANK} &nbsp; CAD {e(data['source_top'])}</td></tr>"
@@ -294,7 +304,7 @@ def page():
     out = [title_block(), f"<div class='cover'><img src='{src('images/finished.png')}' alt='Finished unit'></div>",
            f"<p class='covernote'>{e(data['document']['cover_note'])}</p>",
            "<div class='pb'></div>",
-           f"<p class='prep'>Print A1, A2: {e(data['document']['print_note'])} STL files in A02.</p>",
+           f"<p class='prep'>Print A1, A2: {e(data['document']['print_note'])} Files and settings in A02.</p>",
            "<h2>Parts</h2>"]
     for letter, (name, _) in data["classes"].items():
         refs = [r for r in by_id if r[0] == letter]
@@ -434,12 +444,17 @@ if __name__ == "__main__":
         return pdf.name
 
     def zip_dir(name, folder, readme):
-        # once released, files named ..._rev_<X>.<ext> inside get the release date too
-        dated = lambda s: s.replace(f"_rev_{REV}.", f"_rev_{REV}{release_tag()}.")
+        # once released, files named ..._rev_<X>.<ext> inside get the release date too. A part that did not
+        # change keeps its own revision and the date that revision was released (steps.json, "released").
+        def dated(s):
+            for rev, tag in dict(data["document"].get("released", {}), **{REV: release_tag()}).items():
+                s = s.replace(f"_rev_{rev}.", f"_rev_{rev}{tag}.")
+            return s
+        files = folder if isinstance(folder, list) else [f for f in sorted(folder.rglob("*")) if f.is_file()]
         with zipfile.ZipFile(OUT / name, "w", zipfile.ZIP_DEFLATED) as z:
-            for f in sorted(folder.rglob("*")):
-                if f.is_file() and "__pycache__" not in f.parts:
-                    z.write(f, dated(str(f.relative_to(folder))))
+            for f in files:
+                if "__pycache__" not in f.parts:
+                    z.write(f, dated(f.name if isinstance(folder, list) else str(f.relative_to(folder))))
             z.writestr("README.txt", dated(readme))
         return name
 
@@ -463,7 +478,8 @@ if __name__ == "__main__":
         write_record_csv(fname("A05", "incoming", "csv"), ["received", "order_supplier", "inspected_by"],
                          ["part", "check_pass_if", "how_many", "qty_received"], incoming_record_rows(), "A05")
         made.append(fname("A05", "incoming", "csv"))
-    else:
+    made.append(zip_dir(FILES["A06"], A06_FILES, data["document"]["software_readme"]))
+    if "A05" not in FILES:
         for old in OUT.glob(f"{PN}-A05_*"):
             try:
                 old.unlink()

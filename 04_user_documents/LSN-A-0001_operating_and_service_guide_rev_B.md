@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Product | `LSN-A-0001` rev `A`, released 2026-12-04 (DR-004) |
-| Guide status | Issued 2026-12-04 with the release of rev A (DR-004, kc), as drafted. Two items are not confirmed and are marked so below |
+| Product | `LSN-A-0001` rev `B` (change request ECR-005: documents only). The hardware is that of rev A, released 2026-12-04 (DR-004); units built to rev A need no change |
+| Guide status | Rev B, draft for approval with ECR-005 (2026-12-06). Rev A was issued 2026-12-04 with the release of rev A (DR-004, kc), as drafted. Changed in rev B: section 7 names the card preparation in appendix A06, which now exists; section 8 says where the test tool is. Two items are not confirmed and are marked so below |
 | Human review | **Not reviewed by a person.** Written by the agent. kc, 2026-12-05: "i just opened the operating/servce manual for the first time (didnt even know it existed)" |
 | Software it runs with | Bring-up tool `bringup.py` (hardware test). The product software `lsn-node` v0.1.1 is a separate item, still a draft |
 | Written from | `requirements.yaml`, `risks.csv`, build B001 (travellers, redlines, `test_results.csv`, the 17.7 h logs of both units), `worklog.md`. Form: minimalQMS SOP-004-A08 (proposed in rulebook PR #61, newer than the minimalQMS revision this repo is pinned to; QMS finding Q38) |
@@ -71,7 +71,7 @@ explain a result.
 
 | Task | When | Steps | Check afterwards |
 |---|---|---|---|
-| Set the SD card up again (operating system and network) | Card failed, or the network changed | Follow the software README in the build package (appendix A06); enter network details on the unit, never in the repo. Done on both units in build B001 | TP-002 step 1: both sensors answer (0x59 and 0x77), then step 2: readings in range |
+| Set the SD card up again (operating system and network) | Card failed, or the network changed | Follow `card_preparation.md` in the build package (appendix A06); enter network details in Raspberry Pi Imager or on the unit, never in the repo. Done on both units in build B001 | TP-002 step 1: both sensors answer (0x59 and 0x77), then step 2: readings in range |
 | Reseat a sensor cable | A sensor does not answer | Unplug the supply. Unsnap the lid, noting which way round it was (it fits two ways, finding B001-C3). Push the cable connectors home at both ends. Refit the lid | TP-002 steps 1 and 2 |
 | Check the sensors for drift (lab vapours and dust change them slowly; RISK-012) | Every 6 months, and whenever a reading stops making sense. The interval is a first proposal, not from data | Put the unit beside a second unit or a room reference for 30 min and note the differences in temperature and humidity. Compare pressure with a nearby weather station (TP-002 step 6). Hold a hand over the vents for a minute (TP-002 step 4): temperature, humidity and the VOC index must rise and fall back. Write the date and the numbers in `builds/unit_history.csv` | A sensor that no longer responds, or whose difference from the reference has grown since the last check, is replaced (next row). There is no calibration against a known environment yet (future improvements FI-003, FI-006) |
 | Replace a sensor board or the controller | Board failed, or the drift check says so | Not tried on a unit. The assembly instruction steps 2 to 5 in reverse, then forward; 2 screws per sensor board | All of TP-002 |
@@ -79,8 +79,9 @@ explain a result.
 A change to a unit after release is entered in `builds/unit_history.csv`.
 
 ## 8. Software
-- **Released with the hardware:** nothing runs by itself. The hardware is checked with
-  `02_design/test_procedures/tools/bringup.py` (reads both sensors and logs them).
+- **Released with the hardware:** nothing runs by itself. The hardware is checked with the test tool
+  `bringup.py` (reads both sensors and logs them), in appendix A06 of the build package with the card
+  preparation steps.
 - **Product software:** `lsn-node` (in `02_design/software/lsn-node/`, v0.1.1, draft, not yet run on
   a unit) will read the sensors, send each reading to a server and restart by itself. It is its
   own item with its own tests (ECR-003) and will name the hardware revision it runs on.
