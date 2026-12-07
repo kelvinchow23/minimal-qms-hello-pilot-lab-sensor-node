@@ -1,8 +1,8 @@
 {
  "assembly": "LSN-A-0001",
- "rev": "A",
+ "rev": "B",
  "title": "Lab Sensor Node",
- "source": "Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; cover, part pictures A1 and A2 and steps 1 and 3 to 7 rendered from v34; step 2, the Pi alone, from v28)",
+ "source": "Rev B (ECR-005) changes no geometry; the CAD is that of rev A. Fusion: LSN-A-0001 v34 (v32 plus 2 inserts under B4, redline RL-008, in v33; base and lid shown in orange, as printed for B001, in v34), LSN-0001 Base v8, LSN-0002 Lid v7 (STLs exported from these; cover, part pictures A1 and A2 and steps 1 and 3 to 7 rendered from v34; step 2, the Pi alone, from v28)",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -31,13 +31,13 @@
   "B5": "SGP40 board",
   "B6": "5 V wall supply",
   "H1": "M2 insert",
-  "H2": "M2×5 pan",
+  "H2": "M2 screw",
   "W1": "Qwiic cable 100 mm"
  },
  "before": {
   "tools": [
    "Heat-set insert tool with an M2 tip (about 230 °C for PETG), at most 9 mm wide over the 20 mm above the tip",
-   "Phillips #0 precision screwdriver",
+   "Phillips #0 precision screwdriver, or a 1.5 mm hex key: whichever the screws (H2) take",
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
   "consumables": [
@@ -47,7 +47,7 @@
    "Insert tool is hot: let the base cool.",
    "Hold boards by the edges."
   ],
-  "prep": "Prepare B2 (SD card) with Raspberry Pi OS, I2C enabled (not part of this document). Hostname = your organization's prefix for its computers, if it has one, then the serial number in lower case (build B001: sdl99-pi0-lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
+  "prep": "Prepare B2 (SD card) as appendix A06 says: Raspberry Pi OS, I2C on, the hardware test tool installed. Hostname = your organization's prefix for its computers, if it has one, then the serial number in lower case (build B001: sdl99-pi0-lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
  },
  "steps": [
   {
@@ -195,7 +195,7 @@
    "n": 3,
    "title": "Mount the Pi",
    "img": "images/step3.png",
-   "tools": "PH0 screwdriver",
+   "tools": "PH0 screwdriver or 1.5 mm hex key, to suit H2",
    "callouts": [
     {
      "id": "B1",
@@ -250,7 +250,7 @@
    "n": 4,
    "title": "Mount the sensors",
    "img": "images/step4.png",
-   "tools": "PH0 screwdriver",
+   "tools": "PH0 screwdriver or 1.5 mm hex key, to suit H2",
    "callouts": [
     {
      "id": "B4",
@@ -475,20 +475,24 @@
  },
  "document": {
   "status": "Released",
-  "approval": "Approved for build: DR-003, kc 2026-11-27. Released: DR-004 (G3 and G4), kc 2026-12-04, after build B001",
-  "print_note": "PETG, any colour, standard print profile.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev A   Date 2026-12-04\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print:\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n  PETG, any colour, standard print profile.\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v34)\n  Bought parts: supplier models, see the BOM (A01).\n\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\n\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all (assembly v33). Assembly v34 only shows the base and lid in orange, as printed for build B001; any colour is still allowed. The printed parts are unchanged (Base v8, Lid v7).\n",
+  "approval": "Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07",
+  "print_note": "PETG, any colour. On a Bambu Lab P1S, print the released plate in A02 as it is: 2 bases and 2 lids, enough for 2 units. On another printer, slice the STL files: 0.20 mm layers, 0.4 mm nozzle, no supports, the lid turned over so its flat outer face is on the plate.",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev B   Date 2026-12-07\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print, on a Bambu Lab P1S:\n  LSN-A-0001_plate_P1S_x2_rev_B.3mf   the sliced plate the released units were printed from\n      2 bases and 2 lids = 2 units per plate. Units needed / 2, rounded up, = plates to print.\n      Printer: Bambu Lab P1S, 0.4 mm nozzle, Textured PEI plate.\n      Material: PETG. Sliced for Bambu PETG HF (profile \"Bambu PETG HF @BBL P1S 0.4 nozzle\"), any colour.\n      Process: \"0.20mm Standard\", 0.20 mm layers, 2 walls, 15 % infill, no supports.\n      The lid is turned over: its flat outer face is on the plate.\n      About 2 h 40 min and 102 g of filament per plate.\n      Print it as it is. Open it in Bambu Studio only to send it; slicing it again changes it.\n      It is the plate of build B001 (builds/B001/B001_print_P1S_3.3mf, printed 2026-11-30), from the STL files below.\n\nTo print on any other printer, or a different number per plate: slice these with the settings above\n(lid turned over, no supports), and record the plate in the build's print log.\n  LSN-0001_base_rev_A.stl         from Fusion LSN-0001 Base v8\n  LSN-0002_lid_rev_A.stl          from Fusion LSN-0002 Lid v7\n\nTo edit or reuse the design:\n  LSN-0001_base_rev_A.f3d         Fusion design with full history (v8)\n  LSN-0002_lid_rev_A.f3d          Fusion design with full history (v7)\n  LSN-A-0001_assembly_rev_A.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v34)\n  Bought parts: supplier models, see the BOM (A01).\n\nRev B (change request ECR-005) adds the plate and these print settings. No part changed: the base and the\nlid are still rev A (Base v8, Lid v7), and the assembly is Fusion LSN-A-0001 v34, as at rev A.\n\nHistory of rev A:\nBuild fix 2026-11-30 (finding B001-C2, before any unit was assembled): the housing is 72 mm wide, was 68 mm,\nso a 9 mm insert tool clears the sensor bosses. Files dated 2026-11-26 (Base v7, Lid v6) are superseded.\nBuild fix 2026-12-04 (redline RL-008, build B001): 2 more M2 inserts under the BME280 board, 10 in all\n(assembly v33). Assembly v34 only shows the base and lid in orange, as printed for build B001; any colour is\nstill allowed.\n",
   "tp_briefs": {
    "TP-002": "i2cdetect -y -q 1: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Settled after 1 h (last 10 min within 0.3 °C of the 10 min before), offset from the room recorded; Hand over the vents: temperature, humidity and VOC index rise, then fall back within 15 min; Pressure within ±5 hPa of the weather station; More than one unit: difference between units recorded"
   },
   "no_incoming": "Every part is off the shelf, bought as the A01 Purchasing column says, or printed in house; problems show up in the build and tests. Printed parts are checked at steps 1 and 6.",
-  "date": "2026-12-04",
-  "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015)."
+  "date": "2026-12-07",
+  "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015).",
+  "released": {
+   "A": "_261204"
+  },
+  "software_readme": "Document no. LSN-A-0001-A06   Rev B   Date 2026-12-07\nSD card preparation and hardware test tools\nAssembly: Lab Sensor Node, LSN-A-0001\n\n  card_preparation.md   start here: flashing the card, the first boot, I2C, installing and running the test tool\n  bringup.py            the hardware test tool of TP-002 (A03): reads both sensors and logs them. Runs on the unit\n  plot_log.py           draws one or more logs as a page that can be zoomed. Runs on your computer\n\nThis is not the product software. Nothing here starts by itself or sends readings to a server. The product\nsoftware lsn-node is a separate item, still a draft, and is not released with the hardware (ECR-003).\nNo password, key or server address belongs in these files (REQ-010).\n"
  },
  "source_top": "Fusion LSN-A-0001 v34",
  "name": "Lab Sensor Node",
  "first_unit_checks": [
-  "Assembled unit within 100 × 100 × 100 mm (REQ-007)",
+  "Assembled unit within 100 × 100 × 100 mm, measured with the calipers (equipment EQ-002) (REQ-007)",
   "UL or CSA mark on the wall supply (REQ-005)"
  ]
 }
