@@ -34,6 +34,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   B001, closed), and from rev B the BOM line allows it. The wall supply has no deviation and needed none: B001 used
   kc's stock supply, which meets the line; its unrecorded source is NC-002. Findings ECR5-1 and ECR5-2 are about what
   the next build orders, and stay open.
+- **minimalQMS (`qms` work, not this product): QMS-rev A approved for release, in kc's words:** "QMS rev A is
+  approved to release." Read as the approval of the revision. The release pull request is
+  https://github.com/kelvinchow23/minimal-qms-rulebook/pull/79 (every SOP `status: released`, the changelog heading,
+  the README status; dry run passed: a throwaway project renders, its tracker and release check run, 38 YAML and CSV
+  files parse, the template copies are current). Not done on those words, because the rulebook asks for each step
+  by name: merging that pull request, the tags `QMS-rev-A` then `1.0.0` with a GitHub Release, and the playbook's
+  `QMS-rev-A` tag. Open in other sessions and not in the release unless merged first: rulebook pull request 76 and
+  playbook pull request 29.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
