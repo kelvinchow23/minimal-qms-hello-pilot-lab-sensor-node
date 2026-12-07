@@ -34,6 +34,29 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   B001, closed), and from rev B the BOM line allows it. The wall supply has no deviation and needed none: B001 used
   kc's stock supply, which meets the line; its unrecorded source is NC-002. Findings ECR5-1 and ECR5-2 are about what
   the next build orders, and stay open.
+- **minimalQMS (`qms` work, not this product): QMS-rev A approved for release, in kc's words:** "QMS rev A is
+  approved to release." Read as the approval of the revision. The release pull request is
+  https://github.com/kelvinchow23/minimal-qms-rulebook/pull/79 (every SOP `status: released`, the changelog heading,
+  the README status; dry run passed: a throwaway project renders, its tracker and release check run, 38 YAML and CSV
+  files parse, the template copies are current). Not done on those words, because the rulebook asks for each step
+  by name: merging that pull request, the tags `QMS-rev-A` then `1.0.0` with a GitHub Release, and the playbook's
+  `QMS-rev-A` tag. Open in other sessions and not in the release unless merged first: rulebook pull request 76 and
+  playbook pull request 29.
+- **minimalQMS (`qms` work): open pull requests before the release, in kc's words:** "Before releasing, let's clean
+  up all branches across the libraries." then "We should merge them first, but review the contents; they should be
+  from other chats." The agent read all seven and reported; kc: "Rule 9 is fine. Sure, reword HWS-0003." and "KiCad
+  skill is fine; the previous KiCad design wasn't good. I will iterate afterwards and update as needed. Fix
+  ECJ-0004. Yes, but remember we prefer Mouser over DigiKey wherever possible." kc merged rulebook 76, playbook 29
+  and parts library 33 himself ("I've tried to merge and clean up the plate-resort branches."). Read as the word to
+  merge the rest of the reviewed set: parts library 29 (HWS-0003 reworded first), playbook 31, private playbook 19
+  and the lab repository's 6. Not covered, so not merged on these words: parts library 34 (the ECJ-0004 fix, opened
+  after; the part stays at DigiKey because Mouser does not sell it), the release pull request and the tags.
+  Branches already in `main` were deleted in each repository.
+- **minimalQMS (`qms` work): the release is held, in kc's words:** "Do everything but publish QMS rev A. I still
+  want one last review before we release." Done on those words: this pull request (42) and parts library 34 (the
+  ECJ-0004 fix) merged. Held for kc's review: the release pull request (rulebook 79), which is the release itself
+  (it sets every SOP to released), and the tags `QMS-rev-A` and `1.0.0`, the GitHub Release and the playbook tag.
+  The release pull request is dated 2026-12-07 and is re-dated if it is merged on another day.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
