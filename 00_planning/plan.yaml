@@ -5,7 +5,7 @@ involvement: balanced      # kc, 2026-11-26: "im ok going with balanced right no
 product: LSN-A-0001        # top assembly, allocated 2026-11-24 in the design stage
 iteration: 1
 origin: new                 # a new design (SOP-004 section 7a covers adopting an existing one)
-qms_rev: "2f617c6"   # the minimalQMS revision this project runs under (copier update 2026-12-05; earlier f4d60f4 -> f0ba1f4 -> 3c041ac -> 349de64 -> 9a38e8f -> 9cdd78e)
+qms_rev: "1.0.0"   # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A; copier update 2026-12-07). Earlier, before any release: f4d60f4 -> f0ba1f4 -> 3c041ac -> 349de64 -> 9a38e8f -> 9cdd78e -> 2f617c6
 # LSN is the pilot used to build minimalQMS: records follow the rules in force when they were made;
 # gaps against later rules are logged as NCs (nonconformance/), not backfilled (kc, 2026-11-28).
 goal: >-

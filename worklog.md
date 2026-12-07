@@ -62,6 +62,15 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   79), the annotated tags `QMS-rev-A` then `1.0.0` on the merge commit with a GitHub Release, and the tag
   `QMS-rev-A` on the playbook. kc's review: he read the release branch (`release/qms-rev-a`); how far is not
   stated beyond "Reviewed". Done in that order after this line was written. The parts library is not tagged.
+- **This project now runs under QMS-rev A (`1.0.0`), on kc's words:** "Yes, update LSN". `copier update` from
+  `2f617c6` to the release, as its own pull request, with no gate group or change request in work. What it
+  brought: the forms in `qms/forms/`, `gates.yaml`, and `AGENTS.md` (rule 9: off-the-shelf parts are not tied to
+  a gate; one release per piece of work; proofreading quotes). Kept as they were, because they are this project's
+  records: `plan.yaml` (only `qms_rev` changed), `scorecard.csv`, `README.md`, `qms/qms-findings.csv`. Not
+  migrated to the released forms' newer fields: `plan.yaml` has no `problem` or `addresses`, and the scorecard's
+  first column is `iteration`, not `work`. Checks: 55 YAML and CSV files parse; the tracker runs; the release
+  check finds nothing blocking; the parts check passes (83 library parts, 3 custom parts, 0 errors).
+- **Merge of the update, on kc's words:** "Merge #44". Written before the merge.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc

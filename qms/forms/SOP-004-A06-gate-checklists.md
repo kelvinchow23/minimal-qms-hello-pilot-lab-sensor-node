@@ -76,7 +76,7 @@ exported before the review; the operating and service guide in outline. Software
 ## G3 Verified
 
 **Records:** `build.yaml`, the travellers and `test_results.csv` for each build (`trace.csv`
-and `inspection.csv` only where kept, SOP-006); the released build document and its tag; the completed operating and service guide.
+and the incoming inspection records only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the completed operating and service guide.
 
 **Questions**
 - [ ] Has every requirement verified by test been tested on every unit, or on the agreed
@@ -97,9 +97,12 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
       that had to be asked or taken from the original recorded as a finding?
 - [ ] Is every fix found while building in the build document, re-exported, and do the units
       to be released match it (or are the differences recorded)?
+- [ ] Are the sliced plates the verified units were printed from in A02, named in its README with
+      the printer model, material and profile, so that more units can be printed the same way?
 - [ ] Release conditions: does `python tools/lifecycle.py --release-check` report that nothing
       blocks the release (SOP-007 section 6)? Has the person seen the result?
-- [ ] Release: is the build document set to Released, and tagged `<PN>-rev<X>`?
+- [ ] Release: is the build document set to Released in the pull request this review approves? The
+      tag `<PN>-rev<X>` follows the approval and the merge, on the person's word (SOP-002 section 5).
 - [ ] Cost: were prices refreshed, and is the BOM cost per unit stated in the README with
       its date and any parts on request (SOP-005 section 6)? The cost is with every part
       bought new; say so if a build took parts from stock.
@@ -121,7 +124,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 
 ## G4 Released
 
-**Records:** `release.yaml` for every unit, NC records closed or dispositioned, the operating
+**Records:** `release.yaml` for every unit (at agent-driven: the worklog line, and `release.yaml`
+only for a unit that goes to someone else), NC records closed or dispositioned, the operating
 and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 
 **Questions**

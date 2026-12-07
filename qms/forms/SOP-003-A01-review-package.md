@@ -25,6 +25,9 @@ prepared_on: YYYY-MM-DD
 - **Requirements and risks affected:** REQ-nnn, RISK-nnn
 - **Verification done or planned:**
 
+## Gate checklist
+<the gate's questions (SOP-004-A06), each with its answer or where it is answered>
+
 ## Independent findings
 <from a fresh agent session with no memory of the design work; numbered F1, F2 …>
 

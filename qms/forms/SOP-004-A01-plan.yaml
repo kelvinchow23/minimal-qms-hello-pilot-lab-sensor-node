@@ -1,8 +1,8 @@
 # SOP-004-A01 Development plan (appendix to SOP-004; revised with it)
 product: PRX-A-0001        # top-level part number
-iteration: 2
+involvement: agent-driven  # agent-driven, balanced or human-driven (SOP-004 section 3a)
 origin: new                 # new, or existing: an existing design being adopted (SOP-004 section 7a)
-qms_rev: QMS-rev-A          # the minimalQMS release this product is run under
+qms_rev: "1.0.0"            # the minimalQMS release this product runs under (1.0.0 is QMS-rev-A); written by the template tool
 goal: "<one or two sentences>"
 problem: "<what problem it solves, and for whom>"
 addresses: []                # after the first release: the ECRs in work, by ID
@@ -23,4 +23,4 @@ skipped_gates: []            # e.g. [{gate: G1, reason: "..."}]
 items: [hardware]            # e.g. [hardware, software]
 releases: [hardware]         # an item not listed here is released by itself; its requirements are not counted at G3
 # Written at G4 (SOP-004 section 10a): what comes next, in plain sentences. Shown at the top of the project tracker.
-next: []                     # e.g. ["Tag the release PRX-A-0001-revA", "Iteration 2, not started: FI-001 to FI-003"]
+next: []                     # e.g. ["Tag the release PRX-A-0001-revA", "No change request is open. Candidates: FI-001 to FI-003"]

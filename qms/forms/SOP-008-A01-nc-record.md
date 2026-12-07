@@ -5,7 +5,7 @@ raised_by: ae                # id from roles.yaml, or agent plus directing human
 found_in: incoming-inspection # incoming-inspection / test / use / customer / supplier / process
 items:                       # everything affected; use trace to find all units
   - {pn: PRX-A-0003, rev: A, sns: [PRX-A-0003-261125A], lines: [P-0001]}
-status: open                 # open / dispositioned / closed
+status: open                 # open / dispositioned / later: <what closes it> / closed
 disposition: null            # use-as-is / rework / scrap / return
 decided_by: null
 corrective_action_needed: null   # yes / no
