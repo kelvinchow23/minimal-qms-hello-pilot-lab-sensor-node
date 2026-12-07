@@ -41,4 +41,4 @@ time_estimate: 30 min     # per unit, hands-on
 
 ## Record
 Record the build in `builds/B00n/` (SOP-006). Note any step that could not be followed as
-written, and raise an ECR if the instruction needs to change.
+written, and log a redline if the instruction needs to change (after the first release: a change request).

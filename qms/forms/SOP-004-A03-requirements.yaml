@@ -10,6 +10,6 @@
   item: hardware          # hardware or software (or the item's name). A product with both keeps two lists: the plan
                           # states which items this project releases; an item outside that scope is released by itself,
                           # and its requirements are not counted in this release's verification
-  result: null            # pass / fail / not verified
+  result: null            # pass / fail / not verified / accepted: NC-nnn (a failure that a named person accepted; SOP-007 section 6)
   result_note: null       # which units, which steps, or why it is not verified
   evidence: null          # path of the record that shows it

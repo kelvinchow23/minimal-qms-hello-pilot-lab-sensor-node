@@ -8,7 +8,7 @@ Instructions for any AI agent (Claude Code, Codex, Cowork, …) working in this 
 **Lab sensor node** (project code `LSN`): Pilot lab sensor node, used to run minimalQMS end to end before QMS-rev A.
 
 This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook),
-revision `2f617c6` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
+revision `1.0.0` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
 - The procedures (SOPs) are in the minimal-qms-rulebook repo, `sops/`. Shared names, IDs and the
   layout of this repo are defined in its `docs/INTERFACES.md`.
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
@@ -61,7 +61,7 @@ human for approval.
    section 7a). Record the design as found in `02_design/as_found/` before changing anything,
    start the inventory (`qms/forms/SOP-004-A07-as-found-inventory.csv`) at G0, and work in this
    order: complete the CAD, then identify everything that must be bought, then write the build
-   document. Rebuild the design; do not improve it. Note improvements for a later iteration.
+   document. Rebuild the design; do not improve it. Note improvements as future improvements.
 7. **When someone asks to build more units** of the released product ("I want to build 5 more"),
    walk them through a repeat build. They may be new to this repo and to minimalQMS. A repeat
    build changes nothing in the design, so it has no gate and no change request; if something
@@ -104,9 +104,11 @@ human for approval.
    `02_design/reviews/findings.csv` with a recommendation, so the human can accept or
    reject it. Don't resolve findings yourself.
 9. **Work on the current gate only.** Exploring and discussing later work is fine; acting on
-   it is not. Do not register the project before G0, choose parts or allocate part numbers
-   before the design stage (after G1), order anything before the G2 approval, or release
-   (tag) a design before it passes G3. Record ideas for later gates in `worklog.md`. Gates may be passed
+   it is not. Do not register the project before G0, allocate custom part or assembly
+   numbers before the design stage (after G1), order anything before the G2 approval, or release
+   (tag) a design before it passes G3. Off-the-shelf parts are not tied to a gate: one may be
+   added to the OTS library, with its part number and its model, at any time. Record ideas
+   for later gates in `worklog.md`. Gates may be passed
    quickly, even several in one session, but always in order, each with its record and
    approval.
 
@@ -156,9 +158,20 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
 - Tools: MCAD is Fusion, ECAD is KiCad. Design sources live in `02_design/`;
   `03_build_package/` holds only the build documents, flat: `<PN>_assembly_instructions_rev_<X>.pdf` and its
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,
-  `-A04_traveller`, `_A05_incoming.pdf`, `_A06_software.zip`
+  `-A04_traveller`, `-A05_incoming`, `-A06_software`
   (SOP-004 section 9). A04 and A05 also come as CSV for an agent to fill, each recording the CAD version
   it came from. Export the make files before the G2 review.
 - Lists that grow are CSV or YAML, not Markdown tables.
 - Records are plain text a person could read in 20 years.
 - Canadian English spelling.
+- **One minimalQMS release per piece of work.** The project runs under the release in
+  `00_planning/plan.yaml` (`qms_rev`). Do not run `copier update` while a gate group or a
+  change request is in work. When a change request is raised and a later release exists,
+  propose the update as its own pull request first; the human decides. Read the playbook's
+  skills as they stand at that release. The parts library is always used as it is on its
+  `main`: a part number there is never deleted, only marked `Obsolete:` with the reason.
+- **Proofread a person's words when you quote them** in a record (worklog, minutes, an ECR
+  line, a pull request): correct spelling, typing slips, capitals and punctuation, and nothing
+  else. Keep their words, their order and their meaning; do not add, drop or reword, and leave
+  a word as typed when you are not sure what was meant. Do not go back over records already
+  written (SOP-001 section 7).
