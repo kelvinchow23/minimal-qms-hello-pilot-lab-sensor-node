@@ -25,6 +25,15 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   gates and repo paths; a closing "Using this with minimalQMS" section), rulebook PR #78 (the repeat-build
   walk-through is `qms/build-more-units.md` in the product template, no longer a playbook skill) and this
   repository's PR #40 (`AGENTS.md` item 7 and that file, copied by hand until the next `copier update`). None merged.
+- **Merges, on kc's words:** "As long as we have deviations for the screw and power supply I think we're OK. Yes,
+  approve ECR-005. Merge and clean up other branches for the restructure." This answered the agent's question "Merge
+  the five open pull requests (rulebook 78, playbook 30, parts library 31 and 32, LSN 40)?". The agent merges those
+  five and deletes their branches, and the already merged `ecr/005-rev-b`. ECR-005 was already recorded as approved
+  earlier today, on kc's earlier words.
+- **What exists for the screw and the supply (so the record matches kc's condition):** the screw has DEV-002 (build
+  B001, closed), and from rev B the BOM line allows it. The wall supply has no deviation and needed none: B001 used
+  kc's stock supply, which meets the line; its unrecorded source is NC-002. Findings ECR5-1 and ECR5-2 are about what
+  the next build orders, and stay open.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
