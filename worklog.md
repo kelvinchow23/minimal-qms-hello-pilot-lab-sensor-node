@@ -57,6 +57,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   ECJ-0004 fix) merged. Held for kc's review: the release pull request (rulebook 79), which is the release itself
   (it sets every SOP to released), and the tags `QMS-rev-A` and `1.0.0`, the GitHub Release and the playbook tag.
   The release pull request is dated 2026-12-07 and is re-dated if it is merged on another day.
+- **minimalQMS (`qms` work): QMS-rev A released, on kc's words:** "Reviewed. We should be good enough to release
+  rev A." This follows the agent's line to kc that the release means merging the release pull request (rulebook
+  79), the annotated tags `QMS-rev-A` then `1.0.0` on the merge commit with a GitHub Release, and the tag
+  `QMS-rev-A` on the playbook. kc's review: he read the release branch (`release/qms-rev-a`); how far is not
+  stated beyond "Reviewed". Done in that order after this line was written. The parts library is not tagged.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
