@@ -52,6 +52,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   and the lab repository's 6. Not covered, so not merged on these words: parts library 34 (the ECJ-0004 fix, opened
   after; the part stays at DigiKey because Mouser does not sell it), the release pull request and the tags.
   Branches already in `main` were deleted in each repository.
+- **minimalQMS (`qms` work): the release is held, in kc's words:** "Do everything but publish QMS rev A. I still
+  want one last review before we release." Done on those words: this pull request (42) and parts library 34 (the
+  ECJ-0004 fix) merged. Held for kc's review: the release pull request (rulebook 79), which is the release itself
+  (it sets every SOP to released), and the tags `QMS-rev-A` and `1.0.0`, the GitHub Release and the playbook tag.
+  The release pull request is dated 2026-12-07 and is re-dated if it is merged on another day.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
