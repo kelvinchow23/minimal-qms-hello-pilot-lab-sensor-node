@@ -21,7 +21,9 @@ revision `2f617c6` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml
   `docs/INTERFACES.md`, from the form in `qms/forms/`.
 - Work instructions (skills) for the tools are in the playbook, cloned beside this repo:
   `../minimal-qms-playbook/skills/` (CAD, design rules, assembly instructions, purchasing,
-  3D printing). Read the matching `SKILL.md` before tool-specific work.
+  3D printing). Read the matching `SKILL.md` before tool-specific work, to its end: each skill
+  stands alone, and its last section, "Using this with minimalQMS", says where its files and
+  records go in this repo.
 - Off-the-shelf parts, project codes and purchasing tools are in
   [minimal-qms-parts-library](https://github.com/kelvinchow23/minimal-qms-parts-library).
 
@@ -60,6 +62,19 @@ human for approval.
    start the inventory (`qms/forms/SOP-004-A07-as-found-inventory.csv`) at G0, and work in this
    order: complete the CAD, then identify everything that must be bought, then write the build
    document. Rebuild the design; do not improve it. Note improvements for a later iteration.
+7. **When someone asks to build more units** of the released product ("I want to build 5 more"),
+   walk them through a repeat build. They may be new to this repo and to minimalQMS. A repeat
+   build changes nothing in the design, so it has no gate and no change request; if something
+   must change first, that is a change request (SOP-004 section 7).
+   - Read `qms/build-more-units.md` and follow it. It needs the playbook and the
+     parts library cloned beside this repo; say what is missing before starting.
+   - Read back what will be built: the released revision (`README.md`, `03_build_package/`) and
+     what earlier builds left that affects a repeat (a substituted part, a deviation, an open
+     redline, a nonconformance marked `later:`).
+   - Open the next build, `builds/B00n/` (SOP-006 section 5), and take the steps in order: how
+     many units and what is on hand; the order sheet, for their approval before anything is
+     ordered; the released print plates; one traveller per unit; the tests; the release record.
+   - Ask one thing at a time, in plain language, and keep the records for them.
 
 ## Hard rules
 

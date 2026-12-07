@@ -15,6 +15,25 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Not done:** no Fusion milestone `LSN-A-0001 rev B` (Fusion was not open; rev B points at the same version as
   rev A, Fusion LSN-A-0001 v34, and the A02 README says so). Findings ECR5-1 (the listed screw) and ECR5-2 (the
   listed wall supply) stay open for the next build. Parts library PR #32 is not merged.
+- **Released as asked:** pull request #41 merged (cb523ba), tag `LSN-A-0001-revB` on that commit, GitHub Release
+  `LSN-A-0001-revB` with the seven build-package files and the operating and service guide.
+- **For minimalQMS (`qms` time, not on the scorecard): skills stand alone.** kc: "i want the playbook detached as
+  much as possible from the rulebook if possible especially for using skills. sometimes i just want to send my
+  skills to people so they can use them standalone ... i want it one directional where rulebook can use the playbook
+  but not necessarily the other way around. parts library is ok"; then, on putting what ties a skill to minimalQMS in
+  one section at its end, "yea i like the section idea". Done in playbook PR #30 (every skill's body free of SOPs,
+  gates and repo paths; a closing "Using this with minimalQMS" section), rulebook PR #78 (the repeat-build
+  walk-through is `qms/build-more-units.md` in the product template, no longer a playbook skill) and this
+  repository's PR #40 (`AGENTS.md` item 7 and that file, copied by hand until the next `copier update`). None merged.
+- **Merges, on kc's words:** "As long as we have deviations for the screw and power supply I think we're OK. Yes,
+  approve ECR-005. Merge and clean up other branches for the restructure." This answered the agent's question "Merge
+  the five open pull requests (rulebook 78, playbook 30, parts library 31 and 32, LSN 40)?". The agent merges those
+  five and deletes their branches, and the already merged `ecr/005-rev-b`. ECR-005 was already recorded as approved
+  earlier today, on kc's earlier words.
+- **What exists for the screw and the supply (so the record matches kc's condition):** the screw has DEV-002 (build
+  B001, closed), and from rev B the BOM line allows it. The wall supply has no deviation and needed none: B001 used
+  kc's stock supply, which meets the line; its unrecorded source is NC-002. Findings ECR5-1 and ECR5-2 are about what
+  the next build orders, and stay open.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
@@ -184,6 +203,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Rulebook documents and tools trimmed (agent, for minimalQMS), 2026-12-05:** kc: "Some of the docs can be removed. I guess interfaces and ISO 9001 map are important, but some were just planning to get to rev A; those can be removed". On the agent's summary of each document kc said: "I agree, do that". Rulebook PR #77 removes `docs/REVIEW-MODEL.md`, `docs/ROADMAP.md` and `docs/HANDOFF.md`, moves the roadmap's list of what comes after rev A into `CHANGELOG.md`, and removes the unused `tools/render_docx.py`. Kept: `INTERFACES.md`, `ISO9001-MAP.md`, `SOURCES.md`, `RATIONALE.md`, the figures, and the other tools.
 - **Rulebook PR #77 merged and merged branches deleted on kc's word:** "Merge #77 with render_docx removed and delete the merged branches" (2026-12-05). Deleted, local and on GitHub: the branches already merged into `main` in the rulebook, the parts library and this repository. Not touched: branches with an open pull request, and this repository's two unmerged branches `b001/mouser-received` and `bom/match-columns`.
 - **LSN PR #39 merged and two unmerged branches deleted on kc's word:** "Yes, both" (2026-12-05), answering "Merge LSN #39 and delete the two stray LSN branches?". The branches were `bom/match-columns` (PR #22, closed unmerged; its change is carried as FI-005) and `b001/mouser-received` (PR #24, closed unmerged by kc on 2026-12-04). Their commits are no longer on a branch; the closed pull requests remain on GitHub.
+- **Building more units through an agent (agent, for minimalQMS), 2026-12-05:** kc asked how seamless it is to build five more units from the release files, "and not just for me. I want someone else in this organization who has access to my private and public files to be able to seamlessly do the exact same thing". Then: "I don't want a build more units [section]. I want the project set up in a way, and the playbook, to be able to do this when someone asks to build more through an agent. Like they would clone this repo and ask 'I want to build more units' and it should be able to walk them through it. 3MF files should be attached to release." Done, none merged: rulebook PR #78 (agent instructions item 7; a repeat build needs no gate and no change request; the proven print plates go into A02 from G3); playbook PR #30 (new `build-more-units` skill; released plates; the slicer reports every plate); parts library PR #31 (the ordering tools find the product repo from the BOM's path); and item 7 in this repository's `AGENTS.md`, word for word as in the template. Tested by a fresh agent on a throwaway copy of this repository for 5 units: it reached an order sheet (5 purchase reqs, CA$727.80 before tax) and five open travellers. Nothing was ordered, and no build B002 was opened here.
+- **What the test found in this product, not fixed (each changes a released file, so a change request):** no print plate is in the release (the proven one is `builds/B001/B001_print_P1S_3.3mf`, 2 units per plate); the A02 print note does not say the lid prints flipped; no software or SD-card procedure is released, and the operating guide points to an appendix A06 that does not exist; TP-002 names `tools/bringup.py`, which is in `02_design/test_procedures/tools/`; the nylon screws on the BOM have never been fitted (DEV-002); NC-001 and NC-003 close at the next build; the parts library still describes ECX-0001 and ECP-0001 more narrowly than the released BOM allows.
 - **For minimalQMS:** rulebook PR #63 (README template, human review column, G3 checklist, showcase figures). Q42.
 - **Next:** kc's word on merging PR #25, the tag and GitHub Release, the Fusion milestones.
 - **Time:** agent: not tallied; human: not yet estimated for 2026-12-05. The agent's reading: all of this day's work was on minimalQMS itself (`qms`), none on this product, so nothing is added to the scorecard.
