@@ -1,25 +1,24 @@
 ---
 assembly: LSN-A-0001
 rev: B
-status: draft for approval   # ECR-005, asked for by kc 2026-12-06. Rev A: approved for build at G2 (DR-003, kc 2026-11-27), released 2026-12-04 (DR-004)
+status: released   # 2026-12-07, ECR-005, approved by kc. Rev A: approved for build at G2 (DR-003, kc 2026-11-27), released 2026-12-04 (DR-004)
 time_estimate: 40 min    # per unit, hands-on, plus SD card preparation; correct after the first build
 source: "Fusion: LSN-A-0001 v34"   # not changed by rev B. v33 redline RL-008, v34 base and lid shown in orange; 2026-12-04 (v32 build fix B001-C2; v31 at G2)
 ---
 
 # Assembly instruction: LSN-A-0001 Lab Sensor Node
 
-The controlled document is **LSN-A-0001 rev B**, flat in `03_build_package/` (a draft until ECR-005 is approved;
-released files gain the release date in their names). Rev A, released 2026-12-04, is in the tag and the GitHub
-Release `LSN-A-0001-revA`.
+The controlled document is **LSN-A-0001 rev B**, released 2026-12-07 (ECR-005), flat in `03_build_package/`.
+Rev A, released 2026-12-04, is in the tag and the GitHub Release `LSN-A-0001-revA`.
 
 | Part | File |
 |---|---|
-| Main document: assembly instruction | `LSN-A-0001_assembly_instructions_rev_B.pdf` |
-| A01 bill of materials, for ordering | `LSN-A-0001-A01_bom_rev_B.csv` |
-| A02 make files (the released print plate, STL to slice, `.f3d` and STEP backups) | `LSN-A-0001-A02_make_files_rev_B.zip` |
-| A03 test (in-process and final checks, TP-002 hardware bring-up, AN-001, AN-002) | `LSN-A-0001-A03_test_rev_B.pdf` |
-| A04 build traveller, one per unit (step, final and test sign-offs, comments, NC, notes and photos) | `LSN-A-0001-A04_traveller_rev_B.pdf` and `.csv` |
-| A06 SD card preparation and hardware test tools (`card_preparation.md`, `bringup.py`, `plot_log.py`) | `LSN-A-0001-A06_software_rev_B.zip` |
+| Main document: assembly instruction | `LSN-A-0001_assembly_instructions_rev_B_261207.pdf` |
+| A01 bill of materials, for ordering | `LSN-A-0001-A01_bom_rev_B_261207.csv` |
+| A02 make files (the released print plate, STL to slice, `.f3d` and STEP backups) | `LSN-A-0001-A02_make_files_rev_B_261207.zip` |
+| A03 test (in-process and final checks, TP-002 hardware bring-up, AN-001, AN-002) | `LSN-A-0001-A03_test_rev_B_261207.pdf` |
+| A04 build traveller, one per unit (step, final and test sign-offs, comments, NC, notes and photos) | `LSN-A-0001-A04_traveller_rev_B_261207.pdf` and `.csv` |
+| A06 SD card preparation and hardware test tools (`card_preparation.md`, `bringup.py`, `plot_log.py`) | `LSN-A-0001-A06_software_rev_B_261207.zip` |
 | Product software | not part of the document: a working draft in `02_design/software/lsn-node/`, a separate item since ECR-003, verified by TP-001, TP-003, TP-004 |
 
 The CSV copy of A04 is the same form for an agent or a spreadsheet to fill; a filled copy goes

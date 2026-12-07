@@ -3,9 +3,9 @@ Document no.,LSN-A-0001-A04
 Rev,B
 Assembly name,Lab Sensor Node
 Assembly no.,LSN-A-0001
-Status,Draft for approval (ECR-005)
-Date,2026-12-06
-Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, asked for by kc 2026-12-06; not yet approved"
+Status,Released
+Date,2026-12-07
+Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07"
 Design source,Fusion LSN-A-0001 v34
 
 serial_number,

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Product | `LSN-A-0001` rev `B` (change request ECR-005: documents only). The hardware is that of rev A, released 2026-12-04 (DR-004); units built to rev A need no change |
-| Guide status | Rev B, draft for approval with ECR-005 (2026-12-06). Rev A was issued 2026-12-04 with the release of rev A (DR-004, kc), as drafted. Changed in rev B: section 7 names the card preparation in appendix A06, which now exists; section 8 says where the test tool is. Two items are not confirmed and are marked so below |
+| Guide status | Rev B, issued 2026-12-07 with the release of rev B (ECR-005, kc). Rev A was issued 2026-12-04 with the release of rev A (DR-004, kc), as drafted. Changed in rev B: section 7 names the card preparation in appendix A06, which now exists; section 8 says where the test tool is. Two items are not confirmed and are marked so below |
 | Human review | **Not reviewed by a person.** Written by the agent. kc, 2026-12-05: "i just opened the operating/servce manual for the first time (didnt even know it existed)" |
 | Software it runs with | Bring-up tool `bringup.py` (hardware test). The product software `lsn-node` v0.1.1 is a separate item, still a draft |
 | Written from | `requirements.yaml`, `risks.csv`, build B001 (travellers, redlines, `test_results.csv`, the 17.7 h logs of both units), `worklog.md`. Form: minimalQMS SOP-004-A08 (proposed in rulebook PR #61, newer than the minimalQMS revision this repo is pinned to; QMS finding Q38) |

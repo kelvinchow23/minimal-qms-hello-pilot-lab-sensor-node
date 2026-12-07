@@ -2,6 +2,21 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-07: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
+- **ECR-005 approved and rev B released, on kc's words:** "What was I missing for releasing LSN-A-0001? File looks good, let's close the ECR. I assume your rev documents will be correct. Please approve and release." The agent takes this as
+  three things, each named in it: the approval of ECR-005 (pull request #41), closing the change request by merging
+  that pull request, and the release of LSN-A-0001 rev B (tag `LSN-A-0001-revB` with a GitHub Release). Done in that
+  order after this line was written.
+- **How far kc checked rev B, in kc's words:** "File looks good" (which file is not stated) and "I assume your rev
+  documents will be correct". The project page says so: the rev B changes were not reviewed in detail.
+- **Stamped:** title blocks say Released, 2026-12-07; the files in `03_build_package/` carry `_261207`; inside A02
+  the base and lid keep rev A and `_261204`. ECR-005 is `approved`; `plan.yaml` says no change request is open; one
+  scorecard row for ECR-005.
+- **Not done:** no Fusion milestone `LSN-A-0001 rev B` (Fusion was not open; rev B points at the same version as
+  rev A, Fusion LSN-A-0001 v34, and the A02 README says so). Findings ECR5-1 (the listed screw) and ECR5-2 (the
+  listed wall supply) stay open for the next build. Parts library PR #32 is not merged.
+- **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
+
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **Change request ECR-005 raised, on kc's words:** "sure raise ECR-005. address all open issues please and thank
   you". Before that kc asked whether the 3MF could simply be added to the released A02 ("i do want it part of A02 so
