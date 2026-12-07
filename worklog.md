@@ -15,6 +15,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Not done:** no Fusion milestone `LSN-A-0001 rev B` (Fusion was not open; rev B points at the same version as
   rev A, Fusion LSN-A-0001 v34, and the A02 README says so). Findings ECR5-1 (the listed screw) and ECR5-2 (the
   listed wall supply) stay open for the next build. Parts library PR #32 is not merged.
+- **Released as asked:** pull request #41 merged (cb523ba), tag `LSN-A-0001-revB` on that commit, GitHub Release
+  `LSN-A-0001-revB` with the seven build-package files and the operating and service guide.
+- **For minimalQMS (`qms` time, not on the scorecard): skills stand alone.** kc: "i want the playbook detached as
+  much as possible from the rulebook if possible especially for using skills. sometimes i just want to send my
+  skills to people so they can use them standalone ... i want it one directional where rulebook can use the playbook
+  but not necessarily the other way around. parts library is ok"; then, on putting what ties a skill to minimalQMS in
+  one section at its end, "yea i like the section idea". Done in playbook PR #30 (every skill's body free of SOPs,
+  gates and repo paths; a closing "Using this with minimalQMS" section), rulebook PR #78 (the repeat-build
+  walk-through is `qms/build-more-units.md` in the product template, no longer a playbook skill) and this
+  repository's PR #40 (`AGENTS.md` item 7 and that file, copied by hand until the next `copier update`). None merged.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
