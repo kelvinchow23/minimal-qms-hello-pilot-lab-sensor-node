@@ -70,6 +70,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   migrated to the released forms' newer fields: `plan.yaml` has no `problem` or `addresses`, and the scorecard's
   first column is `iteration`, not `work`. Checks: 55 YAML and CSV files parse; the tracker runs; the release
   check finds nothing blocking; the parts check passes (83 library parts, 3 custom parts, 0 errors).
+- **Merge of the update, on kc's words:** "Merge #44". Written before the merge.
 - **Time (the agent's estimate; product work, `release`):** agent about 0.5 h; kc under 5 min.
 
 ## 2026-12-06: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
