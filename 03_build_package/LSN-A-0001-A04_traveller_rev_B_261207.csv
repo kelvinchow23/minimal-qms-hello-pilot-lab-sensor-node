@@ -1,11 +1,11 @@
 Title,Build traveller (one per unit)
 Document no.,LSN-A-0001-A04
-Rev,A
+Rev,B
 Assembly name,Lab Sensor Node
 Assembly no.,LSN-A-0001
 Status,Released
-Date,2026-12-04
-Approval,"Approved for build: DR-003, kc 2026-11-27. Released: DR-004 (G3 and G4), kc 2026-12-04, after build B001"
+Date,2026-12-07
+Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07"
 Design source,Fusion LSN-A-0001 v34
 
 serial_number,
@@ -27,7 +27,7 @@ Step 7,Green LED on the Pi lights; TP-002 step 1 finds both sensors,,,,,
 Final,"8 screws fitted and snug (4 Pi, 2 per sensor board)",,,,,
 Final,Lid snapped on all four sides,,,,,
 Final,"Label applied: serial number and ""Monitoring only""",,,,,
-First unit only,Assembled unit within 100 × 100 × 100 mm (REQ-007),,,,,
+First unit only,"Assembled unit within 100 × 100 × 100 mm, measured with the calipers (equipment EQ-002) (REQ-007)",,,,,
 First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
 TP-002,"Hardware bring-up and sensor response; i2cdetect -y -q 1: 0x59 and 0x77; First readings 10-40 °C, 10-90 %RH, 900-1100 hPa, VOC index; Settled after 1 h (last 10 min within 0.3 °C of the 10 min before), offset from the room recorded; Hand over the vents: temperature, humidity and VOC index rise, then fall back within 15 min; Pressure within ±5 hPa of the weather station; More than one unit: difference between units recorded; Full procedure in A03",,,,,
 
