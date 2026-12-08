@@ -27,7 +27,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Records:** ECR-006 line; REQ-001, REQ-007 and REQ-008 changed, REQ-013 extended; those and REQ-003 and REQ-015 are
   `not verified (ECR-006)`; RISK-001, -004, -005 and -013 reopened, RISK-015 and RISK-016 added; FI-001 and FI-002
   taken up; finding ECR6-1 (new top-assembly PN or rev C) for kc; plan.yaml make_buy and next.
-- **Not decided:** the REQ-007 limit in mm (set from the board sizes in design); how many units to build; ECR6-1.
+- **ECR6-1 decided,** kc, 2026-12-08: "Rev C. PCB gets its own top level assembly which is LSN-A-0002, with the PCB itself being a part (that we never get because they should all come assembled)." The unit is LSN-A-0001 rev C; the sensor board is the assembly LSN-A-0002 rev A (the KiCad skill: bare PCB a custom part, assembled board an assembly). The agent had recommended a new top-assembly PN; kc chose rev C.
+- **Not decided:** the REQ-007 limit in mm (set from the board sizes in design); how many units to build.
 - **Next:** the design of the change: KiCad sensor board, Fusion housing, BOM with a cheaper memory card, build
   document, TP-002 and the bring-up tool for six sensors. Custom PNs are allocated when the design starts.
 - **Earlier today (not this product's time unless said):** LSN issues #9 and #26 closed with links to #8 and #25, late
