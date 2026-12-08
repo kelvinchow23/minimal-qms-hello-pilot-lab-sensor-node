@@ -2,6 +2,42 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-08: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **ECR-006 raised, agent-driven,** on kc's words: "Start ECR and kickoff. We want agent driven." The approval is
+  one pull request, before anything is ordered (SOP-004 section 7).
+- **Why, in kc's words:** "I see the parts are too expensive if we want to duplicate multiple." "I notice that in
+  tandem I am more confident that these sensors I can trust more. So I want redundant sensors that do not have the
+  same failure mode. I want to make a PCB with these sensors instead of relying on these Qwiic parts. This will also
+  shrink the housing." "Cost and sizing is what we care about for scaling number of units." "That SD card was too
+  expensive too, we can find a replacement." Cost is the reason for the change, not a requirement (kc: "cost is not a
+  requirement").
+- **Scope agreed in the conversation:**
+  - The controller (Raspberry Pi Zero 2 W) and the Qwiic SHIM stay. kc: "I'm good with the I2C Qwiic SHIM still being
+    there and routed to on board that's heat isolated from the Pi." Sourcing a controller to solder on the board was
+    looked at (the CM0 module) and dropped (kc: "forget the sourcing Pi from them").
+  - Stacked: the controller on top, the sensor board in its own chamber below, a floor between, each chamber vented
+    (kc: "sure stack and shrink sizing"). Takes up FI-001 (lid key, new housing) and FI-002 (heat).
+  - Two sensors of different makes per quantity, each logged. The agent proposed BME280 + SHT45 (temperature,
+    humidity), BME280 + LPS22 (pressure), SGP40 + ENS160 (VOC), and one I2C multiplexer with each set on its own
+    channel, since a second bus cannot come through the SHIM. kc on diversity: "there's only so many diverse pairs
+    that can exist ... I guess it's fine for now but it can't extend for everything." Parts are chosen in the design
+    of this change; none is confirmed.
+  - What the redundancy covers: one sensor failing or drifting. Not the controller, card, supply, cable or
+    multiplexer, and not heat that biases both sensors of a pair; a second unit beside it covers those (RISK-015).
+- **Records:** ECR-006 line; REQ-001, REQ-007 and REQ-008 changed, REQ-013 extended; those and REQ-003 and REQ-015 are
+  `not verified (ECR-006)`; RISK-001, -004, -005 and -013 reopened, RISK-015 and RISK-016 added; FI-001 and FI-002
+  taken up; finding ECR6-1 (new top-assembly PN or rev C) for kc; plan.yaml make_buy and next.
+- **Not decided:** the REQ-007 limit in mm (set from the board sizes in design); how many units to build; ECR6-1.
+- **Next:** the design of the change: KiCad sensor board, Fusion housing, BOM with a cheaper memory card, build
+  document, TP-002 and the bring-up tool for six sensors. Custom PNs are allocated when the design starts.
+- **Earlier today (not this product's time unless said):** LSN issues #9 and #26 closed with links to #8 and #25, late
+  (both ECRs were approved earlier); rulebook PR #80 (open tracker items reviewed at release) and other minimalQMS work
+  under `qms`; a check of the two B001 units' logs over Tailscale (both running since 2026-12-03; VOC spikes on
+  weekday working hours).
+- **Time (this ECR's kickoff, the agent's reading: product work):** agent about 0.75 h on requirements and planning;
+  human hands-on 0.3 to 0.5 h on requirements, from the message times. The earlier minimalQMS work is `qms` and is not
+  estimated here.
+
 ## 2026-12-07: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **ECR-005 approved and rev B released, on kc's words:** "What was I missing for releasing LSN-A-0001? File looks good, let's close the ECR. I assume your rev documents will be correct. Please approve and release." The agent takes this as
   three things, each named in it: the approval of ECR-005 (pull request #41), closing the change request by merging
