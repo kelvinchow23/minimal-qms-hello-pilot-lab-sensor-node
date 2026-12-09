@@ -157,6 +157,24 @@ What these show:
 - **Software can add to it.** Cutting the Pi's power helps in proportion to the power saved, and can be done on
   top of raising the Pi.
 
+### The real CAD after the raise (2026-12-09)
+
+kc chose the raise ("Yes, raise it"). It was modelled in Fusion (LSN-0005 Body v2, LSN-A-0001 v41), and the CFD was
+run again on the exported make files, on the same mesh (case `ycad`, 71,280 cells, converged):
+
+| Sensor | Above room, °C |
+|---|---|
+| SHT40 | 2.71 |
+| HDC3020 | 2.74 |
+| BME688 | 2.38 |
+| LPS22HH | 2.87 |
+| Pi package (RP3A0) | 30.9 |
+| Pi-chamber air | 9.1 |
+
+This agrees with the earlier estimate for the raise (2.72 °C at the SHT40), so the CAD has what the study assumed: about
+half the offset of the design before the raise (5.4 °C). The first rev C unit checks it against a reference thermometer
+(TP-002).
+
 ## Limits
 
 - **Network model.** It is lumped, not CFD. Its ranking of the variants is more reliable than its absolute values.
@@ -171,8 +189,8 @@ What these show:
 
 ## Next
 
-- Raise the Pi 10 mm (taller standoffs, body 10 mm taller), and check the real CAD geometry with the same CFD.
-  Optionally trim the Pi's power in software.
+- Done: the Pi is raised 10 mm in the CAD, and the CFD of the real CAD gives 2.7 °C at the SHT40. Optionally trim the
+  Pi's power in software; measure the first unit against a reference thermometer (TP-002).
 - Measure the first rev C unit beside a reference thermometer, as part of TP-002.
 
 ## Files

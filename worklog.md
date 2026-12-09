@@ -21,7 +21,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   bosses show), instruction, A01 to A06 rebuilt. BOM lines unchanged.
 - **Findings raised:** ECR6-10 (the 50 mm Qwiic cable is now about the length of its run: recommend the 100 mm
   ECW-0001), ECR6-11 (14 mm free-standing Pi bosses: accept, check on the first unit).
-- **Not done:** the CFD of the real CAD (case `ycad`, queued until 2.6 GB of RAM is free; Fusion holds 4.3 GB).
+- **CFD of the real CAD** (case `ycad`, run once 2.6 GB of RAM was free): SHT40 2.71 degC above room, as estimated.
 - **Checks:** parts library `check.py`: 0 errors. CAD BOM: quantities unchanged (HWB-0037 x 3 still not modelled,
   ECR6-8). Every YAML, CSV and JSON record parses. `lifecycle.py --release-check`: 22 items block a release (19 as
   before plus ECR6-9 to ECR6-11), as expected before the build.
@@ -29,7 +29,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   ECW-0002; the first unit checks that it reaches J1 without strain. Then kc: "Actually, just use 100." W1 is now
   the 100 mm ECW-0001: LSN-A-0001 v42 (ghost replaced), BOM, steps 7 and 8 (the spare length is tucked under the Pi),
   the pooled needs file in lab-private. Unit parts cost 0.04 less (1.37 against 1.41).
-- **Next:** the `ycad` CFD result; then kc's yes or no on pull request #45.
+- **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
   playbook PRs #36 and #37); kc about 30 to 60 min design (the thermal conversation) and 5 to 10 min qms.

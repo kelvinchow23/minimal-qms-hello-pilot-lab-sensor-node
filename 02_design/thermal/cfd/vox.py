@@ -1,6 +1,6 @@
 """Voxelise the housing STLs (assembly coordinates, mm) onto a rectilinear grid by ray parity along z."""
 import numpy as np
-MF = '../../build_document/make_files/'   # run from 02_design/thermal/cfd
+MF = 'C:/Users/kthch/Documents/github/minimal-qms-hello-pilot-lab-sensor-node/02_design/build_document/make_files/'
 PARTS = {'tray': ('LSN-0004_tray_rev_A.stl', -14.0), 'body': ('LSN-0005_body_rev_A.stl', 0.0), 'lid': ('LSN-0006_lid_rev_A.stl', 18.0)}
 
 

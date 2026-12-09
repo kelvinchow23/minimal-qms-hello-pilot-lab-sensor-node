@@ -8,6 +8,12 @@ import vox
 import mshwrite
 
 variant = sys.argv[1]
+# 'cad': the real CAD after the raise (LSN-0005 Body v2, LSN-A-0001 v41): body 28 mm tall, lid on top at z 28, the Pi
+# 10 mm higher on its bosses. The make-files STL of the body is now v2, so the older variants no longer rebuild from it.
+CAD = variant == 'cad'
+ZTOP = 30 if CAD else 20
+if CAD:
+    vox.PARTS['lid'] = (vox.PARTS['lid'][0], 28.0)
 
 
 def band(*segs):
@@ -19,7 +25,7 @@ def band(*segs):
 
 if len(sys.argv) > 3 and sys.argv[3] == 'coarse-y':
     # 2 mm along the unit, 1 mm across it and up: resolves a 3 mm chimney
-    xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 45)); ze = band((-14, 20, 34))
+    xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 45)); ze = band((-14, ZTOP, ZTOP + 14))
 elif variant == 'test' or (len(sys.argv) > 3 and sys.argv[3] == 'coarse'):
     xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 24)); ze = band((-14, 20, 34))
 elif len(sys.argv) > 3 and sys.argv[3] == 'fine':
@@ -84,8 +90,9 @@ if FLIP:
             sl[np.ix_(cols, lo_)] = 0
 else:
     # Pi Zero 2 W: board and the RP3A0 package
-    box(4, -32.5, 32.5, -13.5, 16.5, 6.0, 7.5)
-    box(5, -13.0, 2.0, -7.0, 8.0, 7.5, 8.5)
+    dzp = 10.0 if CAD else 0.0
+    box(4, -32.5, 32.5, -13.5, 16.5, 6.0 + dzp, 7.5 + dzp)
+    box(5, -13.0, 2.0, -7.0, 8.0, 7.5 + dzp, 8.5 + dzp)
     # sensor board LSN-A-0002 (top face at z = -6.5) and the sensors read for temperature
     box(6, -33.0, 33.0, -14.5, 14.5, -8.0, -6.5)
     box(7, -23.25, -21.75, 9.25, 10.75, -6.5, -6.0)     # SHT40 (U2)
