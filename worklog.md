@@ -53,10 +53,20 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
     -11 and -19 marked overtaken by the stacked housing, for kc to close; FI-001 and FI-007 marked as no longer
     applying, for kc to close.
   - Build package rebuilt.
+- **Cheaper sources (ECR6-28),** kc: "No, it's either PiShop or McMaster; both are the same. In our BOM we will list the
+  cheaper source. Same for SD cards." and "Think we can get a pack of a few SD cards off Amazon for cheap; do that while
+  you are at it to get the BOM lower."
+  - Checked: Digi-Key has no cheaper M2.5 x 12 male-female nylon standoff; Mouser, Amazon.ca and Memory Express could
+    not be read (bot checks); PiShop sells the 4-pack at 0.95 CAD; the 380-piece kit holds only 10 of the standoffs.
+  - BOM H2 now PiShop SKU 1149, McMaster 95783A058 the second source; parts library HWS-0006 notes name PiShop
+    (library PR #36). Memory card ECX-0001 listed as Lexar 633x 32 GB A1 V10 at Canada Computers, 19.99 CAD, in
+    place of the 64 GB SanDisk at 51.53; an Amazon.ca multi-pack still to be picked by kc (not readable here).
+  - Unit cost now 108.80 CAD with the board estimate (rev B 143.71). Build package rebuilt.
 - **Blocked:** a new JLCPCB upload needs kc's OK.
 - **Time (the agent's reading):** agent about 4 h design (board layout and routing twice, base, plate, assembly,
   standoffs) and 1.5 h documentation (build document, records, renders); 0.3 h qms (the part-number clash); kc about
-  15 min design (the questions and the notch) and 2 min part_selection (the download OK).
+  15 min design (the questions and the notch) and 2 min part_selection (the download OK); then agent about 0.7 h
+  part_selection (standoff and card sources) and kc about 5 min part_selection.
 
 ## 2026-12-09 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Thermal study of rev C** (`02_design/thermal/README.md`, finding ECR6-9): a heat-flow model and Ansys Fluent CFD
