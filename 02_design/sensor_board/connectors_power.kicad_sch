@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "fe2f7485-82c4-42ac-9f62-4c078def27b8")
+	(uuid "70c4f296-e86e-4798-8fd5-5408e2f01a8d")
 	(paper "A4")
 	(title_block
 		(title "LSN-A-0002 Sensor board: Connectors and power")
@@ -1201,7 +1201,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "b57ca792-e8d6-4859-8333-1cd8d6898afa")
+		(uuid "46e6d8fd-e576-4fb7-bc68-471e76eef81f")
 	)
 	(rectangle
 		(start 15.24 25.4)
@@ -1213,41 +1213,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "fe66c398-d1cf-43a1-896b-4ec5d7ab9883")
-	)
-	(text "Power light: about 1 mA, dim on purpose\n((3.3 V - 2.0 V) / 1 kohm)"
-		(exclude_from_sim no)
-		(at 66.04 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "11cdc6a8-0208-4899-906a-c78f5da01434")
-	)
-	(text "Qwiic input, power entry and test points"
-		(exclude_from_sim no)
-		(at 16.51 29.21 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "6798dbd7-d62f-48cc-8301-8fad66177dca")
-	)
-	(text "Test points: TP1 +3V3, TP2 GND, TP3 SDA, TP4 SCL (upstream bus)"
-		(exclude_from_sim no)
-		(at 17.78 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "88f9ba59-02dd-4e5b-974d-7abf508be43d")
+		(uuid "cae2124e-3f55-4fc4-9c46-31633be7ba18")
 	)
 	(text "Bus pull-ups and spare Qwiic port"
 		(exclude_from_sim no)
@@ -1259,29 +1225,30 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a4b2f181-621f-4330-b080-5c28cb6f165a")
+		(uuid "34a31c6b-f8e3-418e-a279-14c06b1946f4")
 	)
-	(text "R3, R4: 4.7 kohm bus pull-ups, as a Qwiic board carries.\nWith the Pi's own 1.8 kohm the bus sees about 1.3 kohm."
+	(text "Qwiic input, power entry and test points"
 		(exclude_from_sim no)
-		(at 116.84 86.36 0)
+		(at 16.51 29.21 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "39311cb9-a43a-4bef-9b5d-a7f03ae7392d")
+	)
+	(text "Power light: about 1 mA, dim on purpose\n((3.3 V - 2.0 V) / 1 kohm)"
+		(exclude_from_sim no)
+		(at 66.04 77.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "c9025fcf-cd86-4af1-81ce-11d7f22bda44")
-	)
-	(text "F1: 250 mA hold. The board draws about 20 mA;\nthe spare port J2 shares the fuse."
-		(exclude_from_sim no)
-		(at 38.1 33.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "de67aa2d-3377-4c7e-ba81-55a9893984c8")
+		(uuid "3c69601e-574e-461a-8615-28ce9f4909ab")
 	)
 	(text "J2: spare Qwiic port on the same bus, for a sensor added later"
 		(exclude_from_sim no)
@@ -1292,55 +1259,48 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e2fbb4df-4938-49c2-b32d-6970e7ce0483")
+		(uuid "841effa1-0dc1-465d-b163-570ad4b5c7ce")
 	)
-	(no_connect
-		(at 35.56 71.12)
-		(uuid "0b6952c3-ce71-4b32-a2fd-e48608c386cb")
+	(text "Test points: TP1 +3V3, TP2 GND, TP3 SDA, TP4 SCL (upstream bus)"
+		(exclude_from_sim no)
+		(at 17.78 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9598ae26-fc42-4f74-a2b4-bc934abb78db")
+	)
+	(text "R3, R4: 4.7 kohm bus pull-ups, as a Qwiic board carries.\nWith the Pi's own 1.8 kohm the bus sees about 1.3 kohm."
+		(exclude_from_sim no)
+		(at 116.84 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "aa22af1b-8483-48a1-aef2-4438dda8cecb")
+	)
+	(text "F1: 250 mA hold. The board draws about 20 mA;\nthe spare port J2 shares the fuse."
+		(exclude_from_sim no)
+		(at 38.1 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b7f51769-b30f-4dc0-8587-d5dcd585c4fa")
 	)
 	(no_connect
 		(at 180.34 71.12)
-		(uuid "5ca4945d-a18e-427b-b99e-87286d380f3a")
+		(uuid "711fd0cf-bbc4-463b-89cc-90658df995b0")
 	)
-	(wire
-		(pts
-			(xy 40.64 64.77) (xy 48.26 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2be39eda-86fe-48f3-ad26-59f352e359fd")
-	)
-	(wire
-		(pts
-			(xy 128.27 63.5) (xy 125.73 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37392be3-b5df-435c-b838-a97353924566")
-	)
-	(wire
-		(pts
-			(xy 86.36 91.44) (xy 96.52 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ba5f6d6-bea1-4da2-948d-a44423001dab")
-	)
-	(wire
-		(pts
-			(xy 33.02 55.88) (xy 33.02 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40574d44-8d17-4fd7-9190-8d34b32b126a")
+	(no_connect
+		(at 35.56 71.12)
+		(uuid "7a311454-18b3-4bc9-8b22-514e73aee30e")
 	)
 	(wire
 		(pts
@@ -1350,87 +1310,17 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "439ecb5b-38b5-4e88-943e-bd8807c66c18")
+		(uuid "01bd463c-4b2a-41db-9886-2ce32c8237c8")
 	)
 	(wire
 		(pts
-			(xy 86.36 43.18) (xy 96.52 43.18)
+			(xy 33.02 55.88) (xy 33.02 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4ca54b7e-012d-4a7a-b806-5b9075fe31e9")
-	)
-	(wire
-		(pts
-			(xy 68.58 101.6) (xy 68.58 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5373f279-56c5-461d-971c-8e8fad4d12ed")
-	)
-	(wire
-		(pts
-			(xy 33.02 43.18) (xy 41.91 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "553eaa7b-4ce5-43a5-9ac7-ad1f448ad623")
-	)
-	(wire
-		(pts
-			(xy 49.53 43.18) (xy 60.96 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57b4e334-b066-4edc-930f-5d70bd4e59dc")
-	)
-	(wire
-		(pts
-			(xy 135.89 63.5) (xy 138.43 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "634bbf6b-7a69-46c1-a484-46265f6bc37b")
-	)
-	(wire
-		(pts
-			(xy 71.12 55.88) (xy 71.12 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "730c742d-ff44-4bdd-8d94-b9d9ea4bd524")
-	)
-	(wire
-		(pts
-			(xy 53.34 101.6) (xy 53.34 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73bfa3ff-d18a-4c23-ac15-a4ef894dd8d8")
-	)
-	(wire
-		(pts
-			(xy 175.26 62.23) (xy 167.64 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7dc496c-0dd0-4ac2-8e19-43e327bd80c1")
+		(uuid "0d8afcef-66e1-42aa-b40a-0b6558bfec4a")
 	)
 	(wire
 		(pts
@@ -1440,7 +1330,37 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c47c3531-ea7c-46a4-88ff-4c16e39340ff")
+		(uuid "1398559b-86ce-4a1b-bbc6-edd557a36e37")
+	)
+	(wire
+		(pts
+			(xy 33.02 43.18) (xy 41.91 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d006567-d085-436d-a75f-03dcaf4baec7")
+	)
+	(wire
+		(pts
+			(xy 53.34 101.6) (xy 53.34 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b3da0b6-c57b-49d1-9826-5f2de557d3ea")
+	)
+	(wire
+		(pts
+			(xy 135.89 63.5) (xy 138.43 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "402b4205-4f28-4f5e-b950-a90a38d565e0")
 	)
 	(wire
 		(pts
@@ -1450,7 +1370,27 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e39ea5e8-625b-4811-940d-031c225fd557")
+		(uuid "4800c9b8-10b3-47de-acfa-eb28eb61ae6c")
+	)
+	(wire
+		(pts
+			(xy 175.26 62.23) (xy 167.64 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a3b8cff-62dc-4a64-9120-c6a8b3f4a0d2")
+	)
+	(wire
+		(pts
+			(xy 68.58 101.6) (xy 68.58 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f2e388c-2cd2-41f2-99eb-22f2144ad02b")
 	)
 	(wire
 		(pts
@@ -1460,7 +1400,67 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7fd7ca9-05a4-4b95-b576-9a9e0b03815f")
+		(uuid "6376dfcc-5778-4c6d-a65c-168b045a312d")
+	)
+	(wire
+		(pts
+			(xy 71.12 55.88) (xy 71.12 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68dade3d-6c0b-4b76-b64c-52948cdd1e32")
+	)
+	(wire
+		(pts
+			(xy 49.53 43.18) (xy 60.96 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c017d09-cfb1-4cd7-bffc-e9cb948dc100")
+	)
+	(wire
+		(pts
+			(xy 40.64 64.77) (xy 48.26 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85788bc4-fa14-4fae-b574-2fca5955d1f7")
+	)
+	(wire
+		(pts
+			(xy 128.27 63.5) (xy 125.73 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a72b0397-9d49-45a6-94c2-9f9e9f181218")
+	)
+	(wire
+		(pts
+			(xy 86.36 91.44) (xy 96.52 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bffdd444-98af-4788-a039-fd0a3b35a6c3")
+	)
+	(wire
+		(pts
+			(xy 86.36 43.18) (xy 96.52 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2ca7785-0162-47f1-9869-7bef87247381")
 	)
 	(label "+3V3_IN"
 		(at 33.02 43.18 180)
@@ -1470,7 +1470,103 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d646e5c9-33c4-4229-abdc-37fb7b9acc5d")
+		(uuid "57e3c95b-378e-4dff-bd27-0324569f75bb")
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 125.73 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3dee2d56-bcb3-4648-aadc-b12537aaa5c1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 167.64 62.23 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "402e43a5-86fb-4cdb-96b3-2430c55dbf00")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 68.58 104.14 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "74be1ad4-b1f7-473d-ba0d-fcda5ff7a5a4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 48.26 64.77 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "74d32235-b93c-43f8-bd0d-ea8aedb48fd3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 48.26 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
@@ -1482,7 +1578,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1f27bc55-c1a6-477d-afb5-fc5146e9d284")
+		(uuid "8a65c310-f465-48fd-a60c-d474994f0a89")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 53.34 104.14 0)
 			(hide yes)
@@ -1506,129 +1602,9 @@
 			)
 			(justify right)
 		)
-		(uuid "3e2278f2-ba4f-433c-9e98-9d878ff56fbc")
+		(uuid "dd25795c-1e9b-4bb1-a073-f276b7bdee82")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 167.64 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 68.58 104.14 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4cded0d8-6e30-44d3-9966-2a71c695a9d9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 68.58 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 125.73 71.12 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6fa75921-06b5-472a-95c3-53b255bcec56")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 125.73 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 48.26 64.77 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "701ce4b9-22f7-4e4a-8278-1298eefcbd4a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SDA"
-		(shape bidirectional)
-		(at 167.64 62.23 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "89948d11-9a76-4241-8914-dceb577760b6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SDA"
-		(shape bidirectional)
-		(at 48.26 62.23 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "98d41ee8-ce4b-4c1a-8a79-326865a68f8d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1650,7 +1626,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e59f9705-8589-4844-9efb-6e70dfa565cd")
+		(uuid "eb9d9258-5ff6-4c6b-8c63-5cd29ef85ed9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 125.73 63.5 0)
 			(hide yes)
@@ -1661,6 +1637,131 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 48.26 62.23 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f315d263-4d1f-4a2b-a86a-0c65b0cce033")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 48.26 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0a90f998-2679-4317-b7a0-8a601070f60c")
+		(property "Reference" "R4"
+			(at 132.08 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 132.08 73.66 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 132.08 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 132.08 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ECE-0010"
+			(at 132.08 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 132.08 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b709561-92ad-48b3-8559-7c42ce1d58d3")
+		)
+		(pin "2"
+			(uuid "b2e367ef-9056-42b2-bcb8-1f73f1e6c9dc")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "R4")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -1675,7 +1776,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "03b487ae-8fe5-4c77-b967-1027de7ffcb1")
+		(uuid "11ebf4f2-fc4a-4b1e-b945-3d1b291366b9")
 		(property "Reference" "J2"
 			(at 189.23 54.61 0)
 			(show_name no)
@@ -1754,23 +1855,23 @@
 			)
 		)
 		(pin "2"
-			(uuid "e69862f9-7e8b-4181-953c-6f79ec391d56")
+			(uuid "47764cdc-e4e5-4def-8747-492cc38409dc")
 		)
 		(pin "1"
-			(uuid "c237e60e-14cc-4d2d-a7b6-35f08a776bd5")
+			(uuid "84f5b3b4-dd5d-4911-b781-1eb16bdb82a3")
 		)
 		(pin "3"
-			(uuid "cee84d21-7c75-4dc6-8773-fa3cb3e2e689")
+			(uuid "657009ad-425a-4bb3-8844-00bb5ed8fea1")
 		)
 		(pin "4"
-			(uuid "85f77e1d-617a-4565-9ed4-22c34dd060d4")
+			(uuid "0fcbbfba-aff1-4cac-afc7-b83726f6a71f")
 		)
 		(pin "MP"
-			(uuid "1526e583-0e05-4872-8f35-9c6efe8d1f7d")
+			(uuid "785e8ecb-8a5e-4db0-b90a-52ef1dd2cd33")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "J2")
 					(unit 1)
 				)
@@ -1778,8 +1879,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 45.72 43.18 90)
+		(lib_id "Device:R")
+		(at 132.08 63.5 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1787,9 +1888,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "11900669-96dd-464a-877f-80efad9041d5")
-		(property "Reference" "F1"
-			(at 45.72 39.37 90)
+		(uuid "1c110a94-872c-4098-be43-8fda04395f09")
+		(property "Reference" "R3"
+			(at 132.08 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1798,8 +1899,8 @@
 				)
 			)
 		)
-		(property "Value" "250mA hold"
-			(at 45.72 46.99 90)
+		(property "Value" "4.7k"
+			(at 132.08 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1808,8 +1909,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 45.72 43.18 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 132.08 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1820,7 +1921,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 43.18 90)
+			(at 132.08 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1830,8 +1931,8 @@
 				)
 			)
 		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 45.72 43.18 90)
+		(property "Description" "Resistor"
+			(at 132.08 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1841,8 +1942,8 @@
 				)
 			)
 		)
-		(property "PN" "ECS-0001"
-			(at 45.72 43.18 90)
+		(property "PN" "ECE-0010"
+			(at 132.08 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1852,8 +1953,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C70069"
-			(at 45.72 43.18 90)
+		(property "LCSC" "C23162"
+			(at 132.08 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1864,15 +1965,169 @@
 			)
 		)
 		(pin "1"
-			(uuid "c590d517-7ba1-42e2-8260-af3c78331001")
+			(uuid "a731c215-5b1f-490f-8bc1-78e576ae7a68")
 		)
 		(pin "2"
-			(uuid "68979617-b5a4-493c-bdff-4edc1107864a")
+			(uuid "454c3e8f-b021-4af8-bbf3-c83c33c8dc23")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "F1")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 38.1 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ef562a7-dc9f-4e76-baa7-1992fe13bb10")
+		(property "Reference" "#PWR206"
+			(at 38.1 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.1 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 38.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c68df047-703e-4ed8-9fd5-91b8fd33b27b")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR206")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 86.36 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "231218c7-5f60-4b27-824e-510c3b5119f4")
+		(property "Reference" "#FLG207"
+			(at 86.36 41.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 86.36 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 86.36 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ab0e4811-0b3f-4753-ae66-538087d15433")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#FLG207")
 					(unit 1)
 				)
 			)
@@ -1888,7 +2143,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1b9ffa17-83db-4f1c-bd1e-9e796accd499")
+		(uuid "38ea2303-11e4-42f9-b55f-c997cb0165b9")
 		(property "Reference" "J1"
 			(at 27.94 54.61 0)
 			(show_name no)
@@ -1967,719 +2222,24 @@
 			)
 		)
 		(pin "2"
-			(uuid "b2355e81-3d45-4994-aa42-97d35c4dbc29")
+			(uuid "2eebe26e-de87-437d-969c-9a6606ebd0c7")
 		)
 		(pin "1"
-			(uuid "cce80edf-2f86-4add-ae67-6d6b6fb91055")
+			(uuid "441713c5-220b-4734-b640-84e1ce586e9b")
 		)
 		(pin "3"
-			(uuid "d6f84163-462d-4f2a-a99e-5f6342fef7f8")
+			(uuid "234318e0-25d9-49d2-98a7-c6f3054de0d1")
 		)
 		(pin "4"
-			(uuid "cff19114-a339-485f-ad31-448ffb2f91f8")
+			(uuid "30ae518b-85f3-426d-b3df-9a3121bc82dd")
 		)
 		(pin "MP"
-			(uuid "55626823-9a49-4537-b53b-4f1e55e63c99")
+			(uuid "3b7a52e5-4921-4b63-a4b5-48f1f7b0b3ec")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 86.36 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1be97212-63bd-4d12-bfa2-82e7f69fb944")
-		(property "Reference" "#FLG207"
-			(at 86.36 41.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 86.36 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 86.36 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 86.36 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4bed46b7-0f75-4a97-9b8b-fd3ebb8a4113")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#FLG207")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 22.86 101.6 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f5cb639-aeac-4522-951f-b6bb7410977a")
-		(property "Reference" "TP1"
-			(at 25.4 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 22.86 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 22.86 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 22.86 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 22.86 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "91c204bb-2c1e-40a4-9e8c-d40e850ec151")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 33.02 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "259a4ed1-6124-4cd2-97ab-42a1ba2facab")
-		(property "Reference" "#PWR201"
-			(at 33.02 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 33.02 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 33.02 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 33.02 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 33.02 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "906a89cc-b963-4513-9b1f-7e7b2355e432")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 71.12 48.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "33481e63-a6bc-4d82-867e-fa0b210e5c78")
-		(property "Reference" "#PWR203"
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 71.12 44.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 71.12 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b7689d60-a459-4066-9795-7d009c597640")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 138.43 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3b89f876-6b8f-41b9-9ffb-a752393a0195")
-		(property "Reference" "#PWR212"
-			(at 138.43 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 138.43 67.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 138.43 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 138.43 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f5ea8c61-baf3-42d3-8558-8145ba6e57b8")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR212")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 86.36 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3e6cb183-e183-47ad-86b8-f7278dd8aa25")
-		(property "Reference" "#FLG209"
-			(at 86.36 89.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 86.36 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 86.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 86.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a5943047-05f7-4f88-b12c-cd84684e7585")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#FLG209")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "414704b6-3dd8-4291-a080-5fa162ffc32b")
-		(property "Reference" "#PWR204"
-			(at 71.12 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 71.12 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b9a1c0f4-11ea-4303-98cd-f54f8993130b")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 68.58 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4165edff-e928-46ed-8c2a-3fa25b1656c5")
-		(property "Reference" "TP4"
-			(at 71.12 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "I2C_SCL"
-			(at 68.58 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 68.58 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5282a4fa-8c99-4faa-a8dc-7b46ca1a682d")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "TP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 138.43 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "555e06a4-7a84-41fc-ac12-8e2380cd94b5")
-		(property "Reference" "#PWR211"
-			(at 138.43 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 138.43 59.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 138.43 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 138.43 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c176994c-e20f-457b-a26c-cb86675b948a")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR211")
 					(unit 1)
 				)
 			)
@@ -2695,7 +2255,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "564b0cfa-996d-4ae9-910e-ae56688f2128")
+		(uuid "4b5078fc-ed41-425f-b8a9-4d2710ea64b6")
 		(property "Reference" "#PWR210"
 			(at 96.52 97.79 0)
 			(hide yes)
@@ -2751,548 +2311,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "470ad1e3-cf37-46e8-acae-725fae8d63e8")
+			(uuid "85945d6a-8b81-4fc4-80e4-91710692749f")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "#PWR210")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 182.88 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "599ed5d2-5e9d-4c51-8349-0d3df509099c")
-		(property "Reference" "#PWR214"
-			(at 182.88 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 182.88 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 182.88 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dd75cf70-76a2-4f30-8f8b-c3aa42830493")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR214")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 132.08 71.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "61747c22-3307-4563-a02f-bbf0d9e08a0b")
-		(property "Reference" "R4"
-			(at 132.08 68.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 132.08 73.66 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 132.08 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 132.08 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0010"
-			(at 132.08 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23162"
-			(at 132.08 71.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3db5b31a-4f25-46d4-b508-a787e18459d4")
-		)
-		(pin "2"
-			(uuid "aa758ffe-660f-463f-87b9-8b0a461f4fae")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 182.88 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "76ed6e1c-f996-4c05-9809-412ece51665f")
-		(property "Reference" "#PWR213"
-			(at 182.88 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 182.88 52.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 182.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "098477d9-73fd-4601-bf17-6c86e69d98cc")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR213")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 132.08 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9fdf08ee-edda-43e0-820f-9d913005e58e")
-		(property "Reference" "R3"
-			(at 132.08 60.96 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 132.08 66.04 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 132.08 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 132.08 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0010"
-			(at 132.08 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23162"
-			(at 132.08 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4e3af372-8a19-4968-8aee-6f245d0772f7")
-		)
-		(pin "2"
-			(uuid "60d0fe44-7be7-49c1-a7a1-a708dd1fe81e")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 71.12 52.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5d21473-0e44-4f3d-aa14-4e098d1c25f4")
-		(property "Reference" "R1"
-			(at 73.66 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 73.66 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0012"
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 71.12 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9a82927-c369-4dff-8292-f91cc6cebaf0")
-		)
-		(pin "2"
-			(uuid "7fd04655-b46a-49e8-9e08-e366b9456cc9")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 38.1 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "beed606a-df8b-4ab8-bb6b-e8ce9cd8ef73")
-		(property "Reference" "#PWR206"
-			(at 38.1 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 38.1 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 38.1 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 38.1 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4bbe8903-7490-451f-a875-5bbd8637c394")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR206")
 					(unit 1)
 				)
 			)
@@ -3308,7 +2332,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dbde6677-3f97-48c0-bd9b-d22e69ccb1fe")
+		(uuid "4d9394d5-5f63-4e83-be29-42ef8478a56c")
 		(property "Reference" "D1"
 			(at 74.93 62.23 90)
 			(show_name no)
@@ -3387,15 +2411,501 @@
 			)
 		)
 		(pin "1"
-			(uuid "d497726d-7a1c-4622-8447-4587b6a57c25")
+			(uuid "8cc4a886-9b9e-4cf8-b007-8fe00566ddb9")
 		)
 		(pin "2"
-			(uuid "b4f74c44-f2be-48fb-980b-e29ee21e97f7")
+			(uuid "95e0deb4-417a-49d5-965f-c2af1117011b")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 60.96 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ffdd2de-4d7f-4870-9344-acc79fe3fa02")
+		(property "Reference" "#PWR202"
+			(at 60.96 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 60.96 39.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 60.96 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0fac3af5-8238-444e-b096-45ec5973348e")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c325593-c922-45aa-983f-187b6bc5720c")
+		(property "Reference" "#PWR204"
+			(at 71.12 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 71.12 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "508b6cdd-5e98-41af-8708-b4477eae942c")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 138.43 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64e5cb32-bfc6-41de-bc6c-57534475bf1f")
+		(property "Reference" "#PWR211"
+			(at 138.43 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 138.43 59.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 138.43 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 138.43 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38aa02f0-988f-4433-b388-6e714cb7e048")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR211")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 45.72 43.18 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68ec5d04-67e3-43fb-af36-d35245c845d6")
+		(property "Reference" "F1"
+			(at 45.72 39.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "250mA hold"
+			(at 45.72 46.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 45.72 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 45.72 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ECS-0001"
+			(at 45.72 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C70069"
+			(at 45.72 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e734529b-dd51-42f5-b09c-4d1ffbb1fbff")
+		)
+		(pin "2"
+			(uuid "ad907c91-840a-46fd-be84-a43dbbbea23e")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 86.36 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d1f9693-70b6-4f28-ad2d-2c7eccbc76e9")
+		(property "Reference" "#FLG209"
+			(at 86.36 89.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 86.36 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 86.36 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6e63b95f-c710-4e86-871e-98f190f4bfcc")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#FLG209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 182.88 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84fe1320-ac9b-452b-9c77-6bb75c8926cc")
+		(property "Reference" "#PWR213"
+			(at 182.88 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 182.88 52.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 182.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 182.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c9b61242-9775-48d2-b488-5b7158896655")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -3411,7 +2921,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e10ad5f8-5fc2-4939-ae5b-1ec282db86ab")
+		(uuid "858105a0-eb52-4e78-98a3-d4a738290e57")
 		(property "Reference" "TP3"
 			(at 55.88 97.79 0)
 			(show_name no)
@@ -3468,11 +2978,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "75f0ed4a-265f-4f77-ad54-3a6ea013a263")
+			(uuid "78e4e71d-c6e4-4a16-b7d2-baa6f0e3f510")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "TP3")
 					(unit 1)
 				)
@@ -3481,7 +2991,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 60.96 43.18 0)
+		(at 71.12 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3489,9 +2999,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e1b584fc-51c3-418e-a631-57adeda5bd05")
-		(property "Reference" "#PWR202"
-			(at 60.96 46.99 0)
+		(uuid "8dbd0fe4-6070-4ec4-94b8-414422ef2889")
+		(property "Reference" "#PWR203"
+			(at 71.12 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3502,7 +3012,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 60.96 39.62 0)
+			(at 71.12 44.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3512,7 +3022,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60.96 43.18 0)
+			(at 71.12 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3523,7 +3033,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 43.18 0)
+			(at 71.12 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3534,7 +3044,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 60.96 43.18 0)
+			(at 71.12 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3545,12 +3055,424 @@
 			)
 		)
 		(pin "1"
-			(uuid "283fca03-57f7-488b-97b1-5a2fa06db8c2")
+			(uuid "26b1a900-bd12-449d-968f-7eff2f0de07b")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR202")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 96.52 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8e5ee88c-8a43-4e68-a35a-c75c35a3b64f")
+		(property "Reference" "#PWR208"
+			(at 96.52 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 96.52 39.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 96.52 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7e160ba3-758a-457f-9e0a-bd243dbcdb53")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR208")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 71.12 52.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "97560d5e-17f1-4465-a5bc-bc43d990091f")
+		(property "Reference" "R1"
+			(at 73.66 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 73.66 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 71.12 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 71.12 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ECE-0012"
+			(at 71.12 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 71.12 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64ce6ea5-1fb6-4e47-b90a-fd695cd96e2e")
+		)
+		(pin "2"
+			(uuid "409e4a2d-6ff9-48b2-b895-ea7ae76476e3")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 33.02 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a19656bb-c21b-407b-a8ce-9b06dcb73228")
+		(property "Reference" "#PWR201"
+			(at 33.02 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 33.02 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 33.02 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "065dd794-fba2-436e-a86c-51710641352b")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 138.43 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa1c4ff7-b06f-4fed-8676-664119c064d7")
+		(property "Reference" "#PWR212"
+			(at 138.43 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 138.43 67.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 138.43 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 138.43 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6b876c5-4e8e-4311-a813-3620f8d62e1d")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 68.58 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aabc47e8-0076-4257-8963-f51acfdcc9ea")
+		(property "Reference" "TP4"
+			(at 71.12 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "I2C_SCL"
+			(at 68.58 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 68.58 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 68.58 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7c96568d-6fa1-4127-a5fd-31f021975695")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -3566,7 +3488,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e1d57d60-1328-41f5-8f4a-d47a36b11211")
+		(uuid "ab916851-7895-4610-a4d9-09523b733807")
 		(property "Reference" "TP2"
 			(at 40.64 97.79 0)
 			(show_name no)
@@ -3623,11 +3545,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "95f645c6-1c8b-43ae-b7c0-a8fb2b0fe0a3")
+			(uuid "b8ae5aeb-c469-45f1-9a32-6b272862b2a0")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "TP2")
 					(unit 1)
 				)
@@ -3635,8 +3557,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 96.52 43.18 0)
+		(lib_id "power:GND")
+		(at 182.88 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3644,9 +3566,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea847476-a77b-4991-a722-017995a7c12f")
-		(property "Reference" "#PWR208"
-			(at 96.52 46.99 0)
+		(uuid "ac70bc5d-51e4-4126-9803-d50a5296ea6c")
+		(property "Reference" "#PWR214"
+			(at 182.88 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3656,8 +3578,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 96.52 39.62 0)
+		(property "Value" "GND"
+			(at 182.88 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3667,7 +3589,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 43.18 0)
+			(at 182.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3678,7 +3600,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 43.18 0)
+			(at 182.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3688,8 +3610,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 96.52 43.18 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 182.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3700,12 +3622,90 @@
 			)
 		)
 		(pin "1"
-			(uuid "929d28f8-4f0c-419d-b247-16dabcf9e01a")
+			(uuid "5bf25532-936d-4b1a-921d-87c834f768c0")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
-					(reference "#PWR208")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "#PWR214")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 22.86 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aeee73cd-7c9b-467e-a528-7a2cb69c6df0")
+		(property "Reference" "TP1"
+			(at 25.4 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 22.86 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 22.86 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 22.86 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8a623e4c-b13f-46bf-aa6e-e1947a021b1d")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -3721,7 +3721,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fbf07578-6aa3-41dd-9f8e-824f2ce70664")
+		(uuid "ee7c4416-07ea-46ac-a318-e7a77df4d6d6")
 		(property "Reference" "#PWR205"
 			(at 22.86 105.41 0)
 			(hide yes)
@@ -3777,11 +3777,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e3f38e2-1778-4bf7-ae96-11508990f7f2")
+			(uuid "5606969f-10fc-4cd5-ab12-90440c89716b")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/fe2f7485-82c4-42ac-9f62-4c078def27b8"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/70c4f296-e86e-4798-8fd5-5408e2f01a8d"
 					(reference "#PWR205")
 					(unit 1)
 				)

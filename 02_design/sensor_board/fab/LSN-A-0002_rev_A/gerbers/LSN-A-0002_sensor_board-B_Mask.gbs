@@ -1,29 +1,23 @@
 G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.3*
-G04 #@! TF.CreationDate,2026-12-09T14:35:53-05:00*
+G04 #@! TF.CreationDate,2026-12-09T15:57:58-05:00*
 G04 #@! TF.ProjectId,LSN-A-0002_sensor_board,4c534e2d-412d-4303-9030-325f73656e73,A*
 G04 #@! TF.SameCoordinates,Original*
 G04 #@! TF.FileFunction,Soldermask,Bot*
 G04 #@! TF.FilePolarity,Negative*
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-09 14:35:53*
+G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-09 15:57:58*
 %MOMM*%
 %LPD*%
 G01*
 G04 APERTURE LIST*
-%ADD10C,2.200000*%
+%ADD10C,2.700000*%
 G04 APERTURE END LIST*
 D10*
-G04 #@! TO.C,MP3*
-X70500000Y-111000000D03*
-G04 #@! TD*
-G04 #@! TO.C,MP4*
-X129500000Y-111000000D03*
-G04 #@! TD*
 G04 #@! TO.C,MP1*
-X70500000Y-89000000D03*
+X85500000Y-107000000D03*
 G04 #@! TD*
 G04 #@! TO.C,MP2*
-X129500000Y-89000000D03*
+X114500000Y-93000000D03*
 G04 #@! TD*
 M02*

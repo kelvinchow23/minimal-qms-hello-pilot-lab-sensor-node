@@ -1,28 +1,15 @@
 LSN-A-0002_sensor_board.kicad_pcb
-  239 segments, 0 arcs, 83 vias, 9 routed nets
-  placement: 26 footprints, airwires 270 mm, 20 crossings, 6 decoupling caps (median 3.5 mm, worst 6.4 mm)
-  bottom layer: 36 % of track length, 7 runs over 10 mm
-  critical +3V3: routed 207.1 mm / shortest 101.8 mm = 2.03, 3.3 bends per connection, 22 vias
-  critical /Connectors and power/+3V3_IN: routed 9.9 mm / shortest 7.7 mm = 1.27, 4.0 bends per connection, 0 vias
-  critical /VOC sensor and ID memory/SGP40_VDD: routed 7.5 mm / shortest 6.9 mm = 1.10, 2.0 bends per connection, 0 vias
-  tidy-up, not flagged: redundant vertex 8
-  decoupling cap far from its pin: 1
-    C11 100n on +3V3: 6.4 mm from U7
-  track doubles back on itself: 4
-    I2C_SDA F.Cu at (72.30, 100.50)
-    I2C_SCL F.Cu at (72.30, 101.50)
-    +3V3 F.Cu at (77.60, 105.35)
-    +3V3 F.Cu at (78.40, 90.40)
-  acute corner: 4
-    +3V3 F.Cu at (78.65, 103.75) (45 deg)
-    +3V3 F.Cu at (84.80, 88.15) (45 deg)
-    +3V3 F.Cu at (87.00, 88.75) (45 deg)
-    +3V3 F.Cu at (101.20, 94.40) (45 deg)
-  long bottom-layer run: 7
-    I2C_SDA 11.1 mm from (100.55, 92.40)
-    I2C_SDA 10.3 mm from (92.85, 109.85)
-    I2C_SCL 11.7 mm from (94.35, 97.35)
-    I2C_SCL 10.3 mm from (93.70, 98.70)
-    +3V3 22.8 mm from (112.20, 103.05)
-    +3V3 17.2 mm from (106.05, 88.60)
-    +3V3 16.0 mm from (109.60, 105.75)
+  139 segments, 0 arcs, 48 vias, 9 routed nets
+  placement: 24 footprints, airwires 173 mm, 14 crossings, 6 decoupling caps (median 2.4 mm, worst 3.8 mm)
+  bottom layer: 25 % of track length, 0 runs over 10 mm
+  critical +3V3: routed 66.2 mm / shortest 56.4 mm = 1.17, 1.9 bends per connection, 4 vias
+  critical /Connectors and power/+3V3_IN: routed 8.1 mm / shortest 7.2 mm = 1.13, 3.0 bends per connection, 0 vias
+  critical /VOC sensor and ID memory/SGP40_VDD: routed 5.7 mm / shortest 5.6 mm = 1.01, 1.0 bends per connection, 2 vias
+  tidy-up, not flagged: short jog 2, redundant vertex 1
+  track doubles back on itself: 6
+    GND F.Cu at (109.85, 101.00)
+    I2C_SDA F.Cu at (90.60, 92.10)
+    I2C_SDA F.Cu at (109.85, 101.80)
+    I2C_SCL F.Cu at (90.60, 92.90)
+    +3V3 F.Cu at (98.25, 92.75)
+    +3V3 F.Cu at (92.40, 92.90)
