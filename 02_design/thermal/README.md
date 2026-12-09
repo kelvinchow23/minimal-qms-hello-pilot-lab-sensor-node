@@ -72,6 +72,8 @@ The as-designed housing and the vented gap with foil were both solved in Ansys F
   - the PETG housing;
   - the Pi Zero 2 W board, with 0.75 W in its RP3A0 package;
   - the sensor board, with the SHT40, HDC3020, BME688 and LPS22HH as separate zones.
+    (2026-12-09: the board now carries the SHT40, LPS22HH and SGP40 only. The zones are small and carry no heat,
+    so the results stand; not run again.)
 - **Physics.** Laminar natural convection (Boussinesq air), conduction in the solids, and surface-to-surface
   radiation (discrete ordinates).
 - **Boundaries.**

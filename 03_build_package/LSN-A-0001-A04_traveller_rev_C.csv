@@ -36,7 +36,7 @@ First unit only,A Qwiic plug goes into J2 through the tray's end opening and lat
 First unit only,The Pi's green light is seen through the lid's hole (finding ECR6-5),,,,,
 First unit only,A #6 or M3 pan-head screw head enters a keyhole slot and slides home without touching the sensor board (finding ECR6-5),,,,,
 First unit only,"The lid snaps home with W1 routed over the SD-card end, and the lid's skirt does not press on the cable (finding ECR6-19)",,,,,
-TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x70 alone with every channel off, then each channel's sensor (ch0 0x5C, 1 0x44, 3 0x44, 4 0x76, 5 0x59, 6 0x50); ID memory written and read back; First readings of every sensor 10-40 °C, 10-90 %RH, 900-1100 hPa, gas resistance, VOC index; Settled after 1 h (SHT40 and HDC3020 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Both pressures within ±5 hPa of the station; Differences within pairs and between units recorded; Full procedure in A03",,,,,
+TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x44, 0x50, 0x59 and 0x5C on the bus, nothing else; ID memory written and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (LPS22HH), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded; Full procedure in A03",,,,,
 
 notes,
 photos,

@@ -85,6 +85,50 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   JLCPCB upload, preview and quote (added after it): agent about 1 h purchasing and 0.25 h qms (private add-on PR #24,
   the Chrome upload method); kc about 10 to 15 min purchasing (the OK, the upload in the built-in browser, the sign-in).
 
+- **Cost and redundancy, then a change of scope (kc, quoted, proofread):**
+  - "That's more expensive than I was expecting. Is it just like that for these components?" The sensors were 94 %
+    of the part cost.
+  - "Do we really need redundancy, I'm wondering. How much cheaper is it to just make two boards for redundancy?" Two
+    identical boards would not give the second make of sensor (a different way of failing) that the pairs were for.
+  - "Yeah, I feel redundancy isn't needed at all. Maybe we should just change the scope: have a cheaper sensor (that
+    is on par with the Qwiic level) to see how much scaling helps with price/size. That should be the scope of this
+    iteration. Do the same thing but more optimized, no change in requirements."
+  - "Go for a long run to fix the housing, simulation and PCB design; I'm leaving for half an hour."
+- **The agent's reading, for kc to correct:** one sensor for each reading; REQ-001 and REQ-013 back to their rev B
+  wording (ECR-006 had added the pairs); REQ-007, REQ-008, the stacked housing and the rest of ECR-006 stay. Sensors:
+  SHT40 (U2), LPS22HH (U4), SGP40 (U5), plus the ID memory (U7). The BME280 of rev B costs 11.66 USD at JLCPCB, more
+  than the SHT40 and LPS22HH together (8.08 USD), which are as accurate or better.
+- **Sensor board (LSN-A-0002 rev A, not yet ordered):**
+  - Schematic: one I2C bus, no multiplexer, one 4.7 kohm pull-up pair (R3, R4); sheet "Connectors, power and
+    multiplexer" became "Connectors and power" (`connectors_power.kicad_sch`). ERC 0 errors, 0 warnings.
+  - Board: every kept part stays where it was, so the outline, holes, J1, J2 and D1 did not move and the housing does
+    not change. Routing again with the agent's router failed (one to five connections left, and one run grew past
+    1.1 GB of memory and was stopped). So the routed first draft was trimmed by a script instead: the parts taken off
+    went with every track and via that then led nowhere, and the channel tracks were joined into one bus where the
+    multiplexer was. DRC 0 errors, 0 unconnected, parity clean (15 expected footprint warnings).
+  - Fab files re-exported: Gerbers, BOM (12 lines) and CPL (18 parts). Every kept part has the same position and
+    rotation in the CPL as in the checked JLCPCB preview. Route audit rewritten; the independent review is marked
+    as reviewing the first draft.
+- **Records:** requirements, RISK-013, -015, -016, -017, TP-002, AN-001, AN-002, bringup.py and plot_log.py, the
+  thermal README, card preparation, the design notes, the BOMs, the ECR line, the plan and the README. Build package
+  rebuilt. A4 is now an estimate, about 155 USD for 5 boards, 31 USD (45 CAD) a board, from JLCPCB's published
+  prices; the 238.68 USD quote was for the first draft.
+- **Simulation:** not run again. The CFD put heat in the Pi only, and the board's own heat (about 15 mW now) is
+  within the range the heat-flow model allowed (AN-001, thermal README).
+- **Housing:** no change needed. The Fusion board model (LSN-A-0002 Sensor board v4), the assembly STEP and the
+  build-document pictures still show the first draft (ECR6-23); Fusion was not touched, as it is shared with another
+  session.
+- **Findings:** ECR6-2 closed (the HDC3020 is off the board); ECR6-21 (cost, not size: keep the housing), ECR6-22
+  (upload again to JLCPCB and quote, needs kc's OK), ECR6-23 (a short independent review of the one-sensor board, then
+  the Fusion model).
+- **Checks:** parts library `check.py` 0 errors; every YAML, CSV and JSON record parses; `lifecycle.py --release-check`
+  23 items, as expected while ECR-006 is in design.
+- **Next:** kc confirms the reading above, RISK-015 (one bus, as rev B) and RISK-017 (now with no second sensor);
+  then ECR6-22 and ECR6-23, then kc's yes or no on pull request #45.
+- **Blocked:** a new JLCPCB upload needs kc's OK. Freerouting needs a download OK (ECR6-7).
+- **Time (the agent's reading):** agent about 2.5 h design (schematic, the failed routing, the trimmed board) and
+  0.5 h documentation; kc about 10 min design (the three questions), then away about 30 min.
+
 ## 2026-12-08 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions in the design conversation (quoted, proofread):**
   - Size, REQ-007: "Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can

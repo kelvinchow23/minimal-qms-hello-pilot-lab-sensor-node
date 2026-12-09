@@ -1,5 +1,10 @@
 # LSN rev C: independent pre-release review (ECR-006)
 
+> **Superseded in part, 2026-12-09.** This review read the first draft, with two sensors for each reading
+> behind a multiplexer. Before anything was ordered, kc took the second sensors off. The one-sensor board
+> keeps the first draft's placement and most of its routing, but it has not had a review of its own
+> (finding ECR6-23). Findings about the HDC3020, BME688 and TCA9548A no longer apply.
+
 Reviewer: a fresh agent session (Claude Code) that did not do the design, 2026-12-09. I reviewed
 commit 805b89a (`ecr/006-stacked-sensor-pcb`). Method: kicad-design skill, section 5. I worked from the
 files and the makers' data. I read `design_notes.md` and `findings.csv` only after my own list was

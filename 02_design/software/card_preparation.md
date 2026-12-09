@@ -50,7 +50,7 @@ On the unit:
 sudo raspi-config nonint do_i2c 0
 sudo apt install -y i2c-tools
 python3 -m venv ~/venv
-~/venv/bin/pip install adafruit-blinka 'gpiod>=2.2.2,<3' adafruit-circuitpython-tca9548a     adafruit-circuitpython-sht4x adafruit-circuitpython-hdc302x adafruit-circuitpython-lps2x     adafruit-circuitpython-bme680 adafruit-circuitpython-sgp40 adafruit-circuitpython-bme280
+~/venv/bin/pip install adafruit-blinka 'gpiod>=2.2.2,<3' adafruit-circuitpython-sht4x     adafruit-circuitpython-lps2x adafruit-circuitpython-sgp40 adafruit-circuitpython-bme280
 ```
 The virtual environment is needed: Raspberry Pi OS refuses a system-wide `pip install`, and the
 sensor library does not work without `gpiod`.
@@ -64,8 +64,8 @@ scp bringup.py <user>@<hostname>.local:~
 ```
 i2cdetect -y -q 1
 ```
-must list `70` (the multiplexer on the sensor board) and nothing else: every sensor sits behind
-it. Then read each channel on its own, write the board's serial number to its ID memory, start
+must list `44` (SHT40), `50` (ID memory), `59` (SGP40) and `5c` (LPS22HH), and nothing else. Then
+read each sensor, write the board's serial number to its ID memory, start
 the log and carry on with TP-002 (A03), which these are steps 1 to 3 of:
 ```
 ~/venv/bin/python bringup.py scan
@@ -82,7 +82,7 @@ python plot_log.py bringup_<serial>.html bringup_<serial>.csv
 `plot_log.py` runs on your computer and draws the log as one page that can be zoomed.
 
 ## How far this has been tried
-Rev C (ECR-006): the multiplexer commands, the new libraries and `bringup.py` itself have not been
+Rev C (ECR-006): the rev C commands, the SHT40 and LPS22HH libraries and `bringup.py` itself have not been
 run yet; they were written before the first rev C unit was built. The first build checks them.
 The rest of this section is about rev B.
 

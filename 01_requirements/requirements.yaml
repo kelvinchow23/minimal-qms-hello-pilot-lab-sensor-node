@@ -23,8 +23,8 @@
 
 # ---- Hardware requirements: in scope of the LSN-A-0001 rev A release ---------------------------------------
 - id: REQ-001
-  statement: "The unit measures air temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air quality index, each with two sensors of different makes, and logs each sensor's reading separately."
-  source: "internal (kc, 2026-11-23; ECR-001 added light, ECR-002 replaced it with VOC: kc, \"this is a more relevant sensor than the light\"; ECR-006 added a second sensor of a different make, kc 2026-12-08: \"I want redundant sensors that do not have the same failure mode.\")"
+  statement: "The unit measures air temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air quality index."
+  source: "internal (kc, 2026-11-23; ECR-001 added light, ECR-002 replaced it with VOC: kc, \"this is a more relevant sensor than the light\"). ECR-006 added a second sensor of a different make for each reading (kc, 2026-12-08) and took it out again before anything was ordered, back to the rev B wording (kc, 2026-12-09: \"Yeah, I feel redundancy isn't needed at all. Maybe we should just change the scope, have a cheaper sensor (that is on par with the Qwiic level) to see how much scaling helps with price/size. That should be the scope of this iteration. Do the same thing but more optimized, no change in requirements.\")"
   verification: test
   verified_by: "TP-002 (hardware bring-up: sensors found, readings)"
   item: hardware
@@ -90,7 +90,7 @@
   result_note: "By review at G2"
   evidence: 02_design/reviews/DR-003/minutes.md
 - id: REQ-013
-  statement: "Every unit built passes the REQ-003 response test by itself. Where more than one unit is built together, the difference between their settled readings, side by side in the same room, is recorded; it has no limit. The difference between the two sensors of each pair (REQ-001) is recorded the same way, with no limit."
+  statement: "Every unit built passes the REQ-003 response test by itself. Where more than one unit is built together, the difference between their settled readings, side by side in the same room, is recorded; it has no limit."
   source: "internal (kc, 2026-11-24; ECR-002). ECR-004 (kc, 2026-12-03: \"im not guranteed to have more than one unit in a build\") replaced the agreement limits (±1 °C, ±5 %RH, ±2 hPa)."
   verification: test
   verified_by: TP-002

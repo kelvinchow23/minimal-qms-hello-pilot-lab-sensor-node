@@ -20,9 +20,7 @@ COLS = [("temperature_c", "Temperature (°C)"), ("humidity_pct", "Relative humid
         ("pressure_hpa", "Pressure (hPa)"), ("voc_index", "VOC index")]
 # rev C: sensor -> its column for each chart (None: that sensor does not measure it)
 SENSORS_C = [("SHT40", ["sht40_t_c", "sht40_rh_pct", None, None]),
-             ("HDC3020", ["hdc3020_t_c", "hdc3020_rh_pct", None, None]),
              ("LPS22HH", [None, None, "lps22hh_p_hpa", None]),
-             ("BME688", ["bme688_t_c", "bme688_rh_pct", "bme688_p_hpa", None]),
              ("SGP40", [None, None, None, "sgp40_voc_index"])]
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
