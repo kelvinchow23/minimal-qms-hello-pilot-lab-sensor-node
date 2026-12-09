@@ -38,12 +38,25 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   parts library `model` set (PR #36), models.csv and agent-models rows (private PRs). LSN-A-0001 v46: four standoffs
   jointed to the Pi holes, before the plate in the timeline; the plate jointed to the standoff tops (was a 12 mm
   offset). No new interference. The BOM read from the CAD matches bom.csv on every line (ECR6-26 closed).
-- **Not done yet:** the build-document
-  pictures and steps, the requirements, risks and analyses that describe the two-bay housing (REQ-007, RISK-001,
-  RISK-016, AN-001, the thermal README, the service guide, README), and the build package.
+- **Build document and records for the stacked housing,** kc: "Yes, update them."
+  - Assembly instruction rev C rewritten: 9 steps (inserts in the base, inserts in the plate, the SHIM on the Pi, the
+    Pi on the standoffs, card and cable, plate, sensor board, connect, label and power), pictures and part pictures
+    rendered from LSN-A-0001 v46; the inside steps from nearly above, as the 31 mm walls hide the bosses otherwise.
+  - Found in the CAD check: the standoffs stand 4.5 mm from two walls, 24 mm down, so fingers cannot turn them; a
+    4.5 mm nut driver (at most 8 mm across) is in the tool list. The SD card goes in and out through the end opening
+    after the Pi is in (unconfirmed: first-unit check). Buildability check added to the build-document README.
+  - TP-002 setup and step 6 (open top, no lid), REQ-007 result note (71 x 36 x 31 mm), RISK-001, -005, -013, -016,
+    -017 controls, AN-001 rev B (the CFD's Pi-bay rise taken for every part: sensor rows 44 degC, all within rating;
+    nylon standoffs added), thermal README status (the nearest modelled case, the flip, read 5.7 degC), operating and
+    service guide rev C rewritten (it still described the two-sensor board and the tray), README status line.
+  - Findings: ECR6-24 now cites the 5.7 degC flip case; ECR6-27 new (100 mm cable, about 60 mm spare); ECR6-5, -9,
+    -11 and -19 marked overtaken by the stacked housing, for kc to close; FI-001 and FI-007 marked as no longer
+    applying, for kc to close.
+  - Build package rebuilt.
 - **Blocked:** a new JLCPCB upload needs kc's OK.
-- **Time (the agent's reading):** agent about 3.5 h design (board layout and routing twice, base, plate, assembly) and
-  0.5 h documentation; 0.3 h qms (the part-number clash); kc about 15 min design (the questions and the notch).
+- **Time (the agent's reading):** agent about 4 h design (board layout and routing twice, base, plate, assembly,
+  standoffs) and 1.5 h documentation (build document, records, renders); 0.3 h qms (the part-number clash); kc about
+  15 min design (the questions and the notch) and 2 min part_selection (the download OK).
 
 ## 2026-12-09 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Thermal study of rev C** (`02_design/thermal/README.md`, finding ECR6-9): a heat-flow model and Ansys Fluent CFD

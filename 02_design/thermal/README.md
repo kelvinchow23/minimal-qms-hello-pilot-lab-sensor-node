@@ -3,6 +3,15 @@
 2026-12-08. A heat-flow model, checked with a coarse Ansys Fluent CFD run, made during the ECR-006 design. Neither
 has been checked against a measurement of rev C.
 
+**Status, 2026-12-09 (afternoon): this study is of an earlier design of rev C.** The design that went forward is the
+stacked housing (base LSN-0007, the Pi on four 12 mm standoffs, a solid plate LSN-0008 above it, the 35 x 20 mm sensor
+board on the plate, vent slots in every wall and an open top; LSN-A-0001 v46). Its heat was not modelled (kc: "Any
+CFD study is probably going to be similar"; finding ECR6-24). The nearest modelled case is the flip in the table
+below: the Pi in the lower chamber and the sensor board above it, which read 5.7 °C above room against 2.7 °C for the
+raised design. The stacked housing differs from that case (no lid, the plate rather than a floor with a cable hole,
+vents above the plate on all four walls), so it is not a prediction, only the closest number on record. The first rev
+C unit measures the offset (TP-002 step 4).
+
 ![Sensor reading above room temperature for rev C and six design variants](sensor_rise.png)
 
 ## The question
@@ -190,6 +199,10 @@ half the offset of the design before the raise (5.4 °C). The first rev C unit c
 - **The bench.** It is a single coefficient. A metal bench and a wooden one would differ.
 
 ## Next
+
+- For the stacked housing: measure the first unit beside a reference thermometer (TP-002 step 4). If it reads well
+  above the rev B units' 4.5 to 6 °C, or the design needs a number before the build, the CFD can be run on the v46
+  make files (finding ECR6-24; ask before starting Ansys).
 
 - Done: the Pi is raised 10 mm in the CAD, and the CFD of the real CAD gives 2.7 °C at the SHT40. Optionally trim the
   Pi's power in software; measure the first unit against a reference thermometer (TP-002).
