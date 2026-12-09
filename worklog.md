@@ -39,6 +39,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   tip, 2 mm hex key), part pictures H3 and H4, the service guide and the build package rebuilt. The Pi (4) and sensor
   board (2) screws stay M2, kc: "No, keep M2, I'm done making changes." The sensor board's holes are M2 (2.2 mm),
   so the Pi and the board share one screw, HWB-0036.
+- **RISK-017 added** (a sensor or the sensor board fails in use; severity 2, likelihood 1, accepted), kc: "Sure, why
+  not." Discussed: rev B's boards beside the Pi were easier to assemble and service, but warmer (4.5 to 6 degC measured,
+  against about 2.7 degC for rev C in CFD); ease of service and assembly to be weighed against heat in a later design.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
