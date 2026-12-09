@@ -6,38 +6,56 @@ datasheets below. Not reviewed by a person yet.
 The design is the KiCad project in this folder (`LSN-A-0002_sensor_board.kicad_pro`). The bare PCB
 is LSN-0003 rev A, the assembled board LSN-A-0002 rev A.
 
+## Change of 2026-12-09: one sensor for each reading
+
+The first draft (2026-12-08) carried two sensors of different makes for each reading behind an I2C
+multiplexer. Before anything was ordered, kc took the redundancy out: "Yeah, I feel redundancy isn't
+needed at all. Maybe we should just change the scope, have a cheaper sensor (that is on par with the
+Qwiic level) to see how much scaling helps with price/size. That should be the scope of this
+iteration. Do the same thing but more optimized, no change in requirements." So REQ-001 is back to its
+rev B wording, and the board does what rev B's two Qwiic boards did, on one board of its own.
+
+- **Sensors kept: SHT40 (temperature, humidity), LPS22HH (pressure), SGP40 (VOC).** The rev B BME280
+  was looked at first, as the obvious "Qwiic level" part: JLCPCB has it (C92489) at 11.66 USD each,
+  about what the BME688 cost, while the SHT40 and LPS22HH together are 8.08 USD (the 5-board
+  prices of the 2026-12-09 quote) and are as accurate or better (SHT40 ±0.2 °C against the BME280's
+  ±1 °C typical). Both were already on this board, with their footprints, paste and rotations checked.
+- **Taken off:** the HDC3020 (U3), BME688 (U6), TCA9548A multiplexer (U1), their capacitors (C1, C2,
+  C4, C9, C10), the multiplexer's reset pull-up (R2) and the per-channel pull-ups (R5 to R18). R3 and
+  R4 stay as the one pair of bus pull-ups.
+- **Reference designators of the parts that stay are kept,** so the findings, the review and these
+  notes still name the right parts; the gaps (U1, U3, U6 and so on) are deliberate.
+- **Outline, holes, J1, J2 and D1 did not move,** so the housing (tray, body, lid) is unchanged.
+  The board's size is set by the housing, and the housing's by the Pi Zero (65 x 30 mm): fewer parts
+  do not make the unit smaller. The saving is in cost (finding ECR6-21).
+- **Software:** the rev B program (lsn-node) reads a BME280 at 0x77; it needs the SHT40 and LPS22HH
+  drivers for rev C. `bringup.py` already reads them (TP-002).
+
 ## Board requirements (KiCad skill, section 1)
 
 | Item | Value |
 |---|---|
-| Does | Carries two sensors of different makes for each quantity (REQ-001) behind an I2C multiplexer, one sensor per channel (RISK-015), a board ID memory, and a spare Qwiic port |
-| Supply | 3.3 V from the Qwiic cable (made by the Qwiic SHIM's own AP2112K regulator from the Pi's 5 V), through a 250 mA polyfuse. Draw about 20 mA |
-| Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the long edge under the deck cable slot); J2 spare Qwiic port on channel 2, at the short edge, reached through an opening in the tray |
+| Does | Carries one sensor for each reading (REQ-001: temperature and humidity, pressure, VOC), a board ID memory and a spare Qwiic port, all on one I2C bus |
+| Supply | 3.3 V from the Qwiic cable (made by the Qwiic SHIM's own AP2112K regulator from the Pi's 5 V), through a 250 mA polyfuse. Draw about 6 mA |
+| Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the long edge under the deck cable slot); J2 spare Qwiic port on the same bus, at the short edge, reached through an opening in the tray |
 | Size | 66 x 29 mm, 2 layers, 1.6 mm, four Ø2.2 mm holes for M2 at 59 x 22 mm (±29.5, ±11 mm from the centre); outline set by the housing (LSN-0004 Tray) |
-| Fabricator | JLCPCB, Standard PCBA (the LPS22HH and BME688 are Standard only; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, all parts on the top side, every part placed by JLCPCB (private add-on) |
-| Approach | Rung 2: each sensor and the multiplexer from the manufacturer's application circuit |
-| Builder | Plugs in one cable and fits two screws; no soldering (REQ-008) |
+| Fabricator | JLCPCB, Standard PCBA (the LPS22HH is Standard only; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, all parts on the top side, every part placed by JLCPCB (private add-on) |
+| Approach | Rung 2: each sensor from the manufacturer's application circuit |
+| Builder | Plugs in one cable and fits the tray screws; no soldering (REQ-008) |
 
-## Channels and addresses
+## Addresses
 
-The multiplexer is at 0x70 (A0 to A2 to GND). Channels follow the board layout, so each pin pair
-of the multiplexer points at its sensor and no tracks cross at the chip.
+One bus, no two devices on one address (AN-002):
 
-| Channel | Part | Measures | Address |
-|---|---|---|---|
-| 0 | ST LPS22HH (U4) | pressure | 0x5C |
-| 1 | Sensirion SHT40-AD1B (U2) | temperature, humidity | 0x44 |
-| 2 | spare Qwiic port J2 | (a sensor added later) | - |
-| 3 | TI HDC3020 (U3) | temperature, humidity | 0x44 |
-| 4 | Bosch BME688 (U6) | gas (VOC), pressure, temperature, humidity | 0x76 |
-| 5 | Sensirion SGP40 (U5) | VOC | 0x59 |
-| 6 | ST M24C02 (U7) | board ID memory | 0x50 |
-| 7 | not used, pulled up | - | - |
+| Part | Measures | Address |
+|---|---|---|
+| Sensirion SHT40-AD1B (U2) | temperature, humidity | 0x44 |
+| ST M24C02 (U7) | board ID memory | 0x50 |
+| Sensirion SGP40 (U5) | VOC | 0x59 |
+| ST LPS22HH (U4) | pressure | 0x5C |
+| spare Qwiic port J2 | (a sensor added later) | must keep clear of these four |
 
-Two sensors of different makes per quantity: temperature and humidity SHT40 + HDC3020; pressure
-LPS22HH + BME688; VOC SGP40 + BME688 (kc chose this set, option B, 2026-12-08).
-
-## Datasheets read (2026-12-08)
+## Datasheets read (2026-12-08; the HDC3020, BME688 and TCA9548A rows are kept as the record of the first draft)
 
 | Part | Datasheet | What it sets |
 |---|---|---|
@@ -55,7 +73,7 @@ Copies of the PDFs were read from the makers' own sites; they are not kept in th
 ## Parts (all from JLCPCB stock, 2026-12-08)
 
 Every part has an OTS part number in the parts library with its LCSC number. Basic parts where
-there is one; the sensors, multiplexer, connector and polyfuse are Extended (each adds JLCPCB's
+there is one; the sensors, connector and polyfuse are Extended (each adds JLCPCB's
 feeder fee); the EEPROM is Extended too (its JLCPCB page, 2026-12-09; it was noted as Preferred Extended before). The JST SH connector C160404 is listed as pre-order (minimum 43, 36,518 in stock on 2026-12-09): check its lead time on the order day, or pick an in-stock SM04B-SRSS-TB listing. Stock was read on 2026-12-08 and is checked
 again on the day of the order (private add-on, Parts step 3).
 
@@ -65,48 +83,57 @@ again on the day of the order (private add-on, Parts step 3).
 
 ## Footprints and symbols
 
-- From KiCad 10's libraries: SHT4x (DFN-4, no centre pad), LPS22HH (ST HLGA-10), BME688 (Bosch
-  LGA-8, clockwise numbering), TSSOP-24, SOIC-8, 0603, 0805, 1206, JST SH SM04B-SRSS-TB.
-- Drawn from the datasheets in `LSN_sensor_board.pretty`: the HDC3020 (TI DEF0008A WSON-8) and the
+- From KiCad 10's libraries: SHT4x (DFN-4, no centre pad), LPS22HH (ST HLGA-10), SOIC-8, 0603, 0805, 1206,
+  JST SH SM04B-SRSS-TB.
+- Drawn from the datasheet in `LSN_sensor_board.pretty`: the
   SGP40 (DFN-6 with a chamfered die pad; copper checked again against Sensirion's Fig. 14 on 2026-12-09, which matches).
-  Paste on the centre pads follows the makers' stencils: SGP40 1.05 x 1.5 mm (Fig. 14, paste margin -0.1 mm),
-  HDC3020 1.1 x 1.8 mm (TI's DEF0008A stencil shows 85 %, paste margin -0.05 mm). Pin numbers checked against the datasheet top views.
+  Paste on the centre pad follows Sensirion's stencil: 1.05 x 1.5 mm (Fig. 14, paste margin -0.1 mm).
+  Pin numbers checked against the datasheet top views. (The first draft's HDC3020 footprint stays in the
+  library, unused.)
 - Symbols drawn in `LSN_sensor_board.kicad_sym` with the I2C pins on the left, ties to VDD at the
   top right and ties to GND at the bottom right, so every sensor block reads the same way:
-  HDC3020, SGP40, LPS22HH, BME688 and a Qwiic connector (pin 1 GND, 2 3.3 V, 3 SDA, 4 SCL).
+  SGP40, LPS22HH and a Qwiic connector (the first draft's HDC3020 and BME688 symbols stay in the library, unused) (pin 1 GND, 2 3.3 V, 3 SDA, 4 SCL).
 
 ## Choices and reasons
 
-- **Multiplexer, one sensor per channel.** A sensor that holds its channel is switched off by the
-  controller and only that sensor is lost (RISK-015). Upstream pull-ups are the controller's own
-  (1.8 kohm on the Raspberry Pi's GPIO2/3); each channel gets its own 4.7 kohm pair.
-- **Address pins tied hard,** never left floating (BME688 SDO, LPS22HH SA0, HDC3020 ADDR and
-  ADDR1, M24C02 E0 to E2, TCA9548A A0 to A2).
+- **One bus, no multiplexer.** A sensor that holds the bus stops every reading until it is cleared, as in
+  rev B (RISK-015). One 4.7 kohm pull-up pair (R3, R4), as a Qwiic board carries; with the Pi's own
+  1.8 kohm the bus sees about 1.3 kohm.
+- **Address pins tied hard,** never left floating (LPS22HH SA0, M24C02 E0 to E2).
 - **No reverse-polarity part.** The Qwiic connector is keyed, and a series diode would drop
   0.3 V from a 3.3 V rail. A polyfuse (250 mA hold) protects the Qwiic SHIM's 3.3 V regulator (AP2112K, 600 mA) from a
   fault on the board or on whatever is plugged into J2.
-- **Heat (RISK-016):** the heated VOC sensors (SGP40, BME688) are at one end of the board and the
-  temperature and humidity sensors at the other, about 40 mm apart, with a slot cut through the
-  board between them from the top edge, leaving a bridge at the bottom for the tracks. No copper
-  pour within 2.5 mm of the SHT40 or 3 mm of the HDC3020 (their datasheets).
+- **Heat (RISK-016):** the heated VOC sensor (SGP40) is alone at one end of the board and the
+  temperature, humidity and pressure sensors at the other, about 38 mm apart, with a slot cut through
+  the board between them from the top edge, leaving a bridge at the bottom for the tracks. No copper
+  pour within 2.5 mm of the SHT40 (its datasheet).
 - **ID memory:** the bring-up tool writes the board serial number and revision once; WC is tied
   low, so writes are always enabled (simplest; the data can be rewritten by the same tool).
 
 ## Layout and checks (2026-12-08, updated 2026-12-09)
 
-- **Placement** by hand, block by block (connectors and multiplexer at the left, then the temperature and
-  pressure pair, then the VOC pair and the ID memory at the right of the slot).
-- **Routing:** by a router script the agent wrote (power and ground first, then the I2C channels, with
-  rip-up and reroute). The KiCad skill asks for Freerouting; it is not installed here (no Java), so this
+- **Placement** by hand, block by block (connectors at the left, then the temperature, humidity and
+  pressure sensors and the ID memory, and the VOC sensor at the right of the slot). Taking the second sensors
+  off (2026-12-09) left every kept part where it was, so the outline, the holes, J1, J2 and D1 did not move
+  and the housing did not change.
+- **Routing:** first by a router script the agent wrote (power and ground first, then the I2C channels, with
+  rip-up and reroute). For one sensor per reading the board was not routed again: the router could not finish
+  it in a run that kept within the computer's memory. Instead the routed first draft was trimmed by a
+  script: the parts taken off went, with every track and via that then led nowhere, and the channel tracks
+  that met at the multiplexer's pads were joined into one bus where the chip was (SDA on the top layer, SCL
+  through three vias to the bottom). Every other track is the first draft's routing, which the independent
+  review read. The KiCad skill asks for Freerouting; it is not installed here (no Java), so this
   routing is open as finding ECR6-7. Fine-pitch parts (LPS22HH) use 0.25 mm tracks into their pads; the rule
   file allows 0.12 mm clearance inside U4's courtyard only (ECR6-6). The SHT40's keep-out under its body is kept.
 - **Silkscreen:** board labels only (PN and revision, test points, the two connectors); reference designators
   are on the fabrication layer, since JLCPCB places from the CPL file. Moving the passives' outline from the
-  silkscreen to the fabrication layer makes DRC list 35 "footprint does not match the library" warnings; they
+  silkscreen to the fabrication layer makes DRC list 15 "footprint does not match the library" warnings; they
   are expected and are the only DRC items.
-- **KiCad's checks, final board:** DRC 0 errors, 0 unconnected, schematic parity clean; ERC 0. Routing audit:
-  `fab/LSN-A-0002_rev_A/LSN-A-0002_route_audit_rev_A.txt` (52 style flags; three +3V3 runs on the bottom layer
-  of 16 to 23 mm are the ones that matter, ECR6-7).
+- **KiCad's checks, final board (2026-12-09, one sensor per reading):** DRC 0 errors, 0 unconnected,
+  schematic parity clean; ERC 0 errors, 0 warnings. Routing audit:
+  `fab/LSN-A-0002_rev_A/LSN-A-0002_route_audit_rev_A.txt` (style flags carried over from the first draft; the
+  +3V3 runs on the bottom layer are the ones that matter, ECR6-7). C11, the ID memory's 100 nF, is 6.4 mm from
+  U7's supply pin, where the first draft had it; an EEPROM on a 400 kHz bus does not need it closer.
 - **Connectors (KiCad skill, Layout 4, playbook main 2026-12-09):** `pcb_connector_check.py`: J1's plug enters
   from the board's long edge and J2's from its short edge, each 1.5 mm from the edge, with no part in the plug's
   path; no flags. The cable W1 (Adafruit 4210) is a Qwiic/STEMMA QT cable wired pin 1 to pin 1, and J1 has the
@@ -117,6 +144,10 @@ again on the day of the order (private add-on, Parts step 3).
 - **Independent pre-fab audit (2026-12-09):** a fresh agent session that did not design the board,
   `02_design/reviews/ECR-006_independent_review.md` (copied into the release folder); findings ECR6-12 to ECR6-20.
   Fixed from it: paste on the SGP40 and HDC3020 centre pads, ENIG, Standard PCBA, these notes' supply source.
-- **3D model:** `kicad-cli pcb export step --subst-models`; it is Fusion design LSN-A-0002 Sensor board v4.
-  Parts without a KiCad 3D model (the SHT40, HDC3020 and SGP40 packages) are missing or
+  It reviewed the first draft (two sensors per reading); the one-sensor board has not had a review of its own
+  (finding ECR6-23).
+- **3D model:** `kicad-cli pcb export step --subst-models`; Fusion design LSN-A-0002 Sensor board v4 is the
+  first draft's export and has not been replaced with the one-sensor board yet (ECR6-23). The outline, holes and
+  connectors are the same, so the housing is not affected. Parts without a KiCad 3D model (the SHT40 and SGP40
+  packages) are missing or
   approximate in it (unconfirmed); the outline and the mounting holes are the board's.

@@ -1,61 +1,28 @@
-C:\Users\kthch\Documents\github\minimal-qms-hello-pilot-lab-sensor-node\02_design\sensor_board\LSN-A-0002_sensor_board.kicad_pcb
-  324 segments, 0 arcs, 102 vias, 26 routed nets
-  placement: 49 footprints, airwires 493 mm, 41 crossings, 11 decoupling caps checked
-  critical +3V3: routed 238.1 mm / shortest 149.5 mm = 1.59, 1.6 bends per connection, 22 vias
-  critical /VOC sensors and ID memory/SGP40_VDD: routed 7.5 mm / shortest 6.9 mm = 1.10, 2.0 bends per connection, 0 vias
-  DRC: 0 errors, 0 unconnected, 0 parity
-  decoupling cap far from its pin: 4
-    C2 1u on +3V3: 4.3 mm from U1
-    C3 100n on +3V3: 3.5 mm from U2
-    C11 100n on +3V3: 4.8 mm from U1
-    C8 1u on +3V3: 3.6 mm from U5
-  thin power track: 17
-    GND F.Cu 0.25 mm at (78.40, 89.60)
-    GND F.Cu 0.25 mm at (78.65, 103.25)
-    GND F.Cu 0.25 mm at (76.35, 103.25)
-    GND F.Cu 0.25 mm at (78.65, 102.75)
-    GND F.Cu 0.25 mm at (87.50, 88.75)
-    +3V3 F.Cu 0.25 mm at (87.55, 89.75)
-    +3V3 F.Cu 0.25 mm at (87.50, 93.25)
-    +3V3 F.Cu 0.25 mm at (88.95, 88.15)
-    +3V3 F.Cu 0.25 mm at (81.10, 89.30)
-    +3V3 F.Cu 0.25 mm at (85.40, 88.75)
-    +3V3 F.Cu 0.25 mm at (86.85, 89.05)
-    +3V3 F.Cu 0.25 mm at (81.65, 103.55)
-    +3V3 F.Cu 0.25 mm at (87.00, 88.75)
-    +3V3 F.Cu 0.25 mm at (87.75, 89.75)
-    +3V3 B.Cu 0.25 mm at (87.00, 93.25)
-    ... 2 more
-  redundant vertex: 10
-    +3V3 F.Cu at (114.00, 97.75)
-    +3V3 F.Cu at (100.20, 99.10)
-    +3V3 F.Cu at (84.20, 101.90)
-    +3V3 F.Cu at (124.10, 92.80)
-    +3V3 F.Cu at (76.20, 95.75)
-    +3V3 F.Cu at (83.90, 89.75)
-    +3V3 F.Cu at (74.60, 95.75)
-    CH6_SCL F.Cu at (104.00, 91.15)
-    CH4_SCL F.Cu at (123.20, 99.45)
-    CH1_SCL F.Cu at (82.00, 94.25)
-  acute corner: 3
+LSN-A-0002_sensor_board.kicad_pcb
+  239 segments, 0 arcs, 83 vias, 9 routed nets
+  placement: 26 footprints, airwires 270 mm, 20 crossings, 6 decoupling caps (median 3.5 mm, worst 6.4 mm)
+  bottom layer: 36 % of track length, 7 runs over 10 mm
+  critical +3V3: routed 207.1 mm / shortest 101.8 mm = 2.03, 3.3 bends per connection, 22 vias
+  critical /Connectors and power/+3V3_IN: routed 9.9 mm / shortest 7.7 mm = 1.27, 4.0 bends per connection, 0 vias
+  critical /VOC sensor and ID memory/SGP40_VDD: routed 7.5 mm / shortest 6.9 mm = 1.10, 2.0 bends per connection, 0 vias
+  tidy-up, not flagged: redundant vertex 8
+  decoupling cap far from its pin: 1
+    C11 100n on +3V3: 6.4 mm from U7
+  track doubles back on itself: 4
+    I2C_SDA F.Cu at (72.30, 100.50)
+    I2C_SCL F.Cu at (72.30, 101.50)
+    +3V3 F.Cu at (77.60, 105.35)
+    +3V3 F.Cu at (78.40, 90.40)
+  acute corner: 4
     +3V3 F.Cu at (78.65, 103.75) (45 deg)
     +3V3 F.Cu at (84.80, 88.15) (45 deg)
     +3V3 F.Cu at (87.00, 88.75) (45 deg)
-  track doubles back on itself: 5
-    +3V3 F.Cu at (76.75, 106.30)
-    +3V3 F.Cu at (78.40, 90.40)
-    CH0_SCL F.Cu at (86.75, 89.75)
-    CH2_SCL F.Cu at (72.30, 101.50)
-    CH2_SDA F.Cu at (72.30, 100.50)
-  short jog: 2
-    CH6_SDA F.Cu 0.21 mm at (104.15, 92.55)
-    CH1_SCL F.Cu 0.07 mm at (76.65, 90.90)
-  long bottom-layer run: 6
-    /Connectors, power and multiplexer/I2C_SDA 10.3 mm from (92.85, 109.85)
+    +3V3 F.Cu at (101.20, 94.40) (45 deg)
+  long bottom-layer run: 7
+    I2C_SDA 11.1 mm from (100.55, 92.40)
+    I2C_SDA 10.3 mm from (92.85, 109.85)
+    I2C_SCL 11.7 mm from (94.35, 97.35)
+    I2C_SCL 10.3 mm from (93.70, 98.70)
     +3V3 22.8 mm from (112.20, 103.05)
     +3V3 17.2 mm from (106.05, 88.60)
     +3V3 16.0 mm from (109.60, 105.75)
-    CH6_SDA 11.1 mm from (100.55, 92.40)
-    CH6_SCL 11.7 mm from (94.35, 97.35)
-  critical net longer than it needs to be: 1
-    +3V3: 1.59 x shortest

@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "LSN-A-0002 Sensor board: Overview")
-		(date "2026-12-08")
+		(date "2026-12-09")
 		(rev "A")
 		(company "Acceleration Consortium, University of Toronto")
 		(comment 1 "Assembly LSN-A-0002 rev A; bare PCB LSN-0003 rev A")
@@ -113,6 +113,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "One sensor for each reading, all on one I2C bus (no multiplexer): the rev B sensor set made smaller and cheaper.\nSupply 3.3 V from the controller through the Qwiic cable (J1). Fabricated and assembled by JLCPCB, all parts on the top.\nTemperature and humidity: SHT40 (0x44). Pressure: LPS22HH (0x5C). VOC: SGP40 (0x59). Board ID memory: M24C02 (0x50).\nSpare Qwiic port J2 on the same bus. Pull-ups 4.7 kohm on the board, beside the Raspberry Pi's own 1.8 kohm.\nReference designators kept from the two-sensor draft, so earlier findings still name the right parts."
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "1d973efe-c8c0-4d8f-87e4-219ec5f2f5de")
+	)
 	(text "LSN-A-0002 Sensor board, rev A (bare PCB LSN-0003 rev A). ECR-006."
 		(exclude_from_sim no)
 		(at 25.4 33.02 0)
@@ -123,7 +134,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1069debc-570b-4dde-bebc-3307b30282dc")
+		(uuid "329641fb-fd44-47a2-b7e2-d927c796e072")
 	)
 	(text "MP1-MP4: M2 mounting holes, 59 x 22 mm apart (housing LSN-0004 Tray). Two take nylon screws into the tray."
 		(exclude_from_sim no)
@@ -134,22 +145,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8fb3beb2-1e5f-4ab1-9c2c-977fca8cd85b")
-	)
-	(text "Two sensors of different makes for each quantity, each on its own channel of a TCA9548A I2C multiplexer.\nSupply 3.3 V from the controller through the Qwiic cable (J1). Fabricated and assembled by JLCPCB, all parts on the top.\nTemperature and humidity: SHT40 (ch1) and HDC3020 (ch3). Pressure: LPS22HH (ch0) and BME688 (ch4).\nVOC: SGP40 (ch5) and BME688 (ch4). Board ID memory: M24C02 (ch6). Spare Qwiic port J2: ch2.\nUpstream pull-ups are the controller's own (Raspberry Pi GPIO2/3, 1.8 kohm)."
-		(exclude_from_sim no)
-		(at 25.4 38.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "af730031-310e-4f15-b39e-90959040937f")
+		(uuid "ff6b212e-1516-44b8-be7e-4a4da556e83f")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 38.1 127 0)
+		(at 99.06 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -157,9 +157,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0e1e9230-2535-4cf7-974c-f38c924da5d1")
-		(property "Reference" "MP1"
-			(at 38.1 121.92 0)
+		(uuid "0b1ba1ff-4f59-4238-94a4-dfb97ad7c78c")
+		(property "Reference" "MP4"
+			(at 99.06 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -169,7 +169,7 @@
 			)
 		)
 		(property "Value" "M2"
-			(at 38.1 123.82 0)
+			(at 99.06 123.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -180,7 +180,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
-			(at 38.1 127 0)
+			(at 99.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -191,7 +191,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 127 0)
+			(at 99.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -202,7 +202,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 38.1 127 0)
+			(at 99.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -215,7 +215,7 @@
 		(instances
 			(project "LSN-A-0002_sensor_board"
 				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
-					(reference "MP1")
+					(reference "MP4")
 					(unit 1)
 				)
 			)
@@ -231,7 +231,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1245fcac-830e-4490-aafd-1d09a8184472")
+		(uuid "48722602-228d-40e4-9c4f-3edd92b385f9")
 		(property "Reference" "MP2"
 			(at 58.42 121.92 0)
 			(show_name no)
@@ -297,6 +297,80 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
+		(at 38.1 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a3c198a7-8d6e-41ba-a4bd-4462a8a1068b")
+		(property "Reference" "MP1"
+			(at 38.1 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2"
+			(at 38.1 123.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
+			(at 38.1 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
+					(reference "MP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
 		(at 78.74 127 0)
 		(unit 1)
 		(body_style 1)
@@ -305,7 +379,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "318c4335-e4c4-4da6-87e0-1c34516c3731")
+		(uuid "fdac4d58-6a66-4201-9846-7e77d76bf1f4")
 		(property "Reference" "MP3"
 			(at 78.74 121.92 0)
 			(show_name no)
@@ -369,126 +443,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 99.06 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d7fa1940-15dd-43cf-8809-455551df7862")
-		(property "Reference" "MP4"
-			(at 99.06 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2"
-			(at 99.06 123.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
-			(at 99.06 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 99.06 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
-					(reference "MP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(sheet
-		(at 30.48 76.2)
-		(size 66.04 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "02d84ea4-bd02-48e4-ad0e-10f94f44e2ee")
-		(property "Sheetname" "Connectors, power and multiplexer"
-			(at 30.48 75.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "connectors_mux.kicad_sch"
-			(at 30.48 102.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
-					(page "2")
-				)
-			)
-		)
-	)
 	(sheet
 		(at 200.66 76.2)
 		(size 66.04 25.4)
@@ -504,8 +458,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "55437eec-792a-4801-97f4-d0da704f02ea")
-		(property "Sheetname" "VOC sensors and ID memory"
+		(uuid "6679542c-d2ea-4271-a83b-d53ba547143c")
+		(property "Sheetname" "VOC sensor and ID memory"
 			(at 200.66 75.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -550,7 +504,7 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "b56d39ca-25e9-42b0-a41a-450186f72031")
+		(uuid "f8a2472a-802f-4713-aa1a-72cd981c8406")
 		(property "Sheetname" "Temperature, humidity and pressure"
 			(at 115.57 75.49 0)
 			(show_name no)
@@ -577,6 +531,52 @@
 			(project "LSN-A-0002_sensor_board"
 				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
 					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 76.2)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fe2f7485-82c4-42ac-9f62-4c078def27b8")
+		(property "Sheetname" "Connectors and power"
+			(at 30.48 75.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "connectors_power.kicad_sch"
+			(at 30.48 102.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
+					(page "2")
 				)
 			)
 		)
