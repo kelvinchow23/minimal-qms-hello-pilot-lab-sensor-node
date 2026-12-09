@@ -304,7 +304,8 @@ def page():
     out = [title_block(), f"<div class='cover'><img src='{src('images/finished.png')}' alt='Finished unit'></div>",
            f"<p class='covernote'>{e(data['document']['cover_note'])}</p>",
            "<div class='pb'></div>",
-           f"<p class='prep'>Print A1, A2: {e(data['document']['print_note'])} Files and settings in A02.</p>",
+           f"<p class='prep'>Print {', '.join(r['ref'] for r in bom if '3D printed' in r['description'])}: "
+           f"{e(data['document']['print_note'])} Files and settings in A02.</p>",
            "<h2>Parts</h2>"]
     for letter, (name, _) in data["classes"].items():
         refs = [r for r in by_id if r[0] == letter]

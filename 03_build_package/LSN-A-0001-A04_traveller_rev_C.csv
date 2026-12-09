@@ -1,0 +1,41 @@
+Title,Build traveller (one per unit)
+Document no.,LSN-A-0001-A04
+Rev,C
+Assembly name,Lab Sensor Node
+Assembly no.,LSN-A-0001
+Status,Draft for approval
+Date,2026-12-08
+Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
+Design source,Fusion LSN-A-0001 v39
+
+serial_number,
+build_number,
+built_from_git_commit,
+built_from_cad,
+assembled_by,
+date,
+build_complete_signature,
+
+stage,check_pass_if,pass_fail,initials,date,comments,nc
+Step 1,All 4 inserts flush and square; none pushed through the deck,,,,,
+Step 2,All 3 inserts flush and square; walls beside the pillars not melted or marked,,,,,
+Step 3,Both inserts flush and square,,,,,
+Step 4,Board flat on both bosses; J2 seen through the end opening; 2 screws snug,,,,,
+Step 5,Card clicked in; B3 pin 1 over the Pi's square pad,,,,,
+Step 6,Ports line up with the wall openings; screws snug,,,,,
+Step 7,"Cable latched in B3; its free end through the slot, under the floor",,,,,
+Step 8,"Body flat on the tray all round; 3 screws snug, heads below the tray's underside",,,,,
+Step 9,All 4 snaps clicked; lid flat on the rim,,,,,
+Step 10,Green light on the Pi seen through the lid's hole; TP-002 step 1 finds every sensor,,,,,
+Final,"9 screws fitted and snug (4 Pi, 2 sensor board, 3 tray)",,,,,
+Final,"Lid snapped on all four sides, its notch over the rib",,,,,
+Final,"Label applied: serial number and ""Monitoring only""",,,,,
+First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 72 × 45 × 34 mm)",,,,,
+First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
+First unit only,A Qwiic plug goes into J2 through the tray's end opening and latches (finding ECR6-5),,,,,
+First unit only,The Pi's green light is seen through the lid's hole (finding ECR6-5),,,,,
+First unit only,A #6 or M3 pan-head screw head enters a keyhole slot and slides home without touching the sensor board (finding ECR6-5),,,,,
+TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x70 alone with every channel off, then each channel's sensor (ch0 0x5C, 1 0x44, 3 0x44, 4 0x76, 5 0x59, 6 0x50); ID memory written and read back; First readings of every sensor 10-40 °C, 10-90 %RH, 900-1100 hPa, gas resistance, VOC index; Settled after 1 h (SHT40 and HDC3020 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Both pressures within ±5 hPa of the station; Differences within pairs and between units recorded; Full procedure in A03",,,,,
+
+notes,
+photos,
