@@ -74,7 +74,7 @@ spike near an instrument, that might explain a result.
 ## 7. Service
 
 The unit opens in two places: the lid (snaps on, keyed so it fits one way only) gives the controller and
-its card; the tray (three hex screws from underneath, 1.3 mm key) gives the sensor board.
+its card; the tray (three M3 hex screws from underneath, 2 mm key) gives the sensor board.
 
 | Task | When | Steps | Check afterwards |
 |---|---|---|---|

@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Draft for approval
 Date,2026-12-08
 Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
-Design source,Fusion LSN-A-0001 v42
+Design source,Fusion LSN-A-0001 v43
 
 serial_number,
 build_number,

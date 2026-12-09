@@ -29,6 +29,15 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   ECW-0002; the first unit checks that it reaches J1 without strain. Then kc: "Actually, just use 100." W1 is now
   the 100 mm ECW-0001: LSN-A-0001 v42 (ghost replaced), BOM, steps 7 and 8 (the spare length is tucked under the Pi),
   the pooled needs file in lab-private. Unit parts cost 0.04 less (1.37 against 1.41).
+- **Tray screws M3, kc:** "H3 is blank. Also, I don't like M2 screws. I prefer M3 and use a screw I have in inventory."
+  H3 is now HWB-0009 (M3 x 20 flat head hex, in the library with a supplier model) into 3 HWN-0008 M3 inserts (new H4),
+  replacing HWB-0037 (no model, ECR6-8 closed) and 3 of the HWN-0006 (now 6). LSN-0005 Body v5: tray pillars 8.4 mm,
+  8.5 mm tall, holes 5.2324 x 9.5 mm (v3 had placed the holes on projected points that moved onto the Pi bosses; v4
+  puts them on a construction rectangle 2*pillar_x by 2*pillar_y, v5 constrains it fully). LSN-0004 Tray v3: columns
+  and head pockets 6.5 mm, holes 3.4 mm with a 6.3 mm countersink. LSN-A-0001 v43: joints made again, all fixed, no new
+  interference except inside McMaster's screw model and the inserts' press fit. Steps 2 and 8, the tools (M3 insert
+  tip, 2 mm hex key), part pictures H3 and H4, the service guide and the build package rebuilt. The Pi (4) and sensor
+  board (2) screws are still M2: the Pi's holes take M2.5 at most; kc to decide.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
