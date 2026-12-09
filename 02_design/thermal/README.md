@@ -147,8 +147,8 @@ ideas to be tried: taller standoffs, and the flip. The results:
 | Pi on standoffs 10 mm taller (Pi 14 mm above the floor; body 10 mm taller, 72 × 45 × 44 mm) | 2.7 | 9.2 |
 
 What these show:
-- **Raising the Pi works best.** It halves the offset with no new parts besides longer standoffs and screws,
-  and it stays within REQ-007. The network model had predicted little from raising the Pi, because it treated
+- **Raising the Pi works best.** It halves the offset with no new parts (the printed bosses and the body get
+  taller; the screws stay the same), and it stays within REQ-007. The network model had predicted little from raising the Pi, because it treated
   radiation across the gap as independent of distance. In the CFD, though, a taller Pi chamber lets the Pi's
   heat rise to the lid and leave through its vents. The air warmed under the Pi no longer sits on the floor.
 - **Flipping does not help when the unit lies flat.** The Pi chamber below runs hotter, its heat rises into the

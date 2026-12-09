@@ -2,6 +2,34 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-09 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Thermal study of rev C** (`02_design/thermal/README.md`, finding ECR6-9): a heat-flow model and Ansys Fluent CFD
+  both put the stacked housing as designed about 5.4 degC above room at the SHT40, no better than rev B.
+- **kc's decisions (quoted, proofread):**
+  - "I don't really want foil tape, cancel that."
+  - On his own ideas: "So why can't we just make the standoffs higher up by like a cm?" and "Why can't we just flip
+    like I suggested before with more vents on the sensor side? You're saying radiation is already heating, who cares
+    if there's some convection. Try it before you knock it." Both were run in CFD: raising the Pi 10 mm gives 2.7 degC;
+    the flip gives 5.7 to 5.8 degC.
+  - "Yes, raise it."
+- **Designed:** LSN-0005 Body v2: Pi bosses 14 mm (were 4), body 28 mm tall (was 18); the tray pillars stay 3.5 mm;
+  the SD, USB and vent openings tied to the boss height so they stay on the Pi's connectors. LSN-A-0001 v40 takes
+  the body; v41 takes LSN-A-0002 v4 (the routed board; the assembly had still been on v3, though the records said v4),
+  with the board's rigid group and joints made again. Unit 72 x 45 x 44 mm (REQ-007: 100 x 50 x 50).
+  Interference: only intended (inserts, screws), inside supplier models, and the Pi's contact on its bosses.
+- **Build package:** make files re-exported, pictures re-rendered from v41 (step 1 from a steeper view so all four
+  bosses show), instruction, A01 to A06 rebuilt. BOM lines unchanged.
+- **Findings raised:** ECR6-10 (the 50 mm Qwiic cable is now about the length of its run: recommend the 100 mm
+  ECW-0001), ECR6-11 (14 mm free-standing Pi bosses: accept, check on the first unit).
+- **Not done:** the CFD of the real CAD (case `ycad`, queued until 2.6 GB of RAM is free; Fusion holds 4.3 GB).
+- **Checks:** parts library `check.py`: 0 errors. CAD BOM: quantities unchanged (HWB-0037 x 3 still not modelled,
+  ECR6-8). Every YAML, CSV and JSON record parses. `lifecycle.py --release-check`: 22 items block a release (19 as
+  before plus ECR6-9 to ECR6-11), as expected before the build.
+- **Next:** kc's choice on ECR6-10; the `ycad` CFD result; then kc's yes or no on pull request #45.
+- **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
+  agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
+  playbook PRs #36 and #37); kc about 30 to 60 min design (the thermal conversation) and 5 to 10 min qms.
+
 ## 2026-12-08 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions in the design conversation (quoted, proofread):**
   - Size, REQ-007: "Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can

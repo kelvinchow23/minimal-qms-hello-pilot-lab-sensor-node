@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Draft for approval
 Date,2026-12-08
 Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
-Design source,Fusion LSN-A-0001 v39
+Design source,Fusion LSN-A-0001 v41
 
 serial_number,
 build_number,
@@ -30,7 +30,7 @@ Step 10,Green light on the Pi seen through the lid's hole; TP-002 step 1 finds e
 Final,"9 screws fitted and snug (4 Pi, 2 sensor board, 3 tray)",,,,,
 Final,"Lid snapped on all four sides, its notch over the rib",,,,,
 Final,"Label applied: serial number and ""Monitoring only""",,,,,
-First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 72 × 45 × 34 mm)",,,,,
+First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 72 × 45 × 44 mm)",,,,,
 First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
 First unit only,A Qwiic plug goes into J2 through the tray's end opening and latches (finding ECR6-5),,,,,
 First unit only,The Pi's green light is seen through the lid's hole (finding ECR6-5),,,,,
