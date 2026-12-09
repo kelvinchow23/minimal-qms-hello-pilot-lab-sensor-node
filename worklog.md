@@ -60,7 +60,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
     not be read (bot checks); PiShop sells the 4-pack at 0.95 CAD; the 380-piece kit holds only 10 of the standoffs.
   - BOM H2 now PiShop SKU 1149, McMaster 95783A058 the second source; parts library HWS-0006 notes name PiShop
     (library PR #36). Memory card ECX-0001 listed as Lexar 633x 32 GB A1 V10 at Canada Computers, 19.99 CAD, in
-    place of the 64 GB SanDisk at 51.53; an Amazon.ca multi-pack still to be picked by kc (not readable here).
+    place of the 64 GB SanDisk at 51.53; Amazon.ca could not be read; kc: "Keep the Lexar."
   - Unit cost now 108.80 CAD with the board estimate (rev B 143.71). Build package rebuilt.
 - **Blocked:** a new JLCPCB upload needs kc's OK.
 - **Time (the agent's reading):** agent about 4 h design (board layout and routing twice, base, plate, assembly,
