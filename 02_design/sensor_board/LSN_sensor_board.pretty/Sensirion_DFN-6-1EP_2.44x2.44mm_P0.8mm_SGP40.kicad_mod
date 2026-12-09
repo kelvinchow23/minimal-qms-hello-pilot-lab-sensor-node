@@ -28,6 +28,6 @@
 	(pad "5" smd rect (at 1.15 0) (size 0.55 0.4) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "ba3233a5-d1d7-43cb-85ad-ece2d65060a7"))
 	(pad "3" smd rect (at -1.15 0.8) (size 0.55 0.4) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "1b2cab50-a39d-4cd7-9cc8-fabd45f38bac"))
 	(pad "4" smd rect (at 1.15 0.8) (size 0.55 0.4) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "7bb1ff7e-55d4-43bc-a421-c3af12a2a1ab"))
-	(pad "7" smd custom (at 0 0) (size 0.4 0.4) (layers "F.Cu" "F.Paste" "F.Mask") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.325 -0.85) (xy 0.625 -0.85) (xy 0.625 0.85) (xy -0.625 0.85) (xy -0.625 -0.55)) (width 0) (fill yes))) (uuid "68c57c62-d017-4165-a23e-f200673ed607"))
+	(pad "7" smd custom (at 0 0) (size 0.4 0.4) (layers "F.Cu" "F.Paste" "F.Mask") (solder_paste_margin -0.1) (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.325 -0.85) (xy 0.625 -0.85) (xy 0.625 0.85) (xy -0.625 0.85) (xy -0.625 -0.55)) (width 0) (fill yes))) (uuid "68c57c62-d017-4165-a23e-f200673ed607"))
 	(embedded_fonts no)
 )

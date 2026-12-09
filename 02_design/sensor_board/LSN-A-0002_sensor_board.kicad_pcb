@@ -1997,6 +1997,7 @@
 			(size 1.2 1.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U3-EP-Pad9)")
+			(solder_paste_margin -0.05)
 			(uuid "02cb27f0-08e6-449f-98ea-3a50334e7e86")
 		)
 		(embedded_fonts no)
@@ -3213,6 +3214,7 @@
 			(size 0.4 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(solder_paste_margin -0.1)
 			(options
 				(clearance outline)
 				(anchor rect)

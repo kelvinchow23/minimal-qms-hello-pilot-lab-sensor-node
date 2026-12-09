@@ -2,5 +2,5 @@
  "assembly": "LSN-A-0002",
  "rev": "A",
  "title": "Sensor board",
- "source": "KiCad project LSN-A-0002_sensor_board (this folder). Assembled by JLCPCB (Economic PCBA, top side) from the files in fab/LSN-A-0002_rev_A/; no build steps of its own. It is fitted in LSN-A-0001 rev C, step list in 02_design/build_document/steps.json."
+ "source": "KiCad project LSN-A-0002_sensor_board (this folder). Assembled by JLCPCB (Standard PCBA, top side, ENIG) from the files in fab/LSN-A-0002_rev_A/; no build steps of its own. It is fitted in LSN-A-0001 rev C, step list in 02_design/build_document/steps.json."
 }

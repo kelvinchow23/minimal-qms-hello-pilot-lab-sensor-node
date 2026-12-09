@@ -11,10 +11,10 @@ is LSN-0003 rev A, the assembled board LSN-A-0002 rev A.
 | Item | Value |
 |---|---|
 | Does | Carries two sensors of different makes for each quantity (REQ-001) behind an I2C multiplexer, one sensor per channel (RISK-015), a board ID memory, and a spare Qwiic port |
-| Supply | 3.3 V from the Qwiic cable (the controller's 3V3 rail, through the Qwiic SHIM), through a 250 mA polyfuse. Draw about 20 mA |
+| Supply | 3.3 V from the Qwiic cable (made by the Qwiic SHIM's own AP2112K regulator from the Pi's 5 V), through a 250 mA polyfuse. Draw about 20 mA |
 | Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the long edge under the deck cable slot); J2 spare Qwiic port on channel 2, at the short edge, reached through an opening in the tray |
 | Size | 66 x 29 mm, 2 layers, 1.6 mm, four Ø2.2 mm holes for M2 at 59 x 22 mm (±29.5, ±11 mm from the centre); outline set by the housing (LSN-0004 Tray) |
-| Fabricator | JLCPCB, Economic PCBA, all parts on the top side, every part placed by JLCPCB (private add-on) |
+| Fabricator | JLCPCB, Standard PCBA (the LPS22HH and BME688 are Standard only; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, all parts on the top side, every part placed by JLCPCB (private add-on) |
 | Approach | Rung 2: each sensor and the multiplexer from the manufacturer's application circuit |
 | Builder | Plugs in one cable and fits two screws; no soldering (REQ-008) |
 
@@ -56,7 +56,7 @@ Copies of the PDFs were read from the makers' own sites; they are not kept in th
 
 Every part has an OTS part number in the parts library with its LCSC number. Basic parts where
 there is one; the sensors, multiplexer, connector and polyfuse are Extended (each adds JLCPCB's
-feeder fee); the EEPROM is Preferred Extended (no fee). Stock was read on 2026-12-08 and is checked
+feeder fee); the EEPROM is Extended too (its JLCPCB page, 2026-12-09; it was noted as Preferred Extended before). The JST SH connector C160404 is listed as pre-order (minimum 43, 36,518 in stock on 2026-12-09): check its lead time on the order day, or pick an in-stock SM04B-SRSS-TB listing. Stock was read on 2026-12-08 and is checked
 again on the day of the order (private add-on, Parts step 3).
 
 - 1 uF is 0805 X7R (C28323, Basic): JLCPCB has no Basic 1 uF X7R in 0603.
@@ -68,7 +68,9 @@ again on the day of the order (private add-on, Parts step 3).
 - From KiCad 10's libraries: SHT4x (DFN-4, no centre pad), LPS22HH (ST HLGA-10), BME688 (Bosch
   LGA-8, clockwise numbering), TSSOP-24, SOIC-8, 0603, 0805, 1206, JST SH SM04B-SRSS-TB.
 - Drawn from the datasheets in `LSN_sensor_board.pretty`: the HDC3020 (TI DEF0008A WSON-8) and the
-  SGP40 (DFN-6 with a chamfered die pad). Pin numbers checked against the datasheet top views.
+  SGP40 (DFN-6 with a chamfered die pad; copper checked again against Sensirion's Fig. 14 on 2026-12-09, which matches).
+  Paste on the centre pads follows the makers' stencils: SGP40 1.05 x 1.5 mm (Fig. 14, paste margin -0.1 mm),
+  HDC3020 1.1 x 1.8 mm (TI's DEF0008A stencil shows 85 %, paste margin -0.05 mm). Pin numbers checked against the datasheet top views.
 - Symbols drawn in `LSN_sensor_board.kicad_sym` with the I2C pins on the left, ties to VDD at the
   top right and ties to GND at the bottom right, so every sensor block reads the same way:
   HDC3020, SGP40, LPS22HH, BME688 and a Qwiic connector (pin 1 GND, 2 3.3 V, 3 SDA, 4 SCL).
@@ -81,7 +83,7 @@ again on the day of the order (private add-on, Parts step 3).
 - **Address pins tied hard,** never left floating (BME688 SDO, LPS22HH SA0, HDC3020 ADDR and
   ADDR1, M24C02 E0 to E2, TCA9548A A0 to A2).
 - **No reverse-polarity part.** The Qwiic connector is keyed, and a series diode would drop
-  0.3 V from a 3.3 V rail. A polyfuse (250 mA hold) protects the controller's 3V3 rail from a
+  0.3 V from a 3.3 V rail. A polyfuse (250 mA hold) protects the Qwiic SHIM's 3.3 V regulator (AP2112K, 600 mA) from a
   fault on the board or on whatever is plugged into J2.
 - **Heat (RISK-016):** the heated VOC sensors (SGP40, BME688) are at one end of the board and the
   temperature and humidity sensors at the other, about 40 mm apart, with a slot cut through the
@@ -90,7 +92,7 @@ again on the day of the order (private add-on, Parts step 3).
 - **ID memory:** the bring-up tool writes the board serial number and revision once; WC is tied
   low, so writes are always enabled (simplest; the data can be rewritten by the same tool).
 
-## Layout and checks (2026-12-08)
+## Layout and checks (2026-12-08, updated 2026-12-09)
 
 - **Placement** by hand, block by block (connectors and multiplexer at the left, then the temperature and
   pressure pair, then the VOC pair and the ID memory at the right of the slot).
@@ -105,6 +107,16 @@ again on the day of the order (private add-on, Parts step 3).
 - **KiCad's checks, final board:** DRC 0 errors, 0 unconnected, schematic parity clean; ERC 0. Routing audit:
   `fab/LSN-A-0002_rev_A/LSN-A-0002_route_audit_rev_A.txt` (52 style flags; three +3V3 runs on the bottom layer
   of 16 to 23 mm are the ones that matter, ECR6-7).
+- **Connectors (KiCad skill, Layout 4, playbook main 2026-12-09):** `pcb_connector_check.py`: J1's plug enters
+  from the board's long edge and J2's from its short edge, each 1.5 mm from the edge, with no part in the plug's
+  path; no flags. The cable W1 (Adafruit 4210) is a Qwiic/STEMMA QT cable wired pin 1 to pin 1, and J1 has the
+  SHIM's pin order (1 GND, 2 3.3 V, 3 SDA, 4 SCL; SparkFun Qwiic_Pi_SHIM.sch), so a straight cable is right on every
+  pin. `cable_check.py` needs both boards in KiCad and the SHIM is SparkFun's, so this was checked by hand. A cable
+  wired pin 1 to pin 4 would put 3.3 V on SDA; Qwiic cables are not made that way, and the cable is bought, not
+  made (REQ-008).
+- **Independent pre-fab audit (2026-12-09):** a fresh agent session that did not design the board,
+  `02_design/reviews/ECR-006_independent_review.md` (copied into the release folder); findings ECR6-12 to ECR6-20.
+  Fixed from it: paste on the SGP40 and HDC3020 centre pads, ENIG, Standard PCBA, these notes' supply source.
 - **3D model:** `kicad-cli pcb export step --subst-models`; it is Fusion design LSN-A-0002 Sensor board v4.
   Parts without a KiCad 3D model (the SHT40, HDC3020 and SGP40 packages) are missing or
   approximate in it (unconfirmed); the outline and the mounting holes are the board's.

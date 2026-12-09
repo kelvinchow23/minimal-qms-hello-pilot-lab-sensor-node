@@ -45,6 +45,26 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Independent review** (a fresh agent session, at kc's request: "Yes, run another independent review before we go
   release. I'll manually review too."): 0 critical, 2 high, 6 medium, 10 low; no wrong pin, rail or address on the
   sensor board. Report in 02_design/reviews/ECR-006_independent_review.md; findings ECR6-12 to ECR6-20, open, for kc.
+- **Independent review acted on,** kc: "Yes, do both, and check the updated KiCad skill if anything needs updating
+  further." (kc then asleep; agent worked on.)
+  - SGP40 datasheet v1.2 downloaded from sensirion.com with kc's OK (936 KB). Fig. 14's copper matches the
+    footprint exactly (ECR6-18 closed); the paste on its centre pad is now Sensirion's 1.05 x 1.5 mm stencil, and the
+    HDC3020's 1.1 x 1.8 mm (TI's 85 %). Board and footprint changed; Gerbers re-exported (only the paste layer
+    changed); DRC and ERC as before.
+  - Order: ENIG (ECR6-13 closed) and Standard PCBA (ECR6-14, the connector's lead time is checked on the order day)
+    in the board BOM, the design notes and the A02 README. The design notes now give the SHIM's AP2112K as the
+    3.3 V source.
+  - Steps 3 and 8 (ECR6-15, ECR6-16 closed) and a first-unit traveller check for the cable route (ECR6-19). FI-007
+    (locating lip) and FI-008 (kc's point on ease of service against heat) added.
+  - AN-001 and AN-002 rewritten as rev B for the rev C parts (ECR6-17 closed). The ratings were read from the makers'
+    pages by a subagent on 2026-12-09; for the Sensirion, ST and Bosch PDFs, its web tool saved the PDFs in the
+    session's tool-results folder and it read the text from them.
+  - Updated KiCad skill (playbook main, connector and cable checks): `pcb_connector_check.py` passes (J1 and J2
+    face out, nothing in the plug's path); the cable's pin order was checked by hand (the SHIM is not a KiCad board).
+    The independent review is copied into the board's release folder as the pre-fab audit (Releasing 3). The board
+    history line (private add-on) is added when the B002 traveller closes.
+  - Still open for kc: ECR6-12 (JLCPCB placement preview: needs an upload), ECR6-20 L2 to L9, ECR6-2 to ECR6-7,
+    ECR6-11.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
