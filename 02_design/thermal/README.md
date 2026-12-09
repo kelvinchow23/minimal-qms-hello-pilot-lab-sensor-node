@@ -105,6 +105,31 @@ Temperature above room, Pi at 0.75 W:
 - **What a better fix needs.** A path that lets the warm air rise out of the gap: for example a gap that opens
   into a vertical slot or chimney on one side, a taller gap, or a gap that slopes.
 
+### Concepts for the floor (same CFD, 2 × 1 × 1 mm cells)
+
+Each concept was tried on a mesh 1 mm across the unit, fine enough to resolve a 3 mm chimney. The SHT40 reading is
+above room, with the Pi at 0.75 W.
+
+| Concept | SHT40 | Pi-chamber air |
+|---|---|---|
+| As designed (coarse mesh, above) | 5.4 | 10.9 |
+| Vented gap + foil on the gap faces | 2.4 | 11.4 |
+| Gap feeding a 3 mm chimney inside the y+ wall, exit in the lid (the Pi chamber's y+ slots closed) | 2.7 | 12.2 |
+| Vented gap, cable hole in the lower floor sealed, foil on every floor face | 2.0 | 11.6 |
+| The same, with sensor-chamber vents about twice as tall | 2.0 | 11.6 |
+| The same, with low inlets along both long walls of the Pi chamber | 2.0 | 11.2 |
+
+What the concepts show:
+- **The chimney.** It does draw air through the gap, at about 6 mm/s instead of 2 mm/s. But closing the Pi
+  chamber's side slots to feed it heats that chamber, so the sensors end up warmer.
+- **Sealing the cable hole and adding foil.** These are the next real gain.
+- **More vent area.** Bigger vents on either chamber change little. In still air at this size, the flow through
+  the vents is weak and the Pi chamber stays about 11 °C above room. What is left reaches the sensors through the
+  gap air (about 7 °C above room) and the shared walls.
+- **Where this leaves the layout.** About 2 °C is the floor for passive changes to it. Below that needs less heat
+  from the Pi (the result scales with its power) or a room with moving air. Any draft in a real lab lowers every
+  number here.
+
 ## Limits
 
 - **Network model.** It is lumped, not CFD. Its ranking of the variants is more reliable than its absolute values.

@@ -17,7 +17,10 @@ def band(*segs):
     return np.array(e, float)
 
 
-if variant == 'test' or (len(sys.argv) > 3 and sys.argv[3] == 'coarse'):
+if len(sys.argv) > 3 and sys.argv[3] == 'coarse-y':
+    # 2 mm along the unit, 1 mm across it and up: resolves a 3 mm chimney
+    xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 45)); ze = band((-14, 20, 34))
+elif variant == 'test' or (len(sys.argv) > 3 and sys.argv[3] == 'coarse'):
     xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 24)); ze = band((-14, 20, 34))
 elif len(sys.argv) > 3 and sys.argv[3] == 'fine':
     xe = band((-36, -32, 8), (-32, 32, 80), (32, 36, 8))
@@ -63,7 +66,7 @@ if True:
     box(10, -13.5, -11.5, 9.5, 11.5, -6.5, -5.7)        # LPS22HH (U4)
 
 floor_top = 2.0
-if variant == 'gap':
+if variant in ('gap', 'chimney', 'gap2', 'gap2v', 'gap2p'):
     k0 = int(np.searchsorted(ze, 0.0))
     lay = Z[:, :, k0:k0 + 1].copy()
     lower = lay.copy()                                   # z 0..1: a copy of the floor with its walls
@@ -73,9 +76,55 @@ if variant == 'gap':
     ze = np.concatenate([ze[:k0 + 1], ze[k0] + 1.0 * np.arange(1, 6), ze[k0 + 1:] + 5.0])
     zc = (ze[1:] + ze[:-1]) / 2
     floor_top = 7.0
+if variant == 'chimney':
+    # The gap is open to the room along the y- side only. Along the y+ side it turns up into a 3 mm chimney inside
+    # the Pi chamber's y+ wall (y 17.5 to 20.5), behind a 1 mm wall, to an exit in the lid top. The Pi chamber's own
+    # y+ wall slots are closed, so the chimney vents only at the top.
+    cx = abs(xc) < 30.0
+    gz = (zc > 1.0) & (zc < 5.0)
+    Z[np.ix_(np.ones(len(xc), bool), yc > 20.5, gz)] = 3                      # gap closed on the y+ side
+    up = zc > 5.0
+    Z[np.ix_(cx, (yc > 16.5) & (yc < 17.5), up & (zc < 23.0))] = 3          # chimney inner wall, up to the lid top
+    Z[np.ix_(cx, (yc > 17.5) & (yc < 20.5), up)] = 2                         # chimney air, out through the lid top
+    Z[np.ix_(np.ones(len(xc), bool), yc > 20.5, (zc > 7.0) & (zc < 19.0))] = 3   # y+ body wall without slots
+    Z[np.ix_(~cx, (yc > 16.5) & (yc < 20.5), up & (zc < 23.0))] = np.where(
+        Z[np.ix_(~cx, (yc > 16.5) & (yc < 20.5), up & (zc < 23.0))] == 2, 3, Z[np.ix_(~cx, (yc > 16.5) & (yc < 20.5), up & (zc < 23.0))])
+
+
+if variant in ('gap2', 'gap2v', 'gap2p'):
+    # the cable passes the lower floor through a sealed grommet: close its hole
+    kl = int(np.searchsorted(ze, 0.0))
+    inner = (abs(xc)[:, None] < 34.0) & (abs(yc)[None, :] < 20.5)
+    lay = Z[:, :, kl]
+    lay[inner & (lay != 3)] = 3
+    Z[:, :, kl] = lay
+if variant == 'gap2v':
+    # sensor-chamber vents about twice as tall: every tray-wall slot column opened from z -11.5 to -1
+    zs = (zc > -11.5) & (zc < -1.0)
+    zmid = np.argmin(abs(zc + 7.0))
+    for ax_, idx in ((0, 0), (0, -1), (1, 0), (1, -1)):
+        if ax_ == 0:
+            col = Z[idx, :, zmid] != 3          # a slot at mid height in an x wall
+            Z[idx][np.ix_(col, zs)] = 0
+            Z[idx + (1 if idx == 0 else -1)][np.ix_(col, zs)] = 0
+        else:
+            col = Z[:, idx, zmid] != 3
+            sl = Z[:, idx, :]; sl[np.ix_(col, zs)] = 0
+            sl2 = Z[:, idx + (1 if idx == 0 else -1), :]; sl2[np.ix_(col, zs)] = 0
+
+if variant == 'gap2p':
+    # Pi chamber: low inlets along both long walls, just above its floor, at the x positions of the y+ slots
+    kk = np.argmin(abs(zc - 9.5))
+    cols = Z[:, -1, kk] != 3
+    lo_ = (zc > 7.0) & (zc < 11.0)
+    for jj in (0, 1, -1, -2):
+        sl = Z[:, jj, :]
+        sl[np.ix_(cols, lo_)] = 1
 
 
 def tag(lo, hi, axis, coord):
+    if axis == 2 and abs(coord) < 1e-6 and (lo, hi) == (0, 3) and variant in ('gap2', 'gap2v', 'gap2p'):
+        return 'lowfloor_bottom'
     """The floor's top face in the Pi chamber gets its own zone, for the foil variant."""
     if axis == 2 and abs(coord - floor_top) < 1e-6 and (lo, hi) == (1, 3):
         return 'floor_top'

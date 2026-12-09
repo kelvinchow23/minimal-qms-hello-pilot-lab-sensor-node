@@ -4,7 +4,7 @@
 import json, os, time, traceback
 import numpy as np
 
-D = 'C:/Users/kthch/AppData/Local/Temp/claude/s/004997047407/scratchpad/kc/cfd/'   # the run's working folder: change it to yours
+D = 'C:/Users/kthch/AppData/Local/Temp/claude/s/004997047407/scratchpad/kc/cfd/'
 cfg = json.load(open(D + 'cfg.json'))
 LOG = open(D + cfg['name'] + '_setup.log', 'w')
 
@@ -82,7 +82,7 @@ try:
                                                                    'free_stream_temp': T0}))
         if cfg.get('radiation', True):
             eps = 0.9
-            if cfg.get('foil') and (w == 'floor_top' or 'air_gap' in w):
+            if cfg.get('foil') and (w in ('floor_top', 'lowfloor_bottom') or 'air_gap' in w):
                 eps = 0.05
             setp('eps %s %.2f' % (w, eps), lambda wb=wb, eps=eps: setattr(wb.radiation, 'internal_emissivity', eps))
     setp('skin state', lambda: log('skin', st.boundary_conditions.wall[[w for w in walls if w.startswith('skin_')][0]].thermal.get_state()))
