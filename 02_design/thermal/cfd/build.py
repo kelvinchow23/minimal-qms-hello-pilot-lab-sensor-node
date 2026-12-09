@@ -40,7 +40,9 @@ for p in ('tray', 'body', 'lid'):
 NAMES = ['air_sensor', 'air_pi', 'air_gap', 'petg', 'pi_pcb', 'pi_soc', 'sensor_pcb', 'sht40', 'hdc3020', 'bme688',
          'lps22hh']
 FLUID = {'air_sensor', 'air_pi', 'air_gap'}
-Z = np.where(zc[None, None, :] < 0, 0, 1) * np.ones(S.shape, int)
+FLIP = variant.startswith('flip')
+# zone 0 is always the sensor chamber's air: the lower chamber normally, the upper one when flipped
+Z = (np.where(zc[None, None, :] < 0, 1, 0) if FLIP else np.where(zc[None, None, :] < 0, 0, 1)) * np.ones(S.shape, int)
 Z[S] = 3
 
 
@@ -54,7 +56,33 @@ def box(code, x0, x1, y0, y1, z0, z1):
     Z[np.ix_(*m)] = code
 
 
-if True:
+if FLIP:
+    # kc's flip: the Pi in the lower chamber (tray, board at z -8 to -6.5, parts up) and the sensor board in the
+    # upper chamber, 4 mm under the vented lid (board z 12 to 13.5, sensors on top)
+    box(4, -32.5, 32.5, -13.5, 16.5, -8.0, -6.5)
+    box(5, -13.0, 2.0, -7.0, 8.0, -6.5, -5.5)
+    box(6, -33.0, 33.0, -14.5, 14.5, 12.0, 13.5)
+    box(7, -23.25, -21.75, 9.25, 10.75, 13.5, 14.0)
+    box(8, -23.75, -21.25, -4.75, -2.25, 13.5, 14.3)
+    box(9, 23.0, 26.0, 4.5, 7.5, 13.5, 14.4)
+    box(10, -13.5, -11.5, 9.5, 11.5, 13.5, 14.3)
+    # the cable passes the floor through a grommet: with the Pi below, an open hole would let its warm air rise
+    # straight into the sensor chamber
+    for kl in np.nonzero((zc > 0.0) & (zc < 2.0))[0]:
+        inner = (abs(xc)[:, None] < 34.0) & (abs(yc)[None, :] < 20.5)
+        lay = Z[:, :, kl]
+        lay[inner & (lay != 3)] = 3
+        Z[:, :, kl] = lay
+    if variant == 'flipv':
+        # more vents on the sensor side: low inlets along both long walls of the upper chamber, at the x positions
+        # of its existing y+ slots
+        kk = np.argmin(abs(zc - 4.5))
+        cols = Z[:, -1, kk] != 3
+        lo_ = (zc > 2.0) & (zc < 6.0)
+        for jj in (0, 1, -1, -2):
+            sl = Z[:, jj, :]
+            sl[np.ix_(cols, lo_)] = 0
+else:
     # Pi Zero 2 W: board and the RP3A0 package
     box(4, -32.5, 32.5, -13.5, 16.5, 6.0, 7.5)
     box(5, -13.0, 2.0, -7.0, 8.0, 7.5, 8.5)
@@ -66,6 +94,16 @@ if True:
     box(10, -13.5, -11.5, 9.5, 11.5, -6.5, -5.7)        # LPS22HH (U4)
 
 floor_top = 2.0
+if variant.startswith('raise'):
+    # Pi on standoffs taller by N mm: the Pi chamber gets N mm taller under the Pi (a copy of its plain wall layer
+    # just above the floor, z 2 to 3), and everything above moves up
+    n_up = int(variant[5:])
+    k2 = int(np.searchsorted(ze, 2.0))
+    lay = Z[:, :, k2:k2 + 1].copy()
+    lay[lay != 3] = 1
+    Z = np.concatenate([Z[:, :, :k2], np.repeat(lay, n_up, axis=2), Z[:, :, k2:]], axis=2)
+    ze = np.concatenate([ze[:k2 + 1], ze[k2] + 1.0 * np.arange(1, n_up + 1), ze[k2 + 1:] + n_up])
+    zc = (ze[1:] + ze[:-1]) / 2
 if variant in ('gap', 'chimney', 'gap2', 'gap2v', 'gap2p'):
     k0 = int(np.searchsorted(ze, 0.0))
     lay = Z[:, :, k0:k0 + 1].copy()
@@ -112,6 +150,14 @@ if variant == 'gap2v':
             sl = Z[:, idx, :]; sl[np.ix_(col, zs)] = 0
             sl2 = Z[:, idx + (1 if idx == 0 else -1), :]; sl2[np.ix_(col, zs)] = 0
 
+if variant == 'tweak':
+    # least-effort fix on the current housing: the cable hole in the floor sealed (grommet or tape round the
+    # cable) and aluminium foil tape on both faces of the floor
+    for kl in np.nonzero((zc > 0.0) & (zc < 2.0))[0]:
+        inner = (abs(xc)[:, None] < 34.0) & (abs(yc)[None, :] < 20.5)
+        lay = Z[:, :, kl]
+        lay[inner & (lay != 3)] = 3
+        Z[:, :, kl] = lay
 if variant == 'gap2p':
     # Pi chamber: low inlets along both long walls, just above its floor, at the x positions of the y+ slots
     kk = np.argmin(abs(zc - 9.5))
@@ -123,7 +169,7 @@ if variant == 'gap2p':
 
 
 def tag(lo, hi, axis, coord):
-    if axis == 2 and abs(coord) < 1e-6 and (lo, hi) == (0, 3) and variant in ('gap2', 'gap2v', 'gap2p'):
+    if axis == 2 and abs(coord) < 1e-6 and (lo, hi) == (0, 3) and variant in ('gap2', 'gap2v', 'gap2p', 'tweak'):
         return 'lowfloor_bottom'
     """The floor's top face in the Pi chamber gets its own zone, for the foil variant."""
     if axis == 2 and abs(coord - floor_top) < 1e-6 and (lo, hi) == (1, 3):

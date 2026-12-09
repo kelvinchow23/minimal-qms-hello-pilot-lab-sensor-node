@@ -9,7 +9,7 @@ n, m, it, foil = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4] == '1'
 g = np.load(m.replace('.msh', '_grid.npz'))
 dx, dy, dz = np.diff(g['xe']), np.diff(g['ye']), np.diff(g['ze'])
 V = (dx[:, None, None] * dy[None, :, None] * dz[None, None, :])[g['Z'] == 5].sum() * 1e-9
-json.dump({'name': n, 'q_pi': 0.75, 'v_soc': float(V), 'h_bench': 10.0, 'iters': it, 'chunk': 50 if it >= 100 else it, 'tol': 0.01, 'foil': foil}, open('cfg.json', 'w'))
+json.dump({'name': n, 'q_pi': float(__import__('os').environ.get('QPI', '0.75')), 'v_soc': float(V), 'h_bench': 10.0, 'iters': it, 'chunk': 50 if it >= 100 else it, 'tol': 0.01, 'foil': foil}, open('cfg.json', 'w'))
 print('soc volume m3', V)
 PY
 echo "exec(open('C:/Users/kthch/AppData/Local/Temp/claude/s/004997047407/scratchpad/kc/cfd/fluent_case.py').read())" > run1.py

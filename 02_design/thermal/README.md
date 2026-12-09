@@ -130,6 +130,33 @@ What the concepts show:
   from the Pi (the result scales with its power) or a room with moving air. Any draft in a real lab lowers every
   number here.
 
+### Least-effort changes (same mesh, 2026-12-09)
+
+![SHT40 reading above room for each change](concepts.png)
+
+kc asked for the least effort that improves the reading, without foil tape. He also asked for two of his own
+ideas to be tried: taller standoffs, and the flip. The results:
+
+| Change | SHT40 | Pi-chamber air |
+|---|---|---|
+| As designed | 5.4 | 10.9 |
+| Cable hole in the floor sealed (grommet) | 5.7 | 11.0 |
+| Flipped: the Pi in the lower chamber, the sensor board 4 mm under the vented lid, cable hole sealed | 5.7 | 15.3 |
+| Flipped, with low inlets along both long walls of the sensor chamber | 5.8 | 15.3 |
+| Pi power cut to 0.55 W in software (HDMI and LEDs off, lower CPU clock), housing as designed | 4.2 | 8.6 |
+| Pi on standoffs 10 mm taller (Pi 14 mm above the floor; body 10 mm taller, 72 × 45 × 44 mm) | 2.7 | 9.2 |
+
+What these show:
+- **Raising the Pi works best.** It halves the offset with no new parts besides longer standoffs and screws,
+  and it stays within REQ-007. The network model had predicted little from raising the Pi, because it treated
+  radiation across the gap as independent of distance. In the CFD, though, a taller Pi chamber lets the Pi's
+  heat rise to the lid and leave through its vents. The air warmed under the Pi no longer sits on the floor.
+- **Flipping does not help when the unit lies flat.** The Pi chamber below runs hotter, its heat rises into the
+  floor, and the floor warms the sensor chamber above. More vents on the sensor side change nothing.
+- **The cable hole is not the cause.** Sealing it makes no difference.
+- **Software can add to it.** Cutting the Pi's power helps in proportion to the power saved, and can be done on
+  top of raising the Pi.
+
 ## Limits
 
 - **Network model.** It is lumped, not CFD. Its ranking of the variants is more reliable than its absolute values.
@@ -144,8 +171,8 @@ What the concepts show:
 
 ## Next
 
-- Redesign the floor between the chambers so that the gap vents upward. Check the new geometry with the same CFD,
-  on a finer mesh once there is RAM for it.
+- Raise the Pi 10 mm (taller standoffs, body 10 mm taller), and check the real CAD geometry with the same CFD.
+  Optionally trim the Pi's power in software.
 - Measure the first rev C unit beside a reference thermometer, as part of TP-002.
 
 ## Files
@@ -157,4 +184,5 @@ What the concepts show:
 | `thermal.json` | results |
 | `sensor_rise.png` | the network-model chart |
 | `cfd_sections.png` | the Fluent temperature sections |
+| `concepts.png` | the SHT40 reading for each least-effort change |
 | `cfd/` | the CFD scripts (mesh, Fluent setup, RAM watchdog, plots) and the convergence logs |
