@@ -1,7 +1,7 @@
 # Thermal study: does the Pi warm the sensors? (LSN-A-0001 rev C)
 
-2026-12-08. A first-pass heat-flow model, made during the ECR-006 design. It has not been checked against a CFD
-run or a measurement of rev C.
+2026-12-08. A heat-flow model, checked with a coarse Ansys Fluent CFD run, made during the ECR-006 design. Neither
+has been checked against a measurement of rev C.
 
 ![Sensor reading above room temperature for rev C and six design variants](sensor_rise.png)
 
@@ -58,17 +58,70 @@ Further results:
   before it reaches the sensors. Low-emissivity foil cuts the radiation on top of that. The unit grows about
   5 mm taller and stays inside the 100 × 50 × 50 mm limit (REQ-007).
 
+## CFD check (Ansys Fluent 2026 R1, Student)
+
+![Temperature sections from Fluent: as designed, and with a vented gap and foil](cfd_sections.png)
+
+The as-designed housing and the vented gap with foil were both solved in Ansys Fluent.
+
+### Setup
+
+- **Mesh.** A Cartesian mesh of the housing, voxelised from the rev C STLs (`cfd/vox.py`, `cfd/build.py`). It was
+  written straight to a Fluent mesh file, with one cell zone per part (`cfd/mshwrite.py`).
+- **Parts in the model.**
+  - the PETG housing;
+  - the Pi Zero 2 W board, with 0.75 W in its RP3A0 package;
+  - the sensor board, with the SHT40, HDC3020, BME688 and LPS22HH as separate zones.
+- **Physics.** Laminar natural convection (Boussinesq air), conduction in the solids, and surface-to-surface
+  radiation (discrete ordinates).
+- **Boundaries.**
+  - The vents and ports are openings to a 27 °C room.
+  - The outside of the housing loses heat at 5 W/m²K by convection, and by radiation at emissivity 0.9.
+  - The base sits on a bench, modelled as 10 W/m²K.
+  - For the foil, the floor faces get emissivity 0.05.
+- **Solver.** Run in batch, set up through Fluent's Python settings interface (`cfd/fluent_case.py`).
+- **Mesh size.** The runs used the coarse mesh: 2 × 2 × 1 mm cells, 29,000 to 34,000 cells. Finer meshes of
+  134,000 and 333,000 cells were built. They were stopped before they finished: the RAM watchdog stopped Fluent
+  when free memory on the shared machine fell below the limit (`cfd/watchdog.ps1`).
+- **Convergence.** Both cases converged: the monitored temperatures changed by less than 0.01 °C over the last 50
+  iterations (`cfd/*_hist.json`).
+
+### Results
+
+Temperature above room, Pi at 0.75 W:
+
+| Case | SHT40 | HDC3020 | BME688 | LPS22HH | Sensor-chamber air | Pi package |
+|---|---|---|---|---|---|---|
+| As designed | 5.4 | 5.5 | 4.7 | 5.8 | 5.5 | 32 |
+| Vented gap + foil | 2.4 | 2.5 | 2.2 | 2.6 | 2.5 | 34 |
+
+### What the CFD adds
+
+- **As designed.** It agrees with the network model's median (5.4 °C). It is no better than rev B.
+- **The fix.** The vented gap with foil halves the rise, but it does not reach the network model's 1.2 °C. The
+  gap air runs about 6.6 °C above room and moves at only about 2 mm/s.
+- **Why the gap does less than expected.** A horizontal gap that is heated from above is stably stratified, so it
+  barely ventilates itself. The network model assumed more air exchange through the gap than the CFD finds.
+- **What a better fix needs.** A path that lets the warm air rise out of the gap: for example a gap that opens
+  into a vertical slot or chimney on one side, a taller gap, or a gap that slopes.
+
 ## Limits
 
-- A lumped model, not CFD. The ranking of the variants is more reliable than the absolute values.
-- Steady state only. Warm-up time and the response to a change in the room are not modelled.
-- The bench is a single equivalent coefficient. A metal bench and a wooden one would differ.
+- **Network model.** It is lumped, not CFD. Its ranking of the variants is more reliable than its absolute values.
+- **CFD mesh.** It is coarse: the 2.5 mm vent slots are one or two cells wide. A finer mesh would sharpen the
+  numbers, but is unlikely to change the conclusion.
+- **Geometry.**
+  - The Pi's heat is all in its package.
+  - The Pi's other parts, the Qwiic cable and the Qwiic SHIM are left out.
+  - The cable hole through the floor is modelled as open.
+- **Steady state only.** Warm-up time and the response to a change in the room are not modelled.
+- **The bench.** It is a single coefficient. A metal bench and a wooden one would differ.
 
 ## Next
 
-- A CFD check of the as-designed housing and the chosen variant: Ansys Fluent or Icepak (student licence, on
-  this machine) with natural convection and radiation.
-- The first rev C unit is measured beside a reference thermometer, as part of TP-002.
+- Redesign the floor between the chambers so that the gap vents upward. Check the new geometry with the same CFD,
+  on a finer mesh once there is RAM for it.
+- Measure the first rev C unit beside a reference thermometer, as part of TP-002.
 
 ## Files
 
@@ -77,4 +130,6 @@ Further results:
 | `thermal.py` | the model; run with `python thermal.py` |
 | `geom.json` | housing measurements read from Fusion |
 | `thermal.json` | results |
-| `sensor_rise.png` | the chart above |
+| `sensor_rise.png` | the network-model chart |
+| `cfd_sections.png` | the Fluent temperature sections |
+| `cfd/` | the CFD scripts (mesh, Fluent setup, RAM watchdog, plots) and the convergence logs |

@@ -1,0 +1,87 @@
+"""Build the CFD model of LSN-A-0001 rev C on a Cartesian grid from the housing STLs and the board positions read from
+Fusion LSN-A-0001 v39, and write a Fluent mesh. Variant 'gap': a 1 mm lower floor and a 4 mm air gap, open on both
+long sides, inserted under the floor between the chambers (everything above moves up 5 mm). Foil is an emissivity,
+set in the Fluent journal. Usage: python build.py <base|gap|test> <out.msh>"""
+import sys
+import numpy as np
+import vox
+import mshwrite
+
+variant = sys.argv[1]
+
+
+def band(*segs):
+    e = [segs[0][0]]
+    for a, b, n in segs:
+        e += list(np.linspace(a, b, n + 1)[1:])
+    return np.array(e, float)
+
+
+if variant == 'test' or (len(sys.argv) > 3 and sys.argv[3] == 'coarse'):
+    xe = band((-36, 36, 36)); ye = band((-22.5, 22.5, 24)); ze = band((-14, 20, 34))
+elif len(sys.argv) > 3 and sys.argv[3] == 'fine':
+    xe = band((-36, -32, 8), (-32, 32, 80), (32, 36, 8))
+    ye = band((-22.5, -18.5, 8), (-18.5, 18.5, 46), (18.5, 22.5, 8))
+    ze = band((-14, -12, 4), (-12, -8, 4), (-8, 2, 20), (2, 10, 16), (10, 18, 8), (18, 20, 4))
+else:
+    # medium grid, sized to the RAM free on this machine: about 135,000 cells
+    xe = band((-36, -32, 6), (-32, 32, 64), (32, 36, 6))
+    ye = band((-22.5, -18.5, 6), (-18.5, 18.5, 37), (18.5, 22.5, 6))
+    ze = band((-14, -12, 2), (-12, -8, 2), (-8, -6.5, 2), (-6.5, 0, 10), (0, 2, 2), (2, 6, 6), (6, 7.5, 2), (7.5, 8.5, 1),
+              (8.5, 10, 1), (10, 18, 6), (18, 20, 2))
+xc, yc, zc = (xe[1:] + xe[:-1]) / 2, (ye[1:] + ye[:-1]) / 2, (ze[1:] + ze[:-1]) / 2
+S = np.zeros((len(xc), len(yc), len(zc)), bool)
+for p in ('tray', 'body', 'lid'):
+    S |= vox.solid(vox.load(p), xc, yc, zc)
+
+NAMES = ['air_sensor', 'air_pi', 'air_gap', 'petg', 'pi_pcb', 'pi_soc', 'sensor_pcb', 'sht40', 'hdc3020', 'bme688',
+         'lps22hh']
+FLUID = {'air_sensor', 'air_pi', 'air_gap'}
+Z = np.where(zc[None, None, :] < 0, 0, 1) * np.ones(S.shape, int)
+Z[S] = 3
+
+
+def box(code, x0, x1, y0, y1, z0, z1):
+    m = []
+    for c, a, b in ((xc, x0, x1), (yc, y0, y1), (zc, z0, z1)):
+        s = (c > a) & (c < b)
+        if not s.any():
+            s[np.argmin(abs(c - (a + b) / 2))] = True
+        m.append(s)
+    Z[np.ix_(*m)] = code
+
+
+if True:
+    # Pi Zero 2 W: board and the RP3A0 package
+    box(4, -32.5, 32.5, -13.5, 16.5, 6.0, 7.5)
+    box(5, -13.0, 2.0, -7.0, 8.0, 7.5, 8.5)
+    # sensor board LSN-A-0002 (top face at z = -6.5) and the sensors read for temperature
+    box(6, -33.0, 33.0, -14.5, 14.5, -8.0, -6.5)
+    box(7, -23.25, -21.75, 9.25, 10.75, -6.5, -6.0)     # SHT40 (U2)
+    box(8, -23.75, -21.25, -4.75, -2.25, -6.5, -5.7)    # HDC3020 (U3)
+    box(9, 23.0, 26.0, 4.5, 7.5, -6.5, -5.6)            # BME688 (U6)
+    box(10, -13.5, -11.5, 9.5, 11.5, -6.5, -5.7)        # LPS22HH (U4)
+
+floor_top = 2.0
+if variant == 'gap':
+    k0 = int(np.searchsorted(ze, 0.0))
+    lay = Z[:, :, k0:k0 + 1].copy()
+    lower = lay.copy()                                   # z 0..1: a copy of the floor with its walls
+    ends = (abs(xc) > 34.0)[:, None, None]
+    gap = np.where(ends & (lay == 3), 3, 2) * np.ones((1, 1, 4), int)  # z 1..5: open but for the end walls
+    Z = np.concatenate([Z[:, :, :k0], lower, gap, Z[:, :, k0:]], axis=2)
+    ze = np.concatenate([ze[:k0 + 1], ze[k0] + 1.0 * np.arange(1, 6), ze[k0 + 1:] + 5.0])
+    zc = (ze[1:] + ze[:-1]) / 2
+    floor_top = 7.0
+
+
+def tag(lo, hi, axis, coord):
+    """The floor's top face in the Pi chamber gets its own zone, for the foil variant."""
+    if axis == 2 and abs(coord - floor_top) < 1e-6 and (lo, hi) == (1, 3):
+        return 'floor_top'
+    return None
+
+
+print('cells', Z.size, {n: int((Z == i).sum()) for i, n in enumerate(NAMES)})
+mshwrite.write(sys.argv[2], xe, ye, ze, Z, NAMES, FLUID, tag)
+np.savez(sys.argv[2].replace('.msh', '_grid.npz'), xe=xe, ye=ye, ze=ze, Z=Z)
