@@ -1,4 +1,4 @@
-# LSN-A-0001: SD card preparation and hardware test tools
+# LSN-A-0001 rev C: SD card preparation and hardware test tools
 
 Issued as appendix A06 of the build document, with `bringup.py` and `plot_log.py`. It gets a
 built unit to the point where the hardware test (TP-002, appendix A03) can be run.
@@ -50,7 +50,7 @@ On the unit:
 sudo raspi-config nonint do_i2c 0
 sudo apt install -y i2c-tools
 python3 -m venv ~/venv
-~/venv/bin/pip install adafruit-blinka adafruit-circuitpython-bme280 adafruit-circuitpython-sgp40 'gpiod>=2.2.2,<3'
+~/venv/bin/pip install adafruit-blinka 'gpiod>=2.2.2,<3' adafruit-circuitpython-tca9548a     adafruit-circuitpython-sht4x adafruit-circuitpython-hdc302x adafruit-circuitpython-lps2x     adafruit-circuitpython-bme680 adafruit-circuitpython-sgp40 adafruit-circuitpython-bme280
 ```
 The virtual environment is needed: Raspberry Pi OS refuses a system-wide `pip install`, and the
 sensor library does not work without `gpiod`.
@@ -64,10 +64,13 @@ scp bringup.py <user>@<hostname>.local:~
 ```
 i2cdetect -y -q 1
 ```
-must list `59` (SGP40) and `77` (BME280). The `-q` is needed: without it the SGP40 does not
-answer. This is TP-002 step 1. Then start the log and carry on with TP-002 (A03):
+must list `70` (the multiplexer on the sensor board) and nothing else: every sensor sits behind
+it. Then read each channel on its own, write the board's serial number to its ID memory, start
+the log and carry on with TP-002 (A03), which these are steps 1 to 3 of:
 ```
-nohup ~/venv/bin/python bringup.py --out bringup_<serial>.csv &
+~/venv/bin/python bringup.py scan
+~/venv/bin/python bringup.py id --write <board serial>
+nohup ~/venv/bin/python bringup.py log --out bringup_<serial>.csv &
 ```
 It writes one reading every 5 s and keeps running after you log out. Stop it with
 `pkill -f bringup.py`. Copy the log off the unit and keep it in the build's folder with the
@@ -79,6 +82,10 @@ python plot_log.py bringup_<serial>.html bringup_<serial>.csv
 `plot_log.py` runs on your computer and draws the log as one page that can be zoomed.
 
 ## How far this has been tried
+Rev C (ECR-006): the multiplexer commands, the new libraries and `bringup.py` itself have not been
+run yet; they were written before the first rev C unit was built. The first build checks them.
+The rest of this section is about rev B.
+
 Every command above was run on the two units of build B001 (2026-12-02 and 2026-12-03), but not
 as one pass on one card: the cards were first flashed with Raspberry Pi Imager, where the
 network and VPN problems of step 2 were found, and then flashed again with the lab's own

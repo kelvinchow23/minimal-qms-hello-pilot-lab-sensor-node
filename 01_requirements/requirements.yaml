@@ -61,13 +61,13 @@
   result_note: "By analysis of component ratings, at G2"
   evidence: 02_design/test_procedures/AN-001.md
 - id: REQ-007
-  statement: "An enclosure holds all boards and cables so the unit can be picked up and moved as one piece, with the sensors open to room air. The assembled unit is about half the length of LSN-A-0001 rev B; the limit in mm is not decided and is set in design from the board sizes."
-  source: "internal (kc, 2026-11-23; size kc, 2026-11-24; ECR-006, kc 2026-12-08: \"Size, we can say we want it smaller, like half the length or something. Maybe we can redesign it a bit and shrink it based on initial sizing of PCB.\")"
+  statement: "An enclosure holds all boards and cables so the unit can be picked up and moved as one piece, with the sensors open to room air. The assembled unit fits within 100 x 50 x 50 mm."
+  source: "internal (kc, 2026-11-23; size kc, 2026-11-24; ECR-006, kc 2026-12-08: \"Size, we can say we want it smaller, like half the length or something. Maybe we can redesign it a bit and shrink it based on initial sizing of PCB.\" and, for the limit: \"Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can always go smaller; this is just the upper bound limit.\")"
   verification: inspection
   verified_by: "A04 first-unit check: assembled unit within the REQ-007 limit (calipers)"
   item: hardware
   result: not verified (ECR-006)
-  result_note: "Rev B: pass, measured with calipers EQ-002, first unit. To verify again on the ECR-006 unit"
+  result_note: "Rev B: pass, measured with calipers EQ-002, first unit. Rev C design (ECR-006): 72 x 45 x 34 mm in the CAD; to measure on the first rev C unit"
   evidence: builds/B001/traveller_unit1.csv
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to a first-unit check."
 - id: REQ-008
@@ -77,7 +77,7 @@
   verified_by: "Review of the ECR-006 change: every board on the BOM arrives assembled; no soldering step in the assembly instructions. Rev B: DR-003"
   item: hardware
   result: not verified (ECR-006)
-  result_note: "Rev B: pass, by review at G2. To verify again on the ECR-006 unit"
+  result_note: "Rev B: pass, by review at G2. Rev C design: the assembly instruction (steps 1 to 10) has inserts, screws and plugs only, and every board arrives assembled (the sensor board by JLCPCB); for review at the ECR-006 approval"
   evidence: 02_design/reviews/DR-003/minutes.md
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to design review."
 - id: REQ-010

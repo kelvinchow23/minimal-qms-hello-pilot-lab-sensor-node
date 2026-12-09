@@ -2,6 +2,45 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-08 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions in the design conversation (quoted, proofread):**
+  - Size, REQ-007: "Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can
+    always go smaller; this is just the upper bound limit. Why not just like a Pi hat?" The design is stacked with the
+    sensor board in its own chamber below the controller, away from its heat, rather than a HAT on the Pi.
+  - "Keep the cable": the Qwiic SHIM and one Qwiic cable to the sensor board stay.
+  - Parts, option B: "Yea, swap it and let's build 0. Idk what the price breakdowns on PCB are. Any other nice features
+    to have for a lab monitoring node like this you think? Before we finalize design." Temperature and humidity:
+    SHT40 and HDC3020; pressure: LPS22HH and BME688; VOC: SGP40 and BME688.
+  - Features and build size: "I like all 4, build 5": the status light seen with the lid on, a spare Qwiic port with
+    an opening in the housing, keyhole slots to hang the unit, and an ID memory on the board; 5 units.
+  - Colour: "Also this housing is orange." The tray, body and lid are shown in PETG orange, as rev B was; any colour
+    is still allowed.
+- **Designed (all uncommitted until this session's commit):**
+  - Sensor board LSN-A-0002 rev A (bare PCB LSN-0003): schematic, layout, fab files for JLCPCB (Gerbers, BOM, CPL),
+    `02_design/sensor_board/`. KiCad: DRC 0 errors, 0 unconnected, schematic parity clean, ERC 0. Routed by an
+    agent-written router: Freerouting is not installed here (finding ECR6-7).
+  - Housing in three printed parts: tray LSN-0004 (Fusion v2), body LSN-0005 (v1), lid LSN-0006 (v4); unit
+    72 x 45 x 34 mm. Assembly LSN-A-0001 v39 in Fusion: rebuilt in v36 to v38, orange in v39. Rev B is still v34.
+    CAD BOM matches the rev C BOM except the 3 HWB-0037 tray screws, which have no model (ECR6-8).
+  - Build package rev C, draft, in `03_build_package/`: instruction (10 steps), A01 BOM, A02 make files (STL, .f3d,
+    assembly STEP, the board's fab files), A03 test, A04 traveller, A06 software; operating and service guide rev C.
+  - Requirements, risks, TP-002 and `bringup.py` for six sensors behind the multiplexer; findings ECR6-2 to ECR6-8.
+  - The pooled-purchase needs file (lab-private `purchasing/pooled/2026-12/needs/lsn.csv`), every line marked as
+    waiting on PR #45. Nothing ordered.
+- **Cost per unit (estimate, CAD, before tax, shipping and duties):** unit parts 97.39 (51.53 of it the listed memory
+  card, to be replaced by a cheaper one) and the sensor board about 66 (parts 47.26 and JLCPCB's fees, from their
+  published fees, not a quote), about 163 a unit before printing. The exact board cost needs JLCPCB's quote, which
+  needs the Gerbers uploaded: kc's OK first.
+- **Not done:** HWB-0037 model (a McMaster-Carr download, kc's OK); the Freerouting reroute (ECR6-7); `models.csv` row
+  for the ECW-0002 ghost in the private library; no plate sliced for rev C (the first build makes it).
+- **Checks:** parts library `check.py`: 0 errors. CAD BOM: HWB-0037 x 3 missing (ECR6-8). Every YAML, CSV and JSON
+  record parses. `lifecycle.py --release-check`: 19 items block a release (the rev C requirements not verified,
+  risks open, findings ECR6-2 to ECR6-8 open), as expected before the build.
+- **Next:** kc's yes or no on pull request #45 (approval for build, before anything is ordered).
+- **Time (the agent's reading: product work; the stretch on the Fusion scripting quirks is still product):** agent
+  about 4.5 h: 0.5 h part selection, 3 h design (board 1.75 h, housing and CAD 1.25 h), 1 h documentation; human
+  hands-on 0.3 to 0.5 h on design and part selection, from the message times.
+
 ## 2026-12-08: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **ECR-006 raised, agent-driven,** on kc's words: "Start ECR and kickoff. We want agent driven." The approval is
   one pull request, before anything is ordered (SOP-004 section 7).
