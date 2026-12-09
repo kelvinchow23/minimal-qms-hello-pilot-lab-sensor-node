@@ -65,6 +65,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
     history line (private add-on) is added when the B002 traveller closes.
   - Still open for kc: ECR6-12 (JLCPCB placement preview: needs an upload), ECR6-20 L2 to L9, ECR6-2 to ECR6-7,
     ECR6-11.
+- **JLCPCB upload and placement preview,** kc: "Yes, upload." The built-in browser cannot choose files from disk, so
+  kc asked to redo it in Claude in Chrome ("Can we redo this in Claude in Chrome then? If it works, we should add this
+  to our private skill."), which attached the Gerbers, BOM and CPL itself; kc signed in.
+  - Settings: 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz, 5 boards, no edge rounding; Standard PCBA, top side, rails by
+    JLCPCB (panel 76 x 71 mm). All 16 BOM lines matched their LCSC parts; JLCPCB left the LPS22HH unticked and flagged
+    it as hard to assemble (reviewed by JLCPCB, a fee may follow); ticked.
+  - Placement preview, part by part: U2, U4, U5, D1, J1, J2 right; U1, U3, U7 turned -90 degrees and U6 +90 so each
+    chip's pin 1 sits on the footprint's (ECR6-12 closed). The corrections are in
+    02_design/sensor_board/jlc_rotations.csv, applied to the exported CPL by 02_design/sensor_board/jlc.py (now in the
+    repo), and listed in the A02 README.
+  - Quote: 238.68 USD for 5 boards (board 21.20, assembly with parts 217.48), before UPS shipping (about 25 USD) and
+    duties: 47.74 USD a board, in the BOM (A4). Stopped at the quote: nothing saved to the cart or paid. The draft is
+    saved in kc's JLCPCB account.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,

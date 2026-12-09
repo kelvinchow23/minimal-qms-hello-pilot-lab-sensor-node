@@ -1,0 +1,5 @@
+ref,lcsc,package,correction_deg,checked,note
+U1,C130026,TSSOP-24,-90,2026-12-09,"JLCPCB model pin 1 a quarter turn counter-clockwise of the footprint's; Rotate Right in the preview put pin 1 on the triangle"
+U3,C7472806,WSON-8 (DEF0008A),-90,2026-12-09,"as U1"
+U7,C7562,SOIC-8,-90,2026-12-09,"as U1"
+U6,C3664478,LGA-8 3x3 (BME688),90,2026-12-09,"JLCPCB model pin 1 a quarter turn clockwise; Rotate Left fixed it"
