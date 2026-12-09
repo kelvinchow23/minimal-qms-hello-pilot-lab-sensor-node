@@ -82,6 +82,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
   playbook PRs #36 and #37); kc about 30 to 60 min design (the thermal conversation) and 5 to 10 min qms.
+  JLCPCB upload, preview and quote (added after it): agent about 1 h purchasing and 0.25 h qms (private add-on PR #24,
+  the Chrome upload method); kc about 10 to 15 min purchasing (the OK, the upload in the built-in browser, the sign-in).
 
 ## 2026-12-08 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions in the design conversation (quoted, proofread):**
