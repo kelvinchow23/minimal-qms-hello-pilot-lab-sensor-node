@@ -33,10 +33,15 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Findings:** ECR6-21 closed on kc's decision (board made smaller, housing replaced); ECR6-22 and ECR6-23 updated
   (the compact board needs its own quote and review); new ECR6-24 (heat with the Pi under the board: CFD not run
   again), ECR6-25 (open top), ECR6-26 (standoff model not in the CAD yet).
-- **Not done yet:** the standoffs in the CAD (needs the McMaster STEP download, kc's OK); then the build-document
+- **Standoffs, kc:** "Yes, download." McMaster-Carr 95783A058 simplified STEP downloaded (319 KB) and added to the
+  shared Fusion OTS library as HWS-0006 M2.5x12 nylon standoff v2 (body named, Nylon 6-6 white, Part Number set);
+  parts library `model` set (PR #36), models.csv and agent-models rows (private PRs). LSN-A-0001 v46: four standoffs
+  jointed to the Pi holes, before the plate in the timeline; the plate jointed to the standoff tops (was a 12 mm
+  offset). No new interference. The BOM read from the CAD matches bom.csv on every line (ECR6-26 closed).
+- **Not done yet:** the build-document
   pictures and steps, the requirements, risks and analyses that describe the two-bay housing (REQ-007, RISK-001,
   RISK-016, AN-001, the thermal README, the service guide, README), and the build package.
-- **Blocked:** the McMaster STEP download for HWS-0006 and a new JLCPCB upload both need kc's OK.
+- **Blocked:** a new JLCPCB upload needs kc's OK.
 - **Time (the agent's reading):** agent about 3.5 h design (board layout and routing twice, base, plate, assembly) and
   0.5 h documentation; 0.3 h qms (the part-number clash); kc about 15 min design (the questions and the notch).
 
