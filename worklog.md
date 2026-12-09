@@ -37,7 +37,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   and head pockets 6.5 mm, holes 3.4 mm with a 6.3 mm countersink. LSN-A-0001 v43: joints made again, all fixed, no new
   interference except inside McMaster's screw model and the inserts' press fit. Steps 2 and 8, the tools (M3 insert
   tip, 2 mm hex key), part pictures H3 and H4, the service guide and the build package rebuilt. The Pi (4) and sensor
-  board (2) screws are still M2: the Pi's holes take M2.5 at most; kc to decide.
+  board (2) screws stay M2, kc: "No, keep M2, I'm done making changes." The sensor board's holes are M2 (2.2 mm),
+  so the Pi and the board share one screw, HWB-0036.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
