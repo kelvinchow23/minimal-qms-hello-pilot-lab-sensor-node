@@ -25,11 +25,38 @@ rev B wording, and the board does what rev B's two Qwiic boards did, on one boar
   R4 stay as the one pair of bus pull-ups.
 - **Reference designators of the parts that stay are kept,** so the findings, the review and these
   notes still name the right parts; the gaps (U1, U3, U6 and so on) are deliberate.
-- **Outline, holes, J1, J2 and D1 did not move,** so the housing (tray, body, lid) is unchanged.
-  The board's size is set by the housing, and the housing's by the Pi Zero (65 x 30 mm): fewer parts
-  do not make the unit smaller. The saving is in cost (finding ECR6-21).
+- **Outline, holes, J1, J2 and D1 did not move at first,** so the housing (tray, body, lid) was unchanged
+  then. That was overtaken the same day (next section).
 - **Software:** the rev B program (lsn-node) reads a BME280 at 0x77; it needs the SHT40 and LPS22HH
   drivers for rev C. `bringup.py` already reads them (TP-002).
+
+## Change of 2026-12-09 (afternoon): compact board, stacked housing
+
+kc asked for a smaller board and a simpler housing: "No, I want it smaller. This isn't always needed to be
+paired with a Pi Zero; that is our choice. Realistically it just needs the connector for the I2C to some other
+device. Any CFD study is probably going to be similar. This board, especially with less sensors, should be a
+piece of cake to redo. Anyway, please redo it with a compact size. I still want a simpler housing. How about
+using standoffs to secure the Pi, then have a plate to separate the Pi and the custom PCB, then screw in the
+PCB to the plate? That would be cleaner than two bays, and well ventilated for both sides. I don't like the
+complex design as it currently is." kc's choices, the same day: sensor board on top, the Pi below the plate;
+"I want walls but well ventilated"; about 35 x 20 mm; M2.5 nylon standoffs.
+
+- **Board:** 35 x 20 mm, two M2.5 holes at opposite corners (29 x 14 mm apart), laid out and routed again by
+  the agent's router (same rules as before). The circuit is unchanged.
+- **J1 at the short edge.** kc, on the first compact layout: "The connector between the SHIM and the board
+  should be oriented near the cutout? Is it just a 180 degree rotation here? And just have a notch, no need for
+  a square cutout." A half turn would not do it: it only moves J1 between the long edges, and the connector at
+  the short edge was J2, which is after the polyfuse, so feeding the board through it would bypass the fuse. J1
+  and J2 swapped places instead: J1 (in, through F1) at the short edge, facing the plate's cable notch; J2
+  (spare) at the long edge. Routed again, 0 failures.
+- **Housing (LSN-A-0001 rev C):** a vented base LSN-0007 with the Pi on four 12 mm nylon standoffs HWS-0006
+  (male end through the Pi's holes into M2.5 inserts in the base bosses), a solid plate LSN-0008 screwed to the
+  standoff tops with four countersunk M2.5 screws, and the sensor board on two bosses on the plate. Open at the
+  top; vent slots 2 mm at 5 mm pitch in every wall, below the plate (Pi) and above it (sensor board). Unit
+  71 x 36 x 31 mm. The tray, body and lid drafts (LSN-0004 to LSN-0006, never released) are retired; their
+  part numbers are not reused.
+- **Heat:** the Pi is now under the sensors, with the solid plate between them. The CFD of the two-bay housing
+  was not run again for this layout (kc: "Any CFD study is probably going to be similar"); finding ECR6-24.
 
 ## Board requirements (KiCad skill, section 1)
 
@@ -37,11 +64,11 @@ rev B wording, and the board does what rev B's two Qwiic boards did, on one boar
 |---|---|
 | Does | Carries one sensor for each reading (REQ-001: temperature and humidity, pressure, VOC), a board ID memory and a spare Qwiic port, all on one I2C bus |
 | Supply | 3.3 V from the Qwiic cable (made by the Qwiic SHIM's own AP2112K regulator from the Pi's 5 V), through a 250 mA polyfuse. Draw about 6 mA |
-| Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the long edge under the deck cable slot); J2 spare Qwiic port on the same bus, at the short edge, reached through an opening in the tray |
-| Size | 66 x 29 mm, 2 layers, 1.6 mm, four Ø2.2 mm holes for M2 at 59 x 22 mm (±29.5, ±11 mm from the centre); outline set by the housing (LSN-0004 Tray) |
+| Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the short edge, facing the plate's cable notch); J2 spare Qwiic port on the same bus, at the long edge, reached from the open top |
+| Size | 35 x 20 mm, 2 layers, 1.6 mm, two Ø2.7 mm holes for M2.5 at opposite corners, 29 x 14 mm apart (±14.5, ±7 mm from the centre); not tied to the Pi: the board needs only its I2C connector (kc, 2026-12-09) |
 | Fabricator | JLCPCB, Standard PCBA (the LPS22HH is Standard only; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, all parts on the top side, every part placed by JLCPCB (private add-on) |
 | Approach | Rung 2: each sensor from the manufacturer's application circuit |
-| Builder | Plugs in one cable and fits the tray screws; no soldering (REQ-008) |
+| Builder | Plugs in one cable and fits two screws into the plate; no soldering (REQ-008) |
 
 ## Addresses
 
@@ -103,51 +130,43 @@ again on the day of the order (private add-on, Parts step 3).
 - **No reverse-polarity part.** The Qwiic connector is keyed, and a series diode would drop
   0.3 V from a 3.3 V rail. A polyfuse (250 mA hold) protects the Qwiic SHIM's 3.3 V regulator (AP2112K, 600 mA) from a
   fault on the board or on whatever is plugged into J2.
-- **Heat (RISK-016):** the heated VOC sensor (SGP40) is alone at one end of the board and the
-  temperature, humidity and pressure sensors at the other, about 38 mm apart, with a slot cut through
-  the board between them from the top edge, leaving a bridge at the bottom for the tracks. No copper
+- **Heat (RISK-016):** the heated VOC sensor (SGP40) is at one end of the board and the
+  temperature, humidity and pressure sensors at the other, about 21 mm apart on the compact board (38 mm
+  on the 66 x 29 mm board), with a 1.6 mm slot cut through the board between them from one long edge to
+  the middle, leaving a bridge for the tracks. No copper
   pour within 2.5 mm of the SHT40 (its datasheet).
 - **ID memory:** the bring-up tool writes the board serial number and revision once; WC is tied
   low, so writes are always enabled (simplest; the data can be rewritten by the same tool).
 
-## Layout and checks (2026-12-08, updated 2026-12-09)
+## Layout and checks (2026-12-09, compact board)
 
-- **Placement** by hand, block by block (connectors at the left, then the temperature, humidity and
-  pressure sensors and the ID memory, and the VOC sensor at the right of the slot). Taking the second sensors
-  off (2026-12-09) left every kept part where it was, so the outline, the holes, J1, J2 and D1 did not move
-  and the housing did not change.
-- **Routing:** first by a router script the agent wrote (power and ground first, then the I2C channels, with
-  rip-up and reroute). For one sensor per reading the board was not routed again: the router could not finish
-  it in a run that kept within the computer's memory. Instead the routed first draft was trimmed by a
-  script: the parts taken off went, with every track and via that then led nowhere, and the channel tracks
-  that met at the multiplexer's pads were joined into one bus where the chip was (SDA on the top layer, SCL
-  through three vias to the bottom). Every other track is the first draft's routing, which the independent
-  review read. The KiCad skill asks for Freerouting; it is not installed here (no Java), so this
-  routing is open as finding ECR6-7. Fine-pitch parts (LPS22HH) use 0.25 mm tracks into their pads; the rule
-  file allows 0.12 mm clearance inside U4's courtyard only (ECR6-6). The SHT40's keep-out under its body is kept.
-- **Silkscreen:** board labels only (PN and revision, test points, the two connectors); reference designators
-  are on the fabrication layer, since JLCPCB places from the CPL file. Moving the passives' outline from the
-  silkscreen to the fabrication layer makes DRC list 15 "footprint does not match the library" warnings; they
-  are expected and are the only DRC items.
-- **KiCad's checks, final board (2026-12-09, one sensor per reading):** DRC 0 errors, 0 unconnected,
-  schematic parity clean; ERC 0 errors, 0 warnings. Routing audit:
-  `fab/LSN-A-0002_rev_A/LSN-A-0002_route_audit_rev_A.txt` (style flags carried over from the first draft; the
-  +3V3 runs on the bottom layer are the ones that matter, ECR6-7). C11, the ID memory's 100 nF, is 6.4 mm from
-  U7's supply pin, where the first draft had it; an EEPROM on a 400 kHz bus does not need it closer.
-- **Connectors (KiCad skill, Layout 4, playbook main 2026-12-09):** `pcb_connector_check.py`: J1's plug enters
-  from the board's long edge and J2's from its short edge, each 1.5 mm from the edge, with no part in the plug's
-  path; no flags. The cable W1 (Adafruit 4210) is a Qwiic/STEMMA QT cable wired pin 1 to pin 1, and J1 has the
-  SHIM's pin order (1 GND, 2 3.3 V, 3 SDA, 4 SCL; SparkFun Qwiic_Pi_SHIM.sch), so a straight cable is right on every
-  pin. `cable_check.py` needs both boards in KiCad and the SHIM is SparkFun's, so this was checked by hand. A cable
-  wired pin 1 to pin 4 would put 3.3 V on SDA; Qwiic cables are not made that way, and the cable is bought, not
-  made (REQ-008).
-- **Independent pre-fab audit (2026-12-09):** a fresh agent session that did not design the board,
-  `02_design/reviews/ECR-006_independent_review.md` (copied into the release folder); findings ECR6-12 to ECR6-20.
-  Fixed from it: paste on the SGP40 and HDC3020 centre pads, ENIG, Standard PCBA, these notes' supply source.
-  It reviewed the first draft (two sensors per reading); the one-sensor board has not had a review of its own
-  (finding ECR6-23).
-- **3D model:** `kicad-cli pcb export step --subst-models`; Fusion design LSN-A-0002 Sensor board v4 is the
-  first draft's export and has not been replaced with the one-sensor board yet (ECR6-23). The outline, holes and
-  connectors are the same, so the housing is not affected. Parts without a KiCad 3D model (the SHT40 and SGP40
-  packages) are missing or
-  approximate in it (unconfirmed); the outline and the mounting holes are the board's.
+- **Placement** by hand, block by block: J1 at the left short edge, the temperature, humidity and pressure
+  sensors with their capacitors and the bus pull-ups at the left, the ID memory in the middle, the VOC sensor
+  at the right of the slot, the light, fuse and spare port J2 along the bottom edge, the four test points at
+  the right. Positions are in `mkpcb_c.py`'s placement table (scratch tool, kept with the session notes).
+- **Routing** by the router script the agent wrote (power and ground first, then the bus, with rip-up and
+  reroute): 0 failures in 136 s. The KiCad skill asks for Freerouting; it is not installed here (no Java),
+  so this routing is open as finding ECR6-7. Fine-pitch parts (LPS22HH) use 0.25 mm tracks into their pads;
+  the rule file allows 0.12 mm clearance inside U4's courtyard only (ECR6-6). The SHT40's keep-out under its
+  body is kept.
+- **Silkscreen:** labels only (3V3, GND, SDA, SCL at the test points; IN and SPARE at the connectors; PN,
+  revision and name on the back, all 1.0 mm high, JLCPCB's minimum); reference designators are on the
+  fabrication layer, since JLCPCB places from the CPL file. Moving outlines to the fabrication layer makes DRC
+  list 16 "footprint does not match the library" warnings; they are expected and are the only DRC items.
+- **KiCad's checks (2026-12-09):** DRC 0 errors, 0 unconnected, schematic parity clean; ERC 0 errors, 0
+  warnings. Routing audit: `fab/LSN-A-0002_rev_A/LSN-A-0002_route_audit_rev_A.txt` (143 segments, 50 vias;
+  style flags only: 0.25 mm power stubs into the small pads, six tracks that double back).
+- **Connectors (KiCad skill, Layout 4):** `pcb_connector_check.py`: J1's plug enters from the short edge
+  (180°) and J2's from the long edge (90°), each 1.5 mm from the edge, no part in the plug's path; no flags.
+  The cable W1 (Adafruit 4210) is wired pin 1 to pin 1, and J1 has the SHIM's pin order (1 GND, 2 3.3 V, 3 SDA,
+  4 SCL; SparkFun Qwiic_Pi_SHIM.sch), so a straight cable is right on every pin (checked by hand: the SHIM is
+  SparkFun's board, not in KiCad).
+- **JLCPCB rotations:** U7 still needs its -90° model correction (CPL 270, `jlc_rotations.csv`); the other
+  parts need none. The 2026-12-09 preview and quote were for the first draft; the compact board needs its own
+  upload, preview check and quote (finding ECR6-22).
+- **Independent pre-fab audit (2026-12-09):** `02_design/reviews/ECR-006_independent_review.md`, findings
+  ECR6-12 to ECR6-20, was of the first draft (two sensors per reading). The compact board has not had a review
+  of its own (finding ECR6-23).
+- **3D model:** `kicad-cli pcb export step --subst-models --user-origin 100x100mm` (origin at the board
+  centre); Fusion design LSN-A-0002 Sensor board v7. Parts without a KiCad 3D model (the SHT40 and SGP40
+  packages) are missing or approximate in it (unconfirmed); the outline and the mounting holes are the board's.
