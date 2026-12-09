@@ -42,6 +42,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **RISK-017 added** (a sensor or the sensor board fails in use; severity 2, likelihood 1, accepted), kc: "Sure, why
   not." Discussed: rev B's boards beside the Pi were easier to assemble and service, but warmer (4.5 to 6 degC measured,
   against about 2.7 degC for rev C in CFD); ease of service and assembly to be weighed against heat in a later design.
+- **Independent review** (a fresh agent session, at kc's request: "Yes, run another independent review before we go
+  release. I'll manually review too."): 0 critical, 2 high, 6 medium, 10 low; no wrong pin, rail or address on the
+  sensor board. Report in 02_design/reviews/ECR-006_independent_review.md; findings ECR6-12 to ECR6-20, open, for kc.
 - **Next:** kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
