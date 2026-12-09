@@ -2,6 +2,44 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions (quoted, proofread):**
+  - "Did you keep the same board footprint? Why not shrink it?" then "No, I want it smaller. This isn't always needed
+    to be paired with a Pi Zero; that is our choice. Realistically it just needs the connector for the I2C to some
+    other device. Any CFD study is probably going to be similar. This board, especially with less sensors, should be
+    a piece of cake to redo. Anyway, please redo it with a compact size. I still want a simpler housing. How about
+    using standoffs to secure the Pi, then have a plate to separate the Pi and the custom PCB, then screw in the PCB
+    to the plate? That would be cleaner than two bays, and well ventilated for both sides. I don't like the complex
+    design as it currently is."
+  - Choices: "Sensor board on top"; "I want walls but well ventilated"; "About 35 x 20 mm"; "M2.5 nylon standoffs".
+  - On the first compact layout: "The connector between the SHIM and the board should be oriented near the cutout? Is
+    it just a 180 degree rotation here? And just have a notch, no need for a square cutout."
+- **Sensor board LSN-A-0002 rev A:** 35 x 20 mm, two M2.5 holes 29 x 14 mm apart; laid out and routed again by the
+  agent's router (0 failures). A half turn would not have put the input at the notch (the short-edge connector was J2,
+  after the fuse), so J1 and J2 swapped places. DRC 0 errors, 0 unconnected, parity clean (16 expected footprint
+  warnings); ERC clean; connector check no flags. Fab files re-exported (Gerbers, BOM 12 lines, CPL 18 parts; U7 still
+  CPL 270). Fusion LSN-A-0002 Sensor board v7 from the new STEP.
+- **Housing, new:** LSN-0007 Base (v6: vented walls in both bays, Pi bosses with M2.5 inserts, openings for the
+  mini-HDMI, both micro-USB and the SD card) and LSN-0008 Plate (v2: countersunk holes for the standoffs, two board
+  bosses with inserts, open cable notch at the -x end). Every sketch fully constrained. LSN-A-0001 v45: base grounded,
+  everything else on joints, browser tree by kind, ghosts in BOM only; interference only intended (inserts, the SHIM on
+  the pins, inside one screw model). Unit 71 x 36 x 31 mm. Make files: base and plate STL and .f3d, assembly STEP. The
+  tray, body and lid drafts (LSN-0004 to LSN-0006, never released) moved to the Fusion folder Obsolete, prefixed
+  OBSOLETE; their make files removed.
+- **Parts library:** HWS-0006 standoff, M2.5 x 12 mm, nylon (McMaster-Carr 95783A058), on PR #36. It was first numbered
+  HWS-0005, which PR #37 had taken earlier the same day for an M4 standoff; renumbered (QMS finding Q50).
+- **BOM:** A1 base, A2 plate, A3 sensor board; H1 6 x HWN-0007, H2 4 x HWS-0006, H3 4 x HWB-0004, H4 2 x HWB-0003; the
+  tray, body, lid and the M2 and M3 hardware are gone.
+- **Findings:** ECR6-21 closed on kc's decision (board made smaller, housing replaced); ECR6-22 and ECR6-23 updated
+  (the compact board needs its own quote and review); new ECR6-24 (heat with the Pi under the board: CFD not run
+  again), ECR6-25 (open top), ECR6-26 (standoff model not in the CAD yet).
+- **Not done yet:** the standoffs in the CAD (needs the McMaster STEP download, kc's OK); then the build-document
+  pictures and steps, the requirements, risks and analyses that describe the two-bay housing (REQ-007, RISK-001,
+  RISK-016, AN-001, the thermal README, the service guide, README), and the build package.
+- **Blocked:** the McMaster STEP download for HWS-0006 and a new JLCPCB upload both need kc's OK.
+- **Time (the agent's reading):** agent about 3.5 h design (board layout and routing twice, base, plate, assembly) and
+  0.5 h documentation; 0.3 h qms (the part-number clash); kc about 15 min design (the questions and the notch).
+
 ## 2026-12-09 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Thermal study of rev C** (`02_design/thermal/README.md`, finding ECR6-9): a heat-flow model and Ansys Fluent CFD
   both put the stacked housing as designed about 5.4 degC above room at the SHT40, no better than rev B.
