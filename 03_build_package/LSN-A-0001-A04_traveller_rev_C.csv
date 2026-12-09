@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Draft for approval
 Date,2026-12-08
 Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
-Design source,Fusion LSN-A-0001 v41
+Design source,Fusion LSN-A-0001 v42
 
 serial_number,
 build_number,
@@ -24,7 +24,7 @@ Step 4,Board flat on both bosses; J2 seen through the end opening; 2 screws snug
 Step 5,Card clicked in; B3 pin 1 over the Pi's square pad,,,,,
 Step 6,Ports line up with the wall openings; screws snug,,,,,
 Step 7,"Cable latched in B3; its free end through the slot, under the floor",,,,,
-Step 8,"Body flat on the tray all round; 3 screws snug, heads below the tray's underside",,,,,
+Step 8,"Body flat on the tray all round; 3 screws snug, heads below the tray's underside; spare cable under the Pi",,,,,
 Step 9,All 4 snaps clicked; lid flat on the rim,,,,,
 Step 10,Green light on the Pi seen through the lid's hole; TP-002 step 1 finds every sensor,,,,,
 Final,"9 screws fitted and snug (4 Pi, 2 sensor board, 3 tray)",,,,,

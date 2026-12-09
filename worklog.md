@@ -26,7 +26,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   ECR6-8). Every YAML, CSV and JSON record parses. `lifecycle.py --release-check`: 22 items block a release (19 as
   before plus ECR6-9 to ECR6-11), as expected before the build.
 - **ECR6-10, kc:** "The other cable I had was pretty long; I think we're good to stick to 50." W1 stays the 50 mm
-  ECW-0002; the first unit checks that it reaches J1 without strain.
+  ECW-0002; the first unit checks that it reaches J1 without strain. Then kc: "Actually, just use 100." W1 is now
+  the 100 mm ECW-0001: LSN-A-0001 v42 (ghost replaced), BOM, steps 7 and 8 (the spare length is tucked under the Pi),
+  the pooled needs file in lab-private. Unit parts cost 0.04 less (1.37 against 1.41).
 - **Next:** the `ycad` CFD result; then kc's yes or no on pull request #45.
 - **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
   agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
