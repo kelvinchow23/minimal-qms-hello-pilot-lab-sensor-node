@@ -2,6 +2,23 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions (quoted, proofread):**
+  - "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability with Wi-Fi, on the same chip as
+    the sensor? I would prefer this."
+  - On the CM0: "33 USD still is more expensive than a Pi Zero 2 W?"
+  - "So, back to my initial thought: why not just a HAT, but take consideration of heating a bit."
+  - On using it without a housing: "Not hard to keep it required; just a thought." REQ-007 stays as it is.
+- **Direction (the agent's reading of the above, for kc to correct):** the sensor board becomes a HAT on the Pi Zero 2 W
+  with its header (ECM-0004, unchanged). A 2x20 socket on the HAT's underside; the sensors on a tongue past the Pi's
+  camera end, joined by a narrow neck; the VOC sensor at the neck end, the temperature, humidity and pressure sensors
+  at the tip behind a slot; no copper pour on the tongue. Housing: a Pi bay and a sensor bay, a wall at the neck,
+  each vented. The Qwiic input J1, the SHIM, the cable, the plate and the board's pull-ups go; spare port J2 stays.
+  Considered and not taken: the Raspberry Pi CM0 (sold only in China; AliExpress from 33 USD; hand-soldered),
+  a CM4 or CM5 carrier (larger and dearer), other Linux modules (other OS), an ESP32 (not Linux).
+- **Pulled back for memory:** 1.5 GB free of 15.5 GB at the start (other sessions, Fusion, Chrome); routing and Fusion
+  work wait until more is free.
+
 ## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions (quoted, proofread):**
   - "Did you keep the same board footprint? Why not shrink it?" then "No, I want it smaller. This isn't always needed
