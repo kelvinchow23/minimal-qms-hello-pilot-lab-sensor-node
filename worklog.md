@@ -2,6 +2,39 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (late night, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "It's still I2C, right? BMP581. Yeah, get off the difficult flag, that's better, and
+  keep the others. I don't think the angled connector is needed. Just extend it a bit past the Pi as a HAT and we're
+  good; doesn't have to be too extreme. I see how much vents there are in the housing; it's pretty much all open. Some
+  mounting holes above the Pi (honestly like 1) may be enough for securing." Then: "Yeah, leave J1 off; we can buy
+  this." Asked which way the tongue goes (past the SD-card end loses outside access to the card), kc chose "Past SD
+  end, lose SD access".
+- **Done (board):** LSN-A-0002 redrawn as a HAT, 37 x 21 mm: straight 2 x 3 socket J1 (ECJ-0008, Sullins, DigiKey) on
+  the bottom over header pins 1 to 6, one M2.5 hole on a 12 mm standoff HWS-0006 at the Pi's pin-1 corner, sensor
+  tongue past the SD-card end. LPS22HH replaced by the Bosch BMP581 (ECE-0015, I2C 0x46), footprint drawn from Bosch's
+  datasheet. Its SDA pad sits between two GND pads, so the router script now draws the BMP581 fan-out itself before
+  routing: 0 failures, DRC 0 errors, 0 unconnected, parity clean; ERC 0. J1's pads on thermal spokes (the route audit
+  found pad 6 solid to the pour; it is now hand-soldered). `jlc.py` leaves out lines not bought from JLCPCB (J1).
+- **Done (purchasing):** JLCPCB requote under kc's earlier upload OK: Economic PCBA refused (BMP581 Standard only);
+  Standard, top side only: 142.61 USD for 5 before shipping and duties (was 201.43). BMP581 needs no rotation
+  correction in the preview, but its model shows a '1' at another corner (finding ECR6-40). Stopped at Quote & Order;
+  nothing saved to the cart. Parts library: ECE-0015 and ECJ-0008 on parts/lsn-sensor-board (PR #36).
+- **Done (housing, Fusion):** base LSN-0007 v10 (walls 26 mm, pod past the SD-card end, divider notch for the neck,
+  Pi inserts at the diagonal corners for the standoff and one screw, no board ribs or light window); lid LSN-0009 v4
+  (lips, snaps, J2 opening, hole over D1); sensor board LSN-A-0002 v11 from the KiCad STEP.
+- **Records:** sensor-board BOM (J1, U4, A1), build BOM (A1 to A3, B4 socket, H3 standoff, A3 at 28.52 USD), steps
+  (now 7: card before the board; board on the standoff and socket; solder the socket with the Pi as its jig),
+  design notes, DRU comment, findings ECR6-35 to ECR6-40, REQ-008 note.
+- **Blocked:** Fusion closed during the assembly rebuild (an interference check over the full assembly, after every
+  joint had passed), before the assembly was saved: LSN-A-0001 is still v49 (the upright board). Still to do once
+  Fusion is open again: rebuild and save the assembly, interference check part by part, BOM from the CAD, STLs, step
+  renders, build package.
+- **For the next review:** ECR6-35 (REQ-008 and the builder soldering J1) is kc's decision; ECR6-37 (socket height),
+  ECR6-38 (SD card, decided), ECR6-40 (quote, BMP581 marks).
+- **Time:** agent about 3.5 h (2.5 h design: layout, routing, housing; 0.5 h purchasing: requote; 0.5 h
+  documentation); human hands-on about 0.1 h on design (three answers), estimated from the chat. All product time
+  (the two parts-library lines are this product's parts).
+
 ## 2026-12-10 (night, purchasing, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Yes, upload it." (the 44 x 20 mm board to JLCPCB, for the preview and the quote).
 - **Done:** Gerbers, BOM and CPL uploaded in Chrome; Standard PCBA, both sides, 5 boards. 12 BOM lines matched; U4

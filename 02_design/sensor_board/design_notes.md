@@ -44,6 +44,10 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   17.5 x 19.5 mm past the SD-card end, divider wall with a notch for the neck, Pi inserts at the two diagonal
   corners: the standoff at the pin-1 corner, a screw opposite; no board ribs, no light window); lid LSN-0009 v4
   (six lip runs, snap bumps, an opening for a cable into J2, a hole over D1).
+- **JLCPCB quote (2026-12-10):** 142.61 USD for 5 assembled (was 201.43 USD for the upright board), before
+  shipping and duties: Standard PCBA (JLCPCB lists the BMP581 as Standard only), one side, X-ray added for the
+  BMP581. In the preview the BMP581 needs no rotation correction (`jlc_rotations.csv`); its model also shows a
+  '1' at another corner, so the order sets "Confirm Parts Placement" (finding ECR6-40).
 - **Considered and not taken:** the upright board on a right-angle socket (section below), kept as the record.
 
 ## Change of 2026-12-10: an upright board on the Raspberry Pi Zero 2 W's header
