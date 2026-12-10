@@ -1,6 +1,6 @@
 (version 1)
 # JLCPCB, 2-layer FR-4, 1.6 mm, 1 oz outer copper.
-# Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-07.
+# Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-07; mask and via-to-pad rules read 2026-12-10.
 # Published limits entered as they are. Design to the comfortable values in the public
 # kicad-design skill, not to these. Copy this file next to the board as <project>.kicad_dru.
 
@@ -13,7 +13,7 @@
 
 (rule "JLC pad to pad, different nets"
   (condition "A.Type == 'Pad' && B.Type == 'Pad'")
-  (constraint clearance (min 0.12mm)))
+  (constraint clearance (min 0.15mm)))
 
 (rule "JLC copper to board edge (routed)"
   (constraint edge_clearance (min 0.20mm)))
@@ -30,6 +30,16 @@
 (rule "JLC via to copper"
   (condition "A.Type == 'Via'")
   (constraint hole_clearance (min 0.20mm)))
+
+# --- Solder mask (openings are 1:1 with the pads since June 2025) -------------------------
+# Order with via covering "Tented": the mask then needs a 0.10 mm bridge between a pad opening
+# and the via (JLCPCB, "Soldermask bridge"); 0.20 mm leaves margin. Applies to every net: a via
+# touching its own pad lets solder wick down it. Vias "Plugged" with mask need 0.35 mm instead
+# (JLCPCB, "Plugged vias"). A deliberate via-in-pad needs JLCPCB's filled-and-capped process and
+# a rule exception for that pad.
+(rule "JLC via to pad (mask)"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))")
+  (constraint physical_clearance (min 0.20mm)))
 
 # --- Plated and non-plated holes ------------------------------------------
 (rule "JLC PTH drill"
@@ -75,8 +85,9 @@
 # --- This board -------------------------------------------------------------
 # The BMP581 land pattern (project library Bosch_LGA-10_2x2mm_P0.5mm_BMP581, from Bosch's
 # BST-BMP581-DS004) has about 0.2 mm between its own corner pads, and the fan-out drawn by the
-# router script runs 0.25 mm tracks between them; allow 0.12 mm clearance at that part only.
+# router script runs 0.25 mm tracks between them; allow 0.12 mm clearance from a track at that
+# part only (JLCPCB's copper minimum is 0.10 mm). Pad to pad keeps JLCPCB's 0.15 mm above.
 # Everywhere else the netclass 0.2 mm.
 (rule "LSN: BMP581 fine pitch"
-  (condition "A.intersectsCourtyard('U4') || B.intersectsCourtyard('U4')")
+  (condition "(A.intersectsCourtyard('U4') || B.intersectsCourtyard('U4')) && !(A.Type == 'Pad' && B.Type == 'Pad')")
   (constraint clearance (min 0.12mm)))

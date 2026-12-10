@@ -62,6 +62,18 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   shipping and duties: Standard PCBA (JLCPCB lists the BMP581 as Standard only), one side, X-ray added for the
   BMP581. In the preview the BMP581 needs no rotation correction (`jlc_rotations.csv`); its model also shows a
   '1' at another corner, so the order sets "Confirm Parts Placement" (finding ECR6-40).
+- **JLCPCB rules of 2026-12-10 (kc changed the private KiCad add-on's rule file; "Had to change DRC rules for
+  JLCPCB; please look that over and review the PCB routing again."):** the board's rule file is now the add-on's
+  `jlcpcb-2layer.kicad_dru` as merged on 2026-12-10 (every via at least 0.20 mm from every pad of any net, so the
+  tented mask between them holds; pad to pad 0.15 mm), followed by this board's BMP581 rule, now for tracks only
+  (finding ECR6-52). Against it the routed board had 32 errors, all vias near pads of their own net, because the
+  router kept vias clear of other nets only (finding ECR6-51). The router now keeps every via 0.20 mm from every
+  pad; the board was re-routed from the same placement, then tidied (22 track pieces lying inside longer ones
+  removed). DRC 0 errors, 0 unconnected, parity clean; 47 vias, all 0.6/0.3 mm; silk text all at least 1.0 mm high
+  and 0.15 mm stroke; the mask gerbers have no via openings, so the vias are tented as ordered ("Tented" in the
+  make-files README). J1's 5 V pads keep their 0.5 mm to the pour. Routing audit: 198 segments; the three acute
+  corners it lists are inside pads (two tracks leaving one pad), and C7 stays 4.3 mm from the SGP40 (placement).
+  Placement, parts, the BOM and the CPL are unchanged, so the quote stands; the new Gerbers are not uploaded yet.
 - **Considered and not taken:** the upright board on a right-angle socket (section below), kept as the record.
 
 ## Change of 2026-12-10: an upright board on the Raspberry Pi Zero 2 W's header

@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "No, I don't approve yet. I had made changes to the KiCad skill, specifically the private
+  skill. Had to change DRC rules for JLCPCB; please look that over and review the PCB routing again."
+- **Rules read:** the private kicad-design add-on and `jlcpcb-2layer.kicad_dru` on its main (PR #27 merge): via to
+  any pad 0.20 mm (tented-via mask bridge), pad to pad 0.15 mm, order with vias "Tented", silk text 1.0 mm / 0.15 mm,
+  0.6/0.3 mm vias, SMT by JLCPCB and through-hole by hand (J1 already is).
+- **Board:** rule file replaced by the add-on's, with the BMP581 rule kept for tracks only (ECR6-52). The routed
+  board failed it with 32 errors, all vias near pads of their own net (ECR6-51). The router now keeps every via
+  0.20 mm from every pad; re-routed from the same placement and tidied. DRC 0 errors, 0 unconnected, parity clean;
+  47 vias, vias tented in the mask gerbers, silk text and via sizes within the rules. Fab files re-exported and
+  copied into the make files; make-files README says "Tented" and step 4 (was step 5) for soldering the socket.
+  Package rebuilt. Not uploaded to JLCPCB: placement, parts, BOM and CPL are unchanged, so the 142.61 USD quote
+  stands; a re-upload only to check the preview is kc's call.
+- **Next:** kc's decision on ECR6-51 and ECR6-52 with the open findings in PR #45, then the ECR-006 approval.
+- **Time:** agent about 0.5 h (design 0.4 h, documentation 0.1 h); human about 0.02 h. All product time.
+
 ## 2026-12-10 (after midnight, review fixes, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **Independent review:** the lsn-revc-review session (no design work on the HAT) wrote
   `LSN-A-0002_hat_review_rev_A.md` and findings ECR6-45 to ECR6-50 (a433a13).
