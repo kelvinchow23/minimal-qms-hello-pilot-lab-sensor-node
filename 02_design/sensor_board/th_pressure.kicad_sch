@@ -1,8 +1,8 @@
 (kicad_sch
-	(version 20260306)
+	(version 20250114)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "c6130ac8-e0aa-43db-a864-cee53e557f1c")
+	(uuid "bccb2046-70a6-419a-9797-d600d459bebd")
 	(paper "A4")
 	(title_block
 		(title "LSN-A-0002 Sensor board: Temperature, humidity and pressure")
@@ -13,430 +13,6 @@
 		(comment 2 "ECR-006. Drawn by design-agent (Claude Code); not reviewed by a person")
 	)
 	(lib_symbols
-		(symbol "Device:C"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "C"
-				(at 0.635 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "C"
-				(at 0.635 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0.9652 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Unpolarized capacitor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "cap capacitor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "C_0_1"
-				(polyline
-					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "C_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "LSN_sensor_board:LPS22HH"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "LPS22HHTR"
-				(at -7.62 -8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_LGA:ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/lps22hh.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Barometric pressure sensor, I2C 0x5C or 0x5D, HLGA-10 (DocID030890 Rev 2)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "pressure sensor barometer I2C"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LPS22HH_0_1"
-				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LPS22HH_1_1"
-				(pin power_in line
-					(at 2.54 10.16 270)
-					(length 2.54)
-					(name "VDD_IO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -10.16 90)
-					(length 2.54)
-					(name "RES"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "SA0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "~{CS}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "INT_DRDY"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 -10.16 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 10.16 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Sensor_Humidity:SHT4x"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -691,7 +267,8 @@
 			(symbol "+3V3_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
+						(xy -0.762 1.27)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -703,7 +280,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
+						(xy 0 2.54)
+						(xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -715,7 +293,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 2.54)
+						(xy 0 0)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -830,7 +409,12 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -863,6 +447,418 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "LSN_sensor_board:BMP581"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BMP581"
+				(at -7.62 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "LSN_sensor_board:Bosch_LGA-10_2x2mm_P0.5mm_BMP581"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Barometric pressure sensor, I2C 0x46 or 0x47, LGA-10 2 x 2 mm (BST-BMP581-DS004-13)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "pressure sensor barometer I2C"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "BMP581_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "BMP581_1_1"
+				(pin bidirectional line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "SDI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "INT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "CSB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "SDO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 10.16 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 10.16 270)
+					(length 2.54)
+					(name "VDDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -10.16 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 -10.16 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 15.24 38.1)
@@ -874,97 +870,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "5745bb7d-3d88-4a47-8401-dc0e06d7819a")
-	)
-	(rectangle
-		(start 99.06 38.1)
-		(end 180.34 139.7)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "a8fc5f0d-2eca-4f66-ace8-b23fe86f0424")
-	)
-	(text "SA0 to GND: address 0x5C. CS to VDD_IO selects I2C."
-		(exclude_from_sim no)
-		(at 101.6 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2ea87291-dc03-4d03-918b-6ed5c8c27dd3")
-	)
-	(text "LPS22HH pressure"
-		(exclude_from_sim no)
-		(at 100.33 41.91 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "3dda7805-c638-4bbb-ae7a-082947f9b01a")
-	)
-	(text "At the tongue tip, past a neck from the Pi (RISK-001, -016)."
-		(exclude_from_sim no)
-		(at 17.78 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "52d07fb7-24e2-4e58-bd37-7fa55f403e45")
-	)
-	(text "100 nF on VDD (datasheet 4.1)."
-		(exclude_from_sim no)
-		(at 17.78 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "73b67f38-31ed-460f-9594-b0acfabb5376")
-	)
-	(text "No copper under the sensor except its pads."
-		(exclude_from_sim no)
-		(at 17.78 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "85300376-b25e-4852-b913-fb41a9e2c810")
-	)
-	(text "SHT40-AD1B: address 0x44, fixed."
-		(exclude_from_sim no)
-		(at 17.78 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "869be261-9dc0-4192-97d9-378f1e0df807")
-	)
-	(text "Pin 3 reserved, to GND. 100 nF on VDD and VDD_IO."
-		(exclude_from_sim no)
-		(at 101.6 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "954479b3-303a-41a7-9688-5a96593e796a")
+		(uuid "9b4355c9-77d8-4c05-8f48-f06d81a907b8")
 	)
 	(text "SHT40 temperature and humidity"
 		(exclude_from_sim no)
@@ -976,191 +882,111 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "96972d97-fb6f-4c79-9225-9a360c2a4e6f")
+		(uuid "4cbc76f1-4a6a-4e14-ad27-148a0e8eccd2")
 	)
-	(text "INT_DRDY left open: pulled high it"
+	(symbol
+		(lib_id "Sensor_Humidity:SHT4x")
+		(at 50.8 76.2 0)
+		(unit 1)
 		(exclude_from_sim no)
-		(at 101.6 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d632b0f-5f02-4ab8-a29e-ffd23cff7e61")
+		(property "Reference" "U2"
+			(at 41.91 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
-			(justify left bottom)
 		)
-		(uuid "be4ea1ed-ba55-45c9-bbbf-dd5fbf4fff80")
-	)
-	(text "selects I3C only (section 7.5)."
-		(exclude_from_sim no)
-		(at 101.6 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Value" "SHT40-AD1B-R3"
+			(at 41.91 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
-			(justify left bottom)
 		)
-		(uuid "bf50f03f-5361-40a3-8847-74db56c82c39")
-	)
-	(junction
-		(at 137.16 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5b755042-ff33-4626-9c98-e16db517278f")
-	)
-	(junction
-		(at 137.16 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6752f80c-c932-4775-a593-0a9a9b4ac9e1")
-	)
-	(junction
-		(at 134.62 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a23eb31e-c021-45dc-9c75-900d2104e355")
-	)
-	(no_connect
-		(at 124.46 78.74)
-		(uuid "566e499d-7889-46e7-9200-9d6146e94238")
+		(property "Footprint" "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Digital Humidity and Temperature Sensor, ±1%RH, ±0.1°C, I2C, 1.08-3.6V, 16bit, DFN-4"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN" "ECE-0001"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2848306"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8ab9367b-5c8d-4fd3-b895-4cec6b56cfd4")
+		)
+		(pin "2"
+			(uuid "d779cc25-08c4-4e6b-b5bb-78c193b36c26")
+		)
+		(pin "3"
+			(uuid "48ab1c62-1ae9-428a-af2d-02990f0a08b9")
+		)
+		(pin "4"
+			(uuid "107d435d-59a9-46aa-9f7c-a4674f3c26a0")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 134.62 88.9) (xy 137.16 88.9)
+			(xy 43.18 78.74)
+			(xy 38.1 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "15ca2dce-5d9b-4240-85fa-30de55c9a28a")
-	)
-	(wire
-		(pts
-			(xy 132.08 86.36) (xy 132.08 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "184df2a1-e40b-4972-9ba3-5711037dd1a9")
-	)
-	(wire
-		(pts
-			(xy 43.18 78.74) (xy 38.1 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f9d93c5-1828-4fa9-b1f9-5d57a796a5f0")
-	)
-	(wire
-		(pts
-			(xy 132.08 63.5) (xy 137.16 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32ff3cc7-bcfa-40ca-9b06-6b41b73c4f84")
-	)
-	(wire
-		(pts
-			(xy 134.62 86.36) (xy 134.62 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e0dda01-9c9a-4f95-bf1f-09601eaae8c4")
-	)
-	(wire
-		(pts
-			(xy 137.16 66.04) (xy 137.16 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ee6687d-2d3a-4ae0-ac8e-deee2d7a11c2")
-	)
-	(wire
-		(pts
-			(xy 43.18 73.66) (xy 38.1 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9833620a-976d-4486-a6c2-8a66aea22133")
-	)
-	(wire
-		(pts
-			(xy 137.16 86.36) (xy 137.16 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a20128c9-6554-4c81-8733-e7fd0378969b")
-	)
-	(wire
-		(pts
-			(xy 144.78 73.66) (xy 147.32 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a663f4b7-3f50-4ce1-a7f7-c6e43c7c02cc")
-	)
-	(wire
-		(pts
-			(xy 132.08 66.04) (xy 132.08 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7d94a4a-803a-4024-9401-52865e3bf5f7")
-	)
-	(wire
-		(pts
-			(xy 144.78 78.74) (xy 147.32 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bedd32b9-8dbc-44be-966f-573802658d8d")
-	)
-	(wire
-		(pts
-			(xy 124.46 76.2) (xy 119.38 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d47d4d48-f144-4537-b26d-96cb6faf7f8d")
-	)
-	(wire
-		(pts
-			(xy 132.08 88.9) (xy 134.62 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ddace373-007f-4616-b02b-b70657bfbb75")
-	)
-	(wire
-		(pts
-			(xy 124.46 73.66) (xy 119.38 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fa9d456a-1341-49b1-ab9b-f2404e95e2dd")
+		(uuid "22867ffc-cb9c-484f-961b-b40ba72550c4")
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
@@ -1172,19 +998,28 @@
 			)
 			(justify right)
 		)
-		(uuid "0ab775da-173c-4b38-860d-b4926954df07")
+		(uuid "8bfc19ca-9f3f-43f8-b2e5-39c4970c76a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 43.18 73.66)
+			(xy 38.1 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "068bbd41-a671-477c-a01c-6c7ca86790c4")
 	)
 	(global_label "I2C_SCL"
 		(shape bidirectional)
@@ -1196,12 +1031,159 @@
 			)
 			(justify right)
 		)
-		(uuid "27f44fc4-9fe4-4ae2-afd4-4084c3343740")
+		(uuid "e8759c45-22ab-4edc-9d68-5b77459cd127")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 53.34 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e476eece-8ee4-489c-b864-d273c27407b0")
+		(property "Reference" "#PWR301"
+			(at 53.34 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 53.34 65.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 53.34 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "011167ef-48d5-421f-abec-4b6aeb542b45")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 53.34 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f607e53-a08c-4074-b881-0ad749e66020")
+		(property "Reference" "#PWR302"
+			(at 53.34 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 53.34 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 53.34 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8141a709-058a-4e01-ac33-48d650d74e19")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR302")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 66.04 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd40f324-ac1b-4e29-bc15-82e74024ace3")
+		(property "Reference" "C3"
+			(at 68.58 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1209,30 +1191,394 @@
 				(justify left)
 			)
 		)
+		(property "Value" "100n"
+			(at 68.58 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN" "ECE-0008"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6cb839fa-fd3b-40e9-a664-de676687bec8")
+		)
+		(pin "2"
+			(uuid "d1236c44-16c3-4eab-8a59-55c0283955f9")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 119.38 76.2 180)
-		(fields_autoplaced yes)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 66.04 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8c05821-20ca-45d4-9964-a1f4cde212a6")
+		(property "Reference" "#PWR303"
+			(at 66.04 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 66.04 49.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c5ca299e-da80-4680-9072-e76b5b968221")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR303")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 66.04 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3680ad9b-5d15-4ac9-bca1-cdab1b60b68d")
+		(property "Reference" "#PWR304"
+			(at 66.04 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 66.04 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 66.04 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b37c0b97-cdbb-4a18-8568-97cc85ff451c")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR304")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "SHT40-AD1B: address 0x44, fixed."
+		(exclude_from_sim no)
+		(at 17.78 119.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "6173d7d6-2a37-41bd-b712-d7be5c9f0744")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+		(uuid "bf8a5575-8fbc-472b-b423-403369565295")
+	)
+	(text "100 nF on VDD (datasheet 4.1)."
+		(exclude_from_sim no)
+		(at 17.78 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d11275b-dd58-4b03-9304-80cc5f826cee")
+	)
+	(text "No copper under the sensor except its pads."
+		(exclude_from_sim no)
+		(at 17.78 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b81e6fd3-bc6c-4c27-ac1b-de06cc3bfa89")
+	)
+	(text "At the tongue tip, past a neck from the Pi (RISK-001, -016)."
+		(exclude_from_sim no)
+		(at 17.78 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e14fbd59-d807-42c3-a5b4-c8dae37bfbc9")
+	)
+	(rectangle
+		(start 99.06 38.1)
+		(end 180.34 139.7)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c0d33d58-c9e1-4a33-abe7-37f397fa989a")
+	)
+	(text "BMP581 pressure"
+		(exclude_from_sim no)
+		(at 100.33 41.91 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7fd78a4a-87fd-4d56-8989-b1fe83d2539b")
+	)
+	(symbol
+		(lib_id "LSN_sensor_board:BMP581")
+		(at 134.62 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "79e65389-d3dc-4aa7-8ff5-f224ce0192cf")
+		(property "Reference" "U4"
+			(at 125.73 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
+		(property "Value" "BMP581"
+			(at 125.73 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LSN_sensor_board:Bosch_LGA-10_2x2mm_P0.5mm_BMP581"
+			(at 134.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf"
+			(at 134.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Barometric pressure sensor, I2C 0x46 or 0x47, LGA-10 2 x 2 mm (BST-BMP581-DS004-13)"
+			(at 134.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN" "ECE-0015"
+			(at 134.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C5362283"
+			(at 134.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "61ad8f88-421e-49e3-bbf9-94c40740ed81")
+		)
+		(pin "2"
+			(uuid "d37b8753-e76a-4bc8-8731-c1f60120fb7c")
+		)
+		(pin "7"
+			(uuid "2dedd6ac-40bd-4c7b-9488-fe28ca649676")
+		)
+		(pin "6"
+			(uuid "db0fc49c-9e83-4eda-9cc6-94da8e020df3")
+		)
+		(pin "5"
+			(uuid "1aa480b5-5986-4c66-ae8c-c980aa725c5a")
+		)
+		(pin "10"
+			(uuid "b78fd369-703a-4681-8562-a3e0cbd0010a")
+		)
+		(pin "1"
+			(uuid "b9e05084-7d21-428b-9654-122a04fc27a0")
+		)
+		(pin "3"
+			(uuid "69269c12-8aa1-4867-ac33-43fbd1105492")
+		)
+		(pin "8"
+			(uuid "3b1f5c97-6840-488d-b814-a1e54d957e9d")
+		)
+		(pin "9"
+			(uuid "2480d3b8-bd31-479f-a100-c12d47370d85")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 73.66)
+			(xy 119.38 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7661d385-4e52-447a-99f5-7e77dc069504")
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
@@ -1244,354 +1590,110 @@
 			)
 			(justify right)
 		)
-		(uuid "b92dd468-ec62-48d7-bc9d-b7484babc9d2")
+		(uuid "1b2e3fba-cdee-4ee3-b7d2-2bc846d85199")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 119.38 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 66.04 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0a3533fe-6200-4025-8386-09692e9367fe")
-		(property "Reference" "#PWR304"
-			(at 66.04 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+	(wire
+		(pts
+			(xy 124.46 76.2)
+			(xy 119.38 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0870583a-4029-45b7-8810-817ddc6a8a20")
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 119.38 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "83c1d2fe-809f-4355-987e-08b6a0339367")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Value" "GND"
-			(at 66.04 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 66.04 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "94812f75-9b9d-4865-8a99-438f9f9fb89e")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR304")
-					(unit 1)
-				)
+				(justify left)
+				(hide yes)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 137.16 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0e0e1457-bf70-4d6d-83c6-27f39420ea59")
-		(property "Reference" "#PWR306"
-			(at 137.16 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 132.08 66.04)
+			(xy 132.08 63.5)
 		)
-		(property "Value" "GND"
-			(at 137.16 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 137.16 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 137.16 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6f041914-6c6c-4853-97ea-8ce6431ef984")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR306")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "9b3fdd4d-9f1a-41f0-a63a-bca10342341e")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 149.86 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "14ff1968-f4b8-4d94-b1c8-4efb8832b6ec")
-		(property "Reference" "#PWR310"
-			(at 149.86 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 137.16 66.04)
+			(xy 137.16 63.5)
 		)
-		(property "Value" "GND"
-			(at 149.86 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c52f364f-4524-4f85-87bd-4ed76236d454")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR310")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "4aa891a8-70ce-4075-b8be-83a1f694d212")
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 149.86 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3f7497de-440e-44da-9a33-391f3387cf28")
-		(property "Reference" "#PWR309"
-			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 132.08 63.5)
+			(xy 137.16 63.5)
 		)
-		(property "Value" "+3V3"
-			(at 149.86 49.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 149.86 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 149.86 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d0b2ea8-e9b4-4c86-b684-83b4b71c7072")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR309")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "168473ef-af09-474b-b701-70afd1f25445")
+	)
+	(junction
+		(at 137.16 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f7d6b76b-025f-410e-8485-ec04901d58d1")
 	)
 	(symbol
 		(lib_id "power:+3V3")
 		(at 137.16 63.5 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(uuid "653e91a3-7e28-498e-aa73-4cd0b83ca209")
+		(uuid "7db6ba6f-d1f0-4de0-bcef-7151faa64d9c")
 		(property "Reference" "#PWR305"
 			(at 137.16 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Value" "+3V3"
 			(at 137.16 59.94 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1600,621 +1702,130 @@
 		)
 		(property "Footprint" ""
 			(at 137.16 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
 			(at 137.16 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 137.16 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
-			(uuid "80b1630b-a2af-487f-9837-0c487aa6317c")
+			(uuid "717e05b0-b829-400a-aa4a-0cc1c5288dcc")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
 					(reference "#PWR305")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 162.56 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7d7262c5-7251-49a7-b48f-3b0b078d03d3")
-		(property "Reference" "#PWR312"
-			(at 162.56 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 132.08 86.36)
+			(xy 132.08 88.9)
 		)
-		(property "Value" "GND"
-			(at 162.56 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 162.56 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 162.56 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "98fe4247-4b6b-4d9f-917b-f0c55e941570")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR312")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "675f0470-13b6-4d19-a6ac-6288b7047bdf")
 	)
-	(symbol
-		(lib_id "Device:C")
-		(at 66.04 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a373d17d-ca2f-4e02-a245-0b8d9c41171f")
-		(property "Reference" "C3"
-			(at 68.58 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+	(wire
+		(pts
+			(xy 134.62 86.36)
+			(xy 134.62 88.9)
 		)
-		(property "Value" "100n"
-			(at 68.58 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0008"
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0c77eb6c-e1f5-4908-8347-ba12037ac449")
-		)
-		(pin "2"
-			(uuid "f339e45d-93a7-42c5-a678-e298131a2772")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "fef0626c-7c9e-4248-bd48-e12ff4dd667e")
 	)
-	(symbol
-		(lib_id "Device:C")
-		(at 162.56 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "abfe4c02-1a24-4c6b-996b-abf6cb5285ef")
-		(property "Reference" "C6"
-			(at 165.1 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+	(wire
+		(pts
+			(xy 137.16 86.36)
+			(xy 137.16 88.9)
 		)
-		(property "Value" "100n"
-			(at 165.1 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0008"
-			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bd94a38e-24bb-4ea0-beed-6c19ded356ca")
-		)
-		(pin "2"
-			(uuid "a810dabf-e33f-4340-a338-9501a9d5c78f")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "C6")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "34164a49-830f-42e9-8162-fb0aa27a31d4")
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 53.34 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ac0083fe-b392-48fb-a512-7fc31acfa2e1")
-		(property "Reference" "#PWR301"
-			(at 53.34 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 132.08 88.9)
+			(xy 134.62 88.9)
 		)
-		(property "Value" "+3V3"
-			(at 53.34 65.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 53.34 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 53.34 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 53.34 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5568f7fc-9d35-4308-b731-af398e5e8591")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR301")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "28ef4c87-1734-455d-aa6d-348df3664599")
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 66.04 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aed6e7e3-3746-454e-a5d0-63d19f7cbc92")
-		(property "Reference" "#PWR303"
-			(at 66.04 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+	(wire
+		(pts
+			(xy 134.62 88.9)
+			(xy 137.16 88.9)
 		)
-		(property "Value" "+3V3"
-			(at 66.04 49.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 66.04 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 66.04 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "057048de-25d3-417d-a24e-6b112a059bc7")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR303")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "b8682975-8a03-4087-9f8e-bcc0a9a80092")
 	)
-	(symbol
-		(lib_id "Sensor_Humidity:SHT4x")
-		(at 50.8 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cfd09571-e170-43d4-978e-f25ce945e6d5")
-		(property "Reference" "U2"
-			(at 41.91 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "SHT40-AD1B-R3"
-			(at 41.91 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
-			(at 50.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf"
-			(at 50.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Digital Humidity and Temperature Sensor, ±1%RH, ±0.1°C, I2C, 1.08-3.6V, 16bit, DFN-4"
-			(at 50.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0001"
-			(at 50.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2848306"
-			(at 50.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bb808af3-f527-4025-a52f-7c393a250c55")
-		)
-		(pin "2"
-			(uuid "6132bbc5-332c-4bd5-bc74-2caa5a97b305")
-		)
-		(pin "3"
-			(uuid "4e216018-f26c-4095-99bb-950f26409aed")
-		)
-		(pin "4"
-			(uuid "580f13d7-ab06-4249-b778-044eee986774")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
+	(junction
+		(at 134.62 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e264bfef-9dcc-4d41-aa62-fa3f45f3b23c")
+	)
+	(junction
+		(at 137.16 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b42c6c34-1d48-4650-8378-101e83ab13ef")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 53.34 83.82 0)
+		(at 137.16 88.9 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(uuid "d19f8c0e-ce2e-49c5-96b3-663170620ab2")
-		(property "Reference" "#PWR302"
-			(at 53.34 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+		(uuid "d0e3873c-db3b-412b-9df9-e8b7e77e0ac6")
+		(property "Reference" "#PWR306"
+			(at 137.16 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Value" "GND"
-			(at 53.34 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 137.16 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2222,45 +1833,267 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 137.16 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 137.16 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 53.34 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 137.16 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38ce2517-0db6-4c87-af37-8dce29b1ab2a")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR306")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 78.74)
+			(xy 121.92 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6def22f9-f0d5-4958-a456-5caa282508a5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "07f1c512-f43c-4d77-815b-5aa603f929f3")
+		(property "Reference" "#PWR307"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
+		(property "Footprint" ""
+			(at 121.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 121.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "8ce93aea-fe27-44d7-ac7f-ae93537937e4")
+			(uuid "3bf870d3-023d-4234-b2e6-a1f5c7d574ce")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR302")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR307")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 144.78 73.66)
+			(xy 147.32 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "758d3b5f-2eec-41d9-aeed-f903dbebf5a5")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 147.32 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "324f8e72-79be-4192-9070-1994e74e8b2c")
+		(property "Reference" "#PWR308"
+			(at 147.32 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 147.32 70.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 147.32 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "82b2a5d2-8f88-4203-8cc2-21ccd0e662c9")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR308")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 144.78 78.74)
+			(xy 147.32 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "274e066b-0ec2-4b1b-889a-2c09d1671779")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7599166d-73f3-4407-930d-9c8372e01187")
+		(property "Reference" "#PWR309"
+			(at 147.32 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 147.32 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5d1bdc54-fd36-47e4-a8bf-5000d949d180")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR309")
 					(unit 1)
 				)
 			)
@@ -2270,17 +2103,13 @@
 		(lib_id "Device:C")
 		(at 149.86 57.15 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(uuid "d9f67c2c-a309-4650-9e98-d19fa8fce18b")
+		(uuid "46f35c62-ff6d-4960-804f-5c23f7ed9ddf")
 		(property "Reference" "C5"
 			(at 152.4 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2290,8 +2119,6 @@
 		)
 		(property "Value" "100n"
 			(at 152.4 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2301,69 +2128,276 @@
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
 			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "PN" "ECE-0008"
 			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "LCSC" "C14663"
 			(at 149.86 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47916132-9f31-41a9-8d53-dceb03d1e378")
+		)
+		(pin "2"
+			(uuid "f986e6a4-0560-4e4b-b75f-086d165e3877")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 149.86 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "deb8d2e8-7e52-47a1-9f0f-7178a471537e")
+		(property "Reference" "#PWR310"
+			(at 149.86 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 149.86 49.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(pin "1"
-			(uuid "d7bbd5ed-1392-4692-a5b1-fcf78fe3019e")
+		(property "Footprint" ""
+			(at 149.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
 		)
-		(pin "2"
-			(uuid "4c2280b9-605c-4cfd-b986-a79e2749ae2c")
+		(property "Datasheet" ""
+			(at 149.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 149.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "529eca3e-2e14-419a-91c8-fb87f949ad86")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "C5")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR310")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 149.86 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d1270dc1-0c0a-4b0b-be21-e82a5288a93c")
+		(property "Reference" "#PWR311"
+			(at 149.86 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 149.86 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 149.86 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d0cf0b65-d0f6-401e-ade7-a953f4e4414d")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR311")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 162.56 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f62d2a83-8f7c-4840-8bab-12a5a66518cd")
+		(property "Reference" "C6"
+			(at 165.1 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 165.1 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 162.56 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 162.56 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN" "ECE-0008"
+			(at 162.56 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 162.56 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac83107a-3226-4132-b6c1-9f5773614089")
+		)
+		(pin "2"
+			(uuid "f99d0ce7-cc08-4dea-9e1d-4f7537199328")
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -2373,28 +2407,22 @@
 		(lib_id "power:+3V3")
 		(at 162.56 53.34 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(uuid "e70bc23c-7c60-479f-a7f5-a27e6263a1c7")
-		(property "Reference" "#PWR311"
+		(uuid "6f1d03e9-4ca7-4b13-89cf-b66030724777")
+		(property "Reference" "#PWR312"
 			(at 162.56 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Value" "+3V3"
 			(at 162.56 49.78 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2403,171 +2431,38 @@
 		)
 		(property "Footprint" ""
 			(at 162.56 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
 			(at 162.56 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 162.56 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
-			(uuid "b83fb870-3a5b-41c8-b904-8750a33b21e0")
+			(uuid "a4927d4f-abcc-4e74-b6fd-b9cc797575dd")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR311")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LSN_sensor_board:LPS22HH")
-		(at 134.62 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ef3a1a85-7e82-464b-b852-3ab4fe697e4a")
-		(property "Reference" "U4"
-			(at 125.73 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "LPS22HHTR"
-			(at 125.73 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_LGA:ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y"
-			(at 134.62 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lps22hh.pdf"
-			(at 134.62 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Barometric pressure sensor, I2C 0x5C or 0x5D, HLGA-10 (DocID030890 Rev 2)"
-			(at 134.62 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "ECE-0003"
-			(at 134.62 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2827824"
-			(at 134.62 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "74feab36-671e-4f16-8410-f70e422413c2")
-		)
-		(pin "2"
-			(uuid "56bd1e79-71c3-48cc-99ca-794d58f318a9")
-		)
-		(pin "7"
-			(uuid "654dc1c2-0660-4e5d-8f6e-d8757851d761")
-		)
-		(pin "6"
-			(uuid "3f0baa77-5d84-41d7-af5b-d06d87c73ecd")
-		)
-		(pin "5"
-			(uuid "37997f56-94c2-4014-994b-1672dbd5f982")
-		)
-		(pin "10"
-			(uuid "95e3d2ed-3549-4fa6-bc49-48988b180be5")
-		)
-		(pin "1"
-			(uuid "4ab0e219-068a-4b65-ba8d-b681763a584e")
-		)
-		(pin "8"
-			(uuid "557515fb-7990-48fb-acf9-78b8d61f7160")
-		)
-		(pin "9"
-			(uuid "ae9708d5-b537-4c31-9d32-40dda4370289")
-		)
-		(pin "3"
-			(uuid "6a9470bb-17df-4844-b13a-02f9c25c010f")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "U4")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR312")
 					(unit 1)
 				)
 			)
@@ -2575,30 +2470,24 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 147.32 78.74 0)
+		(at 162.56 60.96 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(uuid "fc7dfa6a-28c4-4394-a60b-c229660c14be")
-		(property "Reference" "#PWR308"
-			(at 147.32 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+		(uuid "8f32d995-b4ed-4748-aee7-5379085af0df")
+		(property "Reference" "#PWR313"
+			(at 162.56 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Value" "GND"
-			(at 147.32 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 162.56 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2606,125 +2495,86 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 147.32 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(pin "1"
-			(uuid "ce6c4b60-c5d6-4f57-882c-a00b8d7aad6d")
+			(uuid "0c0000b7-149f-47b0-9480-e5c030c7a4cb")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR308")
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/bccb2046-70a6-419a-9797-d600d459bebd"
+					(reference "#PWR313")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 147.32 73.66 0)
-		(unit 1)
-		(body_style 1)
+	(text "SDO to GND: address 0x46. CSB to VDDIO selects I2C (Fig. 26)."
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffe4aa7f-64b4-4e24-9431-06cbb3dfb5b1")
-		(property "Reference" "#PWR307"
-			(at 147.32 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(at 101.6 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "+3V3"
-			(at 147.32 70.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "140688ba-43ff-452d-b38a-64e2c1cdda7b")
+	)
+	(text "INT to GND, its interrupt kept off"
+		(exclude_from_sim no)
+		(at 101.6 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Footprint" ""
-			(at 147.32 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "54306478-734d-41a5-ac7e-7e3bd0176a5a")
+	)
+	(text "(section 6.2: allowed, better than floating)."
+		(exclude_from_sim no)
+		(at 101.6 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Datasheet" ""
-			(at 147.32 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "9d970e50-244a-4ba3-bf83-7ce5e2bb05aa")
+	)
+	(text "100 nF on VDD and VDDIO. No vias or tracks under it."
+		(exclude_from_sim no)
+		(at 101.6 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 147.32 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b078ad39-a89f-452c-ab08-c2867f8a12eb")
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/c6130ac8-e0aa-43db-a864-cee53e557f1c"
-					(reference "#PWR307")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "4b7313be-ec79-45cd-bc6a-932881c9ffb4")
 	)
 )

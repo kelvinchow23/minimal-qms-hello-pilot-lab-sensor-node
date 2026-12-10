@@ -73,8 +73,10 @@
   (constraint silk_clearance (min 0.15mm)))
 
 # --- This board -------------------------------------------------------------
-# The LPS22HH land pattern (KiCad ST_HLGA-10_2x2mm_P0.5mm, from ST's) has 0.15 mm gaps between
-# its own pads; allow 0.15 mm clearance at that part only. Everywhere else the netclass 0.2 mm.
-(rule "LSN: LPS22HH fine pitch"
+# The BMP581 land pattern (project library Bosch_LGA-10_2x2mm_P0.5mm_BMP581, from Bosch's
+# BST-BMP581-DS004) has about 0.2 mm between its own corner pads, and the fan-out drawn by the
+# router script runs 0.25 mm tracks between them; allow 0.12 mm clearance at that part only.
+# Everywhere else the netclass 0.2 mm.
+(rule "LSN: BMP581 fine pitch"
   (condition "A.intersectsCourtyard('U4') || B.intersectsCourtyard('U4')")
   (constraint clearance (min 0.12mm)))

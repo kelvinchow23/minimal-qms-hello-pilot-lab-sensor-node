@@ -6,6 +6,46 @@ datasheets below. Not reviewed by a person yet.
 The design is the KiCad project in this folder (`LSN-A-0002_sensor_board.kicad_pro`). The bare PCB
 is LSN-0003 rev A, the assembled board LSN-A-0002 rev A.
 
+## Change of 2026-12-10 (evening): a small HAT over header pins 1 to 6, BMP581 for pressure
+
+kc, on the JLCPCB quote of the upright board: "It's still I2C, right? BMP581. Yeah, get off the difficult flag,
+that's better, and keep the others. I don't think the angled connector is needed. Just extend it a bit past the
+Pi as a HAT and we're good; doesn't have to be too extreme. I see how much vents there are in the housing; it's
+pretty much all open. Some mounting holes above the Pi (honestly like 1) may be enough for securing." Then, on
+who fits the socket: "Yeah, leave J1 off; we can buy this."
+
+- **Pressure sensor: Bosch BMP581 (U4, ECE-0015, JLCPCB C5362283)** in place of the LPS22HH, which JLCPCB
+  flagged as hard to assemble. I2C at 0x46 (SDO to GND), CSB to 3.3 V selects I2C, INT to GND (not used),
+  VDD and VDDIO from 3.3 V with C5 and C6. 30 to 125 kPa. Land pattern drawn from Bosch's datasheet
+  (BST-BMP581-DS004): 10 pads 0.3 x 0.375 mm, one solder-mask opening round all of them, as Bosch draws it.
+  The SHT40 and SGP40 stay.
+- **The board is a HAT, flat above the Pi** on header pins 1 to 6: a straight 2 x 3 socket J1 (ECJ-0008,
+  Sullins PPTC032LFBN-RC, DigiKey) on the bottom, pad n on header pin n (1 3.3 V, 3 SDA, 5 SCL, 6 GND; 2 and 4,
+  the 5 V pins, not connected). One M2.5 hole MP1 over the Pi's pin-1 corner hole: a 12 mm nylon standoff
+  HWS-0006 goes through the Pi into the base insert, and an M2.5 x 6 screw HWB-0003 holds the HAT on its top.
+  Board top 1.8 mm below the lid lip.
+- **J1 is not fitted by JLCPCB.** The builder buys it and solders it (kc, above): every JLCPCB part is on the
+  top side, so the order is single-sided Standard PCBA with no hand-soldering fee. `jlc.py` leaves out every
+  line whose supplier is not JLCPCB and names it ("fitted by hand"). J1's pads join the ground pour through
+  thermal spokes so a hand iron can heat them. This is soldering by the builder, against REQ-008 as written
+  (finding ECR6-35).
+- **Outline, 37 x 21 mm:** a block 18 x 21 mm over the Pi's pin-1 end (J1, F1, the ID memory U7, the power light
+  D1 and R1, the test points, the spare Qwiic port J2 opening to the lid); a neck 3.5 x 8 mm through the
+  divider wall; the sensor tongue 15.5 x 16 mm past the Pi's SD-card end, with the SGP40 at the neck end and the
+  BMP581 and SHT40 at the tip behind the 1.6 mm slot. Ground pour on the block only, as before.
+- **The tongue lies over the Pi's SD-card end, so the card cannot be reached from outside** (kc, 2026-12-10,
+  asked which way the tongue goes: "Past SD end, lose SD access"). The card is changed with the lid and the HAT
+  off, with tweezers through the opening in the divider (finding ECR6-38).
+- **BMP581 fan-out drawn by hand in the router script:** its SDA pad sits between two GND pads, and the router
+  alone closed rings round it. The script draws fixed stubs first (VDD and VDDIO joined at the top right, GND
+  7, 8, 9 joined on the right, GND 3 and 5 joined round SDA's via on the left, SCL up, CSB down to a via), then
+  routes from their ends: 0 failures, DRC 0 errors, 0 unconnected, parity clean; ERC 0.
+- **Housing (LSN-A-0001 rev C):** base LSN-0007 v10 (walls 26 mm, inside 16 mm on the header side, pod
+  17.5 x 19.5 mm past the SD-card end, divider wall with a notch for the neck, Pi inserts at the two diagonal
+  corners: the standoff at the pin-1 corner, a screw opposite; no board ribs, no light window); lid LSN-0009 v4
+  (six lip runs, snap bumps, an opening for a cable into J2, a hole over D1).
+- **Considered and not taken:** the upright board on a right-angle socket (section below), kept as the record.
+
 ## Change of 2026-12-10: an upright board on the Raspberry Pi Zero 2 W's header
 
 kc, after the compact board: "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability
@@ -118,12 +158,12 @@ complex design as it currently is." kc's choices, the same day: sensor board on 
 | Item | Value |
 |---|---|
 | Does | Carries one sensor for each reading (REQ-001: temperature and humidity, pressure, VOC), a board ID memory and a spare Qwiic port, all on one I2C bus |
-| Supply | 3.3 V from the Qwiic cable (made by the Qwiic SHIM's own AP2112K regulator from the Pi's 5 V), through a 250 mA polyfuse. Draw about 6 mA |
-| Interfaces | J1 Qwiic in (JST SH 4-pin, right angle, at the short edge, facing the plate's cable notch); J2 spare Qwiic port on the same bus, at the long edge, reached from the open top |
-| Size | 35 x 20 mm, 2 layers, 1.6 mm, two Ø2.7 mm holes for M2.5 at opposite corners, 29 x 14 mm apart (±14.5, ±7 mm from the centre); not tied to the Pi: the board needs only its I2C connector (kc, 2026-12-09) |
-| Fabricator | JLCPCB, Standard PCBA (the LPS22HH is Standard only; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, all parts on the top side, every part placed by JLCPCB (private add-on) |
+| Supply | 3.3 V from the Pi's header pin 1, through a 250 mA polyfuse F1. Draw about 6 mA |
+| Interfaces | J1 straight 2 x 3 socket on the bottom onto Pi header pins 1 to 6 (3.3 V, SDA, SCL, GND); J2 spare Qwiic port on the same bus, opening up through the lid |
+| Size | 37 x 21 mm HAT, 2 layers, 1.6 mm; one Ø2.7 mm hole for M2.5 over the Pi's pin-1 corner hole, on a 12 mm standoff (2026-12-10, evening) |
+| Fabricator | JLCPCB, Standard PCBA (for the SGP40 and BMP581 land patterns; JLCPCB adds rails and fiducials), ENIG for the fine-pitch and no-lead parts, every JLCPCB part on the top side; J1 bought separately and soldered by the builder (kc, 2026-12-10) |
 | Approach | Rung 2: each sensor from the manufacturer's application circuit |
-| Builder | Plugs in one cable and fits two screws into the plate; no soldering (REQ-008) |
+| Builder | Solders J1 (six joints), then plugs the board onto the header and fits one screw (kc, 2026-12-10; against REQ-008 as written, finding ECR6-35) |
 
 ## Addresses
 
@@ -134,7 +174,7 @@ One bus, no two devices on one address (AN-002):
 | Sensirion SHT40-AD1B (U2) | temperature, humidity | 0x44 |
 | ST M24C02 (U7) | board ID memory | 0x50 |
 | Sensirion SGP40 (U5) | VOC | 0x59 |
-| ST LPS22HH (U4) | pressure | 0x5C |
+| Bosch BMP581 (U4) | pressure | 0x46 |
 | spare Qwiic port J2 | (a sensor added later) | must keep clear of these four |
 
 ## Datasheets read (2026-12-08; the HDC3020, BME688 and TCA9548A rows are kept as the record of the first draft)
@@ -145,7 +185,8 @@ One bus, no two devices on one address (AN-002):
 | Sensirion SHT4x | v7.3, Jun 2026 | 100 nF on VDD; SHT4x-AD1B address 0x44 fixed; no copper under the sensor except the pads (Fig. 17, p16) |
 | TI HDC3020 | SNAS778D, Jul 2024 | Pins (Table 5-1, p4): 1 SDA, 2 ADDR, 3 ALERT, 4 SCL, 5 VDD, 6 RESET, 7 ADDR1, 8 GND, 9 thermal pad. ADDR, ADDR1 to GND = 0x44 (Table 7-2); ALERT left open; RESET tied to VDD; thermal pad soldered to a floating pad (p4, p36). 0.1 uF X7R on VDD (p34). No copper under it, heat sources away (p34 to 36). Land pattern DEF0008A (p42): pads 0.6 x 0.25, pitch 0.5, rows 2.3 apart, thermal pad 1.2 x 1.9. Pick-and-place nozzle 0.915 to 1.875 mm inside diameter (p41, note 4) |
 | Bosch BME688 | BST-BME688-DS000-03 Rev 1.3 | Pins (Table 26, p51) as BME680; CSB to VDDIO selects I2C; SDO to GND = 0x76 (SDO must not float); 100 nF on VDD and VDDIO |
-| ST LPS22HH | DocID030890 Rev 2, Feb 2019 | Pin 3 reserved, to GND; pins 8, 9 GND; CS to Vdd_IO; SA0 to GND = 0x5C; INT_DRDY left unconnected (pulling it high selects I3C only, section 7.5, p35); 100 nF per supply pin |
+| Bosch BMP581 | BST-BMP581-DS004 | CSB to VDDIO selects I2C (it must not float); SDO to GND = 0x46; INT not used, to GND; 100 nF on VDD and VDDIO; land pattern and solder-mask opening from the datasheet's footprint drawing (added 2026-12-10, replaces the LPS22HH) |
+| ST LPS22HH (first drafts) | DocID030890 Rev 2, Feb 2019 | Pin 3 reserved, to GND; pins 8, 9 GND; CS to Vdd_IO; SA0 to GND = 0x5C; INT_DRDY left unconnected (pulling it high selects I3C only, section 7.5, p35); 100 nF per supply pin |
 | TI TCA9548A | SCPS207H, Sep 2024 | RESET to VCC through a pull-up (section 7.4.1, p14); A0 to A2 straight to GND = 0x70; every channel pin to its supply through a pull-up (pin table, p3; Fig. 8-1); bypass capacitors, value not given (section 8.4.1): 100 nF + 1 uF used |
 | ST M24C02-W | DS9398 Rev 8 | Pins (p2): 1 to 3 E0 to E2, 4 VSS, 5 SDA, 6 SCL, 7 WC, 8 VCC. E pins to GND = 0x50 (Table 2, p9); WC low = writes enabled (p4); 10 to 100 nF on VCC (p4) |
 | Bosch BME280, ScioSense ENS160 | | Dropped: the BME280 for option B (the BME688 covers pressure); the ENS160 has no stock at JLCPCB or LCSC and JLCPCB lists it as no longer manufactured |

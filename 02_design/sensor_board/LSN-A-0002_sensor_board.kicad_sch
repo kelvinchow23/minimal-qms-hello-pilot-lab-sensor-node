@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260306)
+	(version 20250114)
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "dce51eab-ccdc-5a29-8b2e-6af5c27bd000")
@@ -12,7 +12,107 @@
 		(comment 1 "Assembly LSN-A-0002 rev A; bare PCB LSN-0003 rev A")
 		(comment 2 "ECR-006. Drawn by design-agent (Claude Code); not reviewed by a person")
 	)
-	(lib_symbols)
+	(lib_symbols
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
 	(text "LSN-A-0002 Sensor board, rev A (bare PCB LSN-0003 rev A). ECR-006."
 		(exclude_from_sim no)
 		(at 25.4 33.02 0)
@@ -23,9 +123,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2855798d-9ecc-4c9f-a552-190a757871dc")
+		(uuid "fb932317-f174-4438-9fcc-7ad1358471e2")
 	)
-	(text "One sensor for each reading, all on one I2C bus (no multiplexer): the rev B sensor set made smaller and cheaper.\nSupply 3.3 V from the controller through the Qwiic cable (J1). Fabricated and assembled by JLCPCB, all parts on the top.\nTemperature and humidity: SHT40 (0x44). Pressure: LPS22HH (0x5C). VOC: SGP40 (0x59). Board ID memory: M24C02 (0x50).\nSpare Qwiic port J2 on the same bus. Pull-ups 4.7 kohm on the board, beside the Raspberry Pi's own 1.8 kohm.\nReference designators kept from the two-sensor draft, so earlier findings still name the right parts."
+	(text "One sensor for each reading, all on one I2C bus (no multiplexer): the rev B sensor set made smaller and cheaper.\nSupply 3.3 V from the Pi's header pin 1 (J1). Fabricated and assembled by JLCPCB, all parts on the top; J1 fitted by hand.\nTemperature and humidity: SHT40 (0x44). Pressure: BMP581 (0x46). VOC: SGP40 (0x59). Board ID memory: M24C02 (0x50).\nSpare Qwiic port J2 on the same bus. No pull-ups on the board: the Raspberry Pi has 1.8 kohm on GPIO2 and GPIO3.\nReference designators kept from the two-sensor draft, so earlier findings still name the right parts."
 		(exclude_from_sim no)
 		(at 25.4 38.1 0)
 		(effects
@@ -34,7 +134,80 @@
 			)
 			(justify left top)
 		)
-		(uuid "c8a95353-3acf-474f-aba1-67ae61871924")
+		(uuid "2bff9dc2-1447-4760-892c-690f7bb8da99")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 38.1 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "3602f547-cc72-4341-ad46-6fd13e375fd2")
+		(property "Reference" "MP1"
+			(at 38.1 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 38.1 123.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 38.1 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "LSN-A-0002_sensor_board"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
+					(reference "MP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "MP1: M2.5 hole over the Pi's mounting hole by header pin 1. A 12 mm standoff from the Pi below, a screw from the top."
+		(exclude_from_sim no)
+		(at 25.4 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7754b73-7f2f-4b13-bb7b-a162ccd3a3c4")
 	)
 	(sheet
 		(at 30.48 76.2)
@@ -51,11 +224,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "77302e2a-df7d-43c8-bb76-e6531fca8c7b")
+		(uuid "61bd54da-ca1b-4e5c-ba37-2ca474e307c2")
 		(property "Sheetname" "Pi header and power"
 			(at 30.48 75.49 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -65,8 +236,6 @@
 		)
 		(property "Sheetfile" "connectors_power.kicad_sch"
 			(at 30.48 102.21 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -97,11 +266,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "c6130ac8-e0aa-43db-a864-cee53e557f1c")
+		(uuid "bccb2046-70a6-419a-9797-d600d459bebd")
 		(property "Sheetname" "Temperature, humidity and pressure"
 			(at 115.57 75.49 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -111,8 +278,6 @@
 		)
 		(property "Sheetfile" "th_pressure.kicad_sch"
 			(at 115.57 102.21 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -143,11 +308,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "e0b48b92-627f-41ac-b4cb-4dd90a10143d")
+		(uuid "a6d83419-44b9-4f19-89f0-4039126c71d5")
 		(property "Sheetname" "VOC sensor and ID memory"
 			(at 200.66 75.49 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -157,8 +320,6 @@
 		)
 		(property "Sheetfile" "voc_id.kicad_sch"
 			(at 200.66 102.21 0)
-			(show_name no)
-			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -179,4 +340,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )
