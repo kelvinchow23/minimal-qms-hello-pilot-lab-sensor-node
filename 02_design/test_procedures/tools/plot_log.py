@@ -3,7 +3,7 @@
 Each LOG.csv is a bringup.py log, time in UTC: a rev A or B log (temperature_c, humidity_pct, pressure_hpa,
 voc_index) or a rev C log (one set of columns per sensor, e.g. sht40_t_c). Writes one self-contained HTML page
 (no internet or library needed) with four stacked charts (temperature, humidity, pressure, VOC index) sharing
-a time axis: one line per log, or for a rev C log one line per sensor (SHT40, HDC3020, LPS22HH, BME688, SGP40). Scroll to zoom, drag to pan,
+a time axis: one line per log, or for a rev C log one line per sensor (SHT40, BMP581, SGP40). Scroll to zoom, drag to pan,
 double-click to reset. Readings are averaged into 5 s steps to keep the page small.
 The page is a view, not a record: the CSVs are.
 """
@@ -20,7 +20,7 @@ COLS = [("temperature_c", "Temperature (°C)"), ("humidity_pct", "Relative humid
         ("pressure_hpa", "Pressure (hPa)"), ("voc_index", "VOC index")]
 # rev C: sensor -> its column for each chart (None: that sensor does not measure it)
 SENSORS_C = [("SHT40", ["sht40_t_c", "sht40_rh_pct", None, None]),
-             ("LPS22HH", [None, None, "lps22hh_p_hpa", None]),
+             ("BMP581", [None, None, "bmp581_p_hpa", None]),
              ("SGP40", [None, None, None, "sgp40_voc_index"])]
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">

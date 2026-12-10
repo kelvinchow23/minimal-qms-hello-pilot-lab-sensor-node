@@ -6,17 +6,17 @@ Rev C: one sensor for each reading and an ID memory on the sensor board, all on 
     0x44  SHT40    temperature, humidity
     0x50  M24C02   board ID memory
     0x59  SGP40    VOC index
-    0x5C  LPS22HH  pressure
+    0x46  BMP581   pressure (read by its registers here; no library needed)
     the spare Qwiic port J2 is on the same bus (nothing expected unless something is plugged in)
 
 Rev A and B units (BME280 at 0x77 and SGP40 at 0x59) are still read by `log`: the tool looks for the
-rev C sensors first. Not yet run on a rev C board (written 2026-12-09, before the first board
-arrived); the first build checks it, and a fault in it is a redline.
+rev C sensors first. Not yet run on a rev C board (written 2026-12-09, BMP581 added 2026-12-10, before the
+first board arrived); the first build checks it, and a fault in it is a redline.
 
 Install on the unit (Raspberry Pi OS with I2C enabled), once:
     python3 -m venv ~/venv
     ~/venv/bin/pip install adafruit-blinka 'gpiod>=2.2.2,<3' adafruit-circuitpython-sht4x \
-        adafruit-circuitpython-lps2x adafruit-circuitpython-sgp40 adafruit-circuitpython-bme280
+        adafruit-circuitpython-sgp40 adafruit-circuitpython-bme280
 
 Run:
     ~/venv/bin/python bringup.py scan                         # what answers on the bus
@@ -46,12 +46,12 @@ from datetime import datetime, timezone
 
 import board
 
-EXPECTED = {0x44: "SHT40", 0x50: "ID memory M24C02", 0x59: "SGP40", 0x5C: "LPS22HH"}
-REV_C = {0x44, 0x5C}            # sensors only rev C has
+EXPECTED = {0x44: "SHT40", 0x46: "BMP581", 0x50: "ID memory M24C02", 0x59: "SGP40"}
+REV_C = {0x44, 0x46}            # sensors only rev C has
 EEPROM_ADDR, EEPROM_PAGE = 0x50, 16
 ID_LEN = 64   # bytes kept for the ID text (the memory holds 256)
 
-COLS = ["sht40_t_c", "sht40_rh_pct", "lps22hh_p_hpa", "lps22hh_t_c", "sgp40_raw", "sgp40_voc_index"]
+COLS = ["sht40_t_c", "sht40_rh_pct", "bmp581_p_hpa", "bmp581_t_c", "sgp40_raw", "sgp40_voc_index"]
 COLS_B = ["temperature_c", "humidity_pct", "pressure_hpa", "voc_index"]   # rev A and B header
 
 
@@ -121,6 +121,47 @@ def cmd_id(i2c, text):
     return 0
 
 
+class BMP581:
+    """Bosch BMP581 read by its registers (datasheet BST-BMP581-DS004-13, section 7): chip ID 0x50 at 0x01,
+    OSR_CONFIG 0x36, ODR_CONFIG 0x37, temperature 0x1D to 0x1F (/2^16 degC), pressure 0x20 to 0x22 (/2^6 Pa)."""
+
+    def __init__(self, i2c, address=0x46):
+        self.i2c, self.addr = i2c, address
+        if self._read(0x01, 1)[0] != 0x50:
+            raise RuntimeError("chip ID is not 0x50")
+        self._write(0x37, 0x70)                    # standby (the reset value)
+        time.sleep(0.005)
+        self._write(0x36, 0x40 | (0b011 << 3))      # pressure on, pressure 8x, temperature 1x
+        self._write(0x37, 0x80 | (0x1C << 2) | 0b01)   # deep standby off, 1 Hz, normal mode
+        time.sleep(1.1)
+
+    def _write(self, reg, val):
+        while not self.i2c.try_lock():
+            pass
+        try:
+            self.i2c.writeto(self.addr, bytes([reg, val]))
+        finally:
+            self.i2c.unlock()
+
+    def _read(self, reg, n):
+        buf = bytearray(n)
+        while not self.i2c.try_lock():
+            pass
+        try:
+            self.i2c.writeto_then_readfrom(self.addr, bytes([reg]), buf)
+        finally:
+            self.i2c.unlock()
+        return buf
+
+    def read(self):
+        b = self._read(0x1D, 6)
+        t = b[0] | b[1] << 8 | b[2] << 16
+        if t & 0x800000:
+            t -= 1 << 24
+        p = b[3] | b[4] << 8 | b[5] << 16
+        return p / 64 / 100, t / 65536   # hPa, degC
+
+
 class Sensors:
     """Rev C: one driver per sensor. A driver that fails to start is tried again later."""
 
@@ -134,9 +175,8 @@ class Sensors:
         if key == "sht40":
             import adafruit_sht4x
             return adafruit_sht4x.SHT4x(self.i2c)
-        if key == "lps22hh":
-            import adafruit_lps2x
-            return adafruit_lps2x.LPS22(self.i2c, address=0x5C)
+        if key == "bmp581":
+            return BMP581(self.i2c)
         if key == "sgp40":
             import adafruit_sgp40
             return adafruit_sgp40.SGP40(self.i2c)
@@ -162,9 +202,9 @@ class Sensors:
         v = self._get("sht40", lambda d: d.measurements)
         if v:
             r["sht40_t_c"], r["sht40_rh_pct"] = v
-        v = self._get("lps22hh", lambda d: (d.pressure, d.temperature))
+        v = self._get("bmp581", lambda d: d.read())
         if v:
-            r["lps22hh_p_hpa"], r["lps22hh_t_c"] = v
+            r["bmp581_p_hpa"], r["bmp581_t_c"] = v
         if self.voc:
             # SGP40 humidity compensation from the SHT40, else none
             t, rh = r["sht40_t_c"], r["sht40_rh_pct"]
@@ -207,7 +247,7 @@ def cmd_log(i2c, a):
     if REV_C & set(scan(i2c)):
         sensors, cols = Sensors(i2c, voc=not a.no_voc), COLS
     else:
-        print("no SHT40 or LPS22HH on the bus: reading a rev A or B unit (BME280, SGP40)", file=sys.stderr)
+        print("no SHT40 or BMP581 on the bus: reading a rev A or B unit (BME280, SGP40)", file=sys.stderr)
         sensors, cols = SensorsB(i2c), COLS_B
     out = open(a.out, "a", buffering=1) if a.out else None
     if out is None or out.tell() == 0:

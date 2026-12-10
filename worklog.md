@@ -2,6 +2,27 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (after midnight, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted):** "Fusion is open" (asked to reopen Fusion so the assembly could be finished).
+- **Done (assembly, Fusion):** LSN-A-0001 rebuilt for the HAT and saved as v50 (version number read back): the Pi on
+  one screw and the standoff HWS-0006, the board on the standoff and the Pi's pins 1 to 6, its screw into the
+  standoff, lid on. Interference checked one pair at a time (a check over the whole assembly is what closed Fusion
+  before): base, lid, board, standoff and screws clear of each other; inserts in the base 7.67 mm³ each, the intended
+  press fit; the Pi checked by bounding boxes, only its pins 1 to 6 inside the socket, about 5 mm in.
+- **BOM from the CAD:** matches the build BOM except B4, the socket, which is modelled inside LSN-A-0002 with no
+  part number of its own (finding ECR6-41, not resolved).
+- **Make files and package:** STL and .f3d of the base (v10) and lid (v4), assembly STEP (v50, every PN named in it);
+  board fab files copied into the make files; steps 1 to 7, cover and part pictures rendered from v50 (B4 rendered
+  from the board model); build package rebuilt (rev C, draft). A02 README, BOM CAD versions and the first-unit size
+  check (CAD 90.5 x 36 x 28.5 mm) updated.
+- **Test records:** the pressure sensor is now the BMP581 at 0x46 in `bringup.py` (read by its registers, no
+  library; finding ECR6-43), `plot_log.py`, TP-002 (lid on; step 6 over the lid's vents), the card preparation,
+  AN-001 (BMP581 row, Qwiic SHIM row gone; J1's rating not yet read, finding ECR6-42) and AN-002 (BMP581, 3.3 V
+  from the Pi's header).
+- **Next:** kc's review of the HAT package (ECR6-35 REQ-008 is his decision); then the order, on his word.
+- **Time:** agent about 1 h (0.6 h design: assembly, checks, renders; 0.4 h documentation: package, test records);
+  human hands-on about 0.05 h (reopened Fusion), estimated from the chat. All product time.
+
 ## 2026-12-10 (late night, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "It's still I2C, right? BMP581. Yeah, get off the difficult flag, that's better, and
   keep the others. I don't think the angled connector is needed. Just extend it a bit past the Pi as a HAT and we're
