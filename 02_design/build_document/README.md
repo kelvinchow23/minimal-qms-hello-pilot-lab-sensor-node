@@ -123,25 +123,27 @@ step pictures). Whether to do that, or fit the nylon screw at the next build, is
 Checked: `build_document.py` ran (every BOM line used once by the steps); the A02 zip holds the plate, both STLs,
 both `.f3d` and the STEP; `check.py --repo`: see the worklog.
 
-## Rev C: change request ECR-006 (2026-12-09, agent, Fusion LSN-A-0001 v46; draft, not approved)
+## Rev C: change request ECR-006 (2026-12-10, agent, Fusion LSN-A-0001 v47; draft, not approved)
 
-Rev C is a new housing: the vented base LSN-0007, the Pi on four M2.5 x 12 mm nylon standoffs HWS-0006, the plate
-LSN-0008 on the standoffs, and the 35 x 20 mm sensor board LSN-A-0002 on the plate (kc, 2026-12-09). The tray, body
-and lid drafts of rev C (LSN-0004 to LSN-0006) were never released. The rev C instruction (`steps.json`) has 9 steps;
-its parts are A1 base, A2 plate, A3 sensor board, B1 Pi, B2 SD card, B3 SHIM, B4 wall supply, H1 M2.5 insert (6),
-H2 standoff (4), H3 M2.5 x 6 flat head (4), H4 M2.5 x 6 pan head (2), W1 Qwiic cable.
+Rev C is a new housing: the vented base LSN-0007 with the Pi on four insert bosses and a sensor pod past the SD-card
+end, the lid LSN-0009, and the sensor board LSN-A-0002 (50 x 20 mm) standing upright on the Pi's GPIO pins 1 to 6 on
+a right-angle socket (kc, 2026-12-10: "Yes, build it."). The tray, body and lid drafts (LSN-0004 to LSN-0006) and
+the stacked housing's plate LSN-0008 were never released. The rev C instruction (`steps.json`) has 6 steps; its parts
+are A1 base, A2 lid, A3 sensor board, B1 Pi, B2 SD card, B3 wall supply, H1 M2.5 insert (7), H2 M2.5 x 6 flat head
+(3, lid), H3 M2.5 x 6 pan head (4, Pi).
 
-Buildability check in CAD (agent, from LSN-A-0001 v46; nothing tried on a part yet):
+Buildability check in CAD (agent, from LSN-A-0001 v47; nothing tried on a part yet):
 
 | Check | Result |
 |---|---|
-| Every part held | Pass: the base grounded, every other part on joints; interference only where intended (the inserts' press fit, the SHIM on the GPIO pins, inside one supplier screw model) |
-| Insert tool access | Pass if the tool is at most 9 mm wide over the 25 mm above the tip: each Pi boss stands 4.5 mm from two walls, 31 mm tall. The plate's bosses are in the open |
-| Standoffs | Each stands 4.5 mm from two walls, its hex 24 mm down inside the base: fingers cannot turn it. A 4.5 mm nut driver at most 8 mm across fits (in the tool list) |
-| SD card | The slot is on top of the Pi, z 7.6 to 9.0 mm, inside the end opening (z 5 to 11.5 mm). An inserted card's edge is about at the wall's inner face, so it is fitted and removed through the opening after the Pi is in (step 5), with a fingernail or tweezers. Unconfirmed: first-unit check |
-| Cable W1 | Plugged into the SHIM before the plate goes on (step 5); slid into the plate's open notch from the end (step 6); into J1 last (step 8). Its run is about 35 to 40 mm, so about 60 mm of the 100 mm cable is tucked under the plate (finding ECR6-27; first-unit check) |
-| Screws | Plate: four flat-head screws from above, 1.5 mm hex key, heads flush in the countersinks. Board: two pan-head screws from the open top, Phillips #1 |
-| Service | The sensor board comes off from the open top (two screws, one plug); the SD card through the end opening; the Pi after the board and the plate |
+| Every part held | Pass: the base grounded, every other part on joints; interference only where intended (the inserts' press fit, inside one supplier screw model) |
+| Insert tool access | Pass if the tool is at most 9 mm wide over the 25 mm above the tip: each Pi boss stands 4.5 mm from two walls, 24.6 mm down. The lid bosses are at the top of the walls, in the open |
+| Order | The Pi screws go in before the board (the board stands over the back of the Pi); the board before the lid (the lid ribs hold its top edge) |
+| Sensor board | Lowered straight down: its neck into the divider slot, its tip between the pod ribs, the socket onto pins 1 to 6. One way only. Socket body sizes unconfirmed (finding ECR6-30; first-unit check) |
+| SD card | Through the end opening below the pod, after the Pi is in (step 3). Unconfirmed: first-unit check |
+| Screws | Pi: four pan-head screws from the open top, Phillips #1. Lid: three flat-head screws, 1.5 mm hex key, heads flush |
+| Size | 100.0 x 39.6 x 33.1 mm: at the REQ-007 length limit (finding ECR6-31) |
+| Service | The lid comes off (three screws), then the board lifts straight off the header; the SD card through the end opening |
 
 ## Record
 

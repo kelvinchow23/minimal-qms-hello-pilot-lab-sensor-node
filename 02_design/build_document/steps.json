@@ -2,7 +2,7 @@
  "assembly": "LSN-A-0001",
  "rev": "C",
  "title": "Lab Sensor Node",
- "source": "Rev C (ECR-006), stacked housing and compact sensor board. Fusion: LSN-A-0001 v46 (rebuilt for the stacked housing in v44, kc 2026-12-09: base, four standoffs, plate; v45 takes the plate v2 with its cable notch and the board v7 with J1 at the short edge; v46 has the HWS-0006 standoffs modelled), LSN-0007 Base v6, LSN-0008 Plate v2, LSN-A-0002 Sensor board v7 (the KiCad board, 02_design/sensor_board). STLs exported from these; cover, part pictures and steps 1 to 9 rendered from LSN-A-0001 v46.",
+ "source": "Rev C (ECR-006), housing with a sensor pod and the sensor board standing upright on the Pi's GPIO pins 1 to 6. Fusion: LSN-A-0001 v47 (rebuilt for the upright board, 2026-12-10), LSN-0007 Base v7, LSN-0009 Lid v1, LSN-A-0002 Sensor board v9 (the KiCad board, 02_design/sensor_board). STLs exported from these; cover, part pictures and steps 1 to 6 rendered from LSN-A-0001 v47.",
  "classes": {
   "A": [
    "Custom parts (printed, machined, PCB, sub-assemblies)",
@@ -15,32 +15,24 @@
   "H": [
    "Hardware",
    "#8e44ad"
-  ],
-  "W": [
-   "Wires",
-   "#8c564b"
   ]
  },
  "labels": {
   "A1": "Base, PETG, any colour",
-  "A2": "Plate, PETG, any colour",
+  "A2": "Lid, PETG, any colour",
   "A3": "Sensor board, assembled",
   "B1": "Raspberry Pi Zero 2 W",
   "B2": "microSD card, flashed",
-  "B3": "Qwiic SHIM",
-  "B4": "5 V wall supply",
+  "B3": "5 V wall supply",
   "H1": "M2.5 insert",
-  "H2": "M2.5 x 12 standoff, nylon",
-  "H3": "M2.5 x 6 flat head screw",
-  "H4": "M2.5 x 6 pan head screw",
-  "W1": "Qwiic cable 100 mm"
+  "H2": "M2.5 x 6 flat head screw",
+  "H3": "M2.5 x 6 pan head screw"
  },
  "before": {
   "tools": [
-   "Heat-set insert tool with an M2.5 tip (about 230 °C for PETG), at most 9 mm wide over the 25 mm above the tip (the base's Pi bosses stand 4.5 mm from the walls)",
-   "4.5 mm nut driver, at most 8 mm across its shaft and socket (H2: each standoff stands 4.5 mm from two walls)",
-   "1.5 mm hex key (H3)",
-   "Phillips #1 screwdriver (H4)",
+   "Heat-set insert tool with an M2.5 tip (about 230 °C for PETG), at most 9 mm wide over the 25 mm above the tip (the base's Pi bosses stand 4.5 mm from two walls)",
+   "Phillips #1 screwdriver (H3)",
+   "1.5 mm hex key (H2)",
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
   "consumables": [
@@ -65,480 +57,293 @@
      "action": "Base",
      "pts": [
       [
-       1456.8,
-       777.7
+       1127.3,
+       614.6
       ]
      ],
      "label_at": [
-      1647,
-      844
+      1307,
+      695
      ]
     },
     {
      "id": "H1",
-     "qty": 4,
-     "action": "Press flush into the 4 Pi bosses",
+     "qty": 7,
+     "action": "Press flush into the 4 Pi bosses on the floor and the 3 lid bosses at the top of the walls",
      "pts": [
       [
-       710.0,
-       587.4
+       692.2,
+       503.9
       ],
       [
-       1326.6,
-       892.3
+       1051.5,
+       681.1
       ],
       [
-       1449.0,
-       650.5
+       1122.7,
+       540.6
       ],
       [
-       832.4,
-       346.6
+       763.4,
+       363.4
+      ],
+      [
+       868.7,
+       570.4
+      ],
+      [
+       957.3,
+       395.7
+      ],
+      [
+       1093.3,
+       585.7
       ]
      ],
      "label_at": [
-      1080,
-      774
+      1091,
+      624
      ]
     }
    ],
    "notes": [
-    "Keep the tool upright: the bosses stand close to the long walls."
+    "Keep the tool upright: the Pi bosses stand 4.5 mm from two walls."
    ],
-   "check": "All 4 inserts flush and square; walls beside the bosses not melted or marked",
-   "w": 2160,
-   "h": 1202
+   "check": "All 7 inserts flush and square; walls beside the bosses not melted or marked",
+   "w": 1648,
+   "h": 914
   },
   {
    "n": 2,
-   "title": "Inserts in the plate",
+   "title": "Mount the Pi",
    "img": "images/step2.png",
-   "tools": "Insert tool, M2.5 tip",
+   "tools": "Phillips #1 screwdriver",
    "callouts": [
     {
-     "id": "A2",
+     "id": "B1",
      "qty": 1,
-     "action": "Plate, bosses up",
+     "action": "Into the base, header along the back wall, SD-card end towards the sensor pod",
      "pts": [
       [
-       1167.0,
-       811.2
+       969.4,
+       550.9
       ]
      ],
      "label_at": [
-      1253,
-      953
+      1125,
+      655
      ]
     },
     {
-     "id": "H1",
-     "qty": 2,
-     "action": "Press flush into the 2 board bosses",
+     "id": "H3",
+     "qty": 4,
+     "action": "Through the Pi's 4 holes into the inserts; snug, do not overtighten",
      "pts": [
       [
-       1284.7,
-       614.1
+       692.2,
+       499.9
       ],
       [
-       874.3,
-       567.3
+       1051.5,
+       677.1
+      ],
+      [
+       1122.7,
+       536.5
+      ],
+      [
+       763.4,
+       359.4
       ]
      ],
      "label_at": [
-      1080,
-      436
+      1026,
+      724
      ]
     }
    ],
    "notes": [
-    "The inserts go right through the boss and the plate: stop when the insert is flush with the top of the boss."
+    "The ports line up with the openings in the front wall."
    ],
-   "check": "Both inserts flush and square; none pushed out of the underside",
-   "w": 2160,
-   "h": 1202
+   "check": "Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; 4 screws snug",
+   "w": 1648,
+   "h": 914
   },
   {
    "n": 3,
-   "title": "Prepare the Pi",
+   "title": "Card",
    "img": "images/step3.png",
-   "tools": "",
-   "callouts": [
-    {
-     "id": "B1",
-     "qty": 1,
-     "action": "Pi",
-     "pts": [
-      [
-       1177.3,
-       693.4
-      ]
-     ],
-     "label_at": [
-      1344,
-      787
-     ]
-    },
-    {
-     "id": "B3",
-     "qty": 1,
-     "action": "Push the SHIM onto the Pi's GPIO pins 1 to 6",
-     "pts": [
-      [
-       926.1,
-       468.9
-      ]
-     ],
-     "label_at": [
-      776,
-      360
-     ]
-    }
-   ],
-   "notes": [
-    "B3 pin 1 over the Pi's square pad; its connector toward the SD-card end."
-   ],
-   "check": "B3 pin 1 over the Pi's square pad, pushed fully down",
-   "w": 2160,
-   "h": 1202
-  },
-  {
-   "n": 4,
-   "title": "Mount the Pi on the standoffs",
-   "img": "images/step4.png",
-   "tools": "4.5 mm nut driver",
-   "callouts": [
-    {
-     "id": "B1",
-     "qty": 1,
-     "action": "Into the base: SD-card end to the end opening, ports to the side openings",
-     "pts": [
-      [
-       1180.1,
-       696.2
-      ]
-     ],
-     "label_at": [
-      1332,
-      803
-     ],
-     "again": true
-    },
-    {
-     "id": "H2",
-     "qty": 4,
-     "action": "Male end down through each Pi hole into the insert below; turn with the nut driver until snug",
-     "pts": [
-      [
-       714.7,
-       515.5
-      ],
-      [
-       1296.6,
-       861.4
-      ],
-      [
-       1444.3,
-       647.6
-      ],
-      [
-       862.4,
-       302.7
-      ]
-     ],
-     "label_at": [
-      1080,
-      427
-     ]
-    }
-   ],
-   "notes": [
-    "The standoffs clamp the Pi to the bosses. They are nylon: turn only until snug, by hand on the driver; more strips them."
-   ],
-   "check": "Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the side openings; 4 standoffs snug",
-   "w": 2160,
-   "h": 1202
-  },
-  {
-   "n": 5,
-   "title": "Card and cable",
-   "img": "images/step5.png",
    "tools": "",
    "callouts": [
     {
      "id": "B2",
      "qty": 1,
-     "action": "Through the end opening into the Pi's slot, contacts down; push it fully home",
+     "action": "Through the end opening into the Pi's slot, contacts towards the Pi; push it fully home",
      "pts": [
       [
-       710.8,
-       827.4
+       703.2,
+       549.2
       ]
      ],
      "label_at": [
-      532,
-      909
-     ]
-    },
-    {
-     "id": "W1",
-     "qty": 1,
-     "action": "Into B3 until it latches; free end up at the SD-card end",
-     "pts": [],
-     "label_at": null,
-     "paths": [
-      [
-       [
-        840.0,
-        679.7
-       ],
-       [
-        779.8,
-        680.7
-       ]
-      ]
+      561,
+      663
      ]
     }
    ],
    "notes": [
-    "The card goes in from outside, through the opening in the end wall, and comes out the same way for service (fingernail or tweezers on its edge)."
+    "The card goes in from outside, through the opening in the end wall below the sensor pod, and comes out the same way for service (fingernail or tweezers on its edge)."
    ],
-   "check": "Card fully home, its edge just inside the end opening; W1 latched in B3",
-   "w": 2160,
-   "h": 1202
+   "check": "Card fully home, its edge just inside the end opening",
+   "w": 1648,
+   "h": 914
   },
   {
-   "n": 6,
-   "title": "Plate",
-   "img": "images/step6.png",
+   "n": 4,
+   "title": "Sensor board",
+   "img": "images/step4.png",
+   "tools": "",
+   "callouts": [
+    {
+     "id": "A3",
+     "qty": 1,
+     "action": "Lower it straight down: the narrow neck into the slot in the divider, the far end into the pod between the ribs, the socket onto the Pi's header pins 1 to 6; press down on its top edge above the socket",
+     "pts": [
+      [
+       564.7,
+       478.2
+      ]
+     ],
+     "label_at": [
+      363,
+      520
+     ]
+    }
+   ],
+   "notes": [
+    "It fits one way only: sensors facing the back wall, the socket at the SD-card end of the header. Pins 7 to 40 stay free."
+   ],
+   "check": "Socket fully down on the header, pins 1 to 6 in it and none bent; the board upright in the divider slot and the pod ribs",
+   "w": 1648,
+   "h": 914
+  },
+  {
+   "n": 5,
+   "title": "Lid",
+   "img": "images/step5.png",
    "tools": "1.5 mm hex key",
    "callouts": [
     {
      "id": "A2",
      "qty": 1,
-     "action": "Onto the standoffs, bosses up, its notch at the SD-card end",
+     "action": "Onto the base, the J2 opening over the sensor board's spare port",
      "pts": [
       [
-       1331.6,
-       628.2
+       920.8,
+       493.9
       ]
      ],
      "label_at": [
-      1540,
-      645
-     ],
-     "again": true
-    },
-    {
-     "id": "H3",
-     "qty": 4,
-     "action": "Down through the countersunk holes into the standoffs; snug",
-     "pts": [
-      [
-       862.4,
-       851.6
-      ],
-      [
-       1444.3,
-       506.7
-      ],
-      [
-       1296.6,
-       293.0
-      ],
-      [
-       714.7,
-       638.9
-      ]
-     ],
-     "label_at": [
-      1080,
-      418
+      1075,
+      599
      ]
     },
     {
-     "id": "W1",
-     "qty": 1,
-     "action": "Up through the notch",
-     "pts": [],
-     "label_at": null,
-     "paths": [
-      [
-       [
-        840.0,
-        679.7
-       ],
-       [
-        755.5,
-        718.5
-       ],
-       [
-        785.6,
-        671.9
-       ]
-      ]
-     ],
-     "again": true
-    }
-   ],
-   "notes": [
-    "Slide the cable into the notch from the end before the plate goes down; no cable pinched under the plate."
-   ],
-   "check": "Plate flat on all 4 standoffs; 4 screw heads flush with the plate; W1 through the notch, not pinched",
-   "w": 2160,
-   "h": 1202
-  },
-  {
-   "n": 7,
-   "title": "Mount the sensor board",
-   "img": "images/step7.png",
-   "tools": "Phillips #1 screwdriver",
-   "callouts": [
-    {
-     "id": "A3",
-     "qty": 1,
-     "action": "Sensors up; J1 to the notch end",
+     "id": "H2",
+     "qty": 3,
+     "action": "Down through the countersunk holes into the lid-boss inserts; snug",
      "pts": [
       [
-       1087.8,
-       622.4
-      ]
-     ],
-     "label_at": [
-      1162,
-      767
-     ]
-    },
-    {
-     "id": "H4",
-     "qty": 2,
-     "action": "Through the 2 diagonal holes into the plate inserts; snug, do not overtighten",
-     "pts": [
-      [
-       888.6,
-       521.3
+       845.7,
+       447.5
       ],
       [
-       1270.4,
-       565.0
+       966.6,
+       350.1
+      ],
+      [
+       1069.8,
+       480.6
       ]
      ],
      "label_at": [
-      1080,
-      388
+      1157,
+      371
      ]
     }
    ],
    "notes": [
-    "The board fits one way round: J1 (IN) faces the notch, J2 (SPARE) the long side."
+    "The two ribs under the lid go either side of the sensor board's top edge. If the lid does not sit flat, the board is not fully down on the header: lift the lid and press the board down."
    ],
-   "check": "Board flat on both bosses; J1 next to the notch; 2 screws snug",
-   "w": 2160,
-   "h": 1202
+   "check": "Lid flat on the base all round; 3 screw heads flush; J2 seen through the lid opening",
+   "w": 1648,
+   "h": 914
   },
   {
-   "n": 8,
-   "title": "Connect the sensor board",
-   "img": "images/step8.png",
-   "tools": "",
-   "callouts": [
-    {
-     "id": "W1",
-     "qty": 1,
-     "action": "Free end into A3's J1 until it latches",
-     "pts": [],
-     "label_at": null,
-     "paths": [
-      [
-       [
-        840.0,
-        679.7
-       ],
-       [
-        755.5,
-        718.5
-       ],
-       [
-        879.8,
-        624.3
-       ]
-      ]
-     ],
-     "again": true
-    }
-   ],
-   "notes": [
-    "Tuck the spare cable down through the notch, under the plate beside the SHIM, so it lies clear of the sensors."
-   ],
-   "check": "W1 latched in J1; spare cable under the plate, nothing over the sensors",
-   "w": 2160,
-   "h": 1202
-  },
-  {
-   "n": 9,
+   "n": 6,
    "title": "Label and power",
-   "img": "images/step9.png",
+   "img": "images/step6.png",
    "tools": "",
    "callouts": [
     {
-     "id": "B4",
+     "id": "B3",
      "qty": 1,
      "action": "Plug into PWR IN: the micro-USB nearest the corner",
      "pts": [
       [
-       1158.9,
-       861.0
+       945.2,
+       658.9
       ]
      ],
      "label_at": [
-      1220,
-      1009
+      1009,
+      807
      ]
     }
    ],
    "notes": [
     "Label on the underside of the base: the serial number and \"Monitoring only\". Then run TP-002 (hardware bring-up)."
    ],
-   "check": "Green light on the Pi seen through the vents; TP-002 step 1 finds every sensor",
-   "w": 2160,
-   "h": 1202
+   "check": "Sensor board's power light seen through the small window in the back wall; TP-002 step 1 finds every sensor",
+   "w": 1648,
+   "h": 914
   }
  ],
  "final_checks": [
-  "4 standoffs, 4 plate screws and 2 sensor-board screws snug",
-  "Card fully home; W1 latched at both ends, clear of the sensors",
+  "4 Pi screws and 3 lid screws snug",
+  "Card fully home; sensor board fully down on header pins 1 to 6",
   "Label applied: serial number and \"Monitoring only\""
  ],
  "credits": [
   "B2: \"MicroSD card 2GB focus-stacked\" by Afrank99, CC BY-SA 3.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:MicroSD_card_2GB_focus-stacked.jpg); resized. Placeholder: the build uses the card listed in A01.",
-  "B4: \"USB wall charger\" by Alcide55, CC BY-SA 3.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:USB_wall_charger.JPG); resized. Placeholder: the build uses the supply listed in A01.",
-  "W1: drawn placeholder (it shows the rev B 100 mm cable). All other pictures are renders of the Fusion assembly."
+  "B3: \"USB wall charger\" by Alcide55, CC BY-SA 3.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:USB_wall_charger.JPG); resized. Placeholder: the build uses the supply listed in A01. All other pictures are renders of the Fusion assembly."
  ],
  "wires": {
-  "note": "No wires to build for LSN-A-0001: W1 is bought ready-made (both ends fitted). Check both plugs are seated in their housings.",
+  "note": "No wires to build for LSN-A-0001: the sensor board plugs straight onto the Pi's GPIO header.",
   "build": []
  },
  "document": {
   "status": "Draft for approval",
   "approval": "Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)",
-  "print_note": "PETG, any colour. Slice the STL files in A02: 0.20 mm layers, 0.4 mm nozzle, no supports; the base open side up, the plate flat side down (bosses up). Rev C has no released print plate yet: the first build (B002) makes one and records it.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev C   Date 2026-12-09\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print (any printer that prints PETG; no plate is released for rev C yet):\n  LSN-0007_base_rev_A.stl         from Fusion LSN-0007 Base v6\n  LSN-0008_plate_rev_A.stl        from Fusion LSN-0008 Plate v2\n  One of each per unit. Material PETG, any colour. 0.20 mm layers, 0.4 mm nozzle, 2 walls, 15 % infill,\n  no supports. The base prints open side up; the plate flat side down, bosses up.\n  The first build of rev C (B002) slices a plate, prints from it and records it in its print log; once\n  that build passes, the plate is added here.\n\nTo have the sensor board made (JLCPCB, PCB and assembly, top side):\n  LSN-A-0002_rev_A/               the sensor board's fabrication files, from KiCad\n      LSN-0003_gerbers_rev_A.zip  Gerbers and drill files for the bare board LSN-0003: upload this\n      LSN-A-0002_jlc_bom_rev_A.csv   assembly BOM (JLCPCB part numbers)\n      LSN-A-0002_jlc_cpl_rev_A.csv   placement file\n      LSN-A-0002_schematic_rev_A.pdf, LSN-A-0002_top_rev_A.png, the ERC and DRC reports\n  Board: 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz copper; assembly: Standard, top side (the LPS22HH\n  is Standard only; let JLCPCB add the tooling rails and fiducials).\n  The CPL already has JLCPCB's rotation corrections (checked part by part in its placement preview on\n  2026-12-09; 02_design/sensor_board/jlc_rotations.csv): U7 turned -90 degrees (CPL 270); every other\n  part as KiCad placed it. Check the preview again when ordering:\n  pin 1 of each chip on its pin-1 mark, D1's cathode at its GND end, J1 and J2 opening to the board edge.\n  Price, 2026-12-09: about 155 USD for 5 boards (ENIG, Standard PCBA, top side; worked out for the\n  66 x 29 mm one-sensor board, so at most that for the 35 x 20 mm board), estimated from JLCPCB's\n  published prices, before shipping (UPS, about 25 USD) and duties. JLCPCB's online quote of the same\n  day, 238.68 USD, was for the first draft (66 x 29 mm, two sensors per reading); the 35 x 20 mm\n  board needs its own quote before ordering (finding ECR6-22).\n      LSN-A-0002_prefab_audit_rev_A.md  independent pre-fab audit of the first draft (ECR-006)\n  The KiCad design is in 02_design/sensor_board/ of the product repository.\n\nTo edit or reuse the design:\n  LSN-0007_base_rev_A.f3d         Fusion design with full history (v6)\n  LSN-0008_plate_rev_A.f3d        Fusion design with full history (v2)\n  LSN-A-0001_assembly_rev_C.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v46)\n  Bought parts: supplier models, see the BOM (A01). The sensor board in the assembly is LSN-A-0002 v7,\n  the KiCad board's STEP export.\n\nRev C (change request ECR-006) is a new housing: a vented base LSN-0007 with the Pi on four nylon\nstandoffs, and a plate LSN-0008 on the standoffs that carries the sensor board LSN-A-0002 rev A\n(35 x 20 mm). The rev A and B parts (LSN-0001 Base, LSN-0002 Lid) are not used by rev C; their files\nare in the rev B release. LSN-0004 to LSN-0006 (tray, body, lid) were drafts of rev C, never released.\n",
+  "print_note": "PETG, any colour. Slice the STL files in A02: 0.20 mm layers, 0.4 mm nozzle, no supports; the base open side up, the lid top face down (ribs up). Rev C has no released print plate yet: the first build (B002) makes one and records it.",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev C   Date 2026-12-10\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print (any printer that prints PETG; no plate is released for rev C yet):\n  LSN-0007_base_rev_A.stl         from Fusion LSN-0007 Base v7\n  LSN-0009_lid_rev_A.stl          from Fusion LSN-0009 Lid v1\n  One of each per unit. Material PETG, any colour. 0.20 mm layers, 0.4 mm nozzle, 2 walls, 15 % infill,\n  no supports. The base prints open side up; the lid top face down, ribs up.\n  The first build of rev C (B002) slices a plate, prints from it and records it in its print log; once\n  that build passes, the plate is added here.\n\nTo have the sensor board made (JLCPCB, PCB and assembly):\n  LSN-A-0002_rev_A/               the sensor board's fabrication files, from KiCad\n      LSN-0003_gerbers_rev_A.zip  Gerbers and drill files for the bare board LSN-0003: upload this\n      LSN-A-0002_jlc_bom_rev_A.csv   assembly BOM (JLCPCB part numbers)\n      LSN-A-0002_jlc_cpl_rev_A.csv   placement file\n      LSN-A-0002_schematic_rev_A.pdf, LSN-A-0002_top_rev_A.png, the ERC and DRC reports\n  Board: 50 x 20 mm, 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz copper; assembly: Standard, surface-mount\n  parts on the top and the right-angle socket J1 through-hole on the bottom (the LPS22HH is Standard\n  only; let JLCPCB add the tooling rails and fiducials).\n  The CPL already has JLCPCB's rotation corrections (02_design/sensor_board/jlc_rotations.csv): U7 a\n  quarter turn (KiCad 180 degrees, CPL 90); every other part as KiCad placed it. Check the preview when\n  ordering: pin 1 of each chip on its pin-1 mark, D1's cathode at its GND end, J2 opening to the board\n  edge, and J1 on the bottom with its openings at the board's bottom edge.\n  Price: not yet quoted for this board. JLCPCB's online quote of 2026-12-09 for the earlier 35 x 20 mm\n  board was 157.23 USD for 5, before shipping (UPS, about 25 USD) and duties; this board needs its own\n  quote before ordering (finding ECR6-22).\n      LSN-A-0002_prefab_audit_rev_A.md  independent pre-fab audit of the first draft (ECR-006)\n  The KiCad design is in 02_design/sensor_board/ of the product repository.\n\nTo edit or reuse the design:\n  LSN-0007_base_rev_A.f3d         Fusion design with full history (v7)\n  LSN-0009_lid_rev_A.f3d          Fusion design with full history (v1)\n  LSN-A-0001_assembly_rev_C.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v47)\n  Bought parts: supplier models, see the BOM (A01). The sensor board in the assembly is LSN-A-0002 v9,\n  the KiCad board's STEP export.\n\nRev C (change request ECR-006) is a new housing: a vented base LSN-0007 with the Pi on four insert\nbosses and a sensor pod past the SD-card end, and a lid LSN-0009. The sensor board LSN-A-0002 rev A\n(50 x 20 mm) stands upright on the Pi's GPIO pins 1 to 6 on a right-angle socket, its far end in the pod.\nThe rev A and B parts (LSN-0001 Base, LSN-0002 Lid) are not used by rev C; their files are in the rev B\nrelease. LSN-0004 to LSN-0006 (tray, body, lid) and LSN-0008 (plate) were drafts of rev C, never released.\n",
   "tp_briefs": {
    "TP-002": "bringup.py scan: 0x44, 0x50, 0x59 and 0x5C on the bus, nothing else; ID memory written and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (LPS22HH), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded"
   },
-  "no_incoming": "Every part is off the shelf, bought as the A01 Purchasing column says, printed in house, or the sensor board assembled by JLCPCB; problems show up in the build and in TP-002, which checks every sensor and the ID memory. Printed parts are checked at steps 1, 2, 4 and 6.",
-  "date": "2026-12-09",
+  "no_incoming": "Every part is off the shelf, bought as the A01 Purchasing column says, printed in house, or the sensor board assembled by JLCPCB; problems show up in the build and in TP-002, which checks every sensor and the ID memory. Printed parts are checked at steps 1, 2, 4 and 5.",
+  "date": "2026-12-10",
   "cover_note": "Monitoring only. Not a certified safety or gas alarm (REQ-015).",
   "released": {},
   "software_readme": "Document no. LSN-A-0001-A06   Rev C   Date 2026-12-08\nSD card preparation and hardware test tools\nAssembly: Lab Sensor Node, LSN-A-0001\n\n  card_preparation.md   start here: flashing the card, the first boot, I2C, installing and running the test tool\n  bringup.py            the hardware test tool of TP-002 (A03): scans the sensor bus, writes and reads the\n                        sensor board's ID memory, and logs the three sensors. Runs on the unit\n  plot_log.py           draws one or more logs as a page that can be zoomed. Runs on your computer\n\nThis is not the product software. Nothing here starts by itself or sends readings to a server. The product\nsoftware lsn-node is a separate item, still a draft; v0.1.1 does not read the rev C sensor board (finding ECR6-3).\nNo password, key or server address belongs in these files (REQ-010).\n"
  },
- "source_top": "Fusion LSN-A-0001 v46",
+ "source_top": "Fusion LSN-A-0001 v47",
  "name": "Lab Sensor Node",
  "first_unit_checks": [
-  "Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 71 × 36 × 31 mm)",
+  "Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 100.0 × 39.6 × 33.1 mm, at the length limit: finding ECR6-31)",
   "UL or CSA mark on the wall supply (REQ-005)",
   "The microSD card goes in and comes out through the end opening with the unit assembled",
-  "A Qwiic plug goes into J2 from the open top and latches (finding ECR6-5)",
-  "The Pi's green light is seen through the vents",
-  "W1 reaches J1 without strain and its spare length tucks under the plate clear of the sensors (finding ECR6-27)"
+  "A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5)",
+  "The sensor board's socket seats fully on pins 1 to 6, and the board does not rattle once the lid is on (socket sizes unconfirmed: finding ECR6-30)",
+  "The Pi's green light or the sensor board's power light is seen from outside"
  ]
 }
