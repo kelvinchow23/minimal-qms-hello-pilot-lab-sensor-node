@@ -62,7 +62,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
     (library PR #36). Memory card ECX-0001 listed as Lexar 633x 32 GB A1 V10 at Canada Computers, 19.99 CAD, in
     place of the 64 GB SanDisk at 51.53; Amazon.ca could not be read; kc: "Keep the Lexar."
   - Unit cost now 108.80 CAD with the board estimate (rev B 143.71). Build package rebuilt.
-- **Blocked:** a new JLCPCB upload needs kc's OK.
+- **JLCPCB quote of the compact board (ECR6-22),** kc: "Yes, upload; do this in Chrome." Gerbers, BOM and CPL uploaded:
+  12 lines matched; U4 (LPS22HH) came up unticked as "difficult" to assemble (reviewed after the order, may cost extra) and
+  was ticked; the preview's pin 1 marks are right. 157.23 USD for 5 (PCB 21.20, Standard PCBA 136.03), before shipping
+  and duties; nothing saved to the cart. BOM A3 now 31.45 USD from the quote; unit about 109 CAD.
+- **Board slot (ECR6-29, new):** kc asked what the notch does. It ends above the VOC sensor, so it does little to keep its
+  heat from the temperature sensor; recommendation: lengthen it past U5, or remove it.
+- **Blocked:** kc's decision on the board slot (ECR6-29).
 - **Time (the agent's reading):** agent about 4 h design (board layout and routing twice, base, plate, assembly,
   standoffs) and 1.5 h documentation (build document, records, renders); 0.3 h qms (the part-number clash); kc about
   15 min design (the questions and the notch) and 2 min part_selection (the download OK); then agent about 0.7 h
