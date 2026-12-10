@@ -5,8 +5,11 @@
 # CPL only, never the footprints (kicad-design skill, Releasing 4).
 import csv, sys, os
 
-ROT = {r["ref"]: float(r["correction_deg"]) for r in csv.DictReader(
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jlc_rotations.csv"), encoding="utf-8"))}
+# Some models are also centred differently from the footprint's origin (a through-hole socket whose KiCad origin is
+# pin 1): offset_x_mm and offset_y_mm move the CPL point, in CPL coordinates (Mid X, Mid Y).
+_CORR = list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jlc_rotations.csv"), encoding="utf-8")))
+ROT = {r["ref"]: float(r["correction_deg"]) for r in _CORR}
+OFF = {r["ref"]: (float(r.get("offset_x_mm") or 0), float(r.get("offset_y_mm") or 0)) for r in _CORR}
 
 pos_f, bom_f, out = sys.argv[1:4]
 pos = list(csv.DictReader(open(pos_f, encoding="utf-8")))
@@ -29,8 +32,9 @@ with open(os.path.join(out, "LSN-A-0002_jlc_cpl_rev_A.csv"), "w", newline="", en
     w = csv.writer(f)
     w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     for p in sorted(pos, key=lambda p: (p["Ref"][0], int("".join(c for c in p["Ref"] if c.isdigit()) or 0))):
-        w.writerow([p["Ref"], "%.3fmm" % float(p["PosX"]), "%.3fmm" % float(p["PosY"]),
+        dx, dy = OFF.get(p["Ref"], (0.0, 0.0))
+        w.writerow([p["Ref"], "%.3fmm" % (float(p["PosX"]) + dx), "%.3fmm" % (float(p["PosY"]) + dy),
                     "Top" if p["Side"].lower().startswith("t") else "Bottom", "%g" % ((float(p["Rot"]) + ROT.get(p["Ref"], 0)) % 360)])
-print("jlc: rotation corrections %s" % (ROT or "none"))
+print("jlc: rotation corrections %s; offsets %s" % (ROT or "none", {k: v for k, v in OFF.items() if v != (0.0, 0.0)} or "none"))
 print("jlc: %d placed, %d BOM lines; placed without a BOM line: %s; BOM without placement: %s; no LCSC number: %s"
       % (len(pos), len(bom), missing or "none", unplaced or "none", no_lcsc or "none"))
