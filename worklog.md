@@ -27,9 +27,24 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   header pins 1 to 6, beside the Pi: block over the pin-1 end, neck, sensor tongue past the SD-card end. 50 x 20 mm,
   routed, 0 unconnected, DRC 0 errors (one track moved 0.09 mm by a script after the router); fab files, board BOM
   and design notes updated. The full HAT is recorded as considered.
-- **Next:** housing (Pi bay and sensor bay, wall at the neck, the board held by the socket and the housing),
-  assembly, product BOM (the SHIM, Qwiic cable, plate and standoffs come off), build document, renders, a new
-  JLCPCB quote (needs kc's OK to upload). Fusion waits for memory (2.4 GB free).
+- **Done:** the upright layout was mirrored. Fitted in the CAD on pins 1 to 6, its tongue lay over the Pi, and J1
+  was wired for the reversed pad order. Mirrored the outline and every part, rewired J1 pad n to header pin n, routed
+  again: DRC 0 errors, 0 unconnected; ERC 0 (finding ECR6-32). Board STEP into Fusion (LSN-A-0002 v9).
+- **kc (quoted, proofread):** "Yes, build it." (to "Build the housing as described, about 100 x 38 x 32 mm?"; the
+  other choice offered was to shorten it first).
+- **Done:** housing modelled as editable Fusion timelines: base LSN-0007 v7 (Pi on four insert bosses, sensor pod past
+  the SD-card end, divider slot for the board's neck, tip ribs, three lid bosses, vents, port and SD openings, window
+  for D1) and a new lid LSN-0009 v1 (three countersunk M2.5 screws, two ribs either side of the board's top edge, J2
+  opening, vents). Assembly LSN-A-0001 v47 rebuilt: base grounded, everything else jointed, the board jointed by its
+  socket to the header at pin 1; interference check clean apart from the inserts in their holes and the screw-model
+  overlap; BOM read from the CAD matches bom.csv. Plate LSN-0008, SHIM ECM-0003, standoffs HWS-0006 and cable
+  ECW-0001 are off the BOM. Product BOM, build document (6 steps), renders, STL, .f3d and STEP make files
+  regenerated. Findings ECR6-30 (socket sizes unconfirmed), ECR6-31 (100.0 mm, at the REQ-007 limit; recommend
+  shortening the pod 1 mm), ECR6-32 (the mirror) and ECR6-33 (close the stacked-housing findings) raised.
+- **Next:** kc's decision on ECR6-31; a JLCPCB upload for the preview and quote of the 50 x 20 mm board (needs kc's
+  OK); retire LSN-0008 in Fusion (Obsolete folder); the G2 package for PR #45.
+- **Time:** agent about 4 to 5 h (design 3.5 to 4, documentation 0.5 to 1); human hands-on about 0.25 to 0.5 h on
+  design (reading the layouts and answering), estimated from the chat. All product time.
 
 ## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions (quoted, proofread):**
