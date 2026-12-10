@@ -70,8 +70,8 @@ explain a result.
 
 ## 7. Service
 
-The lid comes off with three flat-head screws (1.5 mm hex key). The sensor board then lifts straight off the
-controller's pins; the controller is held by four Phillips screws. The SD card comes out through the opening
+The lid snaps on: lift it off by hand, at the sensor-pod end first, then along the front. The sensor board then
+lifts straight off the controller's pins; the controller is held by two Phillips screws. The SD card comes out through the opening
 in the end wall without opening anything.
 
 | Task | When | Steps | Check afterwards |
@@ -81,7 +81,7 @@ in the end wall without opening anything.
 | Read the sensor board's identity | When a board is swapped or its history is in doubt | `bringup.py id` prints the serial number written at the build | The serial matches the traveller |
 | Check the sensors for drift (lab vapours and dust change them slowly; RISK-012) | Every 6 months, and whenever a reading stops making sense. The interval is a first proposal, not from data | Put the unit beside a second unit or a room reference for 30 min and note the differences (TP-002 step 8); compare them with the last check. Compare the pressure with a nearby weather station (TP-002 step 7). Hold a hand over the top for a minute (TP-002 step 6). Write the date and the numbers in `builds/unit_history.csv` | A sensor that no longer responds, or whose difference has grown since the last check, means the sensor board is replaced (next row). There is no calibration against a known environment yet (future improvements FI-003, FI-006) |
 | Replace the sensor board | Board failed, or the drift check says so | Not tried on a unit. Unplug the supply, take the lid off, lift the board straight off the pins; fit the new board the same way (assembly step 4), then the lid. Write its serial with `bringup.py id --write` | All of TP-002 |
-| Replace the controller | Controller failed | Not tried on a unit. Unplug the supply, take out the SD card, take the lid and the sensor board off (above), undo the four Phillips screws and lift the controller out; the assembly instructions in reverse, then forward | All of TP-002 |
+| Replace the controller | Controller failed | Not tried on a unit. Unplug the supply, take out the SD card, take the lid and the sensor board off (above), undo the two Phillips screws and lift the controller out; the assembly instructions in reverse, then forward | All of TP-002 |
 
 A change to a unit after release is entered in `builds/unit_history.csv`.
 

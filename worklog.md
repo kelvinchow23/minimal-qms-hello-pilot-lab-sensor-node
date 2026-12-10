@@ -2,6 +2,35 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Yeah, is the temp sensor the one on the outside already? It's so far away from the heat
+  source already. No reason it needs to extend that far out. Shorten it. And also let's make the lid a snap fit like
+  previously; screws are a waste. Even two screws are good enough to secure the Pi."
+- **Answer:** yes. The SHT40 (U2) is at the far tip of the tongue, low on the board, behind the slot from the heated
+  SGP40 (U5); the LPS22HH (U4) is above it.
+- **Done (board):** shortened to 44 x 20 mm: neck 8 to 5 mm, tongue 20.5 to 18 mm, the SGP40 and the tip sensors moved
+  in with it (slot kept, 1.6 mm). Routed again by the agent's router (0 failures); one SDA via 0.37 mm from J1 pad 3
+  removed by script, the track run on to the pad. DRC 0 errors, 0 unconnected, parity clean (15 expected footprint
+  warnings); ERC as before. Fab files, CPL (U7 still 90), route audit and STEP regenerated; Fusion LSN-A-0002 v10.
+  The route audit notes C11 (100 nF, ID memory U7) 6.7 mm from U7 and J1's GND pad solid to the pour; neither
+  matters for an I2C EEPROM or a machine-soldered socket, so no finding.
+- **Done (housing):** base LSN-0007 v8 rebuilt: pod 27 to 21.5 mm inside; lid bosses and their inserts gone; four snap
+  grooves (r 0.6 mm, 11 mm long, 1.5 mm below the rim: two in the front wall, one in the back wall, one in the pod's
+  back wall); inserts in two diagonal Pi bosses only. Lid LSN-0009 v2 rebuilt in place as a snap-on lid: a lip inside
+  the walls (1.2 mm, 3 mm tall, 0.2 mm clear, a gap at the J2 opening) with four half-round bumps (r 0.5 mm, 10 mm
+  long), as the rev B lid; no screw holes. Every sketch fully constrained, every feature healthy. Assembly
+  LSN-A-0001 v48: the lid jointed by its outer corner to the base's, two HWB-0003 screws, two inserts; interference
+  only the two inserts in their holes; BOM read from the CAD matches bom.csv (HWB-0004 off; HWN-0007 2; HWB-0003 2).
+  Unit 94.5 x 39.6 x 33.1 mm. Renders, instruction (6 steps; step 5 no tool), make files and build package
+  regenerated.
+- **Findings:** ECR6-31 closed by kc's "Shorten it" (the unit is now 94.5 mm long). ECR6-34 raised: the snap lip is
+  printed along Z, against the design-for-x snap rule; recommend accepting, as the same snap held on rev B (B001),
+  with a first-unit check.
+- **Next:** a JLCPCB upload for the preview and quote of the 44 x 20 mm board (needs kc's OK); kc's decisions on
+  ECR6-30, 32, 33, 34; the G2 package for PR #45.
+- **Time:** agent about 1.5 to 2 h on design (board, housing, assembly) and 0.25 h on documentation; human hands-on
+  about 0.05 h on design (one message), estimated from the chat. All product time.
+
 ## 2026-12-10 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions (quoted, proofread):**
   - "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability with Wi-Fi, on the same chip as
