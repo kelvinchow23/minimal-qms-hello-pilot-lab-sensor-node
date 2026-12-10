@@ -38,17 +38,20 @@ connector I can use?" and, on the agent's description of an upright board: "Yeah
 - **Power and bus:** 3.3 V through F1; the board's pull-ups R3 and R4 are taken off (the Pi has 1.8 kohm on GPIO2
   and GPIO3). The Qwiic input, the Qwiic SHIM, the Qwiic cable and the plate are gone. Spare port J2 stays, its
   opening at the board's top edge. The M24C02 stays on the main bus as the board ID memory.
-- **Outline (heat):** a block 21 x 20 mm over the Pi's pin-1 end; a neck 8 mm long and 8 mm tall where the
-  housing wall is; the sensor tongue, 20.5 x 16 mm, past the Pi's SD-card end. The SGP40 (heated, about 9 mW) is
+- **Outline (heat):** a block 21 x 20 mm over the Pi's pin-1 end; a neck 5 mm long and 8 mm tall where the
+  housing wall is; the sensor tongue, 18 x 16 mm, past the Pi's SD-card end (shortened on 2026-12-10, kc: "No reason
+  it needs to extend that far out. Shorten it."). The SGP40 (heated, about 9 mW) is
   at the neck end of the tongue; the LPS22HH and the SHT40 are at the tip, behind a slot 1.6 mm wide cut up from
   the tongue's bottom edge to 4.5 mm from its top, with the SHT40 low on the tip, below the rising warm air. No
   copper pour on the neck or tongue: four tracks (3.3 V, GND, SDA, SCL) cross the neck; the ground pour stops at
-  the block. The board is upright, so air passes both faces. 50 x 20 mm overall.
+  the block. The board is upright, so air passes both faces. 44 x 20 mm overall (was 50 x 20).
 - **Housing (LSN-A-0001 rev C, kc 2026-12-10: "Yes, build it."):** a vented base LSN-0007 with the Pi on four
-  insert bosses (four M2.5 pan-head screws) and a sensor pod past the SD-card end; a divider between them with a
+  bosses, held by two M2.5 pan-head screws into inserts in two diagonal bosses and a sensor pod past the SD-card end; a divider between them with a
   slot for the board's neck, ribs at the pod end for the tongue tip, and two ribs under the lid LSN-0009 either side
-  of the board's top edge. The lid has three countersunk M2.5 screws into inserts and an opening over J2; a small
-  window in the back wall shows D1. About 100 x 40 x 33 mm. No new CFD (kc, 2026-12-09); TP-002 measures, with the
+  of the board's top edge. The lid snaps on (kc, 2026-12-10: "Let's make the lid a snap fit like previously; screws
+  are a waste. Even two screws are good enough to secure the Pi."): a lip inside the walls with four half-round
+  bumps into grooves in the base, as the rev B lid; an opening over J2; a small
+  window in the back wall shows D1. 94.5 x 39.6 x 33.1 mm. No new CFD (kc, 2026-12-09); TP-002 measures, with the
   SGP40 heater on and off.
 - **Considered and not taken:** the full HAT above (2 x 20 socket, standoffs), the compact 35 x 20 mm board on a
   plate above the Pi (sections below) and the CM0.

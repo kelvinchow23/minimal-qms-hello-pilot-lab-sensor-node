@@ -1,50 +1,50 @@
 ** Drc report for LSN-A-0002_sensor_board.kicad_pcb **
-** Created on 2026-12-10T12:15:25 **
+** Created on 2026-12-10T12:51:51 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 15 DRC violations **
-[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
     Local override; warning
-    @(121.6000 mm, 86.6000 mm): Footprint C6
-[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
-    Local override; warning
-    @(84.6000 mm, 91.5000 mm): Footprint TP1
-[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
-    Local override; warning
-    @(84.6000 mm, 96.5000 mm): Footprint TP3
-[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
-    Local override; warning
-    @(108.9500 mm, 91.0000 mm): Footprint C7
-[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
-    Local override; warning
-    @(81.8000 mm, 91.5000 mm): Footprint TP2
-[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
-    Local override; warning
-    @(125.4000 mm, 96.4000 mm): Footprint C3
-[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
-    Local override; warning
-    @(81.8000 mm, 96.5000 mm): Footprint TP4
-[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
-    Local override; warning
-    @(114.8000 mm, 91.4000 mm): Footprint C8
-[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
-    Local override; warning
-    @(125.4000 mm, 90.2000 mm): Footprint C5
+    @(98.0000 mm, 83.0000 mm): Footprint R1
 [lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
     Local override; warning
     @(91.5000 mm, 92.7000 mm): Footprint C11
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(111.8000 mm, 91.4000 mm): Footprint C8
 [lib_footprint_mismatch]: Footprint 'Fuse_1206_3216Metric' does not match copy in library 'Fuse'
     Local override; warning
     @(92.0000 mm, 83.0000 mm): Footprint F1
 [lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
     Local override; warning
-    @(110.2000 mm, 95.4000 mm): Footprint R19
-[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    @(107.2000 mm, 95.4000 mm): Footprint R19
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
     Local override; warning
-    @(98.0000 mm, 83.0000 mm): Footprint R1
+    @(84.6000 mm, 91.5000 mm): Footprint TP1
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
+    Local override; warning
+    @(81.8000 mm, 91.5000 mm): Footprint TP2
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(121.3000 mm, 96.4000 mm): Footprint C3
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(121.3000 mm, 90.2000 mm): Footprint C5
 [lib_footprint_mismatch]: Footprint 'LED_0805_2012Metric' does not match copy in library 'LED_SMD'
     Local override; warning
     @(98.0000 mm, 86.5000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
+    Local override; warning
+    @(84.6000 mm, 96.5000 mm): Footprint TP3
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(105.9500 mm, 91.0000 mm): Footprint C7
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(118.6000 mm, 86.6000 mm): Footprint C6
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
+    Local override; warning
+    @(81.8000 mm, 96.5000 mm): Footprint TP4
 [lib_footprint_mismatch]: Footprint 'PinSocket_2x03_P2.54mm_Horizontal' does not match copy in library 'Connector_PinSocket_2.54mm'
     Local override; warning
     @(91.6300 mm, 87.3800 mm): Footprint J1

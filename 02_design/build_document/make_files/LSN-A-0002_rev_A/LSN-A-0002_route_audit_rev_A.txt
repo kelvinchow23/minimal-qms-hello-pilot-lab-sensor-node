@@ -1,36 +1,23 @@
 C:\Users\kthch\Documents\github\minimal-qms-hello-pilot-lab-sensor-node\02_design\sensor_board\LSN-A-0002_sensor_board.kicad_pcb
-  143 segments, 0 arcs, 50 vias, 9 routed nets
-  most vias: GND 22, I2C_SDA 10, I2C_SCL 8, +3V3 6, /VOC sensor and ID memory/SGP40_VDD 2
-  thin power track: 26
-    GND F.Cu 0.30 mm at (109.85, 101.00)
-    GND F.Cu 0.25 mm at (92.40, 92.10)
-    GND F.Cu 0.25 mm at (112.15, 101.80)
-    GND F.Cu 0.25 mm at (98.00, 93.25)
-    GND F.Cu 0.25 mm at (109.85, 101.00)
-    GND F.Cu 0.25 mm at (97.00, 93.25)
-    GND F.Cu 0.25 mm at (98.00, 91.75)
-    GND F.Cu 0.25 mm at (97.50, 91.75)
-    +3V3 F.Cu 0.25 mm at (112.50, 101.00)
-    +3V3 F.Cu 0.25 mm at (95.70, 92.60)
-    +3V3 F.Cu 0.25 mm at (98.25, 92.75)
-    +3V3 F.Cu 0.25 mm at (96.05, 92.25)
-    +3V3 F.Cu 0.25 mm at (96.70, 95.30)
-    +3V3 F.Cu 0.25 mm at (96.75, 92.25)
-    +3V3 F.Cu 0.25 mm at (95.70, 94.30)
-    ... 11 more
-  track doubles back on itself: 6
-    GND F.Cu at (109.85, 101.00)
-    +3V3 F.Cu at (98.25, 92.75)
-    +3V3 F.Cu at (92.40, 92.90)
-    I2C_SCL F.Cu at (90.60, 92.90)
-    I2C_SDA F.Cu at (90.60, 92.10)
-    I2C_SDA F.Cu at (109.85, 101.80)
-  redundant vertex: 3
-    +3V3 F.Cu at (100.70, 97.40)
-    I2C_SCL F.Cu at (104.00, 101.85)
-    I2C_SDA F.Cu at (94.20, 104.70)
+  180 segments, 0 arcs, 41 vias, 8 routed nets
+  placement: 20 footprints, airwires 209 mm, 17 crossings, 6 decoupling caps (median 2.3 mm, worst 6.7 mm)
+  bottom layer: 32 % of track length, 4 runs over 10 mm
+  critical +3V3: routed 96.1 mm / shortest 77.9 mm = 1.23, 2.3 bends per connection, 10 vias
+  critical /Pi header and power/+3V3_IN: routed 5.1 mm / shortest 4.7 mm = 1.08, 1.0 bends per connection, 0 vias
+  critical /VOC sensor and ID memory/SGP40_VDD: routed 7.2 mm / shortest 7.0 mm = 1.03, 1.0 bends per connection, 2 vias
+  tidy-up, not flagged: short jog 1, redundant vertex 1
+  decoupling cap far from its pin: 1
+    C11 100n on +3V3: 6.7 mm from U7
+  through-hole pad joined solid to a pour: 1
+    J1: 1 pad(s) on GND
   acute corner: 1
-    +3V3 F.Cu at (108.20, 97.00) (45 deg)
-  short jog: 2
-    +3V3 F.Cu 0.05 mm at (100.70, 97.40)
-    /VOC sensor and ID memory/SGP40_VDD F.Cu 0.07 mm at (109.85, 100.20)
+    +3V3 F.Cu at (106.40, 95.40) (45 deg)
+  track doubles back on itself: 8
+    +3V3 F.Cu at (119.35, 90.45)
+    I2C_SDA F.Cu at (107.75, 91.80)
+    I2C_SDA F.Cu at (118.60, 90.95)
+    I2C_SCL F.Cu at (117.85, 90.45)
+    I2C_SCL F.Cu at (110.05, 90.20)
+    I2C_SCL F.Cu at (89.00, 96.05)
+    GND F.Cu at (118.10, 90.95)
+    /VOC sensor and ID memory/SGP40_VDD F.Cu at (107.75, 90.20)
