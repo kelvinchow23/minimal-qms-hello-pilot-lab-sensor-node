@@ -185,29 +185,59 @@
   },
   {
    "n": 4,
-   "title": "Sensor board and socket",
+   "title": "Solder the socket to the sensor board",
    "img": "images/step4.png",
-   "tools": "Phillips #1 screwdriver",
+   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm",
    "callouts": [
     {
      "id": "B4",
      "qty": 1,
-     "action": "Onto the Pi's header pins 1 to 6 (the SD-card end of the header), loose, not soldered",
+     "action": "Stand it on the bench, open side down",
      "pts": [
       [
-       698.4,
-       407.2
+       1079.2,
+       544.0
       ]
      ],
      "label_at": [
-      833,
-      301
+      1259,
+      592
      ]
     },
     {
      "id": "A3",
      "qty": 1,
-     "action": "Parts side up, over the socket: the socket's 6 pins through the board's 6 holes, the board's hole on the standoff; the sensor end over the pod",
+     "action": "Parts side up onto the socket: the socket's 6 pins through the 6 holes at the board's square end, the socket's body flat against the board's underside. Solder the 6 pins on the top of the board",
+     "pts": [
+      [
+       626.4,
+       365.6
+      ]
+     ],
+     "label_at": [
+      454,
+      303
+     ]
+    }
+   ],
+   "notes": [
+    "Away from the Pi, on the bench. Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V).",
+    "Keep the socket's body pressed flat against the board while the first pin cools; then solder the other 5. A socket soldered at a tilt will not go onto the Pi's pins."
+   ],
+   "check": "6 shiny joints, no bridges; the socket square to the board, its body flat against the underside",
+   "w": 1648,
+   "h": 914
+  },
+  {
+   "n": 5,
+   "title": "Sensor board on the Pi",
+   "img": "images/step5.png",
+   "tools": "Phillips #1 screwdriver",
+   "callouts": [
+    {
+     "id": "A3",
+     "qty": 1,
+     "action": "Socket down onto the Pi's header pins 1 to 6 (the SD-card end of the header), the board's hole on the standoff; the sensor end over the pod. Press the socket straight down",
      "pts": [
       [
        600.8,
@@ -217,7 +247,8 @@
      "label_at": [
       423,
       591
-     ]
+     ],
+     "again": true
     },
     {
      "id": "H2",
@@ -231,44 +262,15 @@
      ],
      "label_at": [
       785,
-      376
+      326
      ]
     }
    ],
    "notes": [
-    "It fits one way only: the board's hole on the standoff, the socket on pins 1 to 6. Pins 7 to 40 stay free. The Pi holds the socket square for soldering in the next step."
+    "It fits one way only: the board's hole on the standoff, the socket on pins 1 to 6. Pins 7 to 40 stay free.",
+    "The board rests on the standoff; the socket stops about 1 mm short of the header's black base. That is intended (the pins go 5 mm into the socket)."
    ],
-   "check": "Board flat on the standoff; socket fully down on the header with its pins through the board; no pin bent",
-   "w": 1648,
-   "h": 914
-  },
-  {
-   "n": 5,
-   "title": "Solder the socket",
-   "img": "images/step5.png",
-   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm",
-   "callouts": [
-    {
-     "id": "B4",
-     "qty": 1,
-     "action": "Solder its 6 pins on the top of the board, from above, with the board screwed down",
-     "pts": [
-      [
-       794.4,
-       316.0
-      ]
-     ],
-     "label_at": [
-      929,
-      210
-     ],
-     "again": true
-    }
-   ],
-   "notes": [
-    "Pi unplugged. Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V). The socket stays on the Pi; it is not taken off again."
-   ],
-   "check": "6 shiny joints, no bridges; the board still flat on the standoff",
+   "check": "Board flat on the standoff; socket straight on pins 1 to 6; no pin bent",
    "w": 1648,
    "h": 914
   },
@@ -366,7 +368,7 @@
   "The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",
   "The microSD card comes out and goes back in with the lid and sensor board off, through the divider opening (finding ECR6-38)",
   "A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5)",
-  "The socket seats fully on pins 1 to 6 with the board flat on the standoff; the board clears the lid (socket height unconfirmed: finding ECR6-37)",
+  "With the board screwed to the standoff, the socket is on pins 1 to 6 with a gap of about 1 mm to the header's base (Sullins drawing 10492: body 8.50 mm; CAD: pins 5 mm in), and the board clears the lid",
   "The Pi's green light or the sensor board's power light is seen from outside"
  ]
 }

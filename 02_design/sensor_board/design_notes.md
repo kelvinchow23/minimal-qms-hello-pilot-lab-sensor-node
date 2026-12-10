@@ -24,6 +24,15 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   the 5 V pins, not connected). One M2.5 hole MP1 over the Pi's pin-1 corner hole: a 12 mm nylon standoff
   HWS-0006 goes through the Pi into the base insert, and an M2.5 x 6 screw HWB-0003 holds the HAT on its top.
   Board top 1.8 mm below the lid lip.
+- **Socket height against the standoff (2026-12-10; kc: "Check the height of the socket and ensure it matches the
+  standoff length."):** Sullins drawing 10492 rev L (`_P_C_ _ _LFBN-RC`): body .335 in [8.50 mm], tail .126 in
+  [3.20 mm], insertion depth .236 in [6.00 mm] (ref). The Pi's header base is 2.5 mm and its pins 8.5 mm above the Pi
+  (supplier model), so a socket seated on the base puts the board at 11.0 mm. McMaster's M2.5 standoffs come in 10
+  and 12 mm, not 11, so the 12 mm HWS-0006 stays and the socket is soldered flush to the board's underside on the
+  bench (step 4), not on the Pi: it then stops about 1 mm above the header's base with the pins 5.0 mm into its
+  6.0 mm, and the 1 mm takes up the socket's and header's tolerances, so the socket never fights the standoff.
+  Soldered on the Pi with the socket pushed down onto the base, its tails would show only about 0.6 mm above the
+  board (finding ECR6-44).
 - **J1 is not fitted by JLCPCB.** The builder buys it and solders it (kc, above): every JLCPCB part is on the
   top side, so the order is single-sided Standard PCBA with no hand-soldering fee. `jlc.py` leaves out every
   line whose supplier is not JLCPCB and names it ("fitted by hand"). J1's pads join the ground pour through

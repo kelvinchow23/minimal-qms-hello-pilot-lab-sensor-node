@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (after midnight, later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "This hand soldering is a minimal step; we should eliminate or loosen the req to allow
+  for simple hand soldering. Yeah, check the height of the socket and ensure it matches the standoff length. Do one
+  last independent review, yes."
+- **REQ-008 reworded** as finding ECR6-35 recommended (loosened, not JLCPCB fitting J1): hand tools, at most
+  hand-soldering through-hole connectors, no surface-mount soldering. ECR6-35 closed on kc's words.
+- **Socket height:** Sullins drawing 10492 rev L: body 8.50 mm, tail 3.20 mm, insertion depth 6.00 mm. A seated
+  socket needs an 11 mm standoff; McMaster has 10 and 12 mm only (DigiKey's bot check stopped the browser; not
+  passed). Kept the 12 mm standoff and changed the steps: step 4 solders the socket flush to the board on the bench,
+  step 5 fits the board to the Pi (pins 5.0 mm in, 1 mm float for tolerances). Finding ECR6-44 for kc; the socket's
+  temperature rating is still not read (ECR6-42). Package rebuilt.
+- **Next:** the independent review (lsn-revc-review session).
+- **Time:** agent about 0.6 h (design 0.4 h, documentation 0.2 h); human about 0.05 h. All product time.
+
 ## 2026-12-10 (after midnight, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted):** "Fusion is open" (asked to reopen Fusion so the assembly could be finished).
 - **Done (assembly, Fusion):** LSN-A-0001 rebuilt for the HAT and saved as v50 (version number read back): the Pi on
