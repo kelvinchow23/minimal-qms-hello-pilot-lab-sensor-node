@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Draft for approval
 Date,2026-12-10
 Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
-Design source,Fusion LSN-A-0001 v47
+Design source,Fusion LSN-A-0001 v48
 
 serial_number,
 build_number,
@@ -17,17 +17,18 @@ date,
 build_complete_signature,
 
 stage,check_pass_if,pass_fail,initials,date,comments,nc
-Step 1,All 7 inserts flush and square; walls beside the bosses not melted or marked,,,,,
-Step 2,Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; 4 screws snug,,,,,
+Step 1,Both inserts flush and square; walls beside the bosses not melted or marked,,,,,
+Step 2,Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; 2 screws snug,,,,,
 Step 3,"Card fully home, its edge just inside the end opening",,,,,
 Step 4,"Socket fully down on the header, pins 1 to 6 in it and none bent; the board upright in the divider slot and the pod ribs",,,,,
-Step 5,Lid flat on the base all round; 3 screw heads flush; J2 seen through the lid opening,,,,,
+Step 5,Lid flat on the base all round and clicked home at all 4 snaps; J2 seen through the lid opening,,,,,
 Step 6,Sensor board's power light seen through the small window in the back wall; TP-002 step 1 finds every sensor,,,,,
-Final,4 Pi screws and 3 lid screws snug,,,,,
+Final,2 Pi screws snug; lid clicked home all round,,,,,
 Final,Card fully home; sensor board fully down on header pins 1 to 6,,,,,
 Final,"Label applied: serial number and ""Monitoring only""",,,,,
-First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 100.0 × 39.6 × 33.1 mm, at the length limit: finding ECR6-31)",,,,,
+First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 94.5 × 39.6 × 33.1 mm)",,,,,
 First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
+First unit only,"The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",,,,,
 First unit only,The microSD card goes in and comes out through the end opening with the unit assembled,,,,,
 First unit only,A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5),,,,,
 First unit only,"The sensor board's socket seats fully on pins 1 to 6, and the board does not rattle once the lid is on (socket sizes unconfirmed: finding ECR6-30)",,,,,
