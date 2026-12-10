@@ -17,12 +17,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Considered and not taken: the Raspberry Pi CM0 (sold only in China; AliExpress from 33 USD; hand-soldered),
   a CM4 or CM5 carrier (larger and dearer), other Linux modules (other OS), an ESP32 (not Linux).
 - **Done:** socket ECJ-0006 added to the library (HanElectricity 2541FV-2x20P-B, JLCPCB C25503128, 0.14 USD).
-  Schematic redrawn (J1 the Pi header, R3 R4 off, two holes); ERC 0. HAT laid out and routed by the agent's
-  router: 85 x 30 mm, 0 unconnected, DRC 0 errors; fab files regenerated; board BOM and design notes updated.
-- **Pulled back for memory:** 1.4 GB free of 15.5 GB after routing (Fusion alone 1.2 GB, shared with another
-  session); the housing and the assembly in Fusion wait until more is free.
-- **Next:** housing (Pi bay and sensor bay, wall at the neck), assembly joints, product BOM (the SHIM, Qwiic cable
-  and plate come off), build document, renders, a new JLCPCB quote (needs kc's OK to upload).
+  A full HAT was laid out and routed (2 x 20 socket, standoffs at the camera end, 85 x 30 mm).
+- **kc, on the HAT layout (quoted, proofread):** "Can we go on the other side? The pins only need to be on the top 6
+  or so pins, kind of like the Qwiic SHIM. We can use the other mounting holes on the opposite side. Sorry, I should
+  really give you more context first. Otherwise it looks fine." Then: "Is there not like a 90 degree connector I
+  can use?" and, on the agent's description of an upright board: "Yeah, redo it with this."
+- **Done:** right-angle 2 x 3 socket ECJ-0007 added (Hong Cheng HC-PM254-8.5H-2x3PW-02A, JLCPCB C42163145,
+  0.12 USD; no drawing, body sizes unconfirmed; CJT A2541HWR-2x3P the alternate). Board redone standing upright on
+  header pins 1 to 6, beside the Pi: block over the pin-1 end, neck, sensor tongue past the SD-card end. 50 x 20 mm,
+  routed, 0 unconnected, DRC 0 errors (one track moved 0.09 mm by a script after the router); fab files, board BOM
+  and design notes updated. The full HAT is recorded as considered.
+- **Next:** housing (Pi bay and sensor bay, wall at the neck, the board held by the socket and the housing),
+  assembly, product BOM (the SHIM, Qwiic cable, plate and standoffs come off), build document, renders, a new
+  JLCPCB quote (needs kc's OK to upload). Fusion waits for memory (2.4 GB free).
 
 ## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions (quoted, proofread):**
