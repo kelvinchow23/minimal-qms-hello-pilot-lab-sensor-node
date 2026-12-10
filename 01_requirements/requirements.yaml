@@ -77,7 +77,7 @@
   verified_by: "Review of the ECR-006 change: every board on the BOM arrives assembled; no soldering step in the assembly instructions. Rev B: DR-003"
   item: hardware
   result: not verified (ECR-006)
-  result_note: "Rev B: pass, by review at G2. Rev C design: the assembly instruction (steps 1 to 10) has inserts, screws and plugs only, and every board arrives assembled (the sensor board by JLCPCB); for review at the ECR-006 approval"
+  result_note: "Rev B: pass, by review at G2. Rev C design (sensor board as a HAT, 2026-12-10): not met as written: the builder solders the sensor board's socket J1 (six through-hole joints, step 5), kc 2026-12-10: \"Yeah, leave J1 off; we can buy this.\" Rewording proposed in finding ECR6-35, for kc's decision at the ECR-006 approval"
   evidence: 02_design/reviews/DR-003/minutes.md
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to design review."
 - id: REQ-010

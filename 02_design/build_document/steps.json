@@ -24,20 +24,24 @@
   "B1": "Raspberry Pi Zero 2 W",
   "B2": "microSD card, flashed",
   "B3": "5 V wall supply",
+  "B4": "2 x 3 socket, 2.54 mm",
   "H1": "M2.5 insert",
-  "H2": "M2.5 x 6 pan head screw"
+  "H2": "M2.5 x 6 pan head screw",
+  "H3": "M2.5 x 12 nylon standoff"
  },
  "before": {
   "tools": [
    "Heat-set insert tool with an M2.5 tip (about 230 °C for PETG), at most 9 mm wide over the 26 mm above the tip (the base's Pi bosses stand 4.5 mm from two walls)",
    "Phillips #1 screwdriver (H2)",
+   "Soldering iron with a fine tip, and lead-free solder wire 0.5 to 0.8 mm (the socket B4; kc, 2026-12-10)",
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
   "consumables": [
    "Label with the serial number and \"Monitoring only\" (printed or hand-written)"
   ],
   "safety": [
-   "Insert tool is hot: let the parts cool.",
+   "Insert tool and soldering iron are hot: let the parts cool.",
+   "Solder with the Pi unplugged, in a ventilated place.",
    "Hold the boards by the edges."
   ],
   "prep": "Prepare B2 (SD card) as appendix A06 says: Raspberry Pi OS, I2C on, the hardware test tool installed. Hostname = your organization's prefix for its computers, if it has one, then the serial number in lower case (build B001: sdl99-pi0-lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
@@ -67,7 +71,7 @@
     {
      "id": "H1",
      "qty": 2,
-     "action": "Press flush into the 2 Pi bosses marked in the picture: the front one at the sensor-pod end and the back one at the far end",
+     "action": "Press flush into the 2 Pi bosses marked in the picture: the back one at the sensor-pod end and the front one at the far end",
      "pts": [
       [
        668.6,
@@ -114,13 +118,9 @@
     },
     {
      "id": "H2",
-     "qty": 2,
-     "action": "Through the 2 Pi holes over the inserts; snug, do not overtighten",
+     "qty": 1,
+     "action": "Through the Pi hole at the far front corner into its insert; snug, do not overtighten",
      "pts": [
-      [
-       668.6,
-       493.5
-      ],
       [
        1119.6,
        531.9
@@ -130,12 +130,27 @@
       983,
       653
      ]
+    },
+    {
+     "id": "H3",
+     "qty": 1,
+     "action": "Through the Pi hole at the back corner, sensor-pod end (beside header pin 1), into its insert: its threaded end down; finger-tight, then a quarter turn",
+     "pts": [
+      [
+       668.6,
+       493.5
+      ]
+     ],
+     "label_at": [
+      560,
+      700
+     ]
     }
    ],
    "notes": [
-    "The ports line up with the openings in the front wall. The other two Pi holes sit on plain bosses, with no screw."
+    "The ports line up with the openings in the front wall. The other two Pi holes sit on plain bosses, with nothing in them. The standoff is nylon: do not overtighten."
    ],
-   "check": "Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; 2 screws snug",
+   "check": "Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; screw snug; standoff upright and tight",
    "w": 1648,
    "h": 914
   },
@@ -148,7 +163,7 @@
     {
      "id": "B2",
      "qty": 1,
-     "action": "Through the end opening into the Pi's slot, contacts towards the Pi; push it fully home",
+     "action": "Into the Pi's slot from the sensor pod, contacts towards the Pi; push it fully home",
      "pts": [
       [
        681.3,
@@ -162,22 +177,81 @@
     }
    ],
    "notes": [
-    "The card goes in from outside, through the opening in the end wall below the sensor pod, and comes out the same way for service (fingernail or tweezers on its edge)."
+    "Fit the card now: once the sensor board is on, its sensor end lies over the card. To change the card later, take off the lid and the sensor board (one screw), then reach it through the opening in the divider with tweezers (kc, 2026-12-10)."
    ],
-   "check": "Card fully home, its edge just inside the end opening",
+   "check": "Card fully home in the Pi",
    "w": 1648,
    "h": 914
   },
   {
    "n": 4,
-   "title": "Sensor board",
+   "title": "Sensor board and socket",
    "img": "images/step4.png",
-   "tools": "",
+   "tools": "Phillips #1 screwdriver",
    "callouts": [
+    {
+     "id": "B4",
+     "qty": 1,
+     "action": "Onto the Pi's header pins 1 to 6 (the SD-card end of the header), loose, not soldered",
+     "pts": [
+      [
+       536.1,
+       490.2
+      ]
+     ],
+     "label_at": [
+      333,
+      600
+     ]
+    },
     {
      "id": "A3",
      "qty": 1,
-     "action": "Lower it straight down: the narrow neck into the slot in the divider, the far end into the pod between the ribs, the socket onto the Pi's header pins 1 to 6; press down on its top edge above the socket",
+     "action": "Parts side up, over the socket: the socket's 6 pins through the board's 6 holes, the board's hole on the standoff; the sensor end over the pod",
+     "pts": [
+      [
+       536.1,
+       490.2
+      ]
+     ],
+     "label_at": [
+      333,
+      530
+     ]
+    },
+    {
+     "id": "H2",
+     "qty": 1,
+     "action": "Through the board's hole into the standoff; snug",
+     "pts": [
+      [
+       536.1,
+       490.2
+      ]
+     ],
+     "label_at": [
+      333,
+      460
+     ]
+    }
+   ],
+   "notes": [
+    "It fits one way only: the board's hole on the standoff, the socket on pins 1 to 6. Pins 7 to 40 stay free. The Pi holds the socket square for soldering in the next step."
+   ],
+   "check": "Board flat on the standoff; socket fully down on the header with its pins through the board; no pin bent",
+   "w": 1648,
+   "h": 914
+  },
+  {
+   "n": 5,
+   "title": "Solder the socket",
+   "img": "images/step5.png",
+   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm",
+   "callouts": [
+    {
+     "id": "B4",
+     "qty": 1,
+     "action": "Solder its 6 pins on the top of the board, from above, with the board screwed down",
      "pts": [
       [
        536.1,
@@ -191,16 +265,16 @@
     }
    ],
    "notes": [
-    "It fits one way only: sensors facing the back wall, the socket at the SD-card end of the header. Pins 7 to 40 stay free."
+    "Pi unplugged. Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V). The socket stays on the Pi; it is not taken off again."
    ],
-   "check": "Socket fully down on the header, pins 1 to 6 in it and none bent; the board upright in the divider slot and the pod ribs",
+   "check": "6 shiny joints, no bridges; the board still flat on the standoff",
    "w": 1648,
    "h": 914
   },
   {
-   "n": 5,
+   "n": 6,
    "title": "Lid",
-   "img": "images/step5.png",
+   "img": "images/step6.png",
    "tools": "",
    "callouts": [
     {
@@ -220,16 +294,16 @@
     }
    ],
    "notes": [
-    "The lid fits one way only: its pod end over the sensor pod. The two ribs under the lid go either side of the sensor board's top edge. If the lid does not sit flat, the board is not fully down on the header: lift the lid and press the board down. To take the lid off, lift it at the pod end and then along the front."
+    "The lid fits one way only: its pod end over the sensor pod. If the lid does not sit flat, check the screw head on the sensor board. To take the lid off, lift it at the pod end and then along the front."
    ],
    "check": "Lid flat on the base all round and clicked home at all 4 snaps; J2 seen through the lid opening",
    "w": 1648,
    "h": 914
   },
   {
-   "n": 6,
+   "n": 7,
    "title": "Label and power",
-   "img": "images/step6.png",
+   "img": "images/step7.png",
    "tools": "",
    "callouts": [
     {
@@ -251,14 +325,14 @@
    "notes": [
     "Label on the underside of the base: the serial number and \"Monitoring only\". Then run TP-002 (hardware bring-up)."
    ],
-   "check": "Sensor board's power light seen through the small window in the back wall; TP-002 step 1 finds every sensor",
+   "check": "Sensor board's power light seen through the small hole in the lid; TP-002 step 1 finds every sensor",
    "w": 1648,
    "h": 914
   }
  ],
  "final_checks": [
-  "2 Pi screws snug; lid clicked home all round",
-  "Card fully home; sensor board fully down on header pins 1 to 6",
+  "Pi screw and sensor-board screw snug; standoff tight; lid clicked home all round",
+  "Card fully home; sensor board flat on the standoff, socket soldered (6 joints)",
   "Label applied: serial number and \"Monitoring only\""
  ],
  "credits": [
@@ -266,7 +340,7 @@
   "B3: \"USB wall charger\" by Alcide55, CC BY-SA 3.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:USB_wall_charger.JPG); resized. Placeholder: the build uses the supply listed in A01. All other pictures are renders of the Fusion assembly."
  ],
  "wires": {
-  "note": "No wires to build for LSN-A-0001: the sensor board plugs straight onto the Pi's GPIO header.",
+  "note": "No wires to build for LSN-A-0001: the sensor board sits on the Pi's GPIO header, on its own socket.",
   "build": []
  },
  "document": {
@@ -289,9 +363,9 @@
   "Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 94.5 × 39.6 × 33.6 mm)",
   "UL or CSA mark on the wall supply (REQ-005)",
   "The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",
-  "The microSD card goes in and comes out through the end opening with the unit assembled",
+  "The microSD card comes out and goes back in with the lid and sensor board off, through the divider opening (finding ECR6-38)",
   "A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5)",
-  "The sensor board's socket seats fully on pins 1 to 6, and the board does not rattle once the lid is on (socket sizes unconfirmed: finding ECR6-30)",
+  "The socket seats fully on pins 1 to 6 with the board flat on the standoff; the board clears the lid (socket height unconfirmed: finding ECR6-37)",
   "The Pi's green light or the sensor board's power light is seen from outside"
  ]
 }
