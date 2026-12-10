@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (night, purchasing, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Yes, upload it." (the 44 x 20 mm board to JLCPCB, for the preview and the quote).
+- **Done:** Gerbers, BOM and CPL uploaded in Chrome; Standard PCBA, both sides, 5 boards. 12 BOM lines matched; U4
+  (LPS22HH) came up unticked as "difficult" again and was ticked. Preview checked part by part against the KiCad pads:
+  pin 1 of U2, U4, U5 and U7 (CPL 90) on their marks, D1's minus end on its cathode pad, J2 opening to the top edge.
+  J1 (bottom) came up a quarter turn out and, once turned, one pitch off its holes: JLCPCB centres the socket's model
+  on its pins, KiCad's origin is pin 1. `jlc.py` now also moves a part's CPL point (offset columns in
+  `jlc_rotations.csv`); J1 at -90 degrees, moved to the centre of its pins, sits right. The new CPL was uploaded and
+  checked in the preview again.
+- **Quote:** 201.43 USD for 5 (PCB 21.20; Standard PCBA 180.23, of which setup 51.50 for both sides, components 81.53,
+  J1 by hand with a fixture about 20.65), PCB 24 hours, assembly 4 to 5 days, before shipping and duties. Stopped at
+  Quote & Order; nothing saved to the cart. BOM A3 now 40.29 USD; unit about 114 CAD before printing.
+- **Findings:** ECR6-22 and ECR6-32 given the results, both recommended for closing; kc decides.
+- **Time:** agent about 1 h on purchasing (upload, preview check, the J1 correction, records); human hands-on about
+  0.05 h on purchasing (the OK), estimated from the chat. All product time.
+
 ## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Those angled sockets, how much leeway is there for soldering those? The housing seems
   real tight." Then, to the agent's proposal to open up the board guides: "Yes, open them up."

@@ -35,6 +35,9 @@ connector I can use?" and, on the agent's description of an upright board: "Yeah
 - **Socket body sizes unconfirmed:** JLCPCB gives no drawing for this socket. The layout uses KiCad's generic
   8.51 mm right-angle socket (rows 1.27 and 3.81 mm from the board). Check against the part, or JLCPCB's 3D
   preview, before the housing is fixed. Alternate: CJT A2541HWR-2x3P (C5333425), which has a datasheet.
+- **JLCPCB preview and quote (2026-12-10, kc: "Yes, upload it."):** every part on its mark; J1 needed a quarter
+  turn and its CPL point moved to the centre of its pins (`jlc_rotations.csv`, offset columns read by `jlc.py`).
+  201.43 USD for 5 assembled, before shipping and duties (finding ECR6-22): both sides assembled, J1 by hand.
 - **Power and bus:** 3.3 V through F1; the board's pull-ups R3 and R4 are taken off (the Pi has 1.8 kohm on GPIO2
   and GPIO3). The Qwiic input, the Qwiic SHIM, the Qwiic cable and the plate are gone. Spare port J2 stays, its
   opening at the board's top edge. The M24C02 stays on the main bus as the board ID memory.
@@ -214,8 +217,8 @@ again on the day of the order (private add-on, Parts step 3).
   4 SCL; SparkFun Qwiic_Pi_SHIM.sch), so a straight cable is right on every pin (checked by hand: the SHIM is
   SparkFun's board, not in KiCad).
 - **JLCPCB rotations:** U7 still needs its -90° model correction (CPL 270, `jlc_rotations.csv`); the other
-  parts need none. The 2026-12-09 preview and quote were for the first draft; the compact board needs its own
-  upload, preview check and quote (finding ECR6-22).
+  parts need none. The 2026-12-09 preview and quote were for the first draft; the compact board was never quoted
+  (the upright board's quote of 2026-12-10 is in the section above).
 - **Independent pre-fab audit (2026-12-09):** `02_design/reviews/ECR-006_independent_review.md`, findings
   ECR6-12 to ECR6-20, was of the first draft (two sensors per reading). The compact board has not had a review
   of its own (finding ECR6-23).
