@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "18adc0dd-4a59-4e7d-9105-45190ce58126")
+	(uuid "441c9001-e3e2-4033-8d32-8c694d09b0a2")
 	(paper "A4")
 	(title_block
 		(title "LSN-A-0002 Sensor board: VOC sensor and ID memory")
@@ -1146,7 +1146,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "02f19a1c-ee90-48c2-9a64-44b7e5e8b913")
+		(uuid "b58b2be4-a0b8-4ab7-b4a9-95c01bed400f")
 	)
 	(text "SGP40 VOC (heated)"
 		(exclude_from_sim no)
@@ -1158,7 +1158,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "15ef14fe-045e-49ad-ba14-5feb9aefeab5")
+		(uuid "51fad86f-5116-4187-90af-227aa6d9fae8")
 	)
 	(symbol
 		(lib_id "LSN_sensor_board:SGP40")
@@ -1168,7 +1168,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "da32b9f6-823b-4bcf-ab33-377b3bd12c98")
+		(uuid "008fef6d-f461-4e0e-bf9d-250c50a97407")
 		(property "Reference" "U5"
 			(at 59.69 69.85 0)
 			(effects
@@ -1233,29 +1233,29 @@
 			)
 		)
 		(pin "3"
-			(uuid "7b2047fd-180d-4867-b387-5cbdb5685321")
+			(uuid "b1f28b99-faf5-42ef-b3d8-8601e8831748")
 		)
 		(pin "6"
-			(uuid "258c7d0c-e248-4fd0-9123-f60ef4843276")
+			(uuid "5089be23-d185-4e5c-a6a1-49aae353f287")
 		)
 		(pin "1"
-			(uuid "f87da7fc-fabf-4486-b43d-c55f94399754")
+			(uuid "da502316-4ba2-4d8b-ba29-7be0922e4b65")
 		)
 		(pin "5"
-			(uuid "85120e4c-cbfd-45c6-b130-fe4f62ae2ac0")
+			(uuid "680f9a21-05fe-4317-9ec2-16539e4ea04f")
 		)
 		(pin "2"
-			(uuid "213304d6-af42-4280-aa1b-02591e551ff3")
+			(uuid "087b67d8-f00c-4e23-8035-fe596eca4e2c")
 		)
 		(pin "4"
-			(uuid "04eaa2ea-dd24-45f6-86c3-777d01524d4c")
+			(uuid "4a6ffbe5-add6-45b3-bd1f-8948b03ff874")
 		)
 		(pin "7"
-			(uuid "32e4dde6-29c7-424a-986b-1cd6d1050ca8")
+			(uuid "62da8342-1bdd-43aa-bc3a-f62cf5424855")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "U5")
 					(unit 1)
 				)
@@ -1271,7 +1271,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a177cd4f-dcc2-4520-b41b-6c79d819b437")
+		(uuid "6249dbf2-f818-4850-81d7-319af8110fca")
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
@@ -1283,7 +1283,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dae36315-f6e7-4887-b2cf-3377421383ba")
+		(uuid "e9efe1c6-660c-4883-8754-2ace3757af18")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 35.56 73.66 0)
 			(effects
@@ -1304,7 +1304,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab517aa1-f464-4e93-95e4-ee0b6f61fe97")
+		(uuid "ab5fda28-0161-40ae-879a-47d33e1f8fa4")
 	)
 	(global_label "I2C_SCL"
 		(shape bidirectional)
@@ -1316,7 +1316,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e9ca86ed-0c6b-43d6-aa5a-df960c42a4fa")
+		(uuid "a3c11c8d-7cbe-4228-8cf6-3c6a35390e12")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 35.56 76.2 0)
 			(effects
@@ -1337,7 +1337,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec63ee42-341d-4b3b-91f0-689dce39044e")
+		(uuid "398b8531-cf09-42e6-bfff-897b0b42327a")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1347,7 +1347,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "be491a2a-ccaf-458e-a4fc-1428174fd6b1")
+		(uuid "04e35256-0751-4565-ae94-82752d941492")
 		(property "Reference" "R19"
 			(at 35.56 53.34 90)
 			(effects
@@ -1410,14 +1410,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec8d8e89-2912-4192-bdb5-7e5ab23de73e")
+			(uuid "8386d280-a002-4e70-9ccf-dbf99542f616")
 		)
 		(pin "2"
-			(uuid "94551136-f4dd-4694-9751-f666ce0d550a")
+			(uuid "baf846e5-4a09-4c26-bb4f-8c93344acd03")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "R19")
 					(unit 1)
 				)
@@ -1433,7 +1433,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9ac63d18-9dfd-46c9-aab4-53991f09d511")
+		(uuid "97ebdc00-2574-4e23-bc1a-4ad87bb3c4fc")
 	)
 	(wire
 		(pts
@@ -1444,13 +1444,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da328d12-9147-49c9-9230-00a1a7f899f9")
+		(uuid "0418b791-4120-4117-9c20-ed724432235f")
 	)
 	(junction
 		(at 44.45 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8d93e4f9-c39b-4e0a-bf37-5bd1814e6777")
+		(uuid "0fe9af86-1226-4f03-9ddf-8526291df66a")
 	)
 	(wire
 		(pts
@@ -1461,7 +1461,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "80786b13-837f-4b16-b939-24c4018aa04c")
+		(uuid "3a2203e2-257e-4361-ab1e-e7a8b3280c4e")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1471,7 +1471,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "54a5d699-9195-4a3b-8d08-d830ed2a6764")
+		(uuid "1cef490b-80fd-42b8-bfc9-188932d0923b")
 		(property "Reference" "#PWR401"
 			(at 29.21 59.69 0)
 			(effects
@@ -1517,11 +1517,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ab5c5d4-125c-4115-8e32-8258f46b3195")
+			(uuid "4d0b826c-ffe4-42fc-b85a-165b341e555d")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR401")
 					(unit 1)
 				)
@@ -1536,7 +1536,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "41a221be-5e36-4b1a-927d-c43a118481ff")
+		(uuid "a102fff3-5713-4414-adab-e0a67cb13a2e")
 		(property "Reference" "C7"
 			(at 43.18 58.42 0)
 			(effects
@@ -1601,14 +1601,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "151b15ce-958a-47b9-8991-97e6099c1425")
+			(uuid "f024f4fd-4ccc-41a7-b1a7-f591200528f6")
 		)
 		(pin "2"
-			(uuid "745b771a-72eb-42b0-9a57-a5117e9d8e35")
+			(uuid "d51be607-7850-47b3-b9d9-6bca007fbc4a")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "C7")
 					(unit 1)
 				)
@@ -1623,7 +1623,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8660d1c7-f39d-49c2-a448-143c898715d6")
+		(uuid "0290e73f-c6e6-4af1-b8f9-91b38e89afed")
 		(property "Reference" "#PWR402"
 			(at 44.45 69.85 0)
 			(effects
@@ -1669,11 +1669,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "87ff13f7-8123-4b68-92ea-1d3be00e218d")
+			(uuid "e5d02279-2857-4764-9cfa-bb0001bc04dc")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR402")
 					(unit 1)
 				)
@@ -1688,7 +1688,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5782cd70-e008-4c7b-8eca-d811ea5121ec")
+		(uuid "ed3de0bf-49dc-4053-a0d2-fa4c486282cf")
 		(property "Reference" "#FLG403"
 			(at 48.26 53.98 0)
 			(effects
@@ -1734,11 +1734,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c141097-9ad5-4530-ac70-ab3b2e10b07f")
+			(uuid "6ff57f75-95a7-4a98-aa0c-81bebc53b370")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#FLG403")
 					(unit 1)
 				)
@@ -1754,7 +1754,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "04c30785-4fa6-4001-b1cb-2dd26ae8dea1")
+		(uuid "53618cc0-121f-467b-ba15-d83b853b657f")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1764,7 +1764,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b17045af-517e-49ec-a956-e654268bc3a4")
+		(uuid "dd4849ef-fd0a-4658-9268-942ec2388166")
 		(property "Reference" "#PWR404"
 			(at 53.34 69.85 0)
 			(effects
@@ -1810,11 +1810,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f375e12-82b2-4c8c-a0ed-42766e281bb6")
+			(uuid "5cbae0df-464d-4e18-a45f-8c3844b7e7a7")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR404")
 					(unit 1)
 				)
@@ -1830,7 +1830,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1139a19c-4484-4005-a7df-344948debaba")
+		(uuid "c0d94eea-12cf-4fc0-a3ab-4f4d7be13818")
 	)
 	(wire
 		(pts
@@ -1841,7 +1841,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30efab66-06af-4bd5-a43d-bf226ab3d0ba")
+		(uuid "9f497ebe-0b26-4d6f-b05c-c88a13e4a4bf")
 	)
 	(wire
 		(pts
@@ -1852,7 +1852,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ed9197f-c4b3-47ef-be61-3b8c778ca6c5")
+		(uuid "5056b070-4702-4869-ab05-0f75868c5b8b")
 	)
 	(wire
 		(pts
@@ -1863,7 +1863,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f0578c69-7cee-4b9d-987d-c02782c6fbad")
+		(uuid "e1fdae49-0bd2-4f51-99b9-9ad899ddeef6")
 	)
 	(wire
 		(pts
@@ -1874,19 +1874,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61cc51a5-8975-45ef-b548-6e0bf923d03b")
+		(uuid "b9f72a4b-a384-41bf-80b6-c2b03011ed73")
 	)
 	(junction
 		(at 50.8 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5d6d431f-b46b-4787-8c46-6619549b75b4")
+		(uuid "f90dc1c4-8e1f-4fcd-a45e-26774d2c434d")
 	)
 	(junction
 		(at 53.34 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "30dd3e42-3b34-4e3a-8b92-bd01e9ba82bd")
+		(uuid "149c470c-ab45-4b9a-a508-1423a4f3046d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1896,7 +1896,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "18e4f987-219f-4527-abf6-a45f559f6760")
+		(uuid "aad4d9f5-7321-4999-8fc6-fcea6c40baaf")
 		(property "Reference" "#PWR405"
 			(at 53.34 95.25 0)
 			(effects
@@ -1942,11 +1942,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "eafbe2e6-9025-4993-b8b5-10e6858d4bff")
+			(uuid "841790ec-e8c4-4a5c-bdba-040411c9a7a9")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR405")
 					(unit 1)
 				)
@@ -1961,7 +1961,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6a86e866-b701-4a5d-b3bc-a74489de525c")
+		(uuid "019be3aa-3585-4174-9b94-b6bb1e60f3ca")
 		(property "Reference" "C8"
 			(at 68.58 55.88 0)
 			(effects
@@ -2026,14 +2026,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "59b26cb8-ff06-4db5-83d1-33dd0ccd9698")
+			(uuid "7abe97a2-0690-4d46-9b35-3ad5bbeb0542")
 		)
 		(pin "2"
-			(uuid "5f046e8d-2fea-4a7a-a276-c9219ec733f9")
+			(uuid "151c015b-1f1b-4987-9257-7c25e1c1fc29")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "C8")
 					(unit 1)
 				)
@@ -2048,7 +2048,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e5250f6f-4d98-4295-bc7f-6f19bb44bb4f")
+		(uuid "8d20396a-d1d5-4741-9a21-36aeffc94946")
 		(property "Reference" "#PWR406"
 			(at 66.04 57.15 0)
 			(effects
@@ -2094,11 +2094,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b7a88dc0-6104-4ed4-b928-df7bd8809d0b")
+			(uuid "90bb5ce4-2d08-4d2b-a349-3db6bc136d5e")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR406")
 					(unit 1)
 				)
@@ -2113,7 +2113,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3c66d80f-18c3-42a3-b55f-c09a28c5a901")
+		(uuid "99f56b9f-d118-41fe-ad9a-c6dc380bbfb6")
 		(property "Reference" "#PWR407"
 			(at 66.04 67.31 0)
 			(effects
@@ -2159,11 +2159,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "ded8f08d-3032-4020-8f64-10d5f0b0dca5")
+			(uuid "c070762a-363d-4195-ac39-e3ba193e45cc")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR407")
 					(unit 1)
 				)
@@ -2179,7 +2179,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6651ae6d-0fff-4665-9752-e4bd42db8606")
+		(uuid "dd1aa7ae-8706-4f61-9073-d684ae9f5255")
 	)
 	(text "VDDH 1 uF; one 3.3 V supply (Fig. 5, p8)."
 		(exclude_from_sim no)
@@ -2190,7 +2190,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "db1e3c75-336a-4071-bf46-ddc2ebf632ef")
+		(uuid "8b0ad59c-1bcc-45e8-b4fe-fcbbb939ce19")
 	)
 	(text "Pin 4 and the die pad to GND (Table 6)."
 		(exclude_from_sim no)
@@ -2201,7 +2201,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f94dab4c-784f-4df2-b73f-fe84189d9b9d")
+		(uuid "f4770e2b-1189-4bf6-b342-be5efdcf22e5")
 	)
 	(text "Heated: at the neck end of the tongue, a slot from the SHT40."
 		(exclude_from_sim no)
@@ -2212,7 +2212,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "85289c82-a10f-4173-9c75-948149fd60a6")
+		(uuid "2aab2dad-5d2d-4d81-8198-064d3693e2c0")
 	)
 	(rectangle
 		(start 99.06 38.1)
@@ -2224,7 +2224,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "82db2729-8b2c-4fb7-953f-9e0accd34c59")
+		(uuid "bcef5627-cf90-4430-ae1c-6d850bd7e279")
 	)
 	(text "M24C02 board ID memory"
 		(exclude_from_sim no)
@@ -2236,7 +2236,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cddf6c14-8697-4fc2-9ef8-ea96338da5c2")
+		(uuid "3c23e5c9-f84e-40b5-b29f-b7b5e50e526b")
 	)
 	(symbol
 		(lib_id "Memory_EEPROM:M24C02-WMN")
@@ -2246,7 +2246,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9b1dfc33-f7aa-4207-b435-efba750fc023")
+		(uuid "c0caa5db-3b4f-40bd-88ff-aa38c1fa66a4")
 		(property "Reference" "U7"
 			(at 125.73 67.31 0)
 			(effects
@@ -2311,32 +2311,32 @@
 			)
 		)
 		(pin "1"
-			(uuid "d8421a83-d885-40b6-9782-d278e650a356")
+			(uuid "6a598c03-e6d2-4ded-87ea-20d3da67f5b1")
 		)
 		(pin "2"
-			(uuid "410c58dd-5ef2-4b44-b15d-c6d21d5bb131")
+			(uuid "c46521f3-2aa3-4652-a456-56f9f165f3e5")
 		)
 		(pin "3"
-			(uuid "668877e6-67ed-48bf-8436-b7c44975685b")
+			(uuid "b4bd0077-df67-4cc8-a3a4-ae7af9614210")
 		)
 		(pin "4"
-			(uuid "1ead7356-c9b1-401b-b396-596458644e70")
+			(uuid "7221a81b-bcdf-4160-b08e-14e6d3c019dc")
 		)
 		(pin "5"
-			(uuid "cd4db0dc-0361-45c2-937e-0951c2cc5f3a")
+			(uuid "bc8f2062-b385-42a0-96c4-d255f807a919")
 		)
 		(pin "6"
-			(uuid "5bb1850f-f296-4e2f-b2f2-f8d0aab2a56d")
+			(uuid "5307df11-3543-4f76-9b31-f4cc7d159e5b")
 		)
 		(pin "7"
-			(uuid "6ba76cd2-defc-467b-a590-74c607105f9a")
+			(uuid "a3633441-6919-46e1-ade8-2350026b4b1b")
 		)
 		(pin "8"
-			(uuid "0edf958c-3fae-461b-acb0-d7f5c4770db3")
+			(uuid "19081434-3c3c-4806-80bf-f34f3d723e25")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "U7")
 					(unit 1)
 				)
@@ -2352,7 +2352,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf87d637-b47f-4e66-ba0d-9c614dbac891")
+		(uuid "614ba475-d74a-4e3a-8f6a-5ce43b632425")
 	)
 	(global_label "I2C_SDA"
 		(shape bidirectional)
@@ -2364,7 +2364,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f1ce7e75-0371-4bbf-8ed9-056e96e43d43")
+		(uuid "c9a8da5c-57f8-4508-a175-1ebb1a303a77")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 149.86 73.66 0)
 			(effects
@@ -2385,7 +2385,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eec870ba-2c0a-4f98-8fa5-dcb2c70170de")
+		(uuid "47965d0d-1d2b-486d-ac10-21eceb774cdb")
 	)
 	(global_label "I2C_SCL"
 		(shape bidirectional)
@@ -2397,7 +2397,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3dbb62bc-71ae-4831-bf91-cfcc703c06aa")
+		(uuid "d793a2ae-bc6c-485b-ae5a-5bfd2fd5b5cd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 149.86 76.2 0)
 			(effects
@@ -2417,7 +2417,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6f4fa8c3-a071-46e9-93a1-56ffb03670c0")
+		(uuid "e2c72697-eaf9-4af7-b7ec-07818426f90e")
 		(property "Reference" "#PWR408"
 			(at 134.62 72.39 0)
 			(effects
@@ -2463,11 +2463,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d2a6158-2600-4fce-81ca-35bf4cfda2b3")
+			(uuid "47266aef-83a3-4514-b15e-c76806b613d1")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR408")
 					(unit 1)
 				)
@@ -2482,7 +2482,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bcb439b6-c8bb-4ab1-a8ab-3c563f63a38e")
+		(uuid "dc9512de-c44f-4da7-abeb-40058ba289bf")
 		(property "Reference" "#PWR409"
 			(at 134.62 90.17 0)
 			(effects
@@ -2528,11 +2528,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b8e7bc7f-1070-4c3f-b8e4-9c00ca0e4b85")
+			(uuid "eb35cb0d-e4b0-4959-bd39-c4815c0b07f4")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR409")
 					(unit 1)
 				)
@@ -2548,7 +2548,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "def621f2-7ae9-46ac-8ab7-1b0e95527c67")
+		(uuid "d8a021ff-f3aa-499a-b6f3-ab12d4c4c31e")
 	)
 	(wire
 		(pts
@@ -2559,7 +2559,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e049c39-dc3f-490c-a37d-d06432b4a69b")
+		(uuid "733317d6-c742-4ae5-8c89-5b541de50938")
 	)
 	(wire
 		(pts
@@ -2570,7 +2570,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "602c3e38-89d5-400e-9cca-c9b234ad5e3d")
+		(uuid "c406a42a-090c-4bae-8f81-41e1c112c1ee")
 	)
 	(wire
 		(pts
@@ -2581,7 +2581,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7640055-929d-458f-9010-634b01ef3e72")
+		(uuid "032630a2-0f98-4088-9089-4ff98745652b")
 	)
 	(wire
 		(pts
@@ -2592,19 +2592,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "63012385-e7b3-46c9-b67c-cb70be14a93c")
+		(uuid "36119369-1534-4249-ad89-1ac91c782d81")
 	)
 	(junction
 		(at 121.92 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "aec86a92-f76f-417f-8bc0-fa1a7985c22b")
+		(uuid "88ddbe58-192a-4913-bd3f-06fa3b84c4fa")
 	)
 	(junction
 		(at 121.92 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e99abac3-02a9-4108-93d4-cc72eb8e813d")
+		(uuid "102dc2da-5736-4839-9eae-1d088857c4f3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2614,7 +2614,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ff1c7c5a-66bf-439a-9008-d577f904c1ed")
+		(uuid "1722fc73-bcb3-4316-adb9-b4a83fc5d569")
 		(property "Reference" "#PWR410"
 			(at 121.92 85.09 0)
 			(effects
@@ -2660,11 +2660,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "6cab6bd3-20c5-414b-978e-7bfec422f5c3")
+			(uuid "1e80bfe3-67a9-4606-9f8f-2377d6839e0f")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR410")
 					(unit 1)
 				)
@@ -2680,7 +2680,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5ae1827-ce6b-4e07-8eac-1041820c9643")
+		(uuid "54019192-f34a-40dd-83c2-ee0716ffc818")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2690,7 +2690,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9dce6376-4379-4d2f-8ddc-7203e53dcda4")
+		(uuid "47c0dbb9-e5f8-4a8e-9dc7-409cbfd021a7")
 		(property "Reference" "#PWR411"
 			(at 147.32 85.09 0)
 			(effects
@@ -2736,11 +2736,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "164e51de-18a8-474a-b55c-daad2b511629")
+			(uuid "af5dcfec-c137-4909-81b6-4ec367616f29")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR411")
 					(unit 1)
 				)
@@ -2755,7 +2755,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "16ae94a9-bf88-48d5-b721-0cc09605c9f3")
+		(uuid "9b8937a8-cece-4969-bce2-6959df067bf1")
 		(property "Reference" "C11"
 			(at 152.4 55.88 0)
 			(effects
@@ -2820,14 +2820,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "36173a31-2fdb-4379-a25c-fa3780c5bced")
+			(uuid "394ec141-ad3e-479a-9761-a89c26af60e2")
 		)
 		(pin "2"
-			(uuid "34d06a21-7ecd-40a9-879a-aeb1e8be7292")
+			(uuid "a9b291c4-722f-4f33-b175-d524408817f3")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "C11")
 					(unit 1)
 				)
@@ -2842,7 +2842,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ede591a0-5fda-477c-bbd3-84681d97f875")
+		(uuid "d274b48b-68f8-4b5a-aaae-bb051baf41af")
 		(property "Reference" "#PWR412"
 			(at 149.86 57.15 0)
 			(effects
@@ -2888,11 +2888,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0360aa59-b038-47f9-946e-f43199fbde48")
+			(uuid "347f263d-ec80-4c8b-9c46-ae9b22a98521")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR412")
 					(unit 1)
 				)
@@ -2907,7 +2907,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9df6e303-5b52-457f-bd24-231cd8b5945a")
+		(uuid "d770dea6-7c1e-4d98-b0fb-54e548cf4392")
 		(property "Reference" "#PWR413"
 			(at 149.86 67.31 0)
 			(effects
@@ -2953,11 +2953,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "18e6fac6-1b8e-491d-8655-ea370048e0c0")
+			(uuid "71a67ab4-7d83-4fe2-bde2-e30505baf337")
 		)
 		(instances
 			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/18adc0dd-4a59-4e7d-9105-45190ce58126"
+				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000/441c9001-e3e2-4033-8d32-8c694d09b0a2"
 					(reference "#PWR413")
 					(unit 1)
 				)
@@ -2973,7 +2973,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e74a2cad-c687-4c21-bcd2-e63675d7a7e8")
+		(uuid "56d956df-5721-410f-80fa-efa7d282525a")
 	)
 	(text "WC to GND: writes enabled; the bring-up tool"
 		(exclude_from_sim no)
@@ -2984,7 +2984,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f63f4eca-489e-4641-b5ea-b5edf8b10ad1")
+		(uuid "bbee3950-7c89-4b44-ab2c-c68a456ef55e")
 	)
 	(text "writes the board serial and revision once."
 		(exclude_from_sim no)
@@ -2995,7 +2995,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "023dc301-04d9-450a-b325-f3231bb8b55d")
+		(uuid "cfdc22c0-0a04-497b-9945-2054daaca5f6")
 	)
 	(text "100 nF on VCC (p4)."
 		(exclude_from_sim no)
@@ -3006,6 +3006,6 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b30e1d8c-23c7-4671-aaa0-da1577e4b3dc")
+		(uuid "62b7e3ff-4a4f-41b1-93c9-4281d7897d02")
 	)
 )

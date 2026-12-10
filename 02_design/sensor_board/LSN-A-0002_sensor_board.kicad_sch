@@ -12,107 +12,7 @@
 		(comment 1 "Assembly LSN-A-0002 rev A; bare PCB LSN-0003 rev A")
 		(comment 2 "ECR-006. Drawn by design-agent (Claude Code); not reviewed by a person")
 	)
-	(lib_symbols
-		(symbol "Mechanical:MountingHole"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "H"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MountingHole"
-				(at 0 3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Mounting Hole without connection"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "mounting hole"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "MountingHole*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "MountingHole_0_1"
-				(circle
-					(center 0 0)
-					(radius 1.27)
-					(stroke
-						(width 1.27)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	)
+	(lib_symbols)
 	(text "LSN-A-0002 Sensor board, rev A (bare PCB LSN-0003 rev A). ECR-006."
 		(exclude_from_sim no)
 		(at 25.4 33.02 0)
@@ -123,7 +23,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "faeffc6d-256f-45bd-a95c-f99d7e2a35d8")
+		(uuid "2dcbe81a-db39-4da9-806d-21f2ae33be8b")
 	)
 	(text "One sensor for each reading, all on one I2C bus (no multiplexer): the rev B sensor set made smaller and cheaper.\nSupply 3.3 V from the controller through the Qwiic cable (J1). Fabricated and assembled by JLCPCB, all parts on the top.\nTemperature and humidity: SHT40 (0x44). Pressure: LPS22HH (0x5C). VOC: SGP40 (0x59). Board ID memory: M24C02 (0x50).\nSpare Qwiic port J2 on the same bus. Pull-ups 4.7 kohm on the board, beside the Raspberry Pi's own 1.8 kohm.\nReference designators kept from the two-sensor draft, so earlier findings still name the right parts."
 		(exclude_from_sim no)
@@ -134,7 +34,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1eebd6bc-b51d-40d9-94bd-31e0dd83b658")
+		(uuid "daa08602-9661-4004-8567-bf3caabd58fc")
 	)
 	(sheet
 		(at 30.48 76.2)
@@ -151,7 +51,7 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "137f9a62-5259-4942-8ae2-115b721a93a9")
+		(uuid "3ec1bd50-2202-4b3b-86b6-e3607b3b98a5")
 		(property "Sheetname" "Pi header and power"
 			(at 30.48 75.49 0)
 			(effects
@@ -193,7 +93,7 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "2cae2bca-cd77-4667-aefb-beace804cafb")
+		(uuid "955f749a-307b-4fd7-8a5e-43b426562f40")
 		(property "Sheetname" "Temperature, humidity and pressure"
 			(at 115.57 75.49 0)
 			(effects
@@ -235,7 +135,7 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "18adc0dd-4a59-4e7d-9105-45190ce58126")
+		(uuid "441c9001-e3e2-4033-8d32-8c694d09b0a2")
 		(property "Sheetname" "VOC sensor and ID memory"
 			(at 200.66 75.49 0)
 			(effects
@@ -261,141 +161,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 38.1 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "d0a0110d-2f72-414a-87e5-c96fea833f2a")
-		(property "Reference" "MP1"
-			(at 38.1 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 38.1 123.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 38.1 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 38.1 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
-					(reference "MP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 58.42 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "7d7663a3-a2b2-40ab-8bb9-9df950c4d829")
-		(property "Reference" "MP2"
-			(at 58.42 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 58.42 123.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 58.42 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 58.42 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "LSN-A-0002_sensor_board"
-				(path "/dce51eab-ccdc-5a29-8b2e-6af5c27bd000"
-					(reference "MP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "MP1, MP2: M2.5 holes over the Raspberry Pi Zero's two holes at its camera end; 11 mm standoffs from the Pi."
-		(exclude_from_sim no)
-		(at 25.4 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "00d9bebd-22ae-4c6b-9a49-bc978c68e7ca")
 	)
 	(sheet_instances
 		(path "/"
