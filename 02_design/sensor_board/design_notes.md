@@ -24,6 +24,11 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   the 5 V pins, not connected). One M2.5 hole MP1 over the Pi's pin-1 corner hole: a 12 mm nylon standoff
   HWS-0006 goes through the Pi into the base insert, and an M2.5 x 6 screw HWB-0003 holds the HAT on its top.
   Board top 1.8 mm below the lid lip.
+- **BMP581 INT (U4 pin 7) to GND, checked against finding ECR6-45 (2026-12-10):** Bosch's datasheet
+  BST-BMP581-DS004-13, section 6.2, recommends connecting an unused INT pin to GND rather than leaving it floating,
+  with INT_CONFIG.int_en kept disabled; section 4.7.3 says the interrupt pin is disabled after power-up. So the board
+  follows Bosch. The condition moves to the software: nothing may enable INT (bringup.py does not write INT_CONFIG;
+  a library that enables it at start, such as Adafruit's BMP5xx as the reviewer reports, must not be used as is).
 - **Socket height against the standoff (2026-12-10; kc: "Check the height of the socket and ensure it matches the
   standoff length."):** Sullins drawing 10492 rev L (`_P_C_ _ _LFBN-RC`): body .335 in [8.50 mm], tail .126 in
   [3.20 mm], insertion depth .236 in [6.00 mm] (ref). The Pi's header base is 2.5 mm and its pins 8.5 mm above the Pi
