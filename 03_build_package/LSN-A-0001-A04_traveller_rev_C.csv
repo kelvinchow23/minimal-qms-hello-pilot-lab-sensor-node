@@ -6,7 +6,7 @@ Assembly no.,LSN-A-0001
 Status,Draft for approval
 Date,2026-12-10
 Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
-Design source,Fusion LSN-A-0001 v50
+Design source,Fusion LSN-A-0001 v51
 
 serial_number,
 build_number,
@@ -27,7 +27,7 @@ Step 7,Sensor board's power light seen through the small hole in the lid; TP-002
 Final,Pi screw and sensor-board screw snug; standoff tight; lid clicked home all round,,,,,
 Final,"Card fully home; sensor board flat on the standoff, socket soldered (6 joints)",,,,,
 Final,"Label applied: serial number and ""Monitoring only""",,,,,
-First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 90.5 × 36 × 28.5 mm, LSN-A-0001 v50)",,,,,
+First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 90.5 × 36 × 28.5 mm, LSN-A-0001 v51)",,,,,
 First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
 First unit only,"The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",,,,,
 First unit only,"The microSD card comes out and goes back in with the lid and sensor board off, through the divider opening (finding ECR6-38)",,,,,

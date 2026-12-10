@@ -54,9 +54,9 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   alone closed rings round it. The script draws fixed stubs first (VDD and VDDIO joined at the top right, GND
   7, 8, 9 joined on the right, GND 3 and 5 joined round SDA's via on the left, SCL up, CSB down to a via), then
   routes from their ends: 0 failures, DRC 0 errors, 0 unconnected, parity clean; ERC 0.
-- **Housing (LSN-A-0001 rev C):** base LSN-0007 v10 (walls 26 mm, inside 16 mm on the header side, pod
+- **Housing (LSN-A-0001 rev C):** base LSN-0001 rev B v11 (numbered LSN-0007 until 2026-12-10, DEV-004; walls 26 mm, inside 16 mm on the header side, pod
   17.5 x 19.5 mm past the SD-card end, divider wall with a notch for the neck, Pi inserts at the two diagonal
-  corners: the standoff at the pin-1 corner, a screw opposite; no board ribs, no light window); lid LSN-0009 v4
+  corners: the standoff at the pin-1 corner, a screw opposite; no board ribs, no light window); lid LSN-0002 rev B v5 (was LSN-0009)
   (six lip runs, snap bumps, an opening for a cable into J2, a hole over D1).
 - **JLCPCB quote (2026-12-10):** 142.61 USD for 5 assembled (was 201.43 USD for the upright board), before
   shipping and duties: Standard PCBA (JLCPCB lists the BMP581 as Standard only), one side, X-ray added for the

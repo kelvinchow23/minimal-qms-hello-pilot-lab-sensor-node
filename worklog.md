@@ -2,6 +2,21 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening, design, renumbering, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "It really should just be a rev of the first sensor pod, rev B, for the housing lid and
+  base." Asked "Keep LSN-0007 and LSN-0009, or make the base and lid LSN-0001 and LSN-0002 rev B with a deviation?":
+  "Rev B with deviation."
+- **Done:** deviation DEV-004 (open; approval asked with ECR-006). Fusion: rev A designs moved to `Obsolete` as
+  `OBSOLETE LSN-0001 Base` and `OBSOLETE LSN-0002 Lid` (unchanged, milestones kept); `LSN-0007 Base` renamed
+  `LSN-0001 Base`, Part Number LSN-0001, saved v11; `LSN-0009 Lid` renamed `LSN-0002 Lid`, Part Number LSN-0002,
+  saved v5; LSN-A-0001 v51 takes them (timeline healthy, nothing hidden; CAD BOM matches bom.csv except B4,
+  ECR6-41). Make files re-exported as `LSN-0001_base_rev_B` and `LSN-0002_lid_rev_B` (STL, f3d) and the assembly
+  STEP from v51. BOM, steps and make-files README (spares from the unit's own revision), AN-001, design notes,
+  REQ-007 note, service guide (spare base or lid) updated; package rebuilt. QMS finding Q52.
+- **Not done:** the renamed designs keep their old root component names (`LSN-0007 Base`, `LSN-0009 Lid`), shown in
+  the assembly browser and as the STEP component names; the API cannot rename a root component. For kc to look at.
+- **Time:** agent about 0.6 h (design 0.4 h, documentation 0.2 h); human about 0.02 h. All product time.
+
 ## 2026-12-10 (evening, later, qms, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "If it's a PCB, the category should just be PCBA or PCB. PCBA is assembly, which is
   almost certainly all we'll buy. This is more a minimalQMS fix. Please change this and update the rule."

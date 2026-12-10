@@ -85,6 +85,8 @@ board off (kc, 2026-12-10: "Past SD end, lose SD access").
 | Replace the sensor board | Board failed, or the drift check says so | Not tried on a unit. Unplug the supply, take the lid off, undo the board's screw and lift the board straight off the pins. A new board comes without its socket: solder one on at the bench and fit the board (assembly steps 4 and 5), then the lid. Write its serial with `bringup.py id --write` | All of TP-002 |
 | Replace the controller | Controller failed | Not tried on a unit. Unplug the supply, take out the SD card, take the lid and the sensor board off (above), undo the Phillips screw and the standoff and lift the controller out; the assembly instructions in reverse, then forward | All of TP-002 |
 
+| Replace the housing base or lid | Cracked or lost | Print the part from the make files of this unit's own revision: rev C units take base LSN-0001 and lid LSN-0002 **rev B**; rev A and B units take rev A, which does not fit rev C (DEV-004). Then the assembly steps for that part | The lid snaps on; TP-002 step 1 |
+
 A change to a unit after release is entered in `builds/unit_history.csv`.
 
 ## 8. Software

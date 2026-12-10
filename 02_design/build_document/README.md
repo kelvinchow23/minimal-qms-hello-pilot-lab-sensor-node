@@ -145,6 +145,21 @@ Buildability check in CAD (agent, from LSN-A-0001 v49; nothing tried on a part y
 | Size | 94.5 x 39.6 x 33.6 mm: 5.5 mm inside the REQ-007 length limit |
 | Service | The lid unsnaps by hand, then the board lifts straight off the header; the SD card through the end opening |
 
+## Rev C: base and lid renumbered (2026-12-10, agent, Fusion LSN-A-0001 v51; deviation DEV-004)
+
+kc: "It really should just be a rev of the first sensor pod, rev B, for the housing lid and base." So the base
+LSN-0007 is LSN-0001 rev B and the lid LSN-0009 is LSN-0002 rev B, although they do not fit rev A (DEV-004, open
+until approved with ECR-006). In Fusion the rev C designs were renamed `LSN-0001 Base` (v11) and `LSN-0002 Lid` (v5),
+with the Part Number property set, and the rev A designs moved to `Obsolete` as `OBSOLETE LSN-0001 Base` and
+`OBSOLETE LSN-0002 Lid`, unchanged with their milestones. LSN-A-0001 v51 takes the new versions; no geometry
+changed, so the step pictures (from v50) stand. Make files re-exported as `LSN-0001_base_rev_B` and
+`LSN-0002_lid_rev_B` (STL and f3d) and the assembly STEP from v51; the STEP names the parts LSN-0001 and
+LSN-0002.
+
+Not done: the root component of each renamed design keeps its old name (`LSN-0007 Base`, `LSN-0009 Lid`), so the
+assembly browser and the STEP's component names still show it; the Fusion API cannot rename a root component.
+For kc to check by opening `LSN-0001 Base` from the Data Panel (finding Q52).
+
 ## Record
 
 Record the build in `builds/B00n/` (SOP-006). Note any step that could not be followed as
