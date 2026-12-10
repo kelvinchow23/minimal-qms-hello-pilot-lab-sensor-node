@@ -25,19 +25,19 @@ explain a result.
 | Condition or warning | Why | Label on the unit | Source |
 |---|---|---|---|
 | Monitoring only; not a safety or gas alarm | No certification, no alarm function | yes, on the underside of the base, with the serial number | RISK-014, REQ-015 |
-| Temperature may read above the room, and humidity lower, by an amount not yet measured for rev C (rev B: 4.5 to 6 °C) | Heat from the controller below the plate and from the VOC sensor's heater | no | RISK-001, RISK-016; TP-002 steps 4 and 5 |
+| Temperature may read above the room, and humidity lower, by an amount not yet measured for rev C (rev B: 4.5 to 6 °C) | Heat from the controller beside the sensor board and from the VOC sensor's heater | no | RISK-001, RISK-016; TP-002 steps 4 and 5 |
 | Do not compare the numbers of two units; compare each unit with itself | Sensors differ from unit to unit by a fixed amount | no | REQ-013; TP-002 step 8 |
 | Wait about 1 hour after plugging in or moving the unit before using its readings | The temperature takes that long to settle (rev B); the VOC index reports nothing for the first minutes | no | B001 logs |
 | The VOC index is relative to the recent past: about 100 means "as usual", higher means more than usual. It is not a concentration | How the sensor works | no | REQ-001 |
-| Indoors only, 15 to 35 °C, 20 to 80 %RH, no condensation. On a bench or shelf, flat; keep the vents and the open top clear, and away from sun, air vents and warm equipment | Component ratings; the sensors need room air | no | REQ-006, RISK-013 |
-| The top is open: do not put anything on the unit or drop anything into it, and keep liquids away | The sensor board is exposed from above | no | finding ECR6-25 |
+| Indoors only, 15 to 35 °C, 20 to 80 %RH, no condensation. On a bench or shelf, flat; keep the vents clear, and away from sun, air vents and warm equipment | Component ratings; the sensors need room air | no | REQ-006, RISK-013 |
+| Keep liquids away and do not push anything through the vents | The boards are behind vent slots | no | REQ-007 |
 | Use only the wall supply that came with the unit (5 V, UL or CSA listed) | Fire and shock risk from an unlisted supply | no | REQ-005, RISK-008 |
 | The spare port on the sensor board (J2, SPARE) is for one Qwiic (3.3 V) sensor, drawing at most about 100 mA. Not for anything that needs 5 V | It shares the controller's 3.3 V supply through a 250 mA fuse on the sensor board | no | design notes |
 | Wi-Fi must be a 2.4 GHz network | The controller's radio has no 5 GHz band | no | B001 (RL-005) |
 | No Wi-Fi password or other credential is written on the unit, in this guide or in the repo | Lab network security | no | REQ-010, RISK-006 |
 
 ## 4. Setting up and starting
-1. Put the unit flat on a bench or shelf near what you want to watch, vents and top clear.
+1. Put the unit flat on a bench or shelf near what you want to watch, vents clear.
 2. Plug in its wall supply (the micro-USB socket nearest the corner). There is no switch. The
    controller's green light shows through the vents at that end; it flickers while the controller is busy.
 3. The unit joins the network it was set up with during the build. Its network name ends with its
@@ -62,7 +62,7 @@ explain a result.
 |---|---|---|
 | No green light through the vents | No power, or the SD card is missing or blank | Check the supply and the cable; then see Service |
 | Light on, but the unit is not on the network | Network is 5 GHz only, the network details have changed, or the unit is out of range | Move it nearer the access point; set the network up again (Service) |
-| On the network, but no sensor answers | The cable between the controller and the sensor board has come loose, or one fault holds the shared bus (RISK-015) | Service: reseat the cable, then `bringup.py scan` |
+| On the network, but no sensor answers | The sensor board has lifted off the controller's pins, or one fault holds the shared bus (RISK-015) | Service: reseat the sensor board, then `bringup.py scan` |
 | One sensor gives no readings, the others do | That sensor has failed | Run `bringup.py scan`: it lists what answers. Replace the sensor board when convenient |
 | Readings drift against a second unit over weeks | A sensor is drifting | Drift check (Service) |
 | Temperature jumps or drifts after the unit was moved or touched | Normal | Wait: about 10 minutes after handling (rev B), 1 hour after moving |
@@ -70,18 +70,18 @@ explain a result.
 
 ## 7. Service
 
-The sensor board is reached from the open top (two Phillips screws, one plug). The controller is under
-the plate: four flat-head screws (1.5 mm hex key) hold the plate to the standoffs. The SD card comes out
-through the opening in the end wall without opening anything.
+The lid comes off with three flat-head screws (1.5 mm hex key). The sensor board then lifts straight off the
+controller's pins; the controller is held by four Phillips screws. The SD card comes out through the opening
+in the end wall without opening anything.
 
 | Task | When | Steps | Check afterwards |
 |---|---|---|---|
 | Set the SD card up again (operating system and network) | Card failed, or the network changed | Unplug the supply. Take the card out through the end opening (fingernail or tweezers on its edge). Follow `card_preparation.md` in the build package (appendix A06); enter network details in Raspberry Pi Imager or on the unit, never in the repo. Push the card back in, contacts down, until it is fully home | TP-002 step 1: every address answers as listed, then step 3: readings in range |
-| Reseat the sensor cable | No sensor answers | Unplug the supply. Push the cable home in the sensor board (J1, beside the notch). If that does not help: undo the two board screws and the four plate screws, lift the plate, push the cable home in the Qwiic SHIM, then refit | TP-002 steps 1 and 3 |
+| Reseat the sensor board | No sensor answers | Unplug the supply. Take the lid off; press the sensor board straight down on the controller's pins 1 to 6 until its socket is fully home; refit the lid | TP-002 steps 1 and 3 |
 | Read the sensor board's identity | When a board is swapped or its history is in doubt | `bringup.py id` prints the serial number written at the build | The serial matches the traveller |
 | Check the sensors for drift (lab vapours and dust change them slowly; RISK-012) | Every 6 months, and whenever a reading stops making sense. The interval is a first proposal, not from data | Put the unit beside a second unit or a room reference for 30 min and note the differences (TP-002 step 8); compare them with the last check. Compare the pressure with a nearby weather station (TP-002 step 7). Hold a hand over the top for a minute (TP-002 step 6). Write the date and the numbers in `builds/unit_history.csv` | A sensor that no longer responds, or whose difference has grown since the last check, means the sensor board is replaced (next row). There is no calibration against a known environment yet (future improvements FI-003, FI-006) |
-| Replace the sensor board | Board failed, or the drift check says so | Not tried on a unit. Unplug the supply, unplug the cable from J1, undo the two board screws; fit the new board the same way, J1 to the notch. Write its serial with `bringup.py id --write` | All of TP-002 |
-| Replace the controller | Controller failed | Not tried on a unit. Unplug the supply, take out the SD card, take the sensor board off (above), undo the four plate screws and lift the plate, unplug the cable from the SHIM, unscrew the four standoffs (4.5 mm nut driver); the assembly instructions in reverse, then forward | All of TP-002 |
+| Replace the sensor board | Board failed, or the drift check says so | Not tried on a unit. Unplug the supply, take the lid off, lift the board straight off the pins; fit the new board the same way (assembly step 4), then the lid. Write its serial with `bringup.py id --write` | All of TP-002 |
+| Replace the controller | Controller failed | Not tried on a unit. Unplug the supply, take out the SD card, take the lid and the sensor board off (above), undo the four Phillips screws and lift the controller out; the assembly instructions in reverse, then forward | All of TP-002 |
 
 A change to a unit after release is entered in `builds/unit_history.csv`.
 
