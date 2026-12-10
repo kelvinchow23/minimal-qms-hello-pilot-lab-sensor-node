@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (after midnight, review fixes, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Independent review:** the lsn-revc-review session (no design work on the HAT) wrote
+  `LSN-A-0002_hat_review_rev_A.md` and findings ECR6-45 to ECR6-50 (a433a13).
+- **kc (quoted):** "Yes, fix them" (to: make the recommended fixes ECR6-46 to ECR6-49, keeping INT on ground).
+- **Done:** ECR6-45 kept as designed (Bosch's datasheet section 6.2: unused INT to GND, interrupt kept off; design
+  note). ECR6-46: J1 pads 2 and 4 (the Pi's 5 V) have 0.5 mm clearance to the pour, DRC 0 errors, fab files
+  re-exported (not re-uploaded: size, parts and quote unchanged), meter check in step 4 and the traveller. ECR6-47:
+  BMP581 set-up order in `bringup.py` as Bosch's code, with read-back; tried on a simulated register map only.
+  ECR6-48: AN-002 current line. ECR6-49: step 4 holds the socket on a spare male header. ECR6-50 left open (lid
+  slot over the sensors, recommended for the next lid change). Package rebuilt.
+- **Next:** kc's approval of ECR-006 in PR #45 (open for his decision: ECR6-36, ECR6-37/42/44, ECR6-40, ECR6-41,
+  ECR6-50 and the earlier ones the PR lists).
+- **Time:** agent about 0.4 h (design 0.3 h, documentation 0.1 h); human about 0.02 h. All product time.
+
 ## 2026-12-10 (after midnight, later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "This hand soldering is a minimal step; we should eliminate or loosen the req to allow
   for simple hand soldering. Yeah, check the height of the socket and ensure it matches the standoff length. Do one

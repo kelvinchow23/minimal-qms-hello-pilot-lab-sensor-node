@@ -34,6 +34,8 @@
    "Heat-set insert tool with an M2.5 tip (about 230 °C for PETG), at most 9 mm wide over the 26 mm above the tip (the base's Pi bosses stand 4.5 mm from two walls)",
    "Phillips #1 screwdriver (H2)",
    "Soldering iron with a fine tip, and lead-free solder wire 0.5 to 0.8 mm (the socket B4; kc, 2026-12-10)",
+   "Multimeter with a continuity beep, to check the socket's joints (step 4)",
+   "A spare 2.54 mm male header, 2 x 3 or longer, to hold the socket while it is soldered (step 4; not on the BOM)",
    "Computer with Raspberry Pi Imager and a microSD card reader"
   ],
   "consumables": [
@@ -41,7 +43,7 @@
   ],
   "safety": [
    "Insert tool and soldering iron are hot: let the parts cool.",
-   "Solder with the Pi unplugged, in a ventilated place.",
+   "Solder at the bench, away from the Pi, in a ventilated place.",
    "Hold the boards by the edges."
   ],
   "prep": "Prepare B2 (SD card) as appendix A06 says: Raspberry Pi OS, I2C on, the hardware test tool installed. Hostname = your organization's prefix for its computers, if it has one, then the serial number in lower case (build B001: sdl99-pi0-lsn-a-0001-261202a). No Wi-Fi passwords or server addresses in the repo (REQ-010)."
@@ -187,12 +189,12 @@
    "n": 4,
    "title": "Solder the socket to the sensor board",
    "img": "images/step4.png",
-   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm",
+   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm; a spare 2 x 3 (or longer) 2.54 mm male header; a multimeter with a continuity beep",
    "callouts": [
     {
      "id": "B4",
      "qty": 1,
-     "action": "Stand it on the bench, open side down",
+     "action": "Push it onto the spare male header, open side down, and stand that on the bench",
      "pts": [
       [
        1079.2,
@@ -221,10 +223,12 @@
     }
    ],
    "notes": [
-    "Away from the Pi, on the bench. Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V).",
-    "Keep the socket's body pressed flat against the board while the first pin cools; then solder the other 5. A socket soldered at a tilt will not go onto the Pi's pins."
+    "Away from the Pi, on the bench. The spare header holds the socket upright; prop the board's sensor end at the same height (a coin stack or a scrap of the same header) so the board lies level.",
+    "Keep the socket's body pressed flat against the board while the first pin cools; then solder the other 5. A socket soldered at a tilt will not go onto the Pi's pins.",
+    "Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V). Pins 2 and 4 carry the Pi's 5 V; a bridge from them to pin 6 (GND) would short the Pi's supply.",
+    "Meter on beep, probes on the joints on top of the board: no beep between 2 and 6, none between 4 and 6, and no steady beep between 1 and 6 (a short click as the capacitors charge is normal)."
    ],
-   "check": "6 shiny joints, no bridges; the socket square to the board, its body flat against the underside",
+   "check": "6 shiny joints, no bridges; meter: no beep 2 to 6 or 4 to 6, no steady beep 1 to 6; the socket square to the board, its body flat against the underside",
    "w": 1648,
    "h": 914
   },
@@ -350,7 +354,7 @@
   "status": "Draft for approval",
   "approval": "Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)",
   "print_note": "PETG, any colour. Slice the STL files in A02: 0.20 mm layers, 0.4 mm nozzle, no supports; the base open side up, the lid top face down (lip up). Rev C has no released print plate yet: the first build (B002) makes one and records it.",
-  "make_readme": "Document no. LSN-A-0001-A02   Rev C   Date 2026-12-10\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print (any printer that prints PETG; no plate is released for rev C yet):\n  LSN-0007_base_rev_A.stl         from Fusion LSN-0007 Base v10\n  LSN-0009_lid_rev_A.stl          from Fusion LSN-0009 Lid v4\n  One of each per unit. Material PETG, any colour. 0.20 mm layers, 0.4 mm nozzle, 2 walls, 15 % infill,\n  no supports. The base prints open side up; the lid top face down, lip up.\n  The first build of rev C (B002) slices a plate, prints from it and records it in its print log; once\n  that build passes, the plate is added here.\n\nTo have the sensor board made (JLCPCB, PCB and assembly):\n  LSN-A-0002_rev_A/               the sensor board's fabrication files, from KiCad\n      LSN-0003_gerbers_rev_A.zip  Gerbers and drill files for the bare board LSN-0003: upload this\n      LSN-A-0002_jlc_bom_rev_A.csv   assembly BOM (JLCPCB part numbers)\n      LSN-A-0002_jlc_cpl_rev_A.csv   placement file\n      LSN-A-0002_schematic_rev_A.pdf, LSN-A-0002_top_rev_A.png, the ERC and DRC reports\n  Board: 37 x 21 mm, 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz copper; assembly: Standard (JLCPCB lists the\n  BMP581 as Standard only), top side only; let JLCPCB add the tooling rails and fiducials. The socket J1\n  is not in the files: it is bought separately (A01 line B4) and soldered by the builder (step 5).\n  The CPL already has JLCPCB's rotation corrections (02_design/sensor_board/jlc_rotations.csv): U7 a\n  quarter turn; every other part as KiCad placed it. Check the preview when ordering: pin 1 of each chip\n  on its pin-1 mark, D1's cathode at its GND end, J2 opening to the board edge. Set \"Confirm Parts\n  Placement\" to Yes, so JLCPCB confirms the BMP581 (U4) before assembly (finding ECR6-40).\n  Price: JLCPCB's online quote of 2026-12-10 was 142.61 USD for 5 assembled boards (PCB 21.20, assembly\n  121.41), before shipping and duties.\n      LSN-A-0002_prefab_audit_rev_A.md  independent pre-fab audit of the first draft (ECR-006)\n  The KiCad design is in 02_design/sensor_board/ of the product repository.\n\nTo edit or reuse the design:\n  LSN-0007_base_rev_A.f3d         Fusion design with full history (v10)\n  LSN-0009_lid_rev_A.f3d          Fusion design with full history (v4)\n  LSN-A-0001_assembly_rev_C.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v50)\n  Bought parts: supplier models, see the BOM (A01). The sensor board in the assembly is LSN-A-0002 v11,\n  the KiCad board's STEP export.\n\nRev C (change request ECR-006) is a new housing: a vented base LSN-0007 with the Pi on one screw and one\nstandoff into two inserts and a sensor pod past the SD-card end, and a snap-on lid LSN-0009. The sensor board\nLSN-A-0002 rev A (37 x 21 mm) is a small HAT on the Pi's GPIO pins 1 to 6 and the standoff, its sensor end\nover the pod.\nThe rev A and B parts (LSN-0001 Base, LSN-0002 Lid) are not used by rev C; their files are in the rev B\nrelease. LSN-0004 to LSN-0006 (tray, body, lid) and LSN-0008 (plate) were drafts of rev C, never released.\n",
+  "make_readme": "Document no. LSN-A-0001-A02   Rev C   Date 2026-12-10\nMake files\nAssembly: Lab Sensor Node, LSN-A-0001\n\nTo print (any printer that prints PETG; no plate is released for rev C yet):\n  LSN-0007_base_rev_A.stl         from Fusion LSN-0007 Base v10\n  LSN-0009_lid_rev_A.stl          from Fusion LSN-0009 Lid v4\n  One of each per unit. Material PETG, any colour. 0.20 mm layers, 0.4 mm nozzle, 2 walls, 15 % infill,\n  no supports. The base prints open side up; the lid top face down, lip up.\n  The first build of rev C (B002) slices a plate, prints from it and records it in its print log; once\n  that build passes, the plate is added here.\n\nTo have the sensor board made (JLCPCB, PCB and assembly):\n  LSN-A-0002_rev_A/               the sensor board's fabrication files, from KiCad\n      LSN-0003_gerbers_rev_A.zip  Gerbers and drill files for the bare board LSN-0003: upload this\n      LSN-A-0002_jlc_bom_rev_A.csv   assembly BOM (JLCPCB part numbers)\n      LSN-A-0002_jlc_cpl_rev_A.csv   placement file\n      LSN-A-0002_schematic_rev_A.pdf, LSN-A-0002_top_rev_A.png, the ERC and DRC reports\n  Board: 37 x 21 mm, 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz copper; assembly: Standard (JLCPCB lists the\n  BMP581 as Standard only), top side only; let JLCPCB add the tooling rails and fiducials. The socket J1\n  is not in the files: it is bought separately (A01 line B4) and soldered by the builder (step 5).\n  The CPL already has JLCPCB's rotation corrections (02_design/sensor_board/jlc_rotations.csv): U7 a\n  quarter turn; every other part as KiCad placed it. Check the preview when ordering: pin 1 of each chip\n  on its pin-1 mark, D1's cathode at its GND end, J2 opening to the board edge. Set \"Confirm Parts\n  Placement\" to Yes, so JLCPCB confirms the BMP581 (U4) before assembly (finding ECR6-40).\n  Price: JLCPCB's online quote of 2026-12-10 was 142.61 USD for 5 assembled boards (PCB 21.20, assembly\n  121.41), before shipping and duties.\n      LSN-A-0002_prefab_audit_rev_A.md  independent pre-fab audit of the first draft (ECR-006)\n      LSN-A-0002_hat_review_rev_A.md    independent review of the HAT before ordering (ECR-006)\n  The KiCad design is in 02_design/sensor_board/ of the product repository.\n\nTo edit or reuse the design:\n  LSN-0007_base_rev_A.f3d         Fusion design with full history (v10)\n  LSN-0009_lid_rev_A.f3d          Fusion design with full history (v4)\n  LSN-A-0001_assembly_rev_C.step  whole assembly, every part in place, any CAD tool (Fusion LSN-A-0001 v50)\n  Bought parts: supplier models, see the BOM (A01). The sensor board in the assembly is LSN-A-0002 v11,\n  the KiCad board's STEP export.\n\nRev C (change request ECR-006) is a new housing: a vented base LSN-0007 with the Pi on one screw and one\nstandoff into two inserts and a sensor pod past the SD-card end, and a snap-on lid LSN-0009. The sensor board\nLSN-A-0002 rev A (37 x 21 mm) is a small HAT on the Pi's GPIO pins 1 to 6 and the standoff, its sensor end\nover the pod.\nThe rev A and B parts (LSN-0001 Base, LSN-0002 Lid) are not used by rev C; their files are in the rev B\nrelease. LSN-0004 to LSN-0006 (tray, body, lid) and LSN-0008 (plate) were drafts of rev C, never released.\n",
   "tp_briefs": {
    "TP-002": "bringup.py scan: 0x44, 0x50, 0x59 and 0x5C on the bus, nothing else; ID memory written and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (LPS22HH), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded"
   },

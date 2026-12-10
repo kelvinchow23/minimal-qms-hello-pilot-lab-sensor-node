@@ -129,10 +129,15 @@ class BMP581:
         self.i2c, self.addr = i2c, address
         if self._read(0x01, 1)[0] != 0x50:
             raise RuntimeError("chip ID is not 0x50")
-        self._write(0x37, 0x70)                    # standby (the reset value)
+        # Order as Bosch's bmp5.c: leave deep standby first (the reset value 0x70 allows it at 1 Hz, and deep
+        # standby may reset settings), then set oversampling, then start (finding ECR6-47).
+        self._write(0x37, 0x80 | (0x1C << 2))       # deep standby off, 1 Hz, standby
         time.sleep(0.005)
-        self._write(0x36, 0x40 | (0b011 << 3))      # pressure on, pressure 8x, temperature 1x
-        self._write(0x37, 0x80 | (0x1C << 2) | 0b01)   # deep standby off, 1 Hz, normal mode
+        self._write(0x36, 0x40 | (0b011 << 3))      # pressure on, pressure 8x, temperature 1x (0x58)
+        self._write(0x37, 0x80 | (0x1C << 2) | 0b01)   # deep standby off, 1 Hz, normal mode (0xF1)
+        osr, odr = self._read(0x36, 1)[0], self._read(0x37, 1)[0]
+        if osr & 0x7F != 0x58 or odr != 0xF1:
+            raise RuntimeError(f"set-up not taken: OSR_CONFIG {osr:#04x} (want 0x58), ODR_CONFIG {odr:#04x} (want 0xf1)")
         time.sleep(1.1)
 
     def _write(self, reg, val):
@@ -159,6 +164,8 @@ class BMP581:
         if t & 0x800000:
             t -= 1 << 24
         p = b[3] | b[4] << 8 | b[5] << 16
+        if p == 0:
+            raise RuntimeError("pressure reads 0: pressure measurement is off")
         return p / 64 / 100, t / 65536   # hPa, degC
 
 
