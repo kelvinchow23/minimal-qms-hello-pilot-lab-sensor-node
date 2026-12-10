@@ -2,6 +2,24 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Those angled sockets, how much leeway is there for soldering those? The housing seems
+  real tight." Then, to the agent's proposal to open up the board guides: "Yes, open them up."
+- **Agent's answer, in short:** where the socket sits along the board barely matters (the board edge rests on the
+  header plastic; the long ribs and the 1.5 mm at the tip take a shift). Lean is the problem: the guides left
+  0.2 mm either side, about 0.6 degrees over the board's 20 mm height, less than a right-angle socket or a factory
+  header is often off.
+- **Done:** base LSN-0007 v9: slots 1.91 to 2.6 mm (board_slot_w), 0.5 mm lead-in chamfers on the divider slot and the
+  tip ribs, walls 0.5 mm higher (wall_h 31.1 mm; board top edge 0.96 mm below the lid). Lid LSN-0009 v3: rib gap
+  2.6 mm, ribs 2.5 mm tall (still 1.54 mm over the board), lead-in chamfers. Parameters changed in the existing
+  timelines; every sketch fully constrained, every feature healthy. The first save of both parts did not land (they
+  were open through the assembly's references); closed, reopened directly and saved again, versions checked.
+  Assembly LSN-A-0001 v49: interference only the two inserts; BOM from the CAD unchanged. Unit 94.5 x 39.6 x 33.6 mm.
+  Renders, make files and build package regenerated. ECR6-30's text and tolerance (0.3 to 0.5 mm) updated.
+- **Not done:** the alternate socket CJT A2541HWR-2x3P (which has a datasheet) was offered as optional; not taken up.
+- **Time:** agent about 0.75 h on design; human hands-on about 0.05 to 0.1 h on design (two messages), estimated
+  from the chat. All product time.
+
 ## 2026-12-10 (later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Yeah, is the temp sensor the one on the outside already? It's so far away from the heat
   source already. No reason it needs to extend that far out. Shorten it. And also let's make the lid a snap fit like

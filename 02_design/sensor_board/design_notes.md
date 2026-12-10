@@ -51,7 +51,9 @@ connector I can use?" and, on the agent's description of an upright board: "Yeah
   of the board's top edge. The lid snaps on (kc, 2026-12-10: "Let's make the lid a snap fit like previously; screws
   are a waste. Even two screws are good enough to secure the Pi."): a lip inside the walls with four half-round
   bumps into grooves in the base, as the rev B lid; an opening over J2; a small
-  window in the back wall shows D1. 94.5 x 39.6 x 33.1 mm. No new CFD (kc, 2026-12-09); TP-002 measures, with the
+  window in the back wall shows D1. The divider slot, the tip ribs and the lid ribs leave 0.55 mm each side of the
+  board, with 0.5 mm lead-in chamfers, and the lid is 0.96 mm above its top edge, so a board that leans about 1.5
+  degrees on its socket still fits (kc, 2026-12-10: "Yes, open them up"). 94.5 x 39.6 x 33.6 mm. No new CFD (kc, 2026-12-09); TP-002 measures, with the
   SGP40 heater on and off.
 - **Considered and not taken:** the full HAT above (2 x 20 socket, standoffs), the compact 35 x 20 mm board on a
   plate above the Pi (sections below) and the CM0.
