@@ -16,8 +16,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   each vented. The Qwiic input J1, the SHIM, the cable, the plate and the board's pull-ups go; spare port J2 stays.
   Considered and not taken: the Raspberry Pi CM0 (sold only in China; AliExpress from 33 USD; hand-soldered),
   a CM4 or CM5 carrier (larger and dearer), other Linux modules (other OS), an ESP32 (not Linux).
-- **Pulled back for memory:** 1.5 GB free of 15.5 GB at the start (other sessions, Fusion, Chrome); routing and Fusion
-  work wait until more is free.
+- **Done:** socket ECJ-0006 added to the library (HanElectricity 2541FV-2x20P-B, JLCPCB C25503128, 0.14 USD).
+  Schematic redrawn (J1 the Pi header, R3 R4 off, two holes); ERC 0. HAT laid out and routed by the agent's
+  router: 85 x 30 mm, 0 unconnected, DRC 0 errors; fab files regenerated; board BOM and design notes updated.
+- **Pulled back for memory:** 1.4 GB free of 15.5 GB after routing (Fusion alone 1.2 GB, shared with another
+  session); the housing and the assembly in Fusion wait until more is free.
+- **Next:** housing (Pi bay and sensor bay, wall at the neck), assembly joints, product BOM (the SHIM, Qwiic cable
+  and plate come off), build document, renders, a new JLCPCB quote (needs kc's OK to upload).
 
 ## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc's decisions (quoted, proofread):**
