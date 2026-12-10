@@ -132,7 +132,7 @@ def title_block(which=None):
 def source_rule(r):
     """Where a part may be bought and what must match (SOP-002 section 4): class A from an approved supplier,
     B and C anywhere; match 'mpn' is this manufacturer part number, 'spec' any part to the description."""
-    if r["category"].startswith("Custom"):
+    if r["category"].startswith("Custom") or r["category"] in ("PCBA", "PCB"):   # SOP-002 section 9 (rulebook PR #85)
         return "Custom"
     match, chk = r["match"], r["match_check"]
     if match not in ("mpn", "spec"):

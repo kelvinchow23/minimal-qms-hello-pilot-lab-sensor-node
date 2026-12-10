@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening, later, qms, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "If it's a PCB, the category should just be PCBA or PCB. PCBA is assembly, which is
+  almost certainly all we'll buy. This is more a minimalQMS fix. Please change this and update the rule."
+- **Done:** BOM categories: the HAT LSN-A-0002 is `PCBA` (was `Custom (assembly)`), its bare board LSN-0003 `PCB`
+  (was `Custom (part)`); `build_document.py` takes both as custom; package rebuilt. Rule: rulebook PR #85 (SOP-002
+  sections 3 and 9, CHANGELOG) and parts-library PR #43 (`lib.py`), not merged. Finding Q51. The product uses the
+  categories ahead of the release that has them, at kc's request.
+- **Also:** `jlc_rotations.csv` notes now describe the HAT only; `.gitignore` ignores KiCad's `.history/` (271cc4e).
+- **Open with kc:** the housing base and lid as LSN-0001 and LSN-0002 rev B (kc: "It really should just be a rev of
+  the first sensor pod, rev B, for the housing lid and base") against SOP-002 section 4 (new PN when not
+  interchangeable); not decided.
+- **Time:** agent about 0.4 h (qms 0.35 h, documentation 0.05 h); human about 0.05 h (qms). The category change is
+  minimalQMS work, so it is under `qms`.
+
 ## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "No, I don't approve yet. I had made changes to the KiCad skill, specifically the private
   skill. Had to change DRC rules for JLCPCB; please look that over and review the PCB routing again."
