@@ -588,6 +588,14 @@ def main():
     asm = (builds[-1][0].get("assembly") or {}) if builds else {}
     state = asm.get("state") or ("released" if any(g["gate"] == "G4" and g.get("actual") for g in gates) else "in design")
     rev = asm.get("rev", "–")
+    # The released revision is the latest one with released files in 03_build_package (<PN>..._rev_<X>_<YYMMDD>,
+    # SOP-002 section 5). A revision that changed documents only has no build of its own, so the build record lags.
+    rel = sorted((len(m[1]), m[1], m[2]) for p in ROOT.glob(f"03_build_package/{pn}[_-]*")
+                 if (m := re.search(r"_rev_([A-Z]+)_(\d{6})(?=\.)", p.name)))
+    rel_date = None
+    if rel and (rev == "–" or rel[-1][:2] >= (len(str(rev)), str(rev))):
+        rev, state, d = rel[-1][1], "released", rel[-1][2]
+        rel_date = f"20{d[:2]}-{d[2:4]}-{d[4:]}"
 
     todo = []
     # A review that waits for a decision usually carries other open items with it (nonconformances to
@@ -697,9 +705,9 @@ def main():
     need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
     changing = released and bool(open_ecr)       # a released design with a change request raised or in work
     if changing:
-        kind, big = "work", f"Released: {pn} revision {rev}, on {last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
+        kind, big = "work", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
     elif released:
-        kind, big = "", f"Released: {pn} revision {rev}, on {last.get('actual')}."
+        kind, big = "", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}."
     elif n_yours:
         kind, big = "decide", need + "."
     else:
