@@ -25,10 +25,13 @@ connector I can use?" and, on the agent's description of an upright board: "Yeah
   of the Pi Zero 2 W's pre-soldered header (ECM-0004). The board's bottom edge is the socket's mating face, resting
   on the header's plastic base; the bottom side faces the Pi and the board lies along the Pi's header edge,
   overhanging it by about 0.6 mm. No standoffs, screws or mounting holes: the socket and the housing hold it.
-- **Socket pads:** with the socket on the side facing the Pi, KiCad's pad numbers run the other way along the
-  header, so each pad is wired by the header pin it sits on: pad 5 on pin 1 (3.3 V), pad 3 on pin 3 (SDA, GPIO2),
-  pad 1 on pin 5 (SCL, GPIO3), pad 2 on pin 6 (GND); pads 6 and 4 sit on the 5 V pins 2 and 4 and are not
-  connected. The even pads (the row nearer the board) are on the header's outer row.
+- **Socket pads:** J1 pad n sits on header pin n: pad 1 on pin 1 (3.3 V), pad 3 on pin 3 (SDA, GPIO2), pad 5 on
+  pin 5 (SCL, GPIO3), pad 6 on pin 6 (GND); pads 2 and 4 sit on the 5 V pins 2 and 4 and are not connected.
+- **Mirror correction (2026-12-10):** the first upright layout was drawn mirrored. Fitted in the CAD with its
+  socket on pins 1 to 6, its tongue lay over the Pi instead of past the SD-card end, and the pads were wired for
+  the reversed order above (pad 5 on pin 1). The agent mirrored the layout (outline, every part, rotations) so
+  the tongue runs past the SD-card end with the top side facing away from the Pi, rewired J1 pad n to pin n, and
+  routed again: DRC 0 errors, 0 unconnected; ERC 0. Caught before anything was ordered (finding ECR6-32).
 - **Socket body sizes unconfirmed:** JLCPCB gives no drawing for this socket. The layout uses KiCad's generic
   8.51 mm right-angle socket (rows 1.27 and 3.81 mm from the board). Check against the part, or JLCPCB's 3D
   preview, before the housing is fixed. Alternate: CJT A2541HWR-2x3P (C5333425), which has a datasheet.
@@ -41,8 +44,12 @@ connector I can use?" and, on the agent's description of an upright board: "Yeah
   the tongue's bottom edge to 4.5 mm from its top, with the SHT40 low on the tip, below the rising warm air. No
   copper pour on the neck or tongue: four tracks (3.3 V, GND, SDA, SCL) cross the neck; the ground pour stops at
   the block. The board is upright, so air passes both faces. 50 x 20 mm overall.
-- **Housing:** two bays, the Pi bay and the sensor bay, with a wall at the neck, each vented. No new CFD (kc,
-  2026-12-09); TP-002 measures, with the SGP40 heater on and off.
+- **Housing (LSN-A-0001 rev C, kc 2026-12-10: "Yes, build it."):** a vented base LSN-0007 with the Pi on four
+  insert bosses (four M2.5 pan-head screws) and a sensor pod past the SD-card end; a divider between them with a
+  slot for the board's neck, ribs at the pod end for the tongue tip, and two ribs under the lid LSN-0009 either side
+  of the board's top edge. The lid has three countersunk M2.5 screws into inserts and an opening over J2; a small
+  window in the back wall shows D1. About 100 x 40 x 33 mm. No new CFD (kc, 2026-12-09); TP-002 measures, with the
+  SGP40 heater on and off.
 - **Considered and not taken:** the full HAT above (2 x 20 socket, standoffs), the compact 35 x 20 mm board on a
   plate above the Pi (sections below) and the CM0.
 

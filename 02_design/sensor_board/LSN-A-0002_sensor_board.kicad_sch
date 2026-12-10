@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "dce51eab-ccdc-5a29-8b2e-6af5c27bd000")
@@ -23,7 +23,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2dcbe81a-db39-4da9-806d-21f2ae33be8b")
+		(uuid "2855798d-9ecc-4c9f-a552-190a757871dc")
 	)
 	(text "One sensor for each reading, all on one I2C bus (no multiplexer): the rev B sensor set made smaller and cheaper.\nSupply 3.3 V from the controller through the Qwiic cable (J1). Fabricated and assembled by JLCPCB, all parts on the top.\nTemperature and humidity: SHT40 (0x44). Pressure: LPS22HH (0x5C). VOC: SGP40 (0x59). Board ID memory: M24C02 (0x50).\nSpare Qwiic port J2 on the same bus. Pull-ups 4.7 kohm on the board, beside the Raspberry Pi's own 1.8 kohm.\nReference designators kept from the two-sensor draft, so earlier findings still name the right parts."
 		(exclude_from_sim no)
@@ -34,7 +34,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "daa08602-9661-4004-8567-bf3caabd58fc")
+		(uuid "c8a95353-3acf-474f-aba1-67ae61871924")
 	)
 	(sheet
 		(at 30.48 76.2)
@@ -51,9 +51,11 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "3ec1bd50-2202-4b3b-86b6-e3607b3b98a5")
+		(uuid "77302e2a-df7d-43c8-bb76-e6531fca8c7b")
 		(property "Sheetname" "Pi header and power"
 			(at 30.48 75.49 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -63,6 +65,8 @@
 		)
 		(property "Sheetfile" "connectors_power.kicad_sch"
 			(at 30.48 102.21 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -93,9 +97,11 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "955f749a-307b-4fd7-8a5e-43b426562f40")
+		(uuid "c6130ac8-e0aa-43db-a864-cee53e557f1c")
 		(property "Sheetname" "Temperature, humidity and pressure"
 			(at 115.57 75.49 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -105,6 +111,8 @@
 		)
 		(property "Sheetfile" "th_pressure.kicad_sch"
 			(at 115.57 102.21 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -135,9 +143,11 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "441c9001-e3e2-4033-8d32-8c694d09b0a2")
+		(uuid "e0b48b92-627f-41ac-b4cb-4dd90a10143d")
 		(property "Sheetname" "VOC sensor and ID memory"
 			(at 200.66 75.49 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -147,6 +157,8 @@
 		)
 		(property "Sheetfile" "voc_id.kicad_sch"
 			(at 200.66 102.21 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -167,5 +179,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )
