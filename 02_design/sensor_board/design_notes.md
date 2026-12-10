@@ -6,6 +6,36 @@ datasheets below. Not reviewed by a person yet.
 The design is the KiCad project in this folder (`LSN-A-0002_sensor_board.kicad_pro`). The bare PCB
 is LSN-0003 rev A, the assembled board LSN-A-0002 rev A.
 
+## Change of 2026-12-10: a HAT on the Raspberry Pi Zero 2 W
+
+kc, after the compact board: "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability
+with Wi-Fi, on the same chip as the sensor? I would prefer this." The Raspberry Pi CM0 (the Zero 2 W's chip as a
+module) was looked at and not taken: sold only in China, AliExpress from 33 USD, more than a Pi Zero 2 W, and
+hand-soldered. kc then: "So, back to my initial thought: why not just a HAT, but take consideration of heating a
+bit." The enclosure stays required (REQ-007): "Not hard to keep it required; just a thought."
+
+- **The board is a HAT.** A 2 x 20 socket J1 (ECJ-0006, HanElectricity 2541FV-2x20P-B, 8.5 mm tall,
+  through-hole, fitted by JLCPCB on the bottom) plugs onto the Pi Zero 2 W's pre-soldered header (ECM-0004). The
+  Qwiic input, the Qwiic SHIM, the Qwiic cable and the plate are gone. Spare port J2 stays.
+- **Power and bus from the header:** 3.3 V on pins 1 and 17 through F1; SDA pin 3 (GPIO2), SCL pin 5 (GPIO3);
+  GND on all eight ground pins. 5 V, the HAT ID pins 27 and 28 and every other GPIO are not connected. The board's
+  pull-ups R3 and R4 are taken off: the Pi has 1.8 kohm on GPIO2 and GPIO3. The M24C02 stays on the main bus as
+  the board ID memory; it is not the HAT ID EEPROM, so the Pi does not detect the board by itself.
+- **Outline (heat):** a strip over the header and a block over the Pi's camera end, both clear of the Pi's
+  processor so its heat rises freely; then a neck 8 mm wide and 6 mm long where the housing wall is; then the
+  sensor tongue, 19 x 16 mm, past the Pi. The SGP40 (heated, about 9 mW) is at the neck end of the tongue; the
+  SHT40 and LPS22HH are at the tip, behind a slot 1.6 mm wide cut from the tongue's top edge to 4.5 mm from
+  its bottom edge, so heat from the SGP40 and the neck reaches them only through that bridge. No copper pour on
+  the neck or tongue: four tracks (3.3 V, GND, SDA, SCL) cross the neck; the ground pour stops at the block.
+  The board is 85 x 30 mm overall.
+- **Mounting:** two M2.5 holes over the Pi's holes at its camera end, on the 12 mm nylon standoffs HWS-0006
+  already in the library. The header and socket stack to 11 mm (2.5 mm header base, 8.5 mm socket), so on 12 mm
+  standoffs the pins engage about 5 of their 6 mm. That holds; an 11 mm standoff would seat the socket fully.
+- **Housing:** two bays, the Pi bay and the sensor bay, with a wall at the neck, each vented; hang the unit
+  sensor bay down. No new CFD (kc, 2026-12-09); TP-002 measures, with the SGP40 heater on and off.
+- **Considered and not taken this time:** the compact 35 x 20 mm board on a plate above the Pi (sections above)
+  and the CM0.
+
 ## Change of 2026-12-09: one sensor for each reading
 
 The first draft (2026-12-08) carried two sensors of different makes for each reading behind an I2C
