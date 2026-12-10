@@ -13,3 +13,6 @@ __pycache__/
 /builds/*/*_bringup_plot.html
 *.kicad_prl
 *-backups/
+
+# KiCad local history (created when KiCad opens a project)
+.history/
