@@ -1,23 +1,21 @@
-C:\Users\kthch\Documents\github\minimal-qms-hello-pilot-lab-sensor-node\02_design\sensor_board\LSN-A-0002_sensor_board.kicad_pcb
-  180 segments, 0 arcs, 41 vias, 8 routed nets
-  placement: 20 footprints, airwires 209 mm, 17 crossings, 6 decoupling caps (median 2.3 mm, worst 6.7 mm)
-  bottom layer: 32 % of track length, 4 runs over 10 mm
-  critical +3V3: routed 96.1 mm / shortest 77.9 mm = 1.23, 2.3 bends per connection, 10 vias
-  critical /Pi header and power/+3V3_IN: routed 5.1 mm / shortest 4.7 mm = 1.08, 1.0 bends per connection, 0 vias
-  critical /VOC sensor and ID memory/SGP40_VDD: routed 7.2 mm / shortest 7.0 mm = 1.03, 1.0 bends per connection, 2 vias
-  tidy-up, not flagged: short jog 1, redundant vertex 1
+LSN-A-0002_sensor_board.kicad_pcb
+  198 segments, 0 arcs, 57 vias, 8 routed nets
+  placement: 21 footprints, airwires 198 mm, 19 crossings, 6 decoupling caps (median 2.4 mm, worst 4.3 mm)
+  bottom layer: 38 % of track length, 2 runs over 10 mm
+  critical +3V3: routed 99.1 mm / shortest 68.3 mm = 1.45, 2.2 bends per connection, 15 vias
+  critical /Pi header and power/+3V3_IN: routed 9.6 mm / shortest 8.2 mm = 1.17, 4.0 bends per connection, 0 vias
+  critical /VOC sensor and ID memory/SGP40_VDD: routed 7.9 mm / shortest 7.6 mm = 1.04, 1.0 bends per connection, 2 vias
+  tidy-up, not flagged: short jog 1, redundant vertex 2
   decoupling cap far from its pin: 1
-    C11 100n on +3V3: 6.7 mm from U7
-  through-hole pad joined solid to a pour: 1
-    J1: 1 pad(s) on GND
-  acute corner: 1
-    +3V3 F.Cu at (106.40, 95.40) (45 deg)
-  track doubles back on itself: 8
-    +3V3 F.Cu at (119.35, 90.45)
-    I2C_SDA F.Cu at (107.75, 91.80)
-    I2C_SDA F.Cu at (118.60, 90.95)
-    I2C_SCL F.Cu at (117.85, 90.45)
-    I2C_SCL F.Cu at (110.05, 90.20)
-    I2C_SCL F.Cu at (89.00, 96.05)
-    GND F.Cu at (118.10, 90.95)
-    /VOC sensor and ID memory/SGP40_VDD F.Cu at (107.75, 90.20)
+    C7 1u on /VOC sensor and ID memory/SGP40_VDD: 4.3 mm from U5
+  track doubles back on itself: 4
+    +3V3 F.Cu at (116.50, 109.75)
+    I2C_SDA F.Cu at (91.45, 110.80)
+    I2C_SDA F.Cu at (114.50, 115.70)
+    I2C_SDA F.Cu at (83.60, 113.10)
+  acute corner: 2
+    +3V3 F.Cu at (93.75, 110.00) (45 deg)
+    +3V3 F.Cu at (85.40, 113.90) (45 deg)
+  long bottom-layer run: 2
+    GND 19.8 mm from (88.80, 103.90)
+    I2C_SCL 10.6 mm from (83.25, 104.30)
