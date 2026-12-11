@@ -83,6 +83,27 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   Placement, parts, the BOM and the CPL are unchanged, so the quote stands; the new Gerbers are not uploaded yet.
 - **Considered and not taken:** the upright board on a right-angle socket (section below), kept as the record.
 
+## Change of 2026-12-11: a serial number on every board
+
+kc: "Yes, we want barcoding and traceability if it's not too expensive." JLCPCB prints a serial number on
+each board for free (option "2D barcode (Serial Number)", JLCPCB help "How to mark on PCB", updated
+2026-05-21; its order-number marking stopped in May 2026). A 5 x 5 mm QR code fits in one place only, with
+no room for its number under it, so the board takes the number only, which a person can read and copy onto
+the traveller.
+- **Box:** a filled 10 x 2 mm rectangle on the bottom silkscreen at x 104 to 114 mm, y 115.7 to 117.7 mm,
+  centred under `LSN-0003 rev A`, over the bottom ground pour, at least 0.5 mm from every pad, hole and via.
+  JLCPCB prints the number inside it ("Specify Position").
+- **Order setting:** Mark on PCB, 2D barcode (Serial Number): Number only, no prefix (the part number is
+  printed beside it), unique number kept (a random string per order, so a number names its order),
+  incrementing number from 0001, Specify Position. Numbers within an order may skip where boards are
+  scrapped.
+- **Where the number goes:** the traveller (sensor board serial and JLCPCB order), and the ID memory (TP-002
+  step 2). So a board leads to its order by the number on its back or by its ID memory.
+- **Files:** Gerbers re-exported with `kicad-cli pcb export gerbers --no-x2 --subtract-soldermask` and
+  `kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2`
+  (the settings of the 2026-12-10 set); against that set only the bottom silkscreen changed, by the box.
+  DRC 0 unconnected, the 14 footprint-library warnings as before. BOM and CPL unchanged.
+
 ## Change of 2026-12-10: an upright board on the Raspberry Pi Zero 2 W's header
 
 kc, after the compact board: "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability
@@ -268,8 +289,10 @@ again on the day of the order (private add-on, Parts step 3).
   on the 66 x 29 mm board), with a 1.6 mm slot cut through the board between them from one long edge to
   the middle, leaving a bridge for the tracks. No copper
   pour within 2.5 mm of the SHT40 (its datasheet).
-- **ID memory:** the bring-up tool writes the board serial number and revision once; WC is tied
-  low, so writes are always enabled (simplest; the data can be rewritten by the same tool).
+- **ID memory:** the bring-up tool writes one line of text, `LSN-A-0002 rev A <board serial> <order>`:
+  the part number and revision, the JLCPCB serial printed on the board's back, and the JLCPCB order number
+  (TP-002 step 2; 2026-12-11). WC is tied low, so writes are always enabled (simplest; the data can be
+  rewritten by the same tool).
 
 ## Layout and checks (2026-12-09, compact board)
 

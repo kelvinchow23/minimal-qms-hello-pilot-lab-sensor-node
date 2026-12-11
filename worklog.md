@@ -2,6 +2,35 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (serial number on every sensor board, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "The part number and rev should be on the board. And if we're doing something like
+  batch numbers, I wouldn't mind this either, to trace back. Is there something like this that we can trace back to
+  an order?" Then: "That's fine, I missed it. Yes, we want barcoding and traceability if it's not too expensive. Add
+  this to the skill."
+- **Found:** "LSN-0003 rev A" is already on the board's back. JLCPCB's per-board serial ("2D barcode (Serial
+  Number)") is free; its order-number marking stopped in May 2026. A 5 x 5 mm QR code fits in one place only, with
+  no room for its number, so the board takes the number only.
+- **Done (design):**
+  - A filled 10 x 2 mm box on the bottom silkscreen under "LSN-0003 rev A" (design notes, "Change of 2026-12-11").
+    Gerbers re-exported; against the 2026-12-10 set only the bottom silkscreen changed. DRC 0 unconnected, the same
+    14 footprint-library warnings.
+  - Traveller (A04): new fields for the sensor board serial and its JLCPCB order number (`trace_fields` in
+    `steps.json`, read by `build_document.py`).
+  - ID memory: TP-002 step 2, `card_preparation.md`, `bringup.py` and the service guide now write
+    `LSN-A-0002 rev A <board serial> <order>`.
+  - Make-files README: the Mark on PCB setting. Package rebuilt.
+- **Done (purchasing):** JLCPCB cart: new item Y22 with the new Gerbers and the serial option (Number only, no
+  prefix, unique number kept, from 0001, Specify Position); every other setting as Y21; U4 (C5362283) selected by
+  hand again; 143.04 USD before shipping, the same as Y21. Y21 removed from the cart. The five photoreactor items
+  unchanged. Nothing ordered or paid; ordering still waits on G2 (ECR-006).
+- **Done (qms):** playbook PR #45 (kicad-design: leave a box, order the serial, record it) and private playbook
+  PR #31 (the JLCPCB settings). Not merged.
+- **Checks:** parts check 0 errors (parts library main); every CSV, JSON and YAML record parses.
+- **Not checked:** D1's polarity in JLCPCB's preview (still too coarse); JLCPCB's placement check after ordering
+  covers it.
+- **Time:** agent about 0.75 h (0.5 h design, 0.15 h purchasing, 0.1 h qms); human about 0.05 h (design). My reading
+  of the split; correct it if wrong.
+
 ## 2026-12-11 (JLCPCB approved supplier, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Any other certifications on their end?" Then: "OK, yeah, approved and certified. Copy
   their certs and push it, and merge to our lab private."

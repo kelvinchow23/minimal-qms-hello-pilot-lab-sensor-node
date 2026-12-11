@@ -65,11 +65,11 @@ scp bringup.py <user>@<hostname>.local:~
 i2cdetect -y -q 1
 ```
 must list `44` (SHT40), `46` (BMP581), `50` (ID memory) and `59` (SGP40), and nothing else. Then
-read each sensor, write the board's serial number to its ID memory, start
+read each sensor, write the board's part number, revision, serial and order to its ID memory, start
 the log and carry on with TP-002 (A03), which these are steps 1 to 3 of:
 ```
 ~/venv/bin/python bringup.py scan
-~/venv/bin/python bringup.py id --write <board serial>
+~/venv/bin/python bringup.py id --write "LSN-A-0002 rev A <board serial> <order>"
 nohup ~/venv/bin/python bringup.py log --out bringup_<serial>.csv &
 ```
 It writes one reading every 5 s and keeps running after you log out. Stop it with

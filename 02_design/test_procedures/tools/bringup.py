@@ -21,7 +21,8 @@ Install on the unit (Raspberry Pi OS with I2C enabled), once:
 Run:
     ~/venv/bin/python bringup.py scan                         # what answers on the bus
     ~/venv/bin/python bringup.py id                           # read the board ID memory
-    ~/venv/bin/python bringup.py id --write LSN-A-0002-261215A # write it once, then read it back
+    ~/venv/bin/python bringup.py id --write "LSN-A-0002 rev A <board serial> <order>"  # write, read back
+                       # board serial: the JLCPCB number printed on the back; order: the JLCPCB order
     ~/venv/bin/python bringup.py log --out bringup_<serial>.csv              # log every 5 s
     ~/venv/bin/python bringup.py log --out bringup_<serial>.csv --no-voc     # SGP40 not read
     ~/venv/bin/python bringup.py log --out bringup_<serial>.csv --url http://<server>:8080/reading

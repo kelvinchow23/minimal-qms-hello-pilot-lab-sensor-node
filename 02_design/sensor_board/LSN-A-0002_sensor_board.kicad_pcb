@@ -4450,6 +4450,17 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 104 115.7)
+		(end 114 117.7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.SilkS")
+		(uuid "59ee1627-ebdc-41d7-8c66-0c8b31799926")
+	)
 	(gr_arc
 		(start 81 102)
 		(mid 81.292893 101.292893)
