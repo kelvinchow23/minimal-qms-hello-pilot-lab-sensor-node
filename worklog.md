@@ -2,6 +2,19 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (night, fusion-cad rules, ECR-006): plate-resort agent (agent, Claude Code / Claude Opus 5.5), at kc's request; recorded by design-agent
+- **Changed (reported by the plate-resort session, checked in Fusion):** playbook PR #41 (merged) adds two
+  fusion-cad rules: only bodies visible on save, and folders named by PN and name. Applied to LSN: the Fusion folder
+  `LSN- Lab Sensor Node` renamed `LSN-A-0001 Lab sensor node`; LSN-0001 Base v10, LSN-0002 Lid v9, LSN-A-0002 Sensor
+  board v12 and LSN-A-0001 v53 re-saved with sketches, construction geometry, origins and joints hidden. No
+  geometry change; no references updated (v53 still takes LSN-0001 v9, LSN-0002 v8 and LSN-A-0002 v11).
+- **Not yet in the records:** the BOM, make files, steps and traveller still cite v9, v8 and v52. Before the G2
+  milestones, the exports must come from the latest versions (fusion-cad, releasing, step 5): update the references
+  in LSN-A-0001, re-export and change the cited versions, or kc decides otherwise.
+- **Still open:** LSN keeps its own `OTS parts` subfolder (older layout); the skill moves those designs to the shared
+  `OTS library` folder when no build is in progress. Not touched.
+- **Time:** agent about 0.1 h (qms; the plate-resort session's estimate); human none.
+
 ## 2026-12-10 (evening, later, rebuild in the original designs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "So it should not have gone into Obsolete, the previous version. We should have just
   built off that one and continued the design history for the new base. Is it possible to continue that design
