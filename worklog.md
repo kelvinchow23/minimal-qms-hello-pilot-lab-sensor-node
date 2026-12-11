@@ -29,6 +29,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Not checked:** D1's polarity in JLCPCB's preview (still too coarse); JLCPCB's placement check after ordering
   covers it.
 - **Merge (kc, quoted):** "Merge both", answering whether to merge playbook #45 and private playbook #31.
+  Both merged 2026-12-11: playbook #45 (8f9e6d7), private playbook #31 (2ab1353).
 - **Time:** agent about 0.75 h (0.5 h design, 0.15 h purchasing, 0.1 h qms); human about 0.05 h (design). My reading
   of the split; correct it if wrong.
 
