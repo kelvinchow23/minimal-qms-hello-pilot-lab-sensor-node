@@ -67,7 +67,7 @@
   verified_by: "A04 first-unit check: assembled unit within the REQ-007 limit (calipers)"
   item: hardware
   result: not verified (ECR-006)
-  result_note: "Rev B: pass, measured with calipers EQ-002, first unit. Rev C design (ECR-006): 90.5 x 36 x 28.5 mm in the CAD (vented housing with lid and the sensor board as a HAT, LSN-A-0001 v51); to measure on the first rev C unit"
+  result_note: "Rev B: pass, measured with calipers EQ-002, first unit. Rev C design (ECR-006): 90.5 x 36 x 28.5 mm in the CAD (vented housing with lid and the sensor board as a HAT, LSN-A-0001 v52); to measure on the first rev C unit"
   evidence: builds/B001/traveller_unit1.csv
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to a first-unit check."
 - id: REQ-008

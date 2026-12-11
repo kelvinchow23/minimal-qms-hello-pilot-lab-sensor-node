@@ -2,6 +2,25 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening, later, rebuild in the original designs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "So it should not have gone into Obsolete, the previous version. We should have just
+  built off that one and continued the design history for the new base. Is it possible to continue that design
+  timeline?" Then: "I'm going home shortly, but you need to put this into minimalQMS, these rules. Please do that
+  first before rebuilding. We need to rebuild, absolutely."
+- **Rules first:** rulebook PR #86 (SOP-002 section 4: a custom part redesigned with its assembly takes a new
+  revision; decide revision or new PN with the approver before the design starts; a revision is drawn in the existing
+  CAD design) and playbook PR #40 (fusion-cad Files and folders rules 5 to 7). Neither merged. Finding Q52 updated.
+- **Fusion:** rev A designs moved back from `Obsolete` and renamed `LSN-0001 Base` and `LSN-0002 Lid`; the rev C
+  models renamed `OBSOLETE LSN-0007 Base` and `OBSOLETE LSN-0009 Lid` and moved to `Obsolete` (never released).
+  Rev B rebuilt in each original design, after rev A and its milestones: LSN-0001 Base v9 (54 timeline items, 219
+  faces, 16.26 cm3) and LSN-0002 Lid v8 (32 items, 107 faces, 7.348 cm3), the same as the rev C models; sketches
+  fully constrained, timeline healthy, root components now `LSN-0001 Base` and `LSN-0002 Lid`. LSN-A-0001 v52:
+  components re-inserted at v9 and v8 and re-jointed (8 joints, 2 rigid groups, base grounded), timeline healthy,
+  nothing hidden. Make files re-exported (STLs identical; f3d and assembly STEP new). Version numbers in the BOM,
+  steps, make-files README, notes, REQ-007 note and DEV-004 updated; package rebuilt.
+- **Time:** agent about 0.8 h (qms 0.3 h for the two rule PRs, design 0.4 h, documentation 0.1 h); human about
+  0.05 h. The rules are minimalQMS work, under `qms`; my reading.
+
 ## 2026-12-10 (evening, design, renumbering, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "It really should just be a rev of the first sensor pod, rev B, for the housing lid and
   base." Asked "Keep LSN-0007 and LSN-0009, or make the base and lid LSN-0001 and LSN-0002 rev B with a deviation?":
