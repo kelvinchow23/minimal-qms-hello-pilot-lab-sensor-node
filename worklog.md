@@ -2,6 +2,19 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (JLCPCB approved supplier, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Any other certifications on their end?" Then: "OK, yeah, approved and certified. Copy
+  their certs and push it, and merge to our lab private."
+- **Done (purchasing):** JLCPCB added to the lab's `suppliers.csv`.
+  - Approved 2026-12-11, basis `certified` on ISO 9001:2015 (CQC 00125Q36357R2M/4403, Shenzhen JLC Technology
+    Group, expires 2028-09-25).
+  - Also saved: IATF 16949:2016 (Intertek, to 2029-02-11) and ISO 13485:2016 (to 2029-03-24) for its Zhuhai board
+    factory, ISO 14001:2015, UL E479892, the RoHS declaration and the REACH report.
+  - All downloaded from https://jlcpcb.com/certifications, in `suppliers_evidence/` with a summary; not yet
+    confirmed with the certification bodies.
+  - Lab-private PR #8.
+- **Time:** agent about 0.25 h (purchasing); human about 0.05 h (purchasing).
+
 ## 2026-12-11 (part numbers renumbered, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Renumber LSN; it's simple." Then: "There should be a rule of an instant merge after
   updating the parts library; add it to the playbook. We should not be concerned of overloading the parts list."
