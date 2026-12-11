@@ -2,6 +2,13 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (pooled order needs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), asked by the pooled-order session
+- **Changed:** the lab repository's pooled order `purchasing/pooled/2026-12/needs/lsn.csv` (not committed; the
+  pooled-order session holds that branch) rewritten from the rev C BOM for 5 units at full quantity, no stock netted:
+  ECM-0004 5, ECX-0001 5, ECP-0001 5, ECJ-0008 5, HWN-0007 10, HWB-0003 10, HWS-0006 5. The JLCPCB board LSN-A-0002
+  is left out (its own PCBA order). Every line waits on the PR #45 approval; nothing is ordered (G2 not passed).
+- **Time:** agent about 0.05 h (purchasing); human none.
+
 ## 2026-12-10 (night, versions brought up to date, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc:** "Yes, update now" (to bringing the records up to the re-saved Fusion versions).
 - **Done:** LSN-A-0001 v54 takes LSN-0001 Base v10, LSN-0002 Lid v9 and LSN-A-0002 Sensor board v12 (timeline
