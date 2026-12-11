@@ -1643,7 +1643,7 @@
 				)
 			)
 		)
-		(property "PN" "ECJ-0005"
+		(property "PN" "ECJ-0014"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2188,7 +2188,7 @@
 				)
 			)
 		)
-		(property "PN" "ECS-0001"
+		(property "PN" "ECS-0004"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

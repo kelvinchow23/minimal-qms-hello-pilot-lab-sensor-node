@@ -97,7 +97,7 @@ be on the top 6 or so pins, kind of like the Qwiic SHIM. We can use the other mo
 Sorry, I should really give you more context first. Otherwise it looks fine." Then: "Is there not like a 90 degree
 connector I can use?" and, on the agent's description of an upright board: "Yeah, redo it with this."
 
-- **The board stands upright on header pins 1 to 6.** A right-angle 2 x 3 socket J1 (ECJ-0007, Hong Cheng
+- **The board stands upright on header pins 1 to 6.** A right-angle 2 x 3 socket J1 (ECJ-0016, Hong Cheng
   HC-PM254-8.5H-2x3PW-02A, 8.5 mm long, through-hole, fitted by JLCPCB on the bottom side) plugs onto pins 1 to 6
   of the Pi Zero 2 W's pre-soldered header (ECM-0004). The board's bottom edge is the socket's mating face, resting
   on the header's plastic base; the bottom side faces the Pi and the board lies along the Pi's header edge,

@@ -2,6 +2,30 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (part numbers renumbered, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Renumber LSN; it's simple." Then: "There should be a rule of an instant merge after
+  updating the parts library; add it to the playbook. We should not be concerned of overloading the parts list."
+  Then: "This one's different. I used to just have a shared spreadsheet where anyone would just add parts to it with
+  a link to the supplier info. It's not something that needs to be well protected; it's just cross-referencing
+  supplier info with an internal number to reference."
+- **Found:** the LSN library branch (`parts/lsn-sensor-board`, PR #36) and the plate resort's (`parts/pst-g2`, PR #42)
+  both took ECJ-0005, ECJ-0006, ECJ-0007, ECS-0001 and HWB-0037. Also, not LSN's: `parts/pst-g2` and
+  `parts/photoreactor-fans` both took ECJ-0012.
+- **Done (design):** LSN's parts renumbered on PR #36 (commit e3cf182) to the next free numbers across every branch:
+  ECJ-0005 to ECJ-0014 (Qwiic connector J2), ECJ-0006 to ECJ-0015, ECJ-0007 to ECJ-0016, ECS-0001 to ECS-0004
+  (polyfuse F1), HWB-0037 to HWB-0038. Sensor-board BOM, schematic and board PN fields, design notes and the
+  schematic PDFs (fab and make files) updated; package rebuilt. ERC 0; DRC 14 footprint-library warnings, 0
+  unconnected, as before. HWB-0037 is off the LSN BOM; the closed finding ECR6-8 and older worklog lines keep the old
+  number as written. The JLCPCB cart files carry no PNs, so the cart item is unchanged.
+- **Done (qms):** the rule, as kc put it: a new OTS part goes straight onto the library's `main`, with no PR.
+  - Rulebook PR #87: SOP-002 section 5, SOP-001 section 6, AGENTS.md hard rule 1, CHANGELOG.
+  - Playbook PR #43: purchasing skill, with pointers in fusion-cad, kicad-design and onshape-cad.
+  - Parts-library PR #45: its AGENTS.md and README.
+  - Marking a part obsolete still follows SOP-001 (recommendation in #87).
+- **Next:** once #87 is merged, push the LSN parts straight to the library's `main` (PR #36's content). The
+  private library's AGENTS.md needs the same line.
+- **Time:** agent about 0.6 h (qms 0.35 h, design 0.25 h); human about 0.05 h (qms).
+
 ## 2026-12-11 (JLCPCB cart, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** on the nylon screw: "Metal is fine, actually; not ideal. Don't change anything." So
   HWB-0003 (steel) stays on the BOM. Then: "Also try to create the JLCPCB order now. I have another project with

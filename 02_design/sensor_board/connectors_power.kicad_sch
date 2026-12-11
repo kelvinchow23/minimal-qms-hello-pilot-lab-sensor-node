@@ -1837,7 +1837,7 @@
 				(hide yes)
 			)
 		)
-		(property "PN" "ECS-0001"
+		(property "PN" "ECS-0004"
 			(at 73.66 38.1 90)
 			(effects
 				(font
@@ -3137,7 +3137,7 @@
 				(hide yes)
 			)
 		)
-		(property "PN" "ECJ-0005"
+		(property "PN" "ECJ-0014"
 			(at 182.88 63.5 0)
 			(effects
 				(font
