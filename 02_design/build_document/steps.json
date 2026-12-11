@@ -372,7 +372,7 @@
   "The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",
   "The microSD card comes out and goes back in with the lid and sensor board off, through the divider opening (finding ECR6-38)",
   "A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5)",
-  "With the board screwed to the standoff, the socket is on pins 1 to 6 with a gap of about 1 mm to the header's base (Sullins drawing 10492: body 8.50 mm; CAD: pins 5 mm in), and the board clears the lid",
+  "With the board screwed to the standoff, the socket is on pins 1 to 6 with a gap of about 1 mm to the header's base (Samtec SSQ print: body 8.51 mm; CAD: pins 5 mm in), and the board clears the lid",
   "The Pi's green light or the sensor board's power light is seen from outside"
  ]
 }

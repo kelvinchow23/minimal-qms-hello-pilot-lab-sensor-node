@@ -20,7 +20,7 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   (BST-BMP581-DS004): 10 pads 0.3 x 0.375 mm, one solder-mask opening round all of them, as Bosch draws it.
   The SHT40 and SGP40 stay.
 - **The board is a HAT, flat above the Pi** on header pins 1 to 6: a straight 2 x 3 socket J1 (ECJ-0008,
-  Sullins PPTC032LFBN-RC, DigiKey) on the bottom, pad n on header pin n (1 3.3 V, 3 SDA, 5 SCL, 6 GND; 2 and 4,
+  Samtec SSQ-103-01-T-D, Mouser; until 2026-12-11 the Sullins PPTC032LFBN-RC) on the bottom, pad n on header pin n (1 3.3 V, 3 SDA, 5 SCL, 6 GND; 2 and 4,
   the 5 V pins, not connected). One M2.5 hole MP1 over the Pi's pin-1 corner hole: a 12 mm nylon standoff
   HWS-0006 goes through the Pi into the base insert, and an M2.5 x 6 screw HWB-0003 holds the HAT on its top.
   Board top 1.8 mm below the lid lip.
@@ -38,6 +38,13 @@ who fits the socket: "Yeah, leave J1 off; we can buy this."
   6.0 mm, and the 1 mm takes up the socket's and header's tolerances, so the socket never fights the standoff.
   Soldered on the Pi with the socket pushed down onto the base, its tails would show only about 0.6 mm above the
   board (finding ECR6-44).
+  **Socket changed to Samtec SSQ-103-01-T-D (2026-12-11; kc: "Makes sense, add the Samtec one," so it can come
+  from Mouser):** Samtec drawing SSQ-1XX rev BH and the SSQ through-hole catalog page: body .335 in [8.51 mm],
+  lead style -01 tail .104 in [2.64 mm], insertion depth .145 to .250 in [3.68 to 6.35 mm], -55 to 105 °C with tin.
+  The body is 0.01 mm taller than the Sullins part, so the stack above holds: with the socket flush under the board,
+  the pins go 5.0 mm in (inside 3.68 to 6.35) and the tails stand about 1.1 mm above the board top, below the lid
+  lip at 1.8 mm. The -03 tail (10.00 mm) would hit the lid. Soldering on the Pi is now ruled out outright: seated on
+  the header's base, the shorter tail would not come through the board.
 - **J1 is not fitted by JLCPCB.** The builder buys it and solders it (kc, above): every JLCPCB part is on the
   top side, so the order is single-sided Standard PCBA with no hand-soldering fee. `jlc.py` leaves out every
   line whose supplier is not JLCPCB and names it ("fitted by hand"). J1's pads join the ground pour through

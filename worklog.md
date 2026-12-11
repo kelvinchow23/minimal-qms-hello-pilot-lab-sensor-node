@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (socket J1 to Samtec, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** relayed by the pooled-order session: "Makes sense, add the Samtec one." Then here: "I
+  downloaded the Samtec model in a zip in my Downloads; please update that. Maybe a new part number? Or replace the
+  existing one and remove it, since we never used the other one."
+- **Checked:** Samtec SSQ-103-03-T-D (first on Mouser) has a 10.00 mm tail and would hit the lid; SSQ-103-01-T-D
+  (2.64 mm tail) fits (design notes). Mouser 200-SSQ10301TD, 1.30 CAD, stock per the pooled-order session.
+- **Done:** ECJ-0008 replaced in place (it was only on the unmerged parts-library branch, PR #36, and never
+  bought): Samtec SSQ-103-01-T-D, Mouser, model `supplier`. Samtec STEP uploaded to `OTS library/ECJ` as
+  `ECJ-0008 Socket header 2x3 Samtec` (top product renamed first; Part Number read back; v2); private models.csv
+  row in parts-library-private PR #13. BOM B4, sensor-board BOM J1, design notes, step 4 check, AN-001 (J1 now rated
+  -55 to 105 °C) updated; package rebuilt. Findings ECR6-37 and ECR6-42 now have their data; left for kc.
+- **Found:** the plate-resort branch `parts/pst-g2` (PR #42) and this project's `parts/lsn-sensor-board` (PR #36)
+  both allocate ECJ-0005 to ECJ-0007, and Fusion's `OTS library/ECJ` already holds plate-resort designs under
+  ECJ-0005 to 0007. One branch must renumber before both merge. Not changed; for kc.
+- **Time:** agent about 0.5 h (part_selection 0.3 h, documentation 0.2 h); human about 0.05 h.
+
 ## 2026-12-11 (pooled order needs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), asked by the pooled-order session
 - **Changed:** the lab repository's pooled order `purchasing/pooled/2026-12/needs/lsn.csv` (not committed; the
   pooled-order session holds that branch) rewritten from the rev C BOM for 5 units at full quantity, no stock netted:
