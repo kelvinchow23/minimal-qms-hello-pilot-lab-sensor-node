@@ -145,7 +145,7 @@ Buildability check in CAD (agent, from LSN-A-0001 v49; nothing tried on a part y
 | Size | 94.5 x 39.6 x 33.6 mm: 5.5 mm inside the REQ-007 length limit |
 | Service | The lid unsnaps by hand, then the board lifts straight off the header; the SD card through the end opening |
 
-## Rev C: base and lid renumbered (2026-12-10, agent, Fusion LSN-A-0001 v52; deviation DEV-004)
+## Rev C: base and lid renumbered (2026-12-10, agent, Fusion LSN-A-0001 v52 and v54; deviation DEV-004)
 
 kc: "It really should just be a rev of the first sensor pod, rev B, for the housing lid and base." So the base
 LSN-0007 is LSN-0001 rev B and the lid LSN-0009 is LSN-0002 rev B, although they do not fit rev A (DEV-004, open
@@ -159,6 +159,11 @@ as `OBSOLETE LSN-0007 Base` and `OBSOLETE LSN-0009 Lid`. LSN-A-0001 v52 takes v9
 no geometry changed, so the step pictures (from v50) stand. Make files re-exported from v9, v8 and v52 (the STLs are
 byte for byte the same); the STEP names the parts LSN-0001 and LSN-0002, and the root components are now named
 `LSN-0001 Base` and `LSN-0002 Lid` (finding Q52).
+
+The same night the plate-resort session applied two new fusion-cad rules (playbook PR #41): only bodies visible on
+save, and the Fusion folder named `LSN-A-0001 Lab sensor node`. That re-saved LSN-0001 Base as v10, LSN-0002 Lid as
+v9 and LSN-A-0002 Sensor board as v12, with no geometry change. LSN-A-0001 v54 takes those versions, and the make files
+and the assembly STEP were exported again from v10, v9 and v54.
 
 ## Record
 

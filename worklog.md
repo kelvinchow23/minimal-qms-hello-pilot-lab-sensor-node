@@ -2,6 +2,13 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (night, versions brought up to date, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc:** "Yes, update now" (to bringing the records up to the re-saved Fusion versions).
+- **Done:** LSN-A-0001 v54 takes LSN-0001 Base v10, LSN-0002 Lid v9 and LSN-A-0002 Sensor board v12 (timeline
+  healthy, 8 joints healthy, nothing hidden). Base and lid STL and f3d and the assembly STEP exported again from v10,
+  v9 and v54. BOM, steps, make-files README, design notes, REQ-007 note and DEV-004 cite them; package rebuilt.
+- **Time:** agent about 0.2 h (design 0.1 h, documentation 0.1 h); human about 0.01 h.
+
 ## 2026-12-10 (night, fusion-cad rules, ECR-006): plate-resort agent (agent, Claude Code / Claude Opus 5.5), at kc's request; recorded by design-agent
 - **Changed (reported by the plate-resort session, checked in Fusion):** playbook PR #41 (merged) adds two
   fusion-cad rules: only bodies visible on save, and folders named by PN and name. Applied to LSN: the Fusion folder
