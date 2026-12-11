@@ -26,6 +26,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   private library's AGENTS.md needs the same line.
 - **Merge (kc, 2026-12-11, quoted):** "Merge all four", answering "Merge rulebook #87, playbook #43 and
   parts-library #45 and #36?"
+- **Merged** 2026-12-11: rulebook #87, playbook #43, parts-library #45, then #36 (marked ready from draft first). The
+  library's check on `main`: 108 parts, 0 errors; LSN's BOM checks against it with no LSN errors.
 - **Time:** agent about 0.6 h (qms 0.35 h, design 0.25 h); human about 0.05 h (qms).
 
 ## 2026-12-11 (JLCPCB cart, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
