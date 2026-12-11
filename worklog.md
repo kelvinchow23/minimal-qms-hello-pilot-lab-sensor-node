@@ -2,6 +2,24 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11 (JLCPCB cart, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** on the nylon screw: "Metal is fine, actually; not ideal. Don't change anything." So
+  HWB-0003 (steel) stays on the BOM. Then: "Also try to create the JLCPCB order now. I have another project with
+  projects in the cart; please add on to it and save."
+- **Done:** LSN-A-0002 rev A (Gerbers LSN-0003 rev A, JLC BOM and CPL rev A) quoted and saved to kc's JLCPCB cart
+  as item Y21, beside the five photoreactor items, which were not touched. Settings as the make-files README:
+  2 layers, 37 x 21 mm, 1.6 mm FR-4, green, ENIG, 1 oz, tented vias, Standard PCBA top side, rails by JLCPCB,
+  Confirm Parts Placement Yes, quantity 5, assembly 3 to 4 days. Quote: PCB 21.20 USD, PCBA 121.84 USD, total
+  143.04 USD before shipping (the 2026-12-10 quote was 142.61). All 11 BOM lines matched and in stock; U4 (BMP581,
+  C5362283) came in unselected at quantity 0 and was selected by hand (JLCPCB flags it as hard to process and reviews
+  it after the order). Customs description: Temperature Sensor, HS 902590. Not checked out, not paid: the order
+  waits on the PR #45 (G2) approval.
+- **Unsure:** the placement preview was too coarse to confirm D1's polarity; U7 and U2 pin 1 and J2's opening look
+  right. JLCPCB's placement confirmation (within 72 hours of ordering) is where kc checks it.
+- **Blocked:** JLCPCB is not in the lab's approved suppliers list; it is added before the first order is paid.
+- **Also:** make-files README cites LSN-0001 Base v10 and LSN-0002 Lid v9 for the f3d backups; package rebuilt.
+- **Time:** agent about 0.4 h (purchasing); human about 0.05 h (purchasing).
+
 ## 2026-12-11 (socket J1 to Samtec, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** relayed by the pooled-order session: "Makes sense, add the Samtec one." Then here: "I
   downloaded the Samtec model in a zip in my Downloads; please update that. Maybe a new part number? Or replace the
