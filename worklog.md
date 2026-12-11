@@ -24,6 +24,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   - Marking a part obsolete still follows SOP-001 (recommendation in #87).
 - **Next:** once #87 is merged, push the LSN parts straight to the library's `main` (PR #36's content). The
   private library's AGENTS.md needs the same line.
+- **Merge (kc, 2026-12-11, quoted):** "Merge all four", answering "Merge rulebook #87, playbook #43 and
+  parts-library #45 and #36?"
 - **Time:** agent about 0.6 h (qms 0.35 h, design 0.25 h); human about 0.05 h (qms).
 
 ## 2026-12-11 (JLCPCB cart, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
