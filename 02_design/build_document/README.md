@@ -123,6 +123,48 @@ step pictures). Whether to do that, or fit the nylon screw at the next build, is
 Checked: `build_document.py` ran (every BOM line used once by the steps); the A02 zip holds the plate, both STLs,
 both `.f3d` and the STEP; `check.py --repo`: see the worklog.
 
+## Rev C: change request ECR-006 (2026-12-10, agent, Fusion LSN-A-0001 v49; draft, not approved)
+
+Rev C is a new housing: the vented base LSN-0007 with the Pi on two screws into inserts and a sensor pod past the
+SD-card end, the snap-on lid LSN-0009, and the sensor board LSN-A-0002 (44 x 20 mm) standing upright on the Pi's GPIO pins 1 to 6 on
+a right-angle socket (kc, 2026-12-10: "Yes, build it."). The tray, body and lid drafts (LSN-0004 to LSN-0006) and
+the stacked housing's plate LSN-0008 were never released. The rev C instruction (`steps.json`) has 6 steps; its parts
+are A1 base, A2 lid, A3 sensor board, B1 Pi, B2 SD card, B3 wall supply, H1 M2.5 insert (2), H2 M2.5 x 6 pan head
+(2, Pi). The lid snaps on (kc, 2026-12-10): no lid hardware.
+
+Buildability check in CAD (agent, from LSN-A-0001 v49; nothing tried on a part yet):
+
+| Check | Result |
+|---|---|
+| Every part held | Pass: the base grounded, every other part on joints; interference only where intended (the two inserts' press fit) |
+| Insert tool access | Pass if the tool is at most 9 mm wide over the 26 mm above the tip: each Pi boss stands 4.5 mm from two walls, 25.1 mm down. Two inserts only, in diagonal bosses |
+| Order | The Pi screws go in before the board (the board stands over the back of the Pi); the board before the lid (the lid ribs hold its top edge) |
+| Sensor board | Lowered straight down: its neck into the divider slot, its tip between the pod ribs, the socket onto pins 1 to 6. One way only. The slots and lid ribs leave 0.55 mm each side, with lead-in chamfers, for a board that leans up to about 1.5 degrees on its socket. Socket body sizes unconfirmed (finding ECR6-30; first-unit check) |
+| SD card | Through the end opening below the pod, after the Pi is in (step 3). Unconfirmed: first-unit check |
+| Fastening | Pi: two pan-head screws from the open top, Phillips #1. Lid: snaps on, four bumps into grooves in the base walls, as rev B; no tool (finding ECR6-34) |
+| Size | 94.5 x 39.6 x 33.6 mm: 5.5 mm inside the REQ-007 length limit |
+| Service | The lid unsnaps by hand, then the board lifts straight off the header; the SD card through the end opening |
+
+## Rev C: base and lid renumbered (2026-12-10, agent, Fusion LSN-A-0001 v52 and v54; deviation DEV-004)
+
+kc: "It really should just be a rev of the first sensor pod, rev B, for the housing lid and base." So the base
+LSN-0007 is LSN-0001 rev B and the lid LSN-0009 is LSN-0002 rev B, although they do not fit rev A (DEV-004, open
+until approved with ECR-006). The first pass (v51) renamed the rev C designs and moved the rev A designs to
+`Obsolete`; kc: "It should not have gone into Obsolete, the previous version. We should have just built off that one
+and continued the design history for the new base." So the rev A designs are back as `LSN-0001 Base` and
+`LSN-0002 Lid`, and rev B is rebuilt in each of them, after the rev A versions and their milestones: LSN-0001 Base
+v9 (rev A is v8) and LSN-0002 Lid v8 (rev A is v7), the same geometry as the rev C models (volume, faces and
+bounding box checked), every sketch fully constrained, the timeline healthy. The rev C models are retired unreleased
+as `OBSOLETE LSN-0007 Base` and `OBSOLETE LSN-0009 Lid`. LSN-A-0001 v52 takes v9 and v8, re-inserted and re-jointed;
+no geometry changed, so the step pictures (from v50) stand. Make files re-exported from v9, v8 and v52 (the STLs are
+byte for byte the same); the STEP names the parts LSN-0001 and LSN-0002, and the root components are now named
+`LSN-0001 Base` and `LSN-0002 Lid` (finding Q52).
+
+The same night the plate-resort session applied two new fusion-cad rules (playbook PR #41): only bodies visible on
+save, and the Fusion folder named `LSN-A-0001 Lab sensor node`. That re-saved LSN-0001 Base as v10, LSN-0002 Lid as
+v9 and LSN-A-0002 Sensor board as v12, with no geometry change. LSN-A-0001 v54 takes those versions, and the make files
+and the assembly STEP were exported again from v10, v9 and v54.
+
 ## Record
 
 Record the build in `builds/B00n/` (SOP-006). Note any step that could not be followed as

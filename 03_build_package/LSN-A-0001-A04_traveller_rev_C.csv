@@ -1,0 +1,42 @@
+Title,Build traveller (one per unit)
+Document no.,LSN-A-0001-A04
+Rev,C
+Assembly name,Lab Sensor Node
+Assembly no.,LSN-A-0001
+Status,Draft for approval
+Date,2026-12-10
+Approval,"Rev A: approved for build DR-003, kc 2026-11-27; released DR-004, kc 2026-12-04, after build B001. Rev B: change request ECR-005, approved and released by kc 2026-12-07. Rev C: change request ECR-006, not yet approved (pull request #45)"
+Design source,Fusion LSN-A-0001 v54
+
+serial_number,
+build_number,
+built_from_git_commit,
+built_from_cad,
+sensor_board_serial,
+sensor_board_order,
+assembled_by,
+date,
+build_complete_signature,
+
+stage,check_pass_if,pass_fail,initials,date,comments,nc
+Step 1,Both inserts flush and square; walls beside the bosses not melted or marked,,,,,
+Step 2,Pi flat on all 4 bosses; mini-HDMI and both micro-USB seen through the front openings; screw snug; standoff upright and tight,,,,,
+Step 3,Card fully home in the Pi,,,,,
+Step 4,"6 shiny joints, no bridges; meter: no beep 2 to 6 or 4 to 6, no steady beep 1 to 6; the socket square to the board, its body flat against the underside",,,,,
+Step 5,Board flat on the standoff; socket straight on pins 1 to 6; no pin bent,,,,,
+Step 6,Lid flat on the base all round and clicked home at all 4 snaps; J2 seen through the lid opening,,,,,
+Step 7,Sensor board's power light seen through the small hole in the lid; TP-002 step 1 finds every sensor,,,,,
+Final,Pi screw and sensor-board screw snug; standoff tight; lid clicked home all round,,,,,
+Final,"Card fully home; sensor board flat on the standoff, socket soldered (6 joints)",,,,,
+Final,"Label applied: serial number and ""Monitoring only""",,,,,
+First unit only,"Assembled unit within 100 × 50 × 50 mm, measured with the calipers (equipment EQ-002) (REQ-007; CAD: 90.5 × 36 × 28.5 mm, LSN-A-0001 v54)",,,,,
+First unit only,UL or CSA mark on the wall supply (REQ-005),,,,,
+First unit only,"The lid snaps on and comes off by hand without cracking the lip, and stays on when the unit is lifted by it (finding ECR6-34)",,,,,
+First unit only,"The microSD card comes out and goes back in with the lid and sensor board off, through the divider opening (finding ECR6-38)",,,,,
+First unit only,A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5),,,,,
+First unit only,"With the board screwed to the standoff, the socket is on pins 1 to 6 with a gap of about 1 mm to the header's base (Samtec SSQ print: body 8.51 mm; CAD: pins 5 mm in), and the board clears the lid",,,,,
+First unit only,The Pi's green light or the sensor board's power light is seen from outside,,,,,
+TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x44, 0x46, 0x50 and 0x59 on the bus, nothing else; ID memory written (part number, revision, serial, order) and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (BMP581), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded; Full procedure in A03",,,,,
+
+notes,
+photos,

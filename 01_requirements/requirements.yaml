@@ -24,12 +24,12 @@
 # ---- Hardware requirements: in scope of the LSN-A-0001 rev A release ---------------------------------------
 - id: REQ-001
   statement: "The unit measures air temperature, relative humidity, barometric pressure and a VOC (volatile organic compound) air quality index."
-  source: "internal (kc, 2026-11-23; ECR-001 added light, ECR-002 replaced it with VOC: kc, \"this is a more relevant sensor than the light\")"
+  source: "internal (kc, 2026-11-23; ECR-001 added light, ECR-002 replaced it with VOC: kc, \"this is a more relevant sensor than the light\"). ECR-006 added a second sensor of a different make for each reading (kc, 2026-12-08) and took it out again before anything was ordered, back to the rev B wording (kc, 2026-12-09: \"Yeah, I feel redundancy isn't needed at all. Maybe we should just change the scope, have a cheaper sensor (that is on par with the Qwiic level) to see how much scaling helps with price/size. That should be the scope of this iteration. Do the same thing but more optimized, no change in requirements.\")"
   verification: test
   verified_by: "TP-002 (hardware bring-up: sensors found, readings)"
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Both units, TP-002 steps 1 to 3"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, both units, TP-002 steps 1 to 3. To verify again on the ECR-006 unit"
   evidence: builds/B001/test_results.csv
 - id: REQ-003
   statement: "Readings respond to real changes, for relative monitoring: with a hand held over the sensor vents for about a minute, temperature, relative humidity and the VOC index each rise visibly in the log, and fall back toward their earlier values after the hand is taken away; pressure is within ±5 hPa of a nearby public weather station, compared at the same altitude (station or sea-level pressure). No absolute accuracy is claimed for temperature, humidity or the VOC index."
@@ -37,8 +37,8 @@
   verification: test
   verified_by: TP-002
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Both units, TP-002 as changed by ECR-004; the first results against the stricter G2 limits failed and are kept (DEV-001)"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, both units, TP-002 as changed by ECR-004; the first results against the stricter G2 limits failed and are kept (DEV-001). To verify again on the ECR-006 unit"
   evidence: builds/B001/test_results.csv
 - id: REQ-005
   statement: "The unit runs from wall (mains) power through a plug-in supply that is CSA or UL listed, and has no battery. The type of supply, connector, voltage and maximum current are chosen in design."
@@ -61,23 +61,23 @@
   result_note: "By analysis of component ratings, at G2"
   evidence: 02_design/test_procedures/AN-001.md
 - id: REQ-007
-  statement: "An enclosure holds all boards and cables so the unit can be picked up and moved as one piece, with the sensors open to room air. The assembled unit fits within 100 x 100 x 100 mm."
-  source: "internal (kc, 2026-11-23; size kc, 2026-11-24)"
+  statement: "An enclosure holds all boards and cables so the unit can be picked up and moved as one piece, with the sensors open to room air. The assembled unit fits within 100 x 50 x 50 mm."
+  source: "internal (kc, 2026-11-23; size kc, 2026-11-24; ECR-006, kc 2026-12-08: \"Size, we can say we want it smaller, like half the length or something. Maybe we can redesign it a bit and shrink it based on initial sizing of PCB.\" and, for the limit: \"Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can always go smaller; this is just the upper bound limit.\")"
   verification: inspection
-  verified_by: "A04 first-unit check: assembled unit within 100 x 100 x 100 mm (calipers)"
+  verified_by: "A04 first-unit check: assembled unit within the REQ-007 limit (calipers)"
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Measured with calipers EQ-002, first unit"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, measured with calipers EQ-002, first unit. Rev C design (ECR-006): 90.5 x 36 x 28.5 mm in the CAD (vented housing with lid and the sensor board as a HAT, LSN-A-0001 v54); to measure on the first rev C unit"
   evidence: builds/B001/traveller_unit1.csv
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to a first-unit check."
 - id: REQ-008
-  statement: "The unit is assembled from off-the-shelf boards with no custom PCB and no soldering."
-  source: "internal (kc, 2026-11-23; no soldering kc, 2026-11-24)"
+  statement: "The builder assembles the unit with hand tools: plugging in and screwing down parts, and at most hand-soldering through-hole connectors. No surface-mount soldering; every surface-mount part arrives fitted."
+  source: "internal (kc, 2026-11-23; no soldering kc, 2026-11-24). Reworded by ECR-006, kc 2026-12-08: \"REQ-008 should never have been there. It's more from a user perspective, should be easy to integrate, which is why there was a no soldering/custom PCB rule. But it shouldn't be a spec that we need a custom sensor PCB.\" Reworded again by ECR-006 (finding ECR6-35), kc, 2026-12-10: \"This hand soldering is a minimal step; we should eliminate or loosen the req to allow for simple hand soldering.\""
   verification: review
-  verified_by: "DR-003: BOM all off-the-shelf boards; no soldering step in the assembly instructions"
+  verified_by: "Review of the ECR-006 change: every surface-mount part arrives fitted; the only soldering in the assembly instructions is through-hole connectors. Rev B: DR-003"
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "By review at G2"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, by review at G2. Rev C design (sensor board as a HAT, 2026-12-10): the builder solders the sensor board's socket J1 (six through-hole joints, on the bench, step 4), kc 2026-12-10: \"Yeah, leave J1 off; we can buy this.\" Meets the requirement as reworded (ECR6-35, decided by kc); for review at the ECR-006 approval"
   evidence: 02_design/reviews/DR-003/minutes.md
   note: "Verification changed 2026-11-25 at DR-003 from an inspection check (IC-nnn) to design review."
 - id: REQ-010
@@ -95,8 +95,8 @@
   verification: test
   verified_by: TP-002
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "Both units, TP-002 as changed by ECR-004 (DEV-001)"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, both units, TP-002 as changed by ECR-004 (DEV-001). To verify again on the ECR-006 unit"
   evidence: builds/B001/test_results.csv
 - id: REQ-014
   statement: "The Wi-Fi radio is on a board that carries ISED (Canada) and FCC certification."
@@ -114,8 +114,8 @@
   verification: review
   verified_by: DR-003
   item: hardware
-  result: pass                # as of G3, 2026-12-04 (DR-004)
-  result_note: "By review at G2; the label and the guide carry the statement"
+  result: not verified (ECR-006)
+  result_note: "Rev B: pass, by review at G2; the label and the guide carry the statement. To verify again on the ECR-006 unit"
   evidence: 02_design/reviews/DR-003/minutes.md
 
 # ---- Software requirements: software item lsn-node, NOT in scope of this release ------------------------

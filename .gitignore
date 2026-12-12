@@ -11,3 +11,8 @@ __pycache__/
 
 # Zoomable plot of the bring-up logs: a view made by plot_log.py, not a record
 /builds/*/*_bringup_plot.html
+*.kicad_prl
+*-backups/
+
+# KiCad local history (created when KiCad opens a project)
+.history/

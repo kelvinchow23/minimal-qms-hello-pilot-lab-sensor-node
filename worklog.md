@@ -2,6 +2,691 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-12 (ECR-006 review package DR-005): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Did you generate the G2 design review yet? Is that the stage we are at? Did we already
+  do G0/G1?" Then: "Yeah, we need a review package for approval and what changes were made."
+- **Answered:** G0 to G4 were passed for rev A (DR-001 to DR-004, 2026-11-23 to 2026-12-04). Rev C is change
+  request ECR-006, agent-driven: one approval on PR #45 before anything is ordered, in place of a G2 review.
+- **Done (review):** `02_design/reviews/DR-005/package.md`: what the approval does, the approval question, scope with
+  CAD versions, the changes in eight groups, cost per unit (about 103 CAD before printing; rev B 143.71), the build
+  package with how far a person has checked each document (none yet), five findings with recommendations and every
+  other open ECR6 finding with its proposed decision.
+- **Done (records, found while preparing it):**
+  - RISK-001, RISK-005, RISK-013, RISK-016 and RISK-017 controls still described the stacked design (plate, cable,
+    open top, LPS22HH); rewritten for the HAT.
+  - The A03 test summary of TP-002 still named the LPS22HH and 0x5C; now the BMP581 and 0x46.
+  - TP-002 change history: the 2026-12-11 ID-memory line.
+  - A3 sensor board price: the 2026-12-11 cart quote, 28.61 USD (41.11 CAD) a board; make-files README price line.
+  - Package rebuilt; `lifecycle.py` run.
+- **Checks:** parts check 0 errors; every CSV, JSON and YAML record parses.
+- **Next:** kc's answer to the DR-005 approval question on PR #45; then the minutes, the order and build B002.
+- **Time:** agent about 0.75 h (review); human about 0.05 h (review).
+
+## 2026-12-11 (serial number on every sensor board, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "The part number and rev should be on the board. And if we're doing something like
+  batch numbers, I wouldn't mind this either, to trace back. Is there something like this that we can trace back to
+  an order?" Then: "That's fine, I missed it. Yes, we want barcoding and traceability if it's not too expensive. Add
+  this to the skill."
+- **Found:** "LSN-0003 rev A" is already on the board's back. JLCPCB's per-board serial ("2D barcode (Serial
+  Number)") is free; its order-number marking stopped in May 2026. A 5 x 5 mm QR code fits in one place only, with
+  no room for its number, so the board takes the number only.
+- **Done (design):**
+  - A filled 10 x 2 mm box on the bottom silkscreen under "LSN-0003 rev A" (design notes, "Change of 2026-12-11").
+    Gerbers re-exported; against the 2026-12-10 set only the bottom silkscreen changed. DRC 0 unconnected, the same
+    14 footprint-library warnings.
+  - Traveller (A04): new fields for the sensor board serial and its JLCPCB order number (`trace_fields` in
+    `steps.json`, read by `build_document.py`).
+  - ID memory: TP-002 step 2, `card_preparation.md`, `bringup.py` and the service guide now write
+    `LSN-A-0002 rev A <board serial> <order>`.
+  - Make-files README: the Mark on PCB setting. Package rebuilt.
+- **Done (purchasing):** JLCPCB cart: new item Y22 with the new Gerbers and the serial option (Number only, no
+  prefix, unique number kept, from 0001, Specify Position); every other setting as Y21; U4 (C5362283) selected by
+  hand again; 143.04 USD before shipping, the same as Y21. Y21 removed from the cart. The five photoreactor items
+  unchanged. Nothing ordered or paid; ordering still waits on G2 (ECR-006).
+- **Done (qms):** playbook PR #45 (kicad-design: leave a box, order the serial, record it) and private playbook
+  PR #31 (the JLCPCB settings). Not merged.
+- **Checks:** parts check 0 errors (parts library main); every CSV, JSON and YAML record parses.
+- **Not checked:** D1's polarity in JLCPCB's preview (still too coarse); JLCPCB's placement check after ordering
+  covers it.
+- **Merge (kc, quoted):** "Merge both", answering whether to merge playbook #45 and private playbook #31.
+  Both merged 2026-12-11: playbook #45 (8f9e6d7), private playbook #31 (2ab1353).
+- **Time:** agent about 0.75 h (0.5 h design, 0.15 h purchasing, 0.1 h qms); human about 0.05 h (design). My reading
+  of the split; correct it if wrong.
+
+## 2026-12-11 (JLCPCB approved supplier, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Any other certifications on their end?" Then: "OK, yeah, approved and certified. Copy
+  their certs and push it, and merge to our lab private."
+- **Done (purchasing):** JLCPCB added to the lab's `suppliers.csv`.
+  - Approved 2026-12-11, basis `certified` on ISO 9001:2015 (CQC 00125Q36357R2M/4403, Shenzhen JLC Technology
+    Group, expires 2028-09-25).
+  - Also saved: IATF 16949:2016 (Intertek, to 2029-02-11) and ISO 13485:2016 (to 2029-03-24) for its Zhuhai board
+    factory, ISO 14001:2015, UL E479892, the RoHS declaration and the REACH report.
+  - All downloaded from https://jlcpcb.com/certifications, in `suppliers_evidence/` with a summary; not yet
+    confirmed with the certification bodies.
+  - Lab-private PR #8.
+- **Time:** agent about 0.25 h (purchasing); human about 0.05 h (purchasing).
+
+## 2026-12-11 (part numbers renumbered, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Renumber LSN; it's simple." Then: "There should be a rule of an instant merge after
+  updating the parts library; add it to the playbook. We should not be concerned of overloading the parts list."
+  Then: "This one's different. I used to just have a shared spreadsheet where anyone would just add parts to it with
+  a link to the supplier info. It's not something that needs to be well protected; it's just cross-referencing
+  supplier info with an internal number to reference."
+- **Found:** the LSN library branch (`parts/lsn-sensor-board`, PR #36) and the plate resort's (`parts/pst-g2`, PR #42)
+  both took ECJ-0005, ECJ-0006, ECJ-0007, ECS-0001 and HWB-0037. Also, not LSN's: `parts/pst-g2` and
+  `parts/photoreactor-fans` both took ECJ-0012.
+- **Done (design):** LSN's parts renumbered on PR #36 (commit e3cf182) to the next free numbers across every branch:
+  ECJ-0005 to ECJ-0014 (Qwiic connector J2), ECJ-0006 to ECJ-0015, ECJ-0007 to ECJ-0016, ECS-0001 to ECS-0004
+  (polyfuse F1), HWB-0037 to HWB-0038. Sensor-board BOM, schematic and board PN fields, design notes and the
+  schematic PDFs (fab and make files) updated; package rebuilt. ERC 0; DRC 14 footprint-library warnings, 0
+  unconnected, as before. HWB-0037 is off the LSN BOM; the closed finding ECR6-8 and older worklog lines keep the old
+  number as written. The JLCPCB cart files carry no PNs, so the cart item is unchanged.
+- **Done (qms):** the rule, as kc put it: a new OTS part goes straight onto the library's `main`, with no PR.
+  - Rulebook PR #87: SOP-002 section 5, SOP-001 section 6, AGENTS.md hard rule 1, CHANGELOG.
+  - Playbook PR #43: purchasing skill, with pointers in fusion-cad, kicad-design and onshape-cad.
+  - Parts-library PR #45: its AGENTS.md and README.
+  - Marking a part obsolete still follows SOP-001 (recommendation in #87).
+- **Next:** once #87 is merged, push the LSN parts straight to the library's `main` (PR #36's content). The
+  private library's AGENTS.md needs the same line.
+- **Merge (kc, 2026-12-11, quoted):** "Merge all four", answering "Merge rulebook #87, playbook #43 and
+  parts-library #45 and #36?"
+- **Merged** 2026-12-11: rulebook #87, playbook #43, parts-library #45, then #36 (marked ready from draft first). The
+  library's check on `main`: 108 parts, 0 errors; LSN's BOM checks against it with no LSN errors.
+- **Private library (kc, quoted):** "Yes, push them", answering "Push the ECJ-0008 model row and the rule line
+  straight to the private library's main?" Done: private PR #13 merged (the ECJ-0008 models.csv row) and the
+  AGENTS.md rule line pushed to its `main` (4840b3a). Both libraries' `main` checked together: 1 error, ECX-0002 has a
+  CAD design but a blank `model` column; already there before this push, not an LSN part.
+- **Time:** agent about 0.6 h (qms 0.35 h, design 0.25 h); human about 0.05 h (qms).
+
+## 2026-12-11 (JLCPCB cart, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** on the nylon screw: "Metal is fine, actually; not ideal. Don't change anything." So
+  HWB-0003 (steel) stays on the BOM. Then: "Also try to create the JLCPCB order now. I have another project with
+  projects in the cart; please add on to it and save."
+- **Done:** LSN-A-0002 rev A (Gerbers LSN-0003 rev A, JLC BOM and CPL rev A) quoted and saved to kc's JLCPCB cart
+  as item Y21, beside the five photoreactor items, which were not touched. Settings as the make-files README:
+  2 layers, 37 x 21 mm, 1.6 mm FR-4, green, ENIG, 1 oz, tented vias, Standard PCBA top side, rails by JLCPCB,
+  Confirm Parts Placement Yes, quantity 5, assembly 3 to 4 days. Quote: PCB 21.20 USD, PCBA 121.84 USD, total
+  143.04 USD before shipping (the 2026-12-10 quote was 142.61). All 11 BOM lines matched and in stock; U4 (BMP581,
+  C5362283) came in unselected at quantity 0 and was selected by hand (JLCPCB flags it as hard to process and reviews
+  it after the order). Customs description: Temperature Sensor, HS 902590. Not checked out, not paid: the order
+  waits on the PR #45 (G2) approval.
+- **Unsure:** the placement preview was too coarse to confirm D1's polarity; U7 and U2 pin 1 and J2's opening look
+  right. JLCPCB's placement confirmation (within 72 hours of ordering) is where kc checks it.
+- **Blocked:** JLCPCB is not in the lab's approved suppliers list; it is added before the first order is paid.
+- **Also:** make-files README cites LSN-0001 Base v10 and LSN-0002 Lid v9 for the f3d backups; package rebuilt.
+- **Time:** agent about 0.4 h (purchasing); human about 0.05 h (purchasing).
+
+## 2026-12-11 (socket J1 to Samtec, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** relayed by the pooled-order session: "Makes sense, add the Samtec one." Then here: "I
+  downloaded the Samtec model in a zip in my Downloads; please update that. Maybe a new part number? Or replace the
+  existing one and remove it, since we never used the other one."
+- **Checked:** Samtec SSQ-103-03-T-D (first on Mouser) has a 10.00 mm tail and would hit the lid; SSQ-103-01-T-D
+  (2.64 mm tail) fits (design notes). Mouser 200-SSQ10301TD, 1.30 CAD, stock per the pooled-order session.
+- **Done:** ECJ-0008 replaced in place (it was only on the unmerged parts-library branch, PR #36, and never
+  bought): Samtec SSQ-103-01-T-D, Mouser, model `supplier`. Samtec STEP uploaded to `OTS library/ECJ` as
+  `ECJ-0008 Socket header 2x3 Samtec` (top product renamed first; Part Number read back; v2); private models.csv
+  row in parts-library-private PR #13. BOM B4, sensor-board BOM J1, design notes, step 4 check, AN-001 (J1 now rated
+  -55 to 105 °C) updated; package rebuilt. Findings ECR6-37 and ECR6-42 now have their data; left for kc.
+- **Found:** the plate-resort branch `parts/pst-g2` (PR #42) and this project's `parts/lsn-sensor-board` (PR #36)
+  both allocate ECJ-0005 to ECJ-0007, and Fusion's `OTS library/ECJ` already holds plate-resort designs under
+  ECJ-0005 to 0007. One branch must renumber before both merge. Not changed; for kc.
+- **Time:** agent about 0.5 h (part_selection 0.3 h, documentation 0.2 h); human about 0.05 h.
+
+## 2026-12-11 (pooled order needs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), asked by the pooled-order session
+- **Changed:** the lab repository's pooled order `purchasing/pooled/2026-12/needs/lsn.csv` (not committed; the
+  pooled-order session holds that branch) rewritten from the rev C BOM for 5 units at full quantity, no stock netted:
+  ECM-0004 5, ECX-0001 5, ECP-0001 5, ECJ-0008 5, HWN-0007 10, HWB-0003 10, HWS-0006 5. The JLCPCB board LSN-A-0002
+  is left out (its own PCBA order). Every line waits on the PR #45 approval; nothing is ordered (G2 not passed).
+- **Time:** agent about 0.05 h (purchasing); human none.
+
+## 2026-12-10 (night, versions brought up to date, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc:** "Yes, update now" (to bringing the records up to the re-saved Fusion versions).
+- **Done:** LSN-A-0001 v54 takes LSN-0001 Base v10, LSN-0002 Lid v9 and LSN-A-0002 Sensor board v12 (timeline
+  healthy, 8 joints healthy, nothing hidden). Base and lid STL and f3d and the assembly STEP exported again from v10,
+  v9 and v54. BOM, steps, make-files README, design notes, REQ-007 note and DEV-004 cite them; package rebuilt.
+- **Time:** agent about 0.2 h (design 0.1 h, documentation 0.1 h); human about 0.01 h.
+
+## 2026-12-10 (night, fusion-cad rules, ECR-006): plate-resort agent (agent, Claude Code / Claude Opus 5.5), at kc's request; recorded by design-agent
+- **Changed (reported by the plate-resort session, checked in Fusion):** playbook PR #41 (merged) adds two
+  fusion-cad rules: only bodies visible on save, and folders named by PN and name. Applied to LSN: the Fusion folder
+  `LSN- Lab Sensor Node` renamed `LSN-A-0001 Lab sensor node`; LSN-0001 Base v10, LSN-0002 Lid v9, LSN-A-0002 Sensor
+  board v12 and LSN-A-0001 v53 re-saved with sketches, construction geometry, origins and joints hidden. No
+  geometry change; no references updated (v53 still takes LSN-0001 v9, LSN-0002 v8 and LSN-A-0002 v11).
+- **Not yet in the records:** the BOM, make files, steps and traveller still cite v9, v8 and v52. Before the G2
+  milestones, the exports must come from the latest versions (fusion-cad, releasing, step 5): update the references
+  in LSN-A-0001, re-export and change the cited versions, or kc decides otherwise.
+- **Still open:** LSN keeps its own `OTS parts` subfolder (older layout); the skill moves those designs to the shared
+  `OTS library` folder when no build is in progress. Not touched.
+- **Time:** agent about 0.1 h (qms; the plate-resort session's estimate); human none.
+
+## 2026-12-10 (evening, later, rebuild in the original designs, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "So it should not have gone into Obsolete, the previous version. We should have just
+  built off that one and continued the design history for the new base. Is it possible to continue that design
+  timeline?" Then: "I'm going home shortly, but you need to put this into minimalQMS, these rules. Please do that
+  first before rebuilding. We need to rebuild, absolutely."
+- **Rules first:** rulebook PR #86 (SOP-002 section 4: a custom part redesigned with its assembly takes a new
+  revision; decide revision or new PN with the approver before the design starts; a revision is drawn in the existing
+  CAD design) and playbook PR #40 (fusion-cad Files and folders rules 5 to 7). Neither merged. Finding Q52 updated.
+- **Fusion:** rev A designs moved back from `Obsolete` and renamed `LSN-0001 Base` and `LSN-0002 Lid`; the rev C
+  models renamed `OBSOLETE LSN-0007 Base` and `OBSOLETE LSN-0009 Lid` and moved to `Obsolete` (never released).
+  Rev B rebuilt in each original design, after rev A and its milestones: LSN-0001 Base v9 (54 timeline items, 219
+  faces, 16.26 cm3) and LSN-0002 Lid v8 (32 items, 107 faces, 7.348 cm3), the same as the rev C models; sketches
+  fully constrained, timeline healthy, root components now `LSN-0001 Base` and `LSN-0002 Lid`. LSN-A-0001 v52:
+  components re-inserted at v9 and v8 and re-jointed (8 joints, 2 rigid groups, base grounded), timeline healthy,
+  nothing hidden. Make files re-exported (STLs identical; f3d and assembly STEP new). Version numbers in the BOM,
+  steps, make-files README, notes, REQ-007 note and DEV-004 updated; package rebuilt.
+- **Time:** agent about 0.8 h (qms 0.3 h for the two rule PRs, design 0.4 h, documentation 0.1 h); human about
+  0.05 h. The rules are minimalQMS work, under `qms`; my reading.
+
+## 2026-12-10 (evening, design, renumbering, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "It really should just be a rev of the first sensor pod, rev B, for the housing lid and
+  base." Asked "Keep LSN-0007 and LSN-0009, or make the base and lid LSN-0001 and LSN-0002 rev B with a deviation?":
+  "Rev B with deviation."
+- **Done:** deviation DEV-004 (open; approval asked with ECR-006). Fusion: rev A designs moved to `Obsolete` as
+  `OBSOLETE LSN-0001 Base` and `OBSOLETE LSN-0002 Lid` (unchanged, milestones kept); `LSN-0007 Base` renamed
+  `LSN-0001 Base`, Part Number LSN-0001, saved v11; `LSN-0009 Lid` renamed `LSN-0002 Lid`, Part Number LSN-0002,
+  saved v5; LSN-A-0001 v51 takes them (timeline healthy, nothing hidden; CAD BOM matches bom.csv except B4,
+  ECR6-41). Make files re-exported as `LSN-0001_base_rev_B` and `LSN-0002_lid_rev_B` (STL, f3d) and the assembly
+  STEP from v51. BOM, steps and make-files README (spares from the unit's own revision), AN-001, design notes,
+  REQ-007 note, service guide (spare base or lid) updated; package rebuilt. QMS finding Q52.
+- **Not done:** the renamed designs keep their old root component names (`LSN-0007 Base`, `LSN-0009 Lid`), shown in
+  the assembly browser and as the STEP component names; the API cannot rename a root component. For kc to look at.
+- **Time:** agent about 0.6 h (design 0.4 h, documentation 0.2 h); human about 0.02 h. All product time.
+
+## 2026-12-10 (evening, later, qms, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "If it's a PCB, the category should just be PCBA or PCB. PCBA is assembly, which is
+  almost certainly all we'll buy. This is more a minimalQMS fix. Please change this and update the rule."
+- **Done:** BOM categories: the HAT LSN-A-0002 is `PCBA` (was `Custom (assembly)`), its bare board LSN-0003 `PCB`
+  (was `Custom (part)`); `build_document.py` takes both as custom; package rebuilt. Rule: rulebook PR #85 (SOP-002
+  sections 3 and 9, CHANGELOG) and parts-library PR #43 (`lib.py`), not merged. Finding Q51. The product uses the
+  categories ahead of the release that has them, at kc's request.
+- **Also:** `jlc_rotations.csv` notes now describe the HAT only; `.gitignore` ignores KiCad's `.history/` (271cc4e).
+- **Open with kc:** the housing base and lid as LSN-0001 and LSN-0002 rev B (kc: "It really should just be a rev of
+  the first sensor pod, rev B, for the housing lid and base") against SOP-002 section 4 (new PN when not
+  interchangeable); not decided.
+- **Time:** agent about 0.4 h (qms 0.35 h, documentation 0.05 h); human about 0.05 h (qms). The category change is
+  minimalQMS work, so it is under `qms`.
+
+## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "No, I don't approve yet. I had made changes to the KiCad skill, specifically the private
+  skill. Had to change DRC rules for JLCPCB; please look that over and review the PCB routing again."
+- **Rules read:** the private kicad-design add-on and `jlcpcb-2layer.kicad_dru` on its main (PR #27 merge): via to
+  any pad 0.20 mm (tented-via mask bridge), pad to pad 0.15 mm, order with vias "Tented", silk text 1.0 mm / 0.15 mm,
+  0.6/0.3 mm vias, SMT by JLCPCB and through-hole by hand (J1 already is).
+- **Board:** rule file replaced by the add-on's, with the BMP581 rule kept for tracks only (ECR6-52). The routed
+  board failed it with 32 errors, all vias near pads of their own net (ECR6-51). The router now keeps every via
+  0.20 mm from every pad; re-routed from the same placement and tidied. DRC 0 errors, 0 unconnected, parity clean;
+  47 vias, vias tented in the mask gerbers, silk text and via sizes within the rules. Fab files re-exported and
+  copied into the make files; make-files README says "Tented" and step 4 (was step 5) for soldering the socket.
+  Package rebuilt. Not uploaded to JLCPCB: placement, parts, BOM and CPL are unchanged, so the 142.61 USD quote
+  stands; a re-upload only to check the preview is kc's call.
+- **Next:** kc's decision on ECR6-51 and ECR6-52 with the open findings in PR #45, then the ECR-006 approval.
+- **Time:** agent about 0.5 h (design 0.4 h, documentation 0.1 h); human about 0.02 h. All product time.
+
+## 2026-12-10 (after midnight, review fixes, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Independent review:** the lsn-revc-review session (no design work on the HAT) wrote
+  `LSN-A-0002_hat_review_rev_A.md` and findings ECR6-45 to ECR6-50 (a433a13).
+- **kc (quoted):** "Yes, fix them" (to: make the recommended fixes ECR6-46 to ECR6-49, keeping INT on ground).
+- **Done:** ECR6-45 kept as designed (Bosch's datasheet section 6.2: unused INT to GND, interrupt kept off; design
+  note). ECR6-46: J1 pads 2 and 4 (the Pi's 5 V) have 0.5 mm clearance to the pour, DRC 0 errors, fab files
+  re-exported (not re-uploaded: size, parts and quote unchanged), meter check in step 4 and the traveller. ECR6-47:
+  BMP581 set-up order in `bringup.py` as Bosch's code, with read-back; tried on a simulated register map only.
+  ECR6-48: AN-002 current line. ECR6-49: step 4 holds the socket on a spare male header. ECR6-50 left open (lid
+  slot over the sensors, recommended for the next lid change). Package rebuilt.
+- **Next:** kc's approval of ECR-006 in PR #45 (open for his decision: ECR6-36, ECR6-37/42/44, ECR6-40, ECR6-41,
+  ECR6-50 and the earlier ones the PR lists).
+- **Time:** agent about 0.4 h (design 0.3 h, documentation 0.1 h); human about 0.02 h. All product time.
+
+## 2026-12-10 (after midnight, later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "This hand soldering is a minimal step; we should eliminate or loosen the req to allow
+  for simple hand soldering. Yeah, check the height of the socket and ensure it matches the standoff length. Do one
+  last independent review, yes."
+- **REQ-008 reworded** as finding ECR6-35 recommended (loosened, not JLCPCB fitting J1): hand tools, at most
+  hand-soldering through-hole connectors, no surface-mount soldering. ECR6-35 closed on kc's words.
+- **Socket height:** Sullins drawing 10492 rev L: body 8.50 mm, tail 3.20 mm, insertion depth 6.00 mm. A seated
+  socket needs an 11 mm standoff; McMaster has 10 and 12 mm only (DigiKey's bot check stopped the browser; not
+  passed). Kept the 12 mm standoff and changed the steps: step 4 solders the socket flush to the board on the bench,
+  step 5 fits the board to the Pi (pins 5.0 mm in, 1 mm float for tolerances). Finding ECR6-44 for kc; the socket's
+  temperature rating is still not read (ECR6-42). Package rebuilt.
+- **Next:** the independent review (lsn-revc-review session).
+- **Time:** agent about 0.6 h (design 0.4 h, documentation 0.2 h); human about 0.05 h. All product time.
+
+## 2026-12-10 (after midnight, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted):** "Fusion is open" (asked to reopen Fusion so the assembly could be finished).
+- **Done (assembly, Fusion):** LSN-A-0001 rebuilt for the HAT and saved as v50 (version number read back): the Pi on
+  one screw and the standoff HWS-0006, the board on the standoff and the Pi's pins 1 to 6, its screw into the
+  standoff, lid on. Interference checked one pair at a time (a check over the whole assembly is what closed Fusion
+  before): base, lid, board, standoff and screws clear of each other; inserts in the base 7.67 mm³ each, the intended
+  press fit; the Pi checked by bounding boxes, only its pins 1 to 6 inside the socket, about 5 mm in.
+- **BOM from the CAD:** matches the build BOM except B4, the socket, which is modelled inside LSN-A-0002 with no
+  part number of its own (finding ECR6-41, not resolved).
+- **Make files and package:** STL and .f3d of the base (v10) and lid (v4), assembly STEP (v50, every PN named in it);
+  board fab files copied into the make files; steps 1 to 7, cover and part pictures rendered from v50 (B4 rendered
+  from the board model); build package rebuilt (rev C, draft). A02 README, BOM CAD versions and the first-unit size
+  check (CAD 90.5 x 36 x 28.5 mm) updated.
+- **Test records:** the pressure sensor is now the BMP581 at 0x46 in `bringup.py` (read by its registers, no
+  library; finding ECR6-43), `plot_log.py`, TP-002 (lid on; step 6 over the lid's vents), the card preparation,
+  AN-001 (BMP581 row, Qwiic SHIM row gone; J1's rating not yet read, finding ECR6-42) and AN-002 (BMP581, 3.3 V
+  from the Pi's header).
+- **Next:** kc's review of the HAT package (ECR6-35 REQ-008 is his decision); then the order, on his word.
+- **Time:** agent about 1 h (0.6 h design: assembly, checks, renders; 0.4 h documentation: package, test records);
+  human hands-on about 0.05 h (reopened Fusion), estimated from the chat. All product time.
+
+## 2026-12-10 (late night, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "It's still I2C, right? BMP581. Yeah, get off the difficult flag, that's better, and
+  keep the others. I don't think the angled connector is needed. Just extend it a bit past the Pi as a HAT and we're
+  good; doesn't have to be too extreme. I see how much vents there are in the housing; it's pretty much all open. Some
+  mounting holes above the Pi (honestly like 1) may be enough for securing." Then: "Yeah, leave J1 off; we can buy
+  this." Asked which way the tongue goes (past the SD-card end loses outside access to the card), kc chose "Past SD
+  end, lose SD access".
+- **Done (board):** LSN-A-0002 redrawn as a HAT, 37 x 21 mm: straight 2 x 3 socket J1 (ECJ-0008, Sullins, DigiKey) on
+  the bottom over header pins 1 to 6, one M2.5 hole on a 12 mm standoff HWS-0006 at the Pi's pin-1 corner, sensor
+  tongue past the SD-card end. LPS22HH replaced by the Bosch BMP581 (ECE-0015, I2C 0x46), footprint drawn from Bosch's
+  datasheet. Its SDA pad sits between two GND pads, so the router script now draws the BMP581 fan-out itself before
+  routing: 0 failures, DRC 0 errors, 0 unconnected, parity clean; ERC 0. J1's pads on thermal spokes (the route audit
+  found pad 6 solid to the pour; it is now hand-soldered). `jlc.py` leaves out lines not bought from JLCPCB (J1).
+- **Done (purchasing):** JLCPCB requote under kc's earlier upload OK: Economic PCBA refused (BMP581 Standard only);
+  Standard, top side only: 142.61 USD for 5 before shipping and duties (was 201.43). BMP581 needs no rotation
+  correction in the preview, but its model shows a '1' at another corner (finding ECR6-40). Stopped at Quote & Order;
+  nothing saved to the cart. Parts library: ECE-0015 and ECJ-0008 on parts/lsn-sensor-board (PR #36).
+- **Done (housing, Fusion):** base LSN-0007 v10 (walls 26 mm, pod past the SD-card end, divider notch for the neck,
+  Pi inserts at the diagonal corners for the standoff and one screw, no board ribs or light window); lid LSN-0009 v4
+  (lips, snaps, J2 opening, hole over D1); sensor board LSN-A-0002 v11 from the KiCad STEP.
+- **Records:** sensor-board BOM (J1, U4, A1), build BOM (A1 to A3, B4 socket, H3 standoff, A3 at 28.52 USD), steps
+  (now 7: card before the board; board on the standoff and socket; solder the socket with the Pi as its jig),
+  design notes, DRU comment, findings ECR6-35 to ECR6-40, REQ-008 note.
+- **Blocked:** Fusion closed during the assembly rebuild (an interference check over the full assembly, after every
+  joint had passed), before the assembly was saved: LSN-A-0001 is still v49 (the upright board). Still to do once
+  Fusion is open again: rebuild and save the assembly, interference check part by part, BOM from the CAD, STLs, step
+  renders, build package.
+- **For the next review:** ECR6-35 (REQ-008 and the builder soldering J1) is kc's decision; ECR6-37 (socket height),
+  ECR6-38 (SD card, decided), ECR6-40 (quote, BMP581 marks).
+- **Time:** agent about 3.5 h (2.5 h design: layout, routing, housing; 0.5 h purchasing: requote; 0.5 h
+  documentation); human hands-on about 0.1 h on design (three answers), estimated from the chat. All product time
+  (the two parts-library lines are this product's parts).
+
+## 2026-12-10 (night, purchasing, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Yes, upload it." (the 44 x 20 mm board to JLCPCB, for the preview and the quote).
+- **Done:** Gerbers, BOM and CPL uploaded in Chrome; Standard PCBA, both sides, 5 boards. 12 BOM lines matched; U4
+  (LPS22HH) came up unticked as "difficult" again and was ticked. Preview checked part by part against the KiCad pads:
+  pin 1 of U2, U4, U5 and U7 (CPL 90) on their marks, D1's minus end on its cathode pad, J2 opening to the top edge.
+  J1 (bottom) came up a quarter turn out and, once turned, one pitch off its holes: JLCPCB centres the socket's model
+  on its pins, KiCad's origin is pin 1. `jlc.py` now also moves a part's CPL point (offset columns in
+  `jlc_rotations.csv`); J1 at -90 degrees, moved to the centre of its pins, sits right. The new CPL was uploaded and
+  checked in the preview again.
+- **Quote:** 201.43 USD for 5 (PCB 21.20; Standard PCBA 180.23, of which setup 51.50 for both sides, components 81.53,
+  J1 by hand with a fixture about 20.65), PCB 24 hours, assembly 4 to 5 days, before shipping and duties. Stopped at
+  Quote & Order; nothing saved to the cart. BOM A3 now 40.29 USD; unit about 114 CAD before printing.
+- **Findings:** ECR6-22 and ECR6-32 given the results, both recommended for closing; kc decides.
+- **Time:** agent about 1 h on purchasing (upload, preview check, the J1 correction, records); human hands-on about
+  0.05 h on purchasing (the OK), estimated from the chat. All product time.
+
+## 2026-12-10 (evening, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Those angled sockets, how much leeway is there for soldering those? The housing seems
+  real tight." Then, to the agent's proposal to open up the board guides: "Yes, open them up."
+- **Agent's answer, in short:** where the socket sits along the board barely matters (the board edge rests on the
+  header plastic; the long ribs and the 1.5 mm at the tip take a shift). Lean is the problem: the guides left
+  0.2 mm either side, about 0.6 degrees over the board's 20 mm height, less than a right-angle socket or a factory
+  header is often off.
+- **Done:** base LSN-0007 v9: slots 1.91 to 2.6 mm (board_slot_w), 0.5 mm lead-in chamfers on the divider slot and the
+  tip ribs, walls 0.5 mm higher (wall_h 31.1 mm; board top edge 0.96 mm below the lid). Lid LSN-0009 v3: rib gap
+  2.6 mm, ribs 2.5 mm tall (still 1.54 mm over the board), lead-in chamfers. Parameters changed in the existing
+  timelines; every sketch fully constrained, every feature healthy. The first save of both parts did not land (they
+  were open through the assembly's references); closed, reopened directly and saved again, versions checked.
+  Assembly LSN-A-0001 v49: interference only the two inserts; BOM from the CAD unchanged. Unit 94.5 x 39.6 x 33.6 mm.
+  Renders, make files and build package regenerated. ECR6-30's text and tolerance (0.3 to 0.5 mm) updated.
+- **Not done:** the alternate socket CJT A2541HWR-2x3P (which has a datasheet) was offered as optional; not taken up.
+- **Time:** agent about 0.75 h on design; human hands-on about 0.05 to 0.1 h on design (two messages), estimated
+  from the chat. All product time.
+
+## 2026-12-10 (later, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Yeah, is the temp sensor the one on the outside already? It's so far away from the heat
+  source already. No reason it needs to extend that far out. Shorten it. And also let's make the lid a snap fit like
+  previously; screws are a waste. Even two screws are good enough to secure the Pi."
+- **Answer:** yes. The SHT40 (U2) is at the far tip of the tongue, low on the board, behind the slot from the heated
+  SGP40 (U5); the LPS22HH (U4) is above it.
+- **Done (board):** shortened to 44 x 20 mm: neck 8 to 5 mm, tongue 20.5 to 18 mm, the SGP40 and the tip sensors moved
+  in with it (slot kept, 1.6 mm). Routed again by the agent's router (0 failures); one SDA via 0.37 mm from J1 pad 3
+  removed by script, the track run on to the pad. DRC 0 errors, 0 unconnected, parity clean (15 expected footprint
+  warnings); ERC as before. Fab files, CPL (U7 still 90), route audit and STEP regenerated; Fusion LSN-A-0002 v10.
+  The route audit notes C11 (100 nF, ID memory U7) 6.7 mm from U7 and J1's GND pad solid to the pour; neither
+  matters for an I2C EEPROM or a machine-soldered socket, so no finding.
+- **Done (housing):** base LSN-0007 v8 rebuilt: pod 27 to 21.5 mm inside; lid bosses and their inserts gone; four snap
+  grooves (r 0.6 mm, 11 mm long, 1.5 mm below the rim: two in the front wall, one in the back wall, one in the pod's
+  back wall); inserts in two diagonal Pi bosses only. Lid LSN-0009 v2 rebuilt in place as a snap-on lid: a lip inside
+  the walls (1.2 mm, 3 mm tall, 0.2 mm clear, a gap at the J2 opening) with four half-round bumps (r 0.5 mm, 10 mm
+  long), as the rev B lid; no screw holes. Every sketch fully constrained, every feature healthy. Assembly
+  LSN-A-0001 v48: the lid jointed by its outer corner to the base's, two HWB-0003 screws, two inserts; interference
+  only the two inserts in their holes; BOM read from the CAD matches bom.csv (HWB-0004 off; HWN-0007 2; HWB-0003 2).
+  Unit 94.5 x 39.6 x 33.1 mm. Renders, instruction (6 steps; step 5 no tool), make files and build package
+  regenerated.
+- **Findings:** ECR6-31 closed by kc's "Shorten it" (the unit is now 94.5 mm long). ECR6-34 raised: the snap lip is
+  printed along Z, against the design-for-x snap rule; recommend accepting, as the same snap held on rev B (B001),
+  with a first-unit check.
+- **Next:** a JLCPCB upload for the preview and quote of the 44 x 20 mm board (needs kc's OK); kc's decisions on
+  ECR6-30, 32, 33, 34; the G2 package for PR #45.
+- **Time:** agent about 1.5 to 2 h on design (board, housing, assembly) and 0.25 h on documentation; human hands-on
+  about 0.05 h on design (one message), estimated from the chat. All product time.
+
+## 2026-12-10 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions (quoted, proofread):**
+  - "Can we revisit putting a Pi Zero 2 W, or anything that has a Linux OS capability with Wi-Fi, on the same chip as
+    the sensor? I would prefer this."
+  - On the CM0: "33 USD still is more expensive than a Pi Zero 2 W?"
+  - "So, back to my initial thought: why not just a HAT, but take consideration of heating a bit."
+  - On using it without a housing: "Not hard to keep it required; just a thought." REQ-007 stays as it is.
+- **Direction (the agent's reading of the above, for kc to correct):** the sensor board becomes a HAT on the Pi Zero 2 W
+  with its header (ECM-0004, unchanged). A 2x20 socket on the HAT's underside; the sensors on a tongue past the Pi's
+  camera end, joined by a narrow neck; the VOC sensor at the neck end, the temperature, humidity and pressure sensors
+  at the tip behind a slot; no copper pour on the tongue. Housing: a Pi bay and a sensor bay, a wall at the neck,
+  each vented. The Qwiic input J1, the SHIM, the cable, the plate and the board's pull-ups go; spare port J2 stays.
+  Considered and not taken: the Raspberry Pi CM0 (sold only in China; AliExpress from 33 USD; hand-soldered),
+  a CM4 or CM5 carrier (larger and dearer), other Linux modules (other OS), an ESP32 (not Linux).
+- **Done:** socket ECJ-0006 added to the library (HanElectricity 2541FV-2x20P-B, JLCPCB C25503128, 0.14 USD).
+  A full HAT was laid out and routed (2 x 20 socket, standoffs at the camera end, 85 x 30 mm).
+- **kc, on the HAT layout (quoted, proofread):** "Can we go on the other side? The pins only need to be on the top 6
+  or so pins, kind of like the Qwiic SHIM. We can use the other mounting holes on the opposite side. Sorry, I should
+  really give you more context first. Otherwise it looks fine." Then: "Is there not like a 90 degree connector I
+  can use?" and, on the agent's description of an upright board: "Yeah, redo it with this."
+- **Done:** right-angle 2 x 3 socket ECJ-0007 added (Hong Cheng HC-PM254-8.5H-2x3PW-02A, JLCPCB C42163145,
+  0.12 USD; no drawing, body sizes unconfirmed; CJT A2541HWR-2x3P the alternate). Board redone standing upright on
+  header pins 1 to 6, beside the Pi: block over the pin-1 end, neck, sensor tongue past the SD-card end. 50 x 20 mm,
+  routed, 0 unconnected, DRC 0 errors (one track moved 0.09 mm by a script after the router); fab files, board BOM
+  and design notes updated. The full HAT is recorded as considered.
+- **Done:** the upright layout was mirrored. Fitted in the CAD on pins 1 to 6, its tongue lay over the Pi, and J1
+  was wired for the reversed pad order. Mirrored the outline and every part, rewired J1 pad n to header pin n, routed
+  again: DRC 0 errors, 0 unconnected; ERC 0 (finding ECR6-32). Board STEP into Fusion (LSN-A-0002 v9).
+- **kc (quoted, proofread):** "Yes, build it." (to "Build the housing as described, about 100 x 38 x 32 mm?"; the
+  other choice offered was to shorten it first).
+- **Done:** housing modelled as editable Fusion timelines: base LSN-0007 v7 (Pi on four insert bosses, sensor pod past
+  the SD-card end, divider slot for the board's neck, tip ribs, three lid bosses, vents, port and SD openings, window
+  for D1) and a new lid LSN-0009 v1 (three countersunk M2.5 screws, two ribs either side of the board's top edge, J2
+  opening, vents). Assembly LSN-A-0001 v47 rebuilt: base grounded, everything else jointed, the board jointed by its
+  socket to the header at pin 1; interference check clean apart from the inserts in their holes and the screw-model
+  overlap; BOM read from the CAD matches bom.csv. Plate LSN-0008, SHIM ECM-0003, standoffs HWS-0006 and cable
+  ECW-0001 are off the BOM. Product BOM, build document (6 steps), renders, STL, .f3d and STEP make files
+  regenerated. Findings ECR6-30 (socket sizes unconfirmed), ECR6-31 (100.0 mm, at the REQ-007 limit; recommend
+  shortening the pod 1 mm), ECR6-32 (the mirror) and ECR6-33 (close the stacked-housing findings) raised.
+- **Next:** kc's decision on ECR6-31; a JLCPCB upload for the preview and quote of the 50 x 20 mm board (needs kc's
+  OK); retire LSN-0008 in Fusion (Obsolete folder); the G2 package for PR #45.
+- **Time:** agent about 4 to 5 h (design 3.5 to 4, documentation 0.5 to 1); human hands-on about 0.25 to 0.5 h on
+  design (reading the layouts and answering), estimated from the chat. All product time.
+
+## 2026-12-09 (afternoon, design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions (quoted, proofread):**
+  - "Did you keep the same board footprint? Why not shrink it?" then "No, I want it smaller. This isn't always needed
+    to be paired with a Pi Zero; that is our choice. Realistically it just needs the connector for the I2C to some
+    other device. Any CFD study is probably going to be similar. This board, especially with less sensors, should be
+    a piece of cake to redo. Anyway, please redo it with a compact size. I still want a simpler housing. How about
+    using standoffs to secure the Pi, then have a plate to separate the Pi and the custom PCB, then screw in the PCB
+    to the plate? That would be cleaner than two bays, and well ventilated for both sides. I don't like the complex
+    design as it currently is."
+  - Choices: "Sensor board on top"; "I want walls but well ventilated"; "About 35 x 20 mm"; "M2.5 nylon standoffs".
+  - On the first compact layout: "The connector between the SHIM and the board should be oriented near the cutout? Is
+    it just a 180 degree rotation here? And just have a notch, no need for a square cutout."
+- **Sensor board LSN-A-0002 rev A:** 35 x 20 mm, two M2.5 holes 29 x 14 mm apart; laid out and routed again by the
+  agent's router (0 failures). A half turn would not have put the input at the notch (the short-edge connector was J2,
+  after the fuse), so J1 and J2 swapped places. DRC 0 errors, 0 unconnected, parity clean (16 expected footprint
+  warnings); ERC clean; connector check no flags. Fab files re-exported (Gerbers, BOM 12 lines, CPL 18 parts; U7 still
+  CPL 270). Fusion LSN-A-0002 Sensor board v7 from the new STEP.
+- **Housing, new:** LSN-0007 Base (v6: vented walls in both bays, Pi bosses with M2.5 inserts, openings for the
+  mini-HDMI, both micro-USB and the SD card) and LSN-0008 Plate (v2: countersunk holes for the standoffs, two board
+  bosses with inserts, open cable notch at the -x end). Every sketch fully constrained. LSN-A-0001 v45: base grounded,
+  everything else on joints, browser tree by kind, ghosts in BOM only; interference only intended (inserts, the SHIM on
+  the pins, inside one screw model). Unit 71 x 36 x 31 mm. Make files: base and plate STL and .f3d, assembly STEP. The
+  tray, body and lid drafts (LSN-0004 to LSN-0006, never released) moved to the Fusion folder Obsolete, prefixed
+  OBSOLETE; their make files removed.
+- **Parts library:** HWS-0006 standoff, M2.5 x 12 mm, nylon (McMaster-Carr 95783A058), on PR #36. It was first numbered
+  HWS-0005, which PR #37 had taken earlier the same day for an M4 standoff; renumbered (QMS finding Q50).
+- **BOM:** A1 base, A2 plate, A3 sensor board; H1 6 x HWN-0007, H2 4 x HWS-0006, H3 4 x HWB-0004, H4 2 x HWB-0003; the
+  tray, body, lid and the M2 and M3 hardware are gone.
+- **Findings:** ECR6-21 closed on kc's decision (board made smaller, housing replaced); ECR6-22 and ECR6-23 updated
+  (the compact board needs its own quote and review); new ECR6-24 (heat with the Pi under the board: CFD not run
+  again), ECR6-25 (open top), ECR6-26 (standoff model not in the CAD yet).
+- **Standoffs, kc:** "Yes, download." McMaster-Carr 95783A058 simplified STEP downloaded (319 KB) and added to the
+  shared Fusion OTS library as HWS-0006 M2.5x12 nylon standoff v2 (body named, Nylon 6-6 white, Part Number set);
+  parts library `model` set (PR #36), models.csv and agent-models rows (private PRs). LSN-A-0001 v46: four standoffs
+  jointed to the Pi holes, before the plate in the timeline; the plate jointed to the standoff tops (was a 12 mm
+  offset). No new interference. The BOM read from the CAD matches bom.csv on every line (ECR6-26 closed).
+- **Build document and records for the stacked housing,** kc: "Yes, update them."
+  - Assembly instruction rev C rewritten: 9 steps (inserts in the base, inserts in the plate, the SHIM on the Pi, the
+    Pi on the standoffs, card and cable, plate, sensor board, connect, label and power), pictures and part pictures
+    rendered from LSN-A-0001 v46; the inside steps from nearly above, as the 31 mm walls hide the bosses otherwise.
+  - Found in the CAD check: the standoffs stand 4.5 mm from two walls, 24 mm down, so fingers cannot turn them; a
+    4.5 mm nut driver (at most 8 mm across) is in the tool list. The SD card goes in and out through the end opening
+    after the Pi is in (unconfirmed: first-unit check). Buildability check added to the build-document README.
+  - TP-002 setup and step 6 (open top, no lid), REQ-007 result note (71 x 36 x 31 mm), RISK-001, -005, -013, -016,
+    -017 controls, AN-001 rev B (the CFD's Pi-bay rise taken for every part: sensor rows 44 degC, all within rating;
+    nylon standoffs added), thermal README status (the nearest modelled case, the flip, read 5.7 degC), operating and
+    service guide rev C rewritten (it still described the two-sensor board and the tray), README status line.
+  - Findings: ECR6-24 now cites the 5.7 degC flip case; ECR6-27 new (100 mm cable, about 60 mm spare); ECR6-5, -9,
+    -11 and -19 marked overtaken by the stacked housing, for kc to close; FI-001 and FI-007 marked as no longer
+    applying, for kc to close.
+  - Build package rebuilt.
+- **Cheaper sources (ECR6-28),** kc: "No, it's either PiShop or McMaster; both are the same. In our BOM we will list the
+  cheaper source. Same for SD cards." and "Think we can get a pack of a few SD cards off Amazon for cheap; do that while
+  you are at it to get the BOM lower."
+  - Checked: Digi-Key has no cheaper M2.5 x 12 male-female nylon standoff; Mouser, Amazon.ca and Memory Express could
+    not be read (bot checks); PiShop sells the 4-pack at 0.95 CAD; the 380-piece kit holds only 10 of the standoffs.
+  - BOM H2 now PiShop SKU 1149, McMaster 95783A058 the second source; parts library HWS-0006 notes name PiShop
+    (library PR #36). Memory card ECX-0001 listed as Lexar 633x 32 GB A1 V10 at Canada Computers, 19.99 CAD, in
+    place of the 64 GB SanDisk at 51.53; Amazon.ca could not be read; kc: "Keep the Lexar."
+  - Unit cost now 108.80 CAD with the board estimate (rev B 143.71). Build package rebuilt.
+- **JLCPCB quote of the compact board (ECR6-22),** kc: "Yes, upload; do this in Chrome." Gerbers, BOM and CPL uploaded:
+  12 lines matched; U4 (LPS22HH) came up unticked as "difficult" to assemble (reviewed after the order, may cost extra) and
+  was ticked; the preview's pin 1 marks are right. 157.23 USD for 5 (PCB 21.20, Standard PCBA 136.03), before shipping
+  and duties; nothing saved to the cart. BOM A3 now 31.45 USD from the quote; unit about 109 CAD.
+- **Board slot (ECR6-29, new):** kc asked what the notch does. It ends above the VOC sensor, so it does little to keep its
+  heat from the temperature sensor; recommendation: lengthen it past U5, or remove it.
+- **Blocked:** kc's decision on the board slot (ECR6-29).
+- **Time (the agent's reading):** agent about 4 h design (board layout and routing twice, base, plate, assembly,
+  standoffs) and 1.5 h documentation (build document, records, renders); 0.3 h qms (the part-number clash); kc about
+  15 min design (the questions and the notch) and 2 min part_selection (the download OK); then agent about 0.7 h
+  part_selection (standoff and card sources) and kc about 5 min part_selection.
+
+## 2026-12-09 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **Thermal study of rev C** (`02_design/thermal/README.md`, finding ECR6-9): a heat-flow model and Ansys Fluent CFD
+  both put the stacked housing as designed about 5.4 degC above room at the SHT40, no better than rev B.
+- **kc's decisions (quoted, proofread):**
+  - "I don't really want foil tape, cancel that."
+  - On his own ideas: "So why can't we just make the standoffs higher up by like a cm?" and "Why can't we just flip
+    like I suggested before with more vents on the sensor side? You're saying radiation is already heating, who cares
+    if there's some convection. Try it before you knock it." Both were run in CFD: raising the Pi 10 mm gives 2.7 degC;
+    the flip gives 5.7 to 5.8 degC.
+  - "Yes, raise it."
+- **Designed:** LSN-0005 Body v2: Pi bosses 14 mm (were 4), body 28 mm tall (was 18); the tray pillars stay 3.5 mm;
+  the SD, USB and vent openings tied to the boss height so they stay on the Pi's connectors. LSN-A-0001 v40 takes
+  the body; v41 takes LSN-A-0002 v4 (the routed board; the assembly had still been on v3, though the records said v4),
+  with the board's rigid group and joints made again. Unit 72 x 45 x 44 mm (REQ-007: 100 x 50 x 50).
+  Interference: only intended (inserts, screws), inside supplier models, and the Pi's contact on its bosses.
+- **Build package:** make files re-exported, pictures re-rendered from v41 (step 1 from a steeper view so all four
+  bosses show), instruction, A01 to A06 rebuilt. BOM lines unchanged.
+- **Findings raised:** ECR6-10 (the 50 mm Qwiic cable is now about the length of its run: recommend the 100 mm
+  ECW-0001), ECR6-11 (14 mm free-standing Pi bosses: accept, check on the first unit).
+- **CFD of the real CAD** (case `ycad`, run once 2.6 GB of RAM was free): SHT40 2.71 degC above room, as estimated.
+- **Checks:** parts library `check.py`: 0 errors. CAD BOM: quantities unchanged (HWB-0037 x 3 still not modelled,
+  ECR6-8). Every YAML, CSV and JSON record parses. `lifecycle.py --release-check`: 22 items block a release (19 as
+  before plus ECR6-9 to ECR6-11), as expected before the build.
+- **ECR6-10, kc:** "The other cable I had was pretty long; I think we're good to stick to 50." W1 stays the 50 mm
+  ECW-0002; the first unit checks that it reaches J1 without strain. Then kc: "Actually, just use 100." W1 is now
+  the 100 mm ECW-0001: LSN-A-0001 v42 (ghost replaced), BOM, steps 7 and 8 (the spare length is tucked under the Pi),
+  the pooled needs file in lab-private. Unit parts cost 0.04 less (1.37 against 1.41).
+- **Tray screws M3, kc:** "H3 is blank. Also, I don't like M2 screws. I prefer M3 and use a screw I have in inventory."
+  H3 is now HWB-0009 (M3 x 20 flat head hex, in the library with a supplier model) into 3 HWN-0008 M3 inserts (new H4),
+  replacing HWB-0037 (no model, ECR6-8 closed) and 3 of the HWN-0006 (now 6). LSN-0005 Body v5: tray pillars 8.4 mm,
+  8.5 mm tall, holes 5.2324 x 9.5 mm (v3 had placed the holes on projected points that moved onto the Pi bosses; v4
+  puts them on a construction rectangle 2*pillar_x by 2*pillar_y, v5 constrains it fully). LSN-0004 Tray v3: columns
+  and head pockets 6.5 mm, holes 3.4 mm with a 6.3 mm countersink. LSN-A-0001 v43: joints made again, all fixed, no new
+  interference except inside McMaster's screw model and the inserts' press fit. Steps 2 and 8, the tools (M3 insert
+  tip, 2 mm hex key), part pictures H3 and H4, the service guide and the build package rebuilt. The Pi (4) and sensor
+  board (2) screws stay M2, kc: "No, keep M2, I'm done making changes." The sensor board's holes are M2 (2.2 mm),
+  so the Pi and the board share one screw, HWB-0036.
+- **RISK-017 added** (a sensor or the sensor board fails in use; severity 2, likelihood 1, accepted), kc: "Sure, why
+  not." Discussed: rev B's boards beside the Pi were easier to assemble and service, but warmer (4.5 to 6 degC measured,
+  against about 2.7 degC for rev C in CFD); ease of service and assembly to be weighed against heat in a later design.
+- **Independent review** (a fresh agent session, at kc's request: "Yes, run another independent review before we go
+  release. I'll manually review too."): 0 critical, 2 high, 6 medium, 10 low; no wrong pin, rail or address on the
+  sensor board. Report in 02_design/reviews/ECR-006_independent_review.md; findings ECR6-12 to ECR6-20, open, for kc.
+- **Independent review acted on,** kc: "Yes, do both, and check the updated KiCad skill if anything needs updating
+  further." (kc then asleep; agent worked on.)
+  - SGP40 datasheet v1.2 downloaded from sensirion.com with kc's OK (936 KB). Fig. 14's copper matches the
+    footprint exactly (ECR6-18 closed); the paste on its centre pad is now Sensirion's 1.05 x 1.5 mm stencil, and the
+    HDC3020's 1.1 x 1.8 mm (TI's 85 %). Board and footprint changed; Gerbers re-exported (only the paste layer
+    changed); DRC and ERC as before.
+  - Order: ENIG (ECR6-13 closed) and Standard PCBA (ECR6-14, the connector's lead time is checked on the order day)
+    in the board BOM, the design notes and the A02 README. The design notes now give the SHIM's AP2112K as the
+    3.3 V source.
+  - Steps 3 and 8 (ECR6-15, ECR6-16 closed) and a first-unit traveller check for the cable route (ECR6-19). FI-007
+    (locating lip) and FI-008 (kc's point on ease of service against heat) added.
+  - AN-001 and AN-002 rewritten as rev B for the rev C parts (ECR6-17 closed). The ratings were read from the makers'
+    pages by a subagent on 2026-12-09; for the Sensirion, ST and Bosch PDFs, its web tool saved the PDFs in the
+    session's tool-results folder and it read the text from them.
+  - Updated KiCad skill (playbook main, connector and cable checks): `pcb_connector_check.py` passes (J1 and J2
+    face out, nothing in the plug's path); the cable's pin order was checked by hand (the SHIM is not a KiCad board).
+    The independent review is copied into the board's release folder as the pre-fab audit (Releasing 3). The board
+    history line (private add-on) is added when the B002 traveller closes.
+  - Still open for kc: ECR6-12 (JLCPCB placement preview: needs an upload), ECR6-20 L2 to L9, ECR6-2 to ECR6-7,
+    ECR6-11.
+- **JLCPCB upload and placement preview,** kc: "Yes, upload." The built-in browser cannot choose files from disk, so
+  kc asked to redo it in Claude in Chrome ("Can we redo this in Claude in Chrome then? If it works, we should add this
+  to our private skill."), which attached the Gerbers, BOM and CPL itself; kc signed in.
+  - Settings: 2 layers, 1.6 mm FR-4, green, ENIG, 1 oz, 5 boards, no edge rounding; Standard PCBA, top side, rails by
+    JLCPCB (panel 76 x 71 mm). All 16 BOM lines matched their LCSC parts; JLCPCB left the LPS22HH unticked and flagged
+    it as hard to assemble (reviewed by JLCPCB, a fee may follow); ticked.
+  - Placement preview, part by part: U2, U4, U5, D1, J1, J2 right; U1, U3, U7 turned -90 degrees and U6 +90 so each
+    chip's pin 1 sits on the footprint's (ECR6-12 closed). The corrections are in
+    02_design/sensor_board/jlc_rotations.csv, applied to the exported CPL by 02_design/sensor_board/jlc.py (now in the
+    repo), and listed in the A02 README.
+  - Quote: 238.68 USD for 5 boards (board 21.20, assembly with parts 217.48), before UPS shipping (about 25 USD) and
+    duties: 47.74 USD a board, in the BOM (A4). Stopped at the quote: nothing saved to the cart or paid. The draft is
+    saved in kc's JLCPCB account.
+- **Next:** kc's yes or no on pull request #45.
+- **Time (the agent's reading; the transcript was compacted, so these are estimates from the work, not timestamps):**
+  agent about 6 h design (thermal model, CFD, the raise, the build package) and about 1 h qms (the simulation skill,
+  playbook PRs #36 and #37); kc about 30 to 60 min design (the thermal conversation) and 5 to 10 min qms.
+  JLCPCB upload, preview and quote (added after it): agent about 1 h purchasing and 0.25 h qms (private add-on PR #24,
+  the Chrome upload method); kc about 10 to 15 min purchasing (the OK, the upload in the built-in browser, the sign-in).
+
+- **Cost and redundancy, then a change of scope (kc, quoted, proofread):**
+  - "That's more expensive than I was expecting. Is it just like that for these components?" The sensors were 94 %
+    of the part cost.
+  - "Do we really need redundancy, I'm wondering. How much cheaper is it to just make two boards for redundancy?" Two
+    identical boards would not give the second make of sensor (a different way of failing) that the pairs were for.
+  - "Yeah, I feel redundancy isn't needed at all. Maybe we should just change the scope: have a cheaper sensor (that
+    is on par with the Qwiic level) to see how much scaling helps with price/size. That should be the scope of this
+    iteration. Do the same thing but more optimized, no change in requirements."
+  - "Go for a long run to fix the housing, simulation and PCB design; I'm leaving for half an hour."
+- **The agent's reading, for kc to correct:** one sensor for each reading; REQ-001 and REQ-013 back to their rev B
+  wording (ECR-006 had added the pairs); REQ-007, REQ-008, the stacked housing and the rest of ECR-006 stay. Sensors:
+  SHT40 (U2), LPS22HH (U4), SGP40 (U5), plus the ID memory (U7). The BME280 of rev B costs 11.66 USD at JLCPCB, more
+  than the SHT40 and LPS22HH together (8.08 USD), which are as accurate or better.
+- **Sensor board (LSN-A-0002 rev A, not yet ordered):**
+  - Schematic: one I2C bus, no multiplexer, one 4.7 kohm pull-up pair (R3, R4); sheet "Connectors, power and
+    multiplexer" became "Connectors and power" (`connectors_power.kicad_sch`). ERC 0 errors, 0 warnings.
+  - Board: every kept part stays where it was, so the outline, holes, J1, J2 and D1 did not move and the housing does
+    not change. Routing again with the agent's router failed (one to five connections left, and one run grew past
+    1.1 GB of memory and was stopped). So the routed first draft was trimmed by a script instead: the parts taken off
+    went with every track and via that then led nowhere, and the channel tracks were joined into one bus where the
+    multiplexer was. DRC 0 errors, 0 unconnected, parity clean (15 expected footprint warnings).
+  - Fab files re-exported: Gerbers, BOM (12 lines) and CPL (18 parts). Every kept part has the same position and
+    rotation in the CPL as in the checked JLCPCB preview. Route audit rewritten; the independent review is marked
+    as reviewing the first draft.
+- **Records:** requirements, RISK-013, -015, -016, -017, TP-002, AN-001, AN-002, bringup.py and plot_log.py, the
+  thermal README, card preparation, the design notes, the BOMs, the ECR line, the plan and the README. Build package
+  rebuilt. A4 is now an estimate, about 155 USD for 5 boards, 31 USD (45 CAD) a board, from JLCPCB's published
+  prices; the 238.68 USD quote was for the first draft.
+- **Simulation:** not run again. The CFD put heat in the Pi only, and the board's own heat (about 15 mW now) is
+  within the range the heat-flow model allowed (AN-001, thermal README).
+- **Housing:** no change needed. The Fusion board model (LSN-A-0002 Sensor board v4), the assembly STEP and the
+  build-document pictures still show the first draft (ECR6-23); Fusion was not touched, as it is shared with another
+  session.
+- **Findings:** ECR6-2 closed (the HDC3020 is off the board); ECR6-21 (cost, not size: keep the housing), ECR6-22
+  (upload again to JLCPCB and quote, needs kc's OK), ECR6-23 (a short independent review of the one-sensor board, then
+  the Fusion model).
+- **Checks:** parts library `check.py` 0 errors; every YAML, CSV and JSON record parses; `lifecycle.py --release-check`
+  23 items, as expected while ECR-006 is in design.
+- **Next:** kc confirms the reading above, RISK-015 (one bus, as rev B) and RISK-017 (now with no second sensor);
+  then ECR6-22 and ECR6-23, then kc's yes or no on pull request #45.
+- **Blocked:** a new JLCPCB upload needs kc's OK. Freerouting needs a download OK (ECR6-7).
+- **Time (the agent's reading):** agent about 2.5 h design (schematic, the failed routing, the trimmed board) and
+  0.5 h documentation; kc about 10 min design (the three questions), then away about 30 min.
+
+## 2026-12-08 (design, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc's decisions in the design conversation (quoted, proofread):**
+  - Size, REQ-007: "Yea, let's try to halve the one dimension and stack it, 100x50x50? Is that reasonable? We can
+    always go smaller; this is just the upper bound limit. Why not just like a Pi hat?" The design is stacked with the
+    sensor board in its own chamber below the controller, away from its heat, rather than a HAT on the Pi.
+  - "Keep the cable": the Qwiic SHIM and one Qwiic cable to the sensor board stay.
+  - Parts, option B: "Yea, swap it and let's build 0. Idk what the price breakdowns on PCB are. Any other nice features
+    to have for a lab monitoring node like this you think? Before we finalize design." Temperature and humidity:
+    SHT40 and HDC3020; pressure: LPS22HH and BME688; VOC: SGP40 and BME688.
+  - Features and build size: "I like all 4, build 5": the status light seen with the lid on, a spare Qwiic port with
+    an opening in the housing, keyhole slots to hang the unit, and an ID memory on the board; 5 units.
+  - Colour: "Also this housing is orange." The tray, body and lid are shown in PETG orange, as rev B was; any colour
+    is still allowed.
+- **Designed (all uncommitted until this session's commit):**
+  - Sensor board LSN-A-0002 rev A (bare PCB LSN-0003): schematic, layout, fab files for JLCPCB (Gerbers, BOM, CPL),
+    `02_design/sensor_board/`. KiCad: DRC 0 errors, 0 unconnected, schematic parity clean, ERC 0. Routed by an
+    agent-written router: Freerouting is not installed here (finding ECR6-7).
+  - Housing in three printed parts: tray LSN-0004 (Fusion v2), body LSN-0005 (v1), lid LSN-0006 (v4); unit
+    72 x 45 x 34 mm. Assembly LSN-A-0001 v39 in Fusion: rebuilt in v36 to v38, orange in v39. Rev B is still v34.
+    CAD BOM matches the rev C BOM except the 3 HWB-0037 tray screws, which have no model (ECR6-8).
+  - Build package rev C, draft, in `03_build_package/`: instruction (10 steps), A01 BOM, A02 make files (STL, .f3d,
+    assembly STEP, the board's fab files), A03 test, A04 traveller, A06 software; operating and service guide rev C.
+  - Requirements, risks, TP-002 and `bringup.py` for six sensors behind the multiplexer; findings ECR6-2 to ECR6-8.
+  - The pooled-purchase needs file (lab-private `purchasing/pooled/2026-12/needs/lsn.csv`), every line marked as
+    waiting on PR #45. Nothing ordered.
+- **Cost per unit (estimate, CAD, before tax, shipping and duties):** unit parts 97.39 (51.53 of it the listed memory
+  card, to be replaced by a cheaper one) and the sensor board about 66 (parts 47.26 and JLCPCB's fees, from their
+  published fees, not a quote), about 163 a unit before printing. The exact board cost needs JLCPCB's quote, which
+  needs the Gerbers uploaded: kc's OK first.
+- **Not done:** HWB-0037 model (a McMaster-Carr download, kc's OK); the Freerouting reroute (ECR6-7); `models.csv` row
+  for the ECW-0002 ghost in the private library; no plate sliced for rev C (the first build makes it).
+- **Checks:** parts library `check.py`: 0 errors. CAD BOM: HWB-0037 x 3 missing (ECR6-8). Every YAML, CSV and JSON
+  record parses. `lifecycle.py --release-check`: 19 items block a release (the rev C requirements not verified,
+  risks open, findings ECR6-2 to ECR6-8 open), as expected before the build.
+- **Next:** kc's yes or no on pull request #45 (approval for build, before anything is ordered).
+- **Time (the agent's reading: product work; the stretch on the Fusion scripting quirks is still product):** agent
+  about 4.5 h: 0.5 h part selection, 3 h design (board 1.75 h, housing and CAD 1.25 h), 1 h documentation; human
+  hands-on 0.3 to 0.5 h on design and part selection, from the message times.
+
+## 2026-12-08: design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **ECR-006 raised, agent-driven,** on kc's words: "Start ECR and kickoff. We want agent driven." The approval is
+  one pull request, before anything is ordered (SOP-004 section 7).
+- **Why, in kc's words:** "I see the parts are too expensive if we want to duplicate multiple." "I notice that in
+  tandem I am more confident that these sensors I can trust more. So I want redundant sensors that do not have the
+  same failure mode. I want to make a PCB with these sensors instead of relying on these Qwiic parts. This will also
+  shrink the housing." "Cost and sizing is what we care about for scaling number of units." "That SD card was too
+  expensive too, we can find a replacement." Cost is the reason for the change, not a requirement (kc: "cost is not a
+  requirement").
+- **Scope agreed in the conversation:**
+  - The controller (Raspberry Pi Zero 2 W) and the Qwiic SHIM stay. kc: "I'm good with the I2C Qwiic SHIM still being
+    there and routed to on board that's heat isolated from the Pi." Sourcing a controller to solder on the board was
+    looked at (the CM0 module) and dropped (kc: "forget the sourcing Pi from them").
+  - Stacked: the controller on top, the sensor board in its own chamber below, a floor between, each chamber vented
+    (kc: "sure stack and shrink sizing"). Takes up FI-001 (lid key, new housing) and FI-002 (heat).
+  - Two sensors of different makes per quantity, each logged. The agent proposed BME280 + SHT45 (temperature,
+    humidity), BME280 + LPS22 (pressure), SGP40 + ENS160 (VOC), and one I2C multiplexer with each set on its own
+    channel, since a second bus cannot come through the SHIM. kc on diversity: "there's only so many diverse pairs
+    that can exist ... I guess it's fine for now but it can't extend for everything." Parts are chosen in the design
+    of this change; none is confirmed.
+  - What the redundancy covers: one sensor failing or drifting. Not the controller, card, supply, cable or
+    multiplexer, and not heat that biases both sensors of a pair; a second unit beside it covers those (RISK-015).
+- **Records:** ECR-006 line; REQ-001, REQ-007 and REQ-008 changed, REQ-013 extended; those and REQ-003 and REQ-015 are
+  `not verified (ECR-006)`; RISK-001, -004, -005 and -013 reopened, RISK-015 and RISK-016 added; FI-001 and FI-002
+  taken up; finding ECR6-1 (new top-assembly PN or rev C) for kc; plan.yaml make_buy and next.
+- **ECR6-1 decided,** kc, 2026-12-08: "Rev C. PCB gets its own top level assembly which is LSN-A-0002, with the PCB itself being a part (that we never get because they should all come assembled)." The unit is LSN-A-0001 rev C; the sensor board is the assembly LSN-A-0002 rev A (the KiCad skill: bare PCB a custom part, assembled board an assembly). The agent had recommended a new top-assembly PN; kc chose rev C.
+- **Not decided:** the REQ-007 limit in mm (set from the board sizes in design); how many units to build.
+- **Next:** the design of the change: KiCad sensor board, Fusion housing, BOM with a cheaper memory card, build
+  document, TP-002 and the bring-up tool for six sensors. Custom PNs are allocated when the design starts.
+- **Earlier today (not this product's time unless said):** LSN issues #9 and #26 closed with links to #8 and #25, late
+  (both ECRs were approved earlier); rulebook PR #80 (open tracker items reviewed at release) and other minimalQMS work
+  under `qms`; a check of the two B001 units' logs over Tailscale (both running since 2026-12-03; VOC spikes on
+  weekday working hours).
+- **Time (this ECR's kickoff, the agent's reading: product work):** agent about 0.75 h on requirements and planning;
+  human hands-on 0.3 to 0.5 h on requirements, from the message times. The earlier minimalQMS work is `qms` and is not
+  estimated here.
+
 ## 2026-12-07: design-agent (agent, Claude Code / Claude Fable 5.2), with kc
 - **ECR-005 approved and rev B released, on kc's words:** "What was I missing for releasing LSN-A-0001? File looks good, let's close the ECR. I assume your rev documents will be correct. Please approve and release." The agent takes this as
   three things, each named in it: the approval of ECR-005 (pull request #41), closing the change request by merging

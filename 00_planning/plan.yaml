@@ -20,7 +20,8 @@ scope:
   out:
     - "Recovering readings lost while the network or server is down"   # added 2026-11-24 at G1 (kc: "that should be out of scope")
 make_buy:
-  - {item: electronics, decision: buy, note: "off-the-shelf boards; parts chosen in the design stage"}
+  - {item: electronics, decision: buy, note: "off-the-shelf boards; parts chosen in the design stage"}   # rev B
+  - {item: sensor board, decision: make, note: "ECR-006: designed in-house, made and assembled by a board house; the controller, Qwiic SHIM and wall supply stay bought"}
   - {item: assembly, decision: make, note: "in-house: wiring the bought boards together and fitting them in the enclosure"}
   - {item: software, decision: make, note: "in-house"}
   - {item: enclosure, decision: make, note: "in-house, if one is needed"}
@@ -40,6 +41,6 @@ releases: [hardware]         # the software item lsn-node is released by itself,
 # What comes next, in plain words; shown at the top of the project tracker. Written by the agent 2026-12-05 from what is
 # on record; kc corrects it. Reworded 2026-12-05: after release every change is a change request (rulebook PR #69).
 next:
-  - "No change request is open. Rev B (ECR-005, documents only) was released 2026-12-07"
-  - "Candidates, none started or approved: the improvements FI-001 to FI-004 and FI-006, the software item lsn-node with its 5 requirements, and fitting the listed nylon screw or changing the CAD to the steel one"
+  - "ECR-006 is in work (agent-driven, raised 2026-12-08): a smaller, cheaper unit to build in numbers, with the controller and a custom sensor board stacked, one sensor for each reading as in rev B (kc, 2026-12-09; two per reading was drafted first). One approval, on its pull request, before anything is ordered"
+  - "Still open as candidates: the improvements FI-003, FI-004 and FI-006, the software item lsn-node with its 5 requirements, and findings ECR5-1 and ECR5-2 for the next build of rev B"
 

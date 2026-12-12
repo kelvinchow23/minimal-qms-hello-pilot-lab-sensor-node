@@ -1,9 +1,12 @@
-# Publishes the project lifecycle tracker (tools/lifecycle.py) with GitHub Pages on every change to main.
+# Publishes the project lifecycle tracker (tools/lifecycle.py) with GitHub Pages on every change to main and to a
+# change-request branch (ecr/<nnn>-<short-name>, SOP-001 section 6), so the page follows a change while it is worked on.
 # The pages are generated here, not kept in the repo: they are a view of the records, not records.
+# One Pages site shows the last branch published.
+# One-time setting: the github-pages environment allows ecr/* to deploy (set 2026-12-10).
 name: Lifecycle tracker
 on:
   push:
-    branches: [main]
+    branches: [main, "ecr/**"]
   workflow_dispatch:
 permissions:
   contents: read

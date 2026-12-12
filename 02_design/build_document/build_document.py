@@ -132,7 +132,7 @@ def title_block(which=None):
 def source_rule(r):
     """Where a part may be bought and what must match (SOP-002 section 4): class A from an approved supplier,
     B and C anywhere; match 'mpn' is this manufacturer part number, 'spec' any part to the description."""
-    if r["category"].startswith("Custom"):
+    if r["category"].startswith("Custom") or r["category"] in ("PCBA", "PCB"):   # SOP-002 section 9 (rulebook PR #85)
         return "Custom"
     match, chk = r["match"], r["match_check"]
     if match not in ("mpn", "spec"):
@@ -253,7 +253,8 @@ def appendix_d():
             f"<table class='tb'><tr><th>Serial number</th><td>{e(data['assembly'])}-{BLANK}</td></tr>"
             f"<tr><th>Build number</th><td>B{BLANK} (B001 = first build)</td></tr>"
             f"<tr><th>Built from</th><td>git commit {BLANK} &nbsp; CAD {e(data['source_top'])}</td></tr>"
-            f"<tr><th>Assembled by</th><td>{BLANK}</td></tr><tr><th>Date</th><td>{BLANK}</td></tr></table>",
+            + "".join(f"<tr><th>{e(label)}</th><td>{BLANK}</td></tr>" for _, label in data.get("trace_fields", []))
+            + f"<tr><th>Assembled by</th><td>{BLANK}</td></tr><tr><th>Date</th><td>{BLANK}</td></tr></table>",
             f"<p class='prep'>{e(FAIL_NOTE)}</p>",
             record_table(["Stage", "Check: pass if"], traveller_rows()),
             "<h3>Notes and photos</h3><p class='small'>Anything off, odd or worth knowing, in any length. "
@@ -304,7 +305,8 @@ def page():
     out = [title_block(), f"<div class='cover'><img src='{src('images/finished.png')}' alt='Finished unit'></div>",
            f"<p class='covernote'>{e(data['document']['cover_note'])}</p>",
            "<div class='pb'></div>",
-           f"<p class='prep'>Print A1, A2: {e(data['document']['print_note'])} Files and settings in A02.</p>",
+           f"<p class='prep'>Print {', '.join(r['ref'] for r in bom if '3D printed' in r['description'])}: "
+           f"{e(data['document']['print_note'])} Files and settings in A02.</p>",
            "<h2>Parts</h2>"]
     for letter, (name, _) in data["classes"].items():
         refs = [r for r in by_id if r[0] == letter]
@@ -470,7 +472,9 @@ if __name__ == "__main__":
     made.append(write(fname("A03", "test", "html"), f"{BASE} A03", title_block("A03") + "\n".join(appendix_c()[1:])))
     made.append(write(fname("A04", "traveller", "html"), f"{BASE} A04", title_block("A04") + "\n".join(appendix_d()[1:])))
     write_record_csv(fname("A04", "traveller", "csv"),
-                     ["serial_number", "build_number", "built_from_git_commit", "built_from_cad", "assembled_by", "date", "build_complete_signature"],
+                     ["serial_number", "build_number", "built_from_git_commit", "built_from_cad"]
+                     + [key for key, _ in data.get("trace_fields", [])]
+                     + ["assembled_by", "date", "build_complete_signature"],
                      ["stage", "check_pass_if"], traveller_rows(), "A04")
     made.append(fname("A04", "traveller", "csv"))
     if "A05" in FILES:

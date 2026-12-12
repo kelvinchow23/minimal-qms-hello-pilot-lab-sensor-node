@@ -1,8 +1,9 @@
 """Plot bring-up logs as one zoomable page: python plot_log.py OUT.html LOG.csv [LOG.csv ...]
 
-Each LOG.csv is a bringup.py log (time, temperature_c, humidity_pct, pressure_hpa, voc_index; time in UTC).
-Writes one self-contained HTML page (no internet or library needed) with four stacked charts (temperature,
-humidity, pressure, VOC index) sharing a time axis, one line per log. Scroll to zoom, drag to pan,
+Each LOG.csv is a bringup.py log, time in UTC: a rev A or B log (temperature_c, humidity_pct, pressure_hpa,
+voc_index) or a rev C log (one set of columns per sensor, e.g. sht40_t_c). Writes one self-contained HTML page
+(no internet or library needed) with four stacked charts (temperature, humidity, pressure, VOC index) sharing
+a time axis: one line per log, or for a rev C log one line per sensor (SHT40, BMP581, SGP40). Scroll to zoom, drag to pan,
 double-click to reset. Readings are averaged into 5 s steps to keep the page small.
 The page is a view, not a record: the CSVs are.
 """
@@ -17,6 +18,10 @@ UTC_OFFSET_H = -5          # Toronto in winter (EST); change for another site or
 TZ_NAME = "EST"
 COLS = [("temperature_c", "Temperature (°C)"), ("humidity_pct", "Relative humidity (%)"),
         ("pressure_hpa", "Pressure (hPa)"), ("voc_index", "VOC index")]
+# rev C: sensor -> its column for each chart (None: that sensor does not measure it)
+SENSORS_C = [("SHT40", ["sht40_t_c", "sht40_rh_pct", None, None]),
+             ("BMP581", [None, None, "bmp581_p_hpa", None]),
+             ("SGP40", [None, None, None, "sgp40_voc_index"])]
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bring-up logs</title>
@@ -34,11 +39,11 @@ canvas{display:block;width:100%;height:190px;margin-bottom:4px;cursor:grab;touch
 <div id="read"></div><div id="charts"></div>
 <script>
 const D=__DATA__;
-const COL=["#1f6feb","#d1242f","#1a7f37","#9a6700"], OFF=D.offset_h*3600, PADL=62, PADR=10, PADT=20, PADB=22;
+const COL=["#1f6feb","#d1242f","#1a7f37","#9a6700","#8250df","#0a7a7a","#bc4c00","#6e7781","#cf222e","#116329"], NC=COL.length, OFF=D.offset_h*3600, PADL=62, PADR=10, PADT=20, PADB=22;
 const tAll0=Math.min(...D.logs.map(l=>l.t0)), tAll1=Math.max(...D.logs.map(l=>l.t0+(l.n-1)*D.step));
 let x0=tAll0, x1=tAll1, hover=null;
 document.getElementById("title").textContent="Bring-up logs: "+D.logs.map(l=>l.name).join(", ")+" (times "+D.tz+", "+D.step+" s averages)";
-document.getElementById("legend").innerHTML=D.logs.map((l,i)=>`<span class="k" style="background:${COL[i%4]}"></span>${l.name}`).join("");
+document.getElementById("legend").innerHTML=D.logs.map((l,i)=>`<span class="k" style="background:${COL[i%NC]}"></span>${l.name}`).join("");
 const charts=D.cols.map((c,ci)=>{const cv=document.createElement("canvas");document.getElementById("charts").appendChild(cv);return {cv,ci,title:c}});
 const pad=n=>String(n).padStart(2,"0");
 function fmt(t,sec){const d=new Date((t+OFF)*1000);return pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())+" "+pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())+(sec?":"+pad(d.getUTCSeconds()):"")}
@@ -49,7 +54,7 @@ function draw(){
     const cv=ch.cv,dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
     cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
     const pw=W-PADL-PADR,ph=H-PADT-PADB;let lo=Infinity,hi=-Infinity;
-    for(const l of D.logs){const v=l.v[ch.ci];for(let i=idx(l,x0);i<=idx(l,x1);i++){const y=v[i];if(y<lo)lo=y;if(y>hi)hi=y}}
+    for(const l of D.logs){const v=l.v[ch.ci];for(let i=idx(l,x0);i<=idx(l,x1);i++){const y=v[i];if(y===null)continue;if(y<lo)lo=y;if(y>hi)hi=y}}
     if(!isFinite(lo)){lo=0;hi=1}if(hi-lo<0.2){const m=(hi+lo)/2;lo=m-0.1;hi=m+0.1}const m=(hi-lo)*0.08;lo-=m;hi+=m;
     const X=t=>PADL+(t-x0)/(x1-x0)*pw,Y=y=>PADT+(hi-y)/(hi-lo)*ph;
     g.font="12px system-ui,sans-serif";g.fillStyle="#111";g.fillText(ch.title,PADL,13);
@@ -62,8 +67,8 @@ function draw(){
     g.textAlign="left";g.strokeStyle="#999";g.strokeRect(PADL,PADT,pw,ph);
     g.save();g.beginPath();g.rect(PADL,PADT,pw,ph);g.clip();
     D.logs.forEach((l,li)=>{const v=l.v[ch.ci],a=idx(l,x0),b=idx(l,x1),per=Math.max(1,Math.floor((b-a)/(pw*2)));
-      g.strokeStyle=COL[li%4];g.lineWidth=1.3;g.beginPath();let first=true;
-      for(let i=a;i<=b;i+=per){let mn=v[i],mx=v[i];for(let j=i+1;j<i+per&&j<=b;j++){if(v[j]<mn)mn=v[j];if(v[j]>mx)mx=v[j]}
+      g.strokeStyle=COL[li%NC];g.lineWidth=1.3;g.beginPath();let first=true;
+      for(let i=a;i<=b;i+=per){let mn=v[i],mx=v[i];if(mn===null){first=true;continue}for(let j=i+1;j<i+per&&j<=b;j++){if(v[j]===null)continue;if(v[j]<mn)mn=v[j];if(v[j]>mx)mx=v[j]}
         const x=X(l.t0+i*D.step);if(first){g.moveTo(x,Y(mn));first=false}else g.lineTo(x,Y(mn));if(mx!==mn)g.lineTo(x,Y(mx))}
       g.stroke()});
     if(hover!==null){g.strokeStyle="#111";g.lineWidth=1;g.setLineDash([4,3]);g.beginPath();g.moveTo(X(hover),PADT);g.lineTo(X(hover),PADT+ph);g.stroke();g.setLineDash([])}
@@ -72,7 +77,7 @@ function draw(){
   const r=document.getElementById("read");
   if(hover===null){r.textContent="Showing "+fmt(x0)+" to "+fmt(x1)}
   else r.innerHTML="<b>"+fmt(hover,true)+"</b> &nbsp; "+D.logs.map((l,li)=>{const t=l.t0+idx(l,hover)*D.step;if(Math.abs(t-hover)>D.step*2)return "";
-    const i=idx(l,hover);return `<span class="k" style="background:${COL[li%4]}"></span>${l.name}: ${l.v[0][i]} °C, ${l.v[1][i]} %RH, ${l.v[2][i]} hPa, VOC ${l.v[3][i]}`}).join("");
+    const i=idx(l,hover);return `<span class="k" style="background:${COL[li%NC]}"></span>${l.name}: `+[[0," °C"],[1," %RH"],[2," hPa"],[3," VOC"]].filter(([c])=>l.v[c][i]!==null).map(([c,u])=>l.v[c][i]+u).join(", ")}).join("");
 }
 function clamp(){const span=Math.min(x1-x0,tAll1-tAll0);if(x0<tAll0){x0=tAll0;x1=x0+span}if(x1>tAll1){x1=tAll1;x0=x1-span}}
 function tAt(cv,e){const r=cv.getBoundingClientRect();return x0+(e.clientX-r.left-PADL)/(r.width-PADL-PADR)*(x1-x0)}
@@ -90,23 +95,35 @@ addEventListener("resize",draw);draw();
 """
 
 
-def read(path):
-    """-> (first bucket's epoch seconds, bucket count, [values per column]); gaps carry the last value."""
+def num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def read(path, names):
+    """-> (first bucket's epoch seconds, bucket count, [values per chart]) for the log's columns `names`
+    (one per chart, None where the sensor has no such reading). Gaps carry the last value; a column the
+    log never filled stays None."""
     buckets = {}
     for row in csv.DictReader(open(path, encoding="utf-8", newline="")):
         try:
             t = datetime.fromisoformat(row["time"]).replace(tzinfo=timezone.utc)
-            vals = [float(row[c]) for c, _ in COLS]
         except (ValueError, KeyError, TypeError):
             continue
-        b = buckets.setdefault(int(t.timestamp()) // STEP_S, [0, [0.0] * len(COLS)])
-        b[0] += 1
-        b[1] = [a + v for a, v in zip(b[1], vals)]
+        b = buckets.setdefault(int(t.timestamp()) // STEP_S, [[0.0] * len(names), [0] * len(names)])
+        for i, c in enumerate(names):
+            v = num(row.get(c)) if c else None
+            if v is not None:
+                b[0][i] += v
+                b[1][i] += 1
     k0, k1 = min(buckets), max(buckets)
-    cols, last = [[] for _ in COLS], None
+    cols, last = [[] for _ in names], [None] * len(names)
     for k in range(k0, k1 + 1):
         if k in buckets:
-            last = [round(s / buckets[k][0], 2) for s in buckets[k][1]]
+            s, n = buckets[k]
+            last = [round(s[i] / n[i], 2) if n[i] else last[i] for i in range(len(names))]
         for i, v in enumerate(last):
             cols[i].append(v)
     return k0 * STEP_S, k1 - k0 + 1, cols
@@ -116,8 +133,15 @@ def main():
     out, logs = Path(sys.argv[1]), [Path(p) for p in sys.argv[2:]]
     data = {"step": STEP_S, "offset_h": UTC_OFFSET_H, "tz": TZ_NAME, "cols": [t for _, t in COLS], "logs": []}
     for log in logs:
-        t0, n, cols = read(log)
-        data["logs"].append({"name": log.stem.replace("bringup_", ""), "t0": t0, "n": n, "v": cols})
+        name = log.stem.replace("bringup_", "")
+        header = open(log, encoding="utf-8").readline().strip().split(",")
+        if "sht40_t_c" in header:     # rev C: one line per sensor
+            for sensor, names in SENSORS_C:
+                t0, n, cols = read(log, names)
+                data["logs"].append({"name": f"{name} {sensor}", "t0": t0, "n": n, "v": cols})
+        else:
+            t0, n, cols = read(log, [c for c, _ in COLS])
+            data["logs"].append({"name": name, "t0": t0, "n": n, "v": cols})
     out.write_text(PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":"))), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size // 1024} kB) from {len(logs)} log(s)")
 
