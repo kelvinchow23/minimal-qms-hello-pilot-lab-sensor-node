@@ -1,0 +1,214 @@
+---
+id: DR-005
+gate: change             # change-only review: ECR-006, agent-driven, one approval before anything is ordered
+ecrs: [ECR-006]
+prepared_by: design-agent
+prepared_on: 2026-12-12
+---
+
+# DR-005 review package: ECR-006, rev C approved for build
+
+Drafted in one pass from the ECR-006 design conversation (2026-12-08 to 2026-12-11), for one review.
+Involvement: agent-driven. After the first release a change is a change request; an agent-driven one
+needs its ECR line and one approval (SOP-004-A06), given here, on pull request #45, before anything is
+ordered. This approval does for rev C what G2 did for rev A.
+
+## What this approval does
+
+LSN-A-0001 rev C is **approved for build**, not released. The parts for 5 units (build B002) may be
+ordered, including the sensor boards in the JLCPCB cart, and the units printed, built and tested.
+Fixes found while building go in by pull request and keep the revision letter; each traveller records
+the git commit and CAD version it was built from. Rev C is released (tagged) once the B002 units pass
+TP-002 and the first-unit checks, with one line, as for rev B.
+
+The rev B units built in B001 (LSN-A-0001-261202A and -261202B) are not changed and stay rev B.
+
+**Approval question:** *Do you approve ECR-006 for build: LSN-A-0001 rev C, with LSN-0001 and
+LSN-0002 rev B (deviation DEV-004) and LSN-A-0002 rev A, as in pull request #45 and this package, with
+the findings decided as recommended below, so that the parts for 5 units (build B002) can be ordered?*
+(yes / no)
+
+## Scope
+
+| Item | From rev | To rev | Source |
+|---|---|---|---|
+| LSN-A-0001 Lab Sensor Node | B | C | Fusion LSN-A-0001 v54 (rev B stays v34) |
+| LSN-0001 Base | A | B (not interchangeable, DEV-004) | Fusion LSN-0001 Base v10 (rev A stays v8 with its milestones) |
+| LSN-0002 Lid | A | B (not interchangeable, DEV-004) | Fusion LSN-0002 Lid v9 (rev A stays v7 with its milestones) |
+| LSN-A-0002 Sensor board (assembled; new) | - | A | KiCad `02_design/sensor_board/`; Fusion LSN-A-0002 Sensor board v12 (the board's STEP) |
+| LSN-0003 Sensor board PCB (bare; new, never bought alone) | - | A | KiCad, same project; Gerbers `LSN-0003_gerbers_rev_A.zip` |
+| TP-002 hardware bring-up, AN-001 heat, AN-002 power | B | C (draft) | `02_design/test_procedures/` |
+| Build package LSN-A-0001 and its appendices A01 to A04 and A06 | B | C (draft) | `03_build_package/` |
+| Operating and service guide | B | C (draft) | `04_user_documents/` |
+
+## What changed
+
+### 1. Why: cost and size for building in numbers
+- **What and why:** rev B costs about 143.71 CAD a unit and is about 95 x 72 x 26 mm. kc, 2026-12-08:
+  "Cost and sizing is what we care about for scaling number of units." On 2026-12-09 the scope was
+  narrowed before anything was ordered: "Do the same thing but more optimized, no change in
+  requirements." So the readings are the same as rev B (one sensor each for temperature and humidity,
+  pressure and VOC), on a small board of our own instead of three Qwiic boards and cables.
+- **Result:** about 103 CAD a unit before printing (table below), 90.5 x 36 x 28.5 mm in the CAD.
+- **Who:** agent, directed by kc throughout (each layout choice is kc's, quoted in the worklog and
+  `02_design/sensor_board/design_notes.md`).
+
+| Part | CAD per unit |
+|---|---|
+| Sensor board LSN-A-0002, made and assembled by JLCPCB | 41.11 (28.61 USD: cart quote of 2026-12-11, 143.04 USD for 5) |
+| Raspberry Pi Zero 2 W with header | 25.95 |
+| Memory card (cheapest listed source) | 19.99 |
+| Wall supply | 9.95 |
+| Standoff, 2 inserts, 1 screw, socket J1 | 6.06 |
+| **Total, before printing, tax, shipping and duties** | **about 103** (rev B: 143.71) |
+
+### 2. Sensor board LSN-A-0002 rev A (new)
+- **What:** a 37 x 21 mm board that sits on the Pi's GPIO pins 1 to 6 like a HAT, held by its socket J1
+  and one 12 mm standoff, 12 mm above the Pi. A tongue reaches past the Pi's SD-card end into a sensor
+  pod. One I2C bus: SHT40 (temperature, humidity, 0x44), BMP581 (pressure, 0x46), SGP40 (VOC, 0x59),
+  an ID memory M24C02 (0x50), a 250 mA polyfuse, a power light and a spare Qwiic port J2. Power from
+  the Pi's 3.3 V on pin 1; the Pi's own I2C pull-ups.
+- **Heat:** the SGP40 at the neck of the tongue, the SHT40 and BMP581 at its tip behind a 1.6 mm slot;
+  no copper pour on the neck or tongue.
+- **Made:** by JLCPCB, Standard PCBA (the BMP581 is Standard only), ENIG, top side only, tented vias,
+  Confirm Parts Placement on. The straight 2 x 3 socket J1 (ECJ-0008, Samtec SSQ-103-01-T-D, Mouser)
+  is bought loose and soldered by the builder (assembly step 4).
+- **Serial number (2026-12-11):** JLCPCB prints a serial number on each board's back, in a 10 x 2 mm box
+  under "LSN-0003 rev A", at no charge. The traveller records it with the JLCPCB order number, and
+  TP-002 writes both into the ID memory.
+- **Where to look:** schematic `02_design/sensor_board/fab/LSN-A-0002_rev_A/LSN-A-0002_schematic_rev_A.pdf`;
+  render `LSN-A-0002_top_rev_A.png` (same folder); `02_design/sensor_board/design_notes.md`; the board
+  BOM `02_design/sensor_board/bom.csv`.
+- **Checks:** DRC 0 errors, 0 unconnected, schematic parity clean against the private add-on's JLCPCB
+  rules (via to any pad 0.20 mm), with 14 footprint-library warnings (outlines moved to the fabrication
+  layer, expected); ERC 0. Independent review of the HAT: `LSN-A-0002_hat_review_rev_A.md` (findings
+  ECR6-45 to ECR6-49, all fixed or kept as designed on kc's "Yes, fix them").
+- **Requirements and risks:** REQ-001, REQ-003, REQ-008, REQ-015; RISK-004, RISK-015, RISK-016,
+  RISK-017.
+
+### 3. Housing: base LSN-0001 rev B and lid LSN-0002 rev B
+- **What:** a vented base with a sensor pod past the Pi's SD-card end and a divider wall with a notch for
+  the board's neck; the Pi on one M2.5 screw and the 12 mm standoff, into inserts in two diagonal
+  bosses; openings for the mini-HDMI and both micro-USB. A snap-on lid (lip with four half-round
+  bumps, as rev B) with vents, an opening over J2 and a hole over the power light.
+- **Why the same part numbers:** kc, 2026-12-10: "It really should just be a rev of the first sensor
+  pod, rev B, for the housing lid and base." They are not interchangeable with rev A, so this needs
+  deviation DEV-004 (`deviations/DEV-004.md`), approved with this package.
+- **Given up:** the memory card can only be reached with the lid and the board off (kc, 2026-12-10:
+  "Past SD end, lose SD access"; ECR6-38).
+- **Never released and retired:** the tray, body and lid drafts LSN-0004 to LSN-0006, the plate
+  LSN-0008, and the first rev C models LSN-0007 and LSN-0009. They are in Fusion's Obsolete folder;
+  their part numbers are not reused.
+- **Checks:** every part grounded or on joints; interference checked one pair at a time: only the
+  inserts' intended press fit. CAD BOM against `bom.csv`: matches except B4, the socket (ECR6-41).
+- **Requirements and risks:** REQ-007 (100 x 50 x 50 mm), RISK-001, RISK-005, RISK-013.
+
+### 4. Bill of materials
+- **Added:** A3 the sensor board LSN-A-0002 (JLCPCB), B4 the socket ECJ-0008 (Mouser), H3 the
+  standoff HWS-0006.
+- **Removed:** the Qwiic SHIM ECM-0003, the SHT40 and SGP40 Qwiic boards ECM-0001 and ECM-0002, the
+  Qwiic cables ECW-0001.
+- **Kept:** the Pi ECM-0004, the memory card ECX-0001, the wall supply ECP-0001, inserts HWN-0007,
+  screw HWB-0003 (steel; kc, 2026-12-11: "metal is fine actually, not ideal, don't change anything").
+- **New supplier:** JLCPCB, approved 2026-12-11 on its ISO 9001:2015 certificate (lab repository
+  `suppliers.csv`, PR #8). Every other part comes from an approved supplier, as before.
+- **Where to look:** `03_build_package/LSN-A-0001-A01_bom_rev_C.csv`.
+
+### 5. Requirements
+- **REQ-007** (size): 100 x 100 x 100 mm to **100 x 50 x 50 mm** (kc, 2026-12-08: "we want it smaller").
+- **REQ-008** (assembly): reworded from the builder's side: hand tools, and at most hand-soldering
+  through-hole connectors; every surface-mount part arrives fitted (ECR6-35, kc).
+- **REQ-001 and REQ-013:** back to their rev B wording after the second sensors were dropped.
+- **Every requirement that rev C touches** is marked "not verified (ECR-006)", keeping its rev B result,
+  until the B002 units are tested.
+
+### 6. Risks
+- **Reopened for the new design:** RISK-001 (heat from the Pi), RISK-004 (supply of the custom board),
+  RISK-005 (assembly mistakes), RISK-013 (airflow to the VOC sensor). Their controls now describe the
+  HAT design (updated 2026-12-12; they still described the earlier stacked design).
+- **Added:** RISK-015 (one I2C fault stops every reading, as in rev B), RISK-016 (the heated SGP40
+  warms the other sensors), RISK-017 (the board fails in use: the whole board is replaced).
+- **Where to look:** `01_requirements/risks.csv`.
+
+### 7. Tests and test tools
+- **TP-002:** step 1 scans for 0x44, 0x46, 0x50 and 0x59; step 2 writes the ID memory; steps 3 to 7
+  test one sensor each with the rev B limits; step 5 (new) measures the SGP40 heater's effect on the
+  temperature (at most 0.5 °C); step 4 records the offset from a room reference.
+- **bringup.py** (A06): reads the BMP581 by its registers (Bosch's start-up sequence) and writes the
+  ID memory. **Not yet run on a board** (ECR6-4, ECR6-43): the first B002 unit runs it, and a fault in
+  it is a redline.
+- **AN-001** (heat ratings) and **AN-002** (power) redone for the board: every part is rated above the
+  44 °C worst case, and the board draws well under the polyfuse's 250 mA.
+- **First-unit checks** in A04: the size (REQ-007), the lid's snap, the card through the divider, a
+  Qwiic plug in J2, the socket seated with the board flat on the standoff.
+
+### 8. Build package and user documents (all drafts, rebuilt 2026-12-11)
+
+| Document | File | Checked by a person |
+|---|---|---|
+| Assembly instructions, 7 steps | `03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf` | not reviewed by a person |
+| A01 BOM | `LSN-A-0001-A01_bom_rev_C.csv` | not reviewed by a person |
+| A02 Make files: STL and .f3d of the base and lid, assembly STEP, the board's JLCPCB files | `LSN-A-0001-A02_make_files_rev_C.zip` | not reviewed by a person |
+| A03 Test | `LSN-A-0001-A03_test_rev_C.pdf` | not reviewed by a person |
+| A04 Traveller (with the board serial and order fields) | `LSN-A-0001-A04_traveller_rev_C.pdf` and `.csv` | not reviewed by a person |
+| A06 Software: card preparation, `bringup.py` | `LSN-A-0001-A06_software_rev_C.zip` | not reviewed by a person |
+| Operating and service guide | `04_user_documents/LSN-A-0001_operating_and_service_guide_rev_C.md` | not reviewed by a person |
+
+After approval, the Fusion milestones (`<PN> rev X`, "ECR-006 approved for build") go on exactly the
+versions above; if a design has changed since, it is re-exported and brought back first.
+
+## Findings that matter (decisions pre-filled)
+
+All findings, with their full text: `02_design/reviews/findings.csv`. Approving "as recommended"
+records each decision below.
+
+1. **ECR6-7 and ECR6-51: the board was routed by the agent's own router, not Freerouting as the KiCad
+   skill asks, and re-routed after the independent review** to meet the new via-to-pad rule. DRC is
+   clean against JLCPCB's rules; the re-route itself has not had a second reader.
+   **Recommend: accept the routing for these 5 boards.** Reason: a re-route with Freerouting means a
+   download, another review and another upload for a board that already passes every check; a fault
+   would cost one 143 USD batch.
+2. **ECR6-37 and ECR6-44: the board's height rests on the socket.** Samtec's drawing for the
+   SSQ-103-01-T-D: body 8.51 mm, tail 2.64 mm, so a fully seated socket wants about 11 mm; the
+   standoffs come in 10 and 12 mm.
+   **Recommend: keep the 12 mm standoff, solder the socket flush to the board on the bench (step 4)**,
+   pins about 5 mm into the socket; close ECR6-37 with the Samtec data. Reason: it is already in the
+   steps, and a first-unit check finds a board that does not sit flat.
+3. **ECR6-36, ECR6-50 and ECR6-24: heat and air at the sensors are not modelled for this layout.** The
+   board is 12 mm over the Pi; the SHT40 and BMP581 sit under a bar of the lid, not a slot.
+   **Recommend: accept for this build; TP-002 steps 4 and 5 measure it, and a slot is lined up at the
+   next lid change.** Reason: kc, "Any CFD study is probably going to be similar"; the node gives
+   relative values (ECR-004).
+4. **RISK-015 and RISK-017: one bus, and no second sensor for any reading.**
+   **Recommend: accept both, as rev B ran.** Reason: the scope is "no change in requirements" and no
+   redundancy (kc, 2026-12-09); a failed board is replaced whole, for about 41 CAD.
+5. **ECR6-41 and ECR6-42: the socket in the CAD.** It is inside the board model without its own part
+   number, so the CAD BOM has no line B4; its rating is now read: -55 to 105 °C (Samtec, tin).
+   **Recommend: close ECR6-42; insert the ECJ-0008 design (already in the OTS library) into the
+   assembly before release, and order B4 from the build BOM meanwhile.** Reason: it changes nothing
+   that is ordered or built.
+
+**Also decided as recommended:**
+- **Accept for this build:** ECR6-4 and ECR6-43 (bringup.py runs on the first B002 unit), ECR6-6 and
+  ECR6-52 (the fine-pitch clearance exception, kept for the BMP581's tracks only), ECR6-20 (the first review's low
+  findings, at the board's next revision), ECR6-34 (the lid's snap, as rev B).
+- **At the order:** ECR6-40 and ECR6-22 (Confirm Parts Placement on; check D1's polarity, U4, U7 and
+  J2 in JLCPCB's placement within 72 hours; the cart item Y22 is current), ECR6-14 (check stock on the
+  order day).
+- **Close as superseded by the HAT design:** ECR6-5, ECR6-9, ECR6-11, ECR6-19, ECR6-23 (the HAT had its
+  own independent review), ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39, and the
+  future improvements FI-001 (lid key) and FI-007 (tray).
+- **Close as done in the HAT layout:** ECR6-29 (the slot now runs between the SGP40 at the neck and the
+  SHT40 and BMP581 at the tip).
+- **Kept open, not part of this build:** ECR6-3 (the product software `lsn-node` does not read the rev C
+  board; a change to the software item after B002).
+
+## Open items
+- **Deviation DEV-004** (base and lid as rev B though not interchangeable) is approved with this package.
+- **Separate approvals, not in this one:** rulebook #86 (a custom part redesigned with its assembly
+  takes a revision), rulebook #85 (PCBA and PCB as BOM categories) and playbook #40 (a new revision is
+  built in the same Fusion design). ECR-006 already works this way.
+- **After approval:** order the parts (purchasing records), put the Fusion milestones on the versions
+  above, set the build document's status to "Approved for build", and open build B002.
+- **Not checked by a person:** every document in the build package (table above). Please say which
+  ones you have read, so the project page shows it.

@@ -2,6 +2,26 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-12 (ECR-006 review package DR-005): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Did you generate the G2 design review yet? Is that the stage we are at? Did we already
+  do G0/G1?" Then: "Yeah, we need a review package for approval and what changes were made."
+- **Answered:** G0 to G4 were passed for rev A (DR-001 to DR-004, 2026-11-23 to 2026-12-04). Rev C is change
+  request ECR-006, agent-driven: one approval on PR #45 before anything is ordered, in place of a G2 review.
+- **Done (review):** `02_design/reviews/DR-005/package.md`: what the approval does, the approval question, scope with
+  CAD versions, the changes in eight groups, cost per unit (about 103 CAD before printing; rev B 143.71), the build
+  package with how far a person has checked each document (none yet), five findings with recommendations and every
+  other open ECR6 finding with its proposed decision.
+- **Done (records, found while preparing it):**
+  - RISK-001, RISK-005, RISK-013, RISK-016 and RISK-017 controls still described the stacked design (plate, cable,
+    open top, LPS22HH); rewritten for the HAT.
+  - The A03 test summary of TP-002 still named the LPS22HH and 0x5C; now the BMP581 and 0x46.
+  - TP-002 change history: the 2026-12-11 ID-memory line.
+  - A3 sensor board price: the 2026-12-11 cart quote, 28.61 USD (41.11 CAD) a board; make-files README price line.
+  - Package rebuilt; `lifecycle.py` run.
+- **Checks:** parts check 0 errors; every CSV, JSON and YAML record parses.
+- **Next:** kc's answer to the DR-005 approval question on PR #45; then the minutes, the order and build B002.
+- **Time:** agent about 0.75 h (review); human about 0.05 h (review).
+
 ## 2026-12-11 (serial number on every sensor board, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "The part number and rev should be on the board. And if we're doing something like
   batch numbers, I wouldn't mind this either, to trace back. Is there something like this that we can trace back to

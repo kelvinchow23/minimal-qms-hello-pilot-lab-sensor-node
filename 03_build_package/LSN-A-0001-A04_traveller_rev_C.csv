@@ -36,7 +36,7 @@ First unit only,"The microSD card comes out and goes back in with the lid and se
 First unit only,A Qwiic plug goes into J2 through the lid opening and latches (finding ECR6-5),,,,,
 First unit only,"With the board screwed to the standoff, the socket is on pins 1 to 6 with a gap of about 1 mm to the header's base (Samtec SSQ print: body 8.51 mm; CAD: pins 5 mm in), and the board clears the lid",,,,,
 First unit only,The Pi's green light or the sensor board's power light is seen from outside,,,,,
-TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x44, 0x50, 0x59 and 0x5C on the bus, nothing else; ID memory written and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (LPS22HH), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded; Full procedure in A03",,,,,
+TP-002,"Hardware bring-up and sensor response; bringup.py scan: 0x44, 0x46, 0x50 and 0x59 on the bus, nothing else; ID memory written (part number, revision, serial, order) and read back; First readings 10-40 °C, 10-90 %RH (SHT40), 900-1100 hPa (BMP581), VOC index (SGP40); Settled after 1 h (SHT40 within 0.3 °C); Heater effect with --no-voc at most 0.5 °C; Hand over the vents: rise and fall back within 15 min; Pressure within ±5 hPa of the station; Differences between units recorded; Full procedure in A03",,,,,
 
 notes,
 photos,
