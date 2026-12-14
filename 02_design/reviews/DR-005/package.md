@@ -126,7 +126,7 @@ and the items already set for the next build.
 
 | Part | CAD per unit |
 |---|---|
-| Sensor board LSN-A-0002, made and assembled by JLCPCB | 41.11 (28.61 USD: cart quote of 2026-12-11, 143.04 USD for 5) |
+| Sensor board LSN-A-0002, made and assembled by JLCPCB | 41.10 (28.60 USD: cart quote of 2026-12-14, 142.98 USD for 5) |
 | Raspberry Pi Zero 2 W with header | 25.95 |
 | Memory card (cheapest listed source) | 19.99 |
 | Wall supply | 9.95 |

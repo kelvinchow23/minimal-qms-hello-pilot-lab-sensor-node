@@ -85,9 +85,12 @@ check 0 (its threshold raised to 0.03 mm² because a pad's straight exit now cro
 the opening's edge, 0.024 mm²). The audit's orientation table for the JLCPCB preview is finding ECR6-53.
 
 **Changed outputs:** Gerbers, drill files and the zip; the CPL (C5, C6, C7, C8, F1, R19, U7 moved or turned); the
-DRC and ERC reports, the routing audit and the top render. Parts and the BOM are unchanged. Not changed yet: the
-JLCPCB cart still holds the earlier upload (item Y22), and the Fusion board model (`LSN-A-0002 Sensor board`)
-still has C7, R19, F1 and U7 where the committed board had them.
+DRC and ERC reports, the routing audit and the top render. Parts and the BOM are unchanged. The JLCPCB cart item
+is replaced (2026-12-14: Y42, 142.98 USD for 5, kc's OK; Y22 removed), its preview checked against
+`fab/LSN-A-0002_rev_A/LSN-A-0002_placement_check_rev_A.png` (U2, U5, U7, J2 right; U4 and D1 not readable in
+JLCPCB's models, left to JLCPCB's placement confirmation, which now waits for our approval; `jlc_rotations.csv`).
+Not changed yet: the Fusion board model (`LSN-A-0002 Sensor board`) still has C7, R19, F1 and U7 where the
+committed board had them.
 
 ## Change of 2026-12-10 (evening): a small HAT over header pins 1 to 6, BMP581 for pressure
 

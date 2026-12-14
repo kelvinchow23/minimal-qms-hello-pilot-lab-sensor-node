@@ -29,6 +29,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Not done:** the JLCPCB cart still has the older upload (item Y22): re-upload needs kc's OK; the Fusion board model
   still has C7, R19, F1, U7 at their old places; the DR-005 review copy (Claude Docs) not updated to the new decision 2.
 - **Next:** kc's OK to re-upload to the cart; then kc's answer to DR-005.
+- **2026-12-14, kc on the cart (quoted, proofread):** "Yes, re-upload", then "Re-upload and have a way to check
+  component placing". Re-upload replaces cart item Y22; nothing is ordered or paid.
+- **Done (cart):** new Gerbers, BOM and CPL uploaded as item Y42 with Y22's settings (Standard PCBA, top, 5, ENIG,
+  tented, serial number "Number only" at the 10 x 2 mm box, Temperature Sensor HS 902590), Board Cleaning No
+  (ECR6-54), U4 selected by hand again; 142.98 USD (PCB 21.20, assembly 121.78). Y22 deleted; the five photoreactor
+  items untouched. Nothing ordered or paid.
+- **Done (placement check, kc's ask):** `fab/LSN-A-0002_rev_A/LSN-A-0002_placement_check_rev_A.png` (made by
+  `routing/placement_dump.py` and `placement_check.py`): the board from above, pin 1 of every polarized part in red,
+  with what to look for on JLCPCB's model; also in the make files (A02). JLCPCB's preview checked against it: U2,
+  U5, U7, J2 right; U4 shows its pin-1 dot at our pin 1 but a triangle at the opposite corner, as on 2026-12-10;
+  D1's model marking not readable. Recorded in `jlc_rotations.csv`. "Confirm Parts Placement" Yes with "Do not
+  confirm automatically" ticked, so JLCPCB's placement waits for our approval instead of going ahead after 72 h.
+  BOM line A3, A02 README and DR-005 cost line updated to the new quote.
 - **Time:** agent about 4 h (design); human about 0.3 h (design). My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
