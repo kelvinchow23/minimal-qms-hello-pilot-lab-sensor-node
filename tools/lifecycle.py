@@ -630,9 +630,11 @@ def main():
                                                       else "needs a disposition")))
     for e in open_ecr:
         ro = reopened(e)
+        rid = carried(e["id"])
         todo.append(("Change request", a("00_planning/ecrs.csv", e["id"]) + " " + E(e["title"]) +
                      (E(f" ({e['involvement']})") if e.get("involvement") else "") +
-                     E(" · reopened, not yet verified: " + ", ".join(ro) if ro else " · nothing is waiting to be verified again"), e.get("status", "")))
+                     E(" · reopened, not yet verified: " + ", ".join(ro) if ro else " · nothing is waiting to be verified again"),
+                     f"waiting on {rid}" if rid else e.get("status", "")))
     for f in open_f:
         rid = carried(f["id"])
         todo.append(("Review finding", a("02_design/reviews/findings.csv", f["id"]) + " " + E(f["finding"][:140] + ("…" if len(f["finding"]) > 140 else "")),
@@ -658,11 +660,28 @@ def main():
         todo.append(("Purchasing", a("purchasing/purchases.csv", f"{len(not_rcvd)} purchase lines") + " not yet received", "waiting"))
 
     n_wait = sum(1 for _, _, st in todo if str(st).startswith("waiting on "))
+    # The open list a reader sees: one row per thing that is open on its own. Items a pending review settles sit
+    # folded inside that review's row; items decided and carried to a later build sit in their own folded group.
+    under = {rid: [(k, i, st) for k, i, st in todo if str(st) == f"waiting on {rid}"] for rid in pend_text}
+    carried_later = [(k, i, st) for k, i, st in todo if str(st).lower().startswith("later")]
+    top = []
+    for k, i, st in todo:
+        if str(st).startswith("waiting on ") or str(st).lower().startswith("later"):
+            continue
+        if k == "Review":
+            rid = next((x for x in pend_text if i.startswith(E(x) + " ")), None)
+            if rid and under.get(rid):
+                i += (f"<details class='nest'><summary>{len(under[rid])} items settled by this decision, each with its proposed action</summary>" +
+                      table(["Kind", "Item", "Status"], [(E(k2), i2, pill(s2)) for k2, i2, s2 in under[rid]]) + "</details>")
+        top.append((k, i, st))
+    open_html = (table(["Kind", "Item", "Status"], [(E(k), i, pill(st)) for k, i, st in top]) +
+                 (f"<details class='nest'><summary>{len(carried_later)} decided and carried to the next build</summary>" +
+                  table(["Kind", "Item", "Status"], [(E(k), i, pill(st)) for k, i, st in carried_later]) + "</details>" if carried_later else ""))
     n_yours = sum(1 for _, _, st in todo if str(st).startswith("needs"))
     if pending:
         ids = ", ".join(pend_text)
         attention_note = (f"<p><strong>{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person: {E(ids)}.</strong> "
-                          f"{n_wait} of the items below are settled by that decision, as the review proposes (blue, \"waiting on\"). "
+                          f"{n_wait} more are settled by that decision, as the review proposes: they are folded inside its row. "
                           "They stay open in the records until the decision is recorded, because only a person can decide them.</p>")
     elif not todo:
         attention_note = "<p><strong>Nothing is open.</strong></p>"
@@ -770,8 +789,9 @@ def main():
         ctx.append(f"Current gate: {gate(current)}. {len(blockers)} item{'s' if len(blockers) != 1 else ''} must close before the release.")
     for e in (open_ecr if changing else []):
         ctx.append(f"{e['id']}: {str(e['title']).split(':')[0]} ({e.get('status') or 'open'}). Details in {a('00_planning/ecrs.csv', 'change requests')}.")
-    ctx.append(f"{len(todo)} item{'s' if len(todo) != 1 else ''} open in the records" +
-               (f", {n_wait} of them settled by the decision above" if pending and n_wait else "") + ": folded under <a href='#attention'>all open items</a>.")
+    ctx.append(f"{len(top)} open item{'s' if len(top) != 1 else ''}" +
+               (f"; {n_wait} more settled by the decision above" if pending and n_wait else "") +
+               (f"; {len(carried_later)} carried to the next build" if carried_later else "") + ": <a href='#attention'>open items</a>.")
     banner = (f"<section class='status {kind}'><p class='big'>{E(big)}</p>" +
               (f"<h3>Waiting on you</h3><ol class='decide'>{''.join(decide)}</ol>" if decide else "") +
               (f"<h3>Read before you decide</h3><ul class='reads'>{''.join(draft_docs)}</ul>" if decide and draft_docs else "") +
@@ -781,7 +801,7 @@ def main():
               (f"revision {rev} released" + (" · " + ", ".join(e["id"] for e in open_ecr) if changing else "")) if released else " · ".join(GATES.get(current, ("",)))),
              ("Waiting on you", str(n_yours), "decision" + ("s" if n_yours != 1 else "")),
              ("Built", f"{units} unit{'s' if units != 1 else ''}", f"{checks_done} of {checks_all} build checks passed" if checks_all else "no build yet"),
-             ("Open in the records", str(len(todo)), (f"{n_wait} settled by the pending decision" if pending else "folded below"))]
+             ("Open items", str(len(top)), (f"{n_wait} more settled by the pending decision" if pending else "folded below"))]
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -842,7 +862,7 @@ def main():
         section("gates", "Timeline: the five gates", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "Left to right in time. A project passes five gates in order; each is passed by a recorded approval from a named person. "
                 "Each gate's name links to the section that holds its work."),
-        section("attention", f"All open items ({len(todo)})", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
+        section("attention", f"Open items ({len(top)})", attention_note + LEGEND + open_html),
         section("planning", "00 Planning: plan, approvals and changes",
                 f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
                 + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
@@ -979,7 +999,7 @@ section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font
 .gates li.done .gnode{background:var(--ok);border-color:var(--ok)}.gates li.now .gnode{border-color:var(--acc);color:var(--acc)}
 .gsub{font-size:12px;color:var(--mut);margin-bottom:6px}
 .status{border-left:6px solid var(--ok);padding:14px 18px}.status.work{border-left-color:var(--acc)}.status.decide{border-left-color:var(--red)}
-.status .big{font-size:20px;font-weight:650;margin:0 0 4px}.status h3{margin:12px 0 4px;color:var(--ink);font-size:14px}.status ol.decide{margin:4px 0 0;padding-left:22px}.status ol.decide li{margin:0 0 8px;max-width:95ch}.status .reads{columns:2;column-gap:28px;margin:4px 0 8px}.status .ctx{color:var(--mut);font-size:13.5px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
+.status .big{font-size:20px;font-weight:650;margin:0 0 4px}details.nest{margin:.4em 0 .2em}details.nest summary{cursor:pointer;color:var(--mut)}.status h3{margin:12px 0 4px;color:var(--ink);font-size:14px}.status ol.decide{margin:4px 0 0;padding-left:22px}.status ol.decide li{margin:0 0 8px;max-width:95ch}.status .reads{columns:2;column-gap:28px;margin:4px 0 8px}.status .ctx{color:var(--mut);font-size:13.5px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
 @media(max-width:720px){.gates{grid-auto-flow:row}.gates li{text-align:left;padding:0 0 16px 44px}.gates li::before{top:-50%;left:13px;width:4px;height:100%}.gnode{left:0;transform:none}}
 .gnum{display:block;width:auto;float:none;position:static;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
 .gstat{font-size:14px;margin:6px 0 0;font-weight:650}.gev{font-size:13px}
