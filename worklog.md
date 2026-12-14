@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-13 (tracker summary cut down; QMS): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Link to lifecycle tracker? I still see a released mess." Then: "Yeah, when I look at
+  this, which is like a summary, it's ridiculous; I didn't even look past this. It needs to be shortened a lot. Past
+  findings need to be collapsed or something. The whole point of this is something lean, easy to read, and only
+  focused on things some high-level person cares about to review, which is blocking. All important documents should
+  be easily accessible to review before passing a gate. That's the point of this." And: "In general, there are way
+  too many findings and things being raised. There's no way anyone would read this."
+- **Done (QMS, tools/lifecycle.py):** the summary now shows only what waits on a person (DR-005 with its approval
+  question, the review package and PR #45), the rev C documents to read before deciding, and three lines of context.
+  A review package with no minutes counts as waiting for a decision (DR-005 was not shown before); risks and
+  deviations it names wait on it, like findings (39 of 46 open items). Timeline and all open items folded.
+- **Recorded:** QMS findings Q53 (the tracker, fixed here; to port to the rulebook template) and Q54 (too many
+  findings raised: proposed rule, not decided).
+- **Next:** kc's answer to DR-005; whether to port Q53 to the rulebook and to decide Q54.
+- **Time:** agent about 0.5 h (qms); human about 0.1 h (qms).
+
 ## 2026-12-13 (orange housing in the instructions, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Change the colour to orange for assembly instructions. Other than that this is good.
   Regenerate and let me look at the lifecycle tracker again." Then, asked when Fusion could be used: "Go ahead now."

@@ -493,6 +493,11 @@ LEGEND = ("<p class='legend'>" + " ".join(pill(t) for t in ("done", "open", "nee
 APPROVAL = r"(\S+\.md)\s*\((.*?)\)(.*)$"
 
 
+def doc_order(stem):
+    m = re.search(r"[-_]A(\d\d)_", stem)
+    return (1, int(m.group(1)), stem) if m else (0, 0, stem)
+
+
 def main():
     today = dt.date.today()
     npages = write_pages()
@@ -546,8 +551,12 @@ def main():
     for d in sorted(p for p in (ROOT / "02_design/reviews").glob("*") if p.is_dir()):
         rec = next((d / n for n in ("minutes.md", "review.md") if (d / n).exists()), None)
         if rec is None:
-            continue
+            if not (d / "package.md").exists():
+                continue
+            rec = d / "package.md"            # a package with no minutes yet: the review waits for its decision
         r = front(rec) | {"_dir": d.relative_to(ROOT).as_posix(), "_rec": rec.name}
+        if rec.name == "package.md":
+            r["decision"] = "pending"
         m = re.search(r"https://claude\.ai/artifact/\w+", rec.read_text(encoding="utf-8"))
         r["_copy"] = m.group(0) if m else ""
         reviews.append(r)
@@ -633,12 +642,15 @@ def main():
             if missing:
                 todo.append(("Build check", a(path, serial) + f" {total - done} of {total} checks open: " + E("; ".join(m.split(":")[0] for m in missing)), "open"))
     for r in open_risk:
+        rid = carried(r["id"])
         todo.append(("Risk", a("01_requirements/risks.csv", r["id"]) + " " + E(r["hazard_or_failure"]) +
-                     (E(" (" + r["status"].split(":", 1)[1].strip() + ")") if ":" in r["status"] else ""), "needs a decision"))
+                     (E(" (" + r["status"].split(":", 1)[1].strip() + ")") if ":" in r["status"] else ""),
+                     f"waiting on {rid}" if rid else "needs a decision"))
     for d in devs:                                 # a deviation blocks until a named person approves or rejects it
         if is_open(str(d.get("status") or "open")):
+            rid = carried(str(d.get("id") or Path(d["_path"]).stem))
             todo.append(("Deviation", a(d["_path"], str(d.get("id") or Path(d["_path"]).stem)) + " " + E(str(d.get("_title", "")).split(":", 1)[-1].strip()),
-                         "needs a decision"))
+                         f"waiting on {rid}" if rid else "needs a decision"))
     if open_rl:
         todo.append(("Document fixes", a("02_design/build_document/redlines.csv", f"{len(open_rl)} open redlines") +
                      " to fold into the build documents: " + E(", ".join(r["id"] for r in open_rl)), "after the build"))
@@ -704,49 +716,72 @@ def main():
     scope_txt = (names(hw_reqs).lower() + (f"; {names(sw_reqs).lower()} ({len(sw_reqs)} requirements) is a separate item and is not released" if sw_reqs else "")) if reqs else ""
     need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
     changing = released and bool(open_ecr)       # a released design with a change request raised or in work
-    if changing:
-        kind, big = "work", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
+    units = sum(len(b[2]) for b in builds)
+
+    def doc_kind(stem):
+        return ("Bill of materials" if "A01" in stem else "Make files (print and CAD)" if "A02" in stem else "Test procedure" if "A03" in stem
+                else "Build traveller" if "A04" in stem else "Incoming inspection" if "A05" in stem else "Software" if "A06" in stem
+                else "Assembly instructions" if "assembly_instructions" in stem else "Build document")
+
+    # What a person must decide: each pending review with its question and the links to read it, then any other item
+    # that needs a decision and is not settled by a pending review. Nothing else goes in the summary.
+    decide = []
+    for r in pending:
+        rid = str(r.get("id") or Path(r["_dir"]).name)
+        q = re.search(r"\*\*Approval question:\*\*\s*(.+?)(?:\n\s*\n|$)", r.get("_body", ""), re.S)
+        q = re.sub(r"\s+", " ", re.sub(r"[*_]{1,2}", "", q.group(1))).strip() if q else "waiting for a decision"
+        links = [a(r["_dir"] + "/package.md" if (ROOT / r["_dir"] / "package.md").exists() else r["_dir"] + "/" + r["_rec"], "review package")]
+        if r["_copy"]:
+            links.append(f"<a href='{E(r['_copy'])}'>review copy (comment here)</a>")
+        for e in ecrs:
+            if e.get("id") in (r.get("ecrs") or []) and e.get("eco_pr") and ONLINE:
+                links.append(f"<a href='{E(REMOTE)}/pull/{E(e['eco_pr'])}'>pull request {E(e['eco_pr'])} (answer here)</a>")
+        decide.append(f"<li><strong>{E(rid)}</strong>: {E(q)}<div class='who'>{' · '.join(links)}</div></li>")
+    others = [(k, i) for k, i, st in todo if str(st).startswith("needs") and k != "Review"]
+    decide += [f"<li>{E(k)} {i}</li>" for k, i in others[:5]]
+    if len(others) > 5:
+        decide.append(f"<li>{len(others) - 5} more: see <a href='#attention'>all open items</a></li>")
+    # Read before deciding: the build documents in work (released files carry their release date, _rev_X_YYMMDD).
+    drafts = {}
+    for p in sorted(ROOT.glob("03_build_package/*")):
+        if p.is_file() and "_rev_" in p.stem and not re.search(r"_rev_[A-Z]+_\d{6}$", p.stem):
+            drafts.setdefault(p.stem, []).append(p)
+    draft_docs = [f"<li>{E(doc_kind(st))}: " + " · ".join(a(f.relative_to(ROOT).as_posix(), f.suffix.lstrip('.').upper())
+                  for f in sorted(fs, key=lambda f: (f.suffix.lower() != ".pdf", f.suffix.lower()))) + "</li>"
+                  for st, fs in sorted(drafts.items(), key=lambda kv: doc_order(kv[0]))]
+    work_revs = {m.group(1) for st in drafts if (m := re.search(r"_rev_([A-Z]+)$", st))}      # revisions in work
+    draft_docs += [f"<li>User document: {a(u.relative_to(ROOT).as_posix(), u.name)}</li>" for u in sorted(ROOT.glob("04_user_documents/*"))
+                   if u.is_file() and (m := re.search(r"_rev_([A-Z]+)$", u.stem)) and m.group(1) in work_revs]
+    if pending:
+        kind, big = "decide", "Waiting for your decision: " + ", ".join(pend_text) + "."
+    elif changing:
+        kind, big = "work", f"Change in progress: {', '.join(e['id'] for e in open_ecr)}."
     elif released:
         kind, big = "", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}."
     elif n_yours:
         kind, big = "decide", need + "."
     else:
         kind, big = "work", f"In progress: {gate(current)}."
-    lines = []
-    if not released:
-        lines.append(f"{len(blockers)} item{'s' if len(blockers) != 1 else ''} must be closed before the release"
-                     + (": " + "; ".join(dict.fromkeys(k.lower() for k, _, _ in blockers)) + "." if blockers else ". Nothing blocks it."))
-    for e in (open_ecr if changing else []):
-        ro = reopened(e)
-        lines.append(f"{e['id']} {e['title']}: {e.get('status') or 'open'}" + (f", {e['involvement']}" if e.get("involvement") else "") + ". " +
-                     (f"Reopened and not yet verified: {', '.join(ro)}." if ro else "Nothing is waiting to be verified again.") +
-                     (f" Affects: {e['affects']}." if e.get("affects") else ""))
-    if changing:
-        lines.append(f"Revision {rev} stays released as it is. {len(blockers)} item{'s' if len(blockers) != 1 else ''} must be closed before the change is released"
-                     + (": " + "; ".join(dict.fromkeys(k.lower() for k, _, _ in blockers)) + "." if blockers else ". Nothing blocks it."))
-    n_carried = len(todo) - n_yours - (len(open_ecr) if changing else 0)     # a change in progress is not "carried forward"
+    ctx = []
     if released:
-        lines.append(f"All five gates are passed. {n_ver} of {len(hw_reqs)} requirements in scope are verified"
-                     + (f" (scope: {scope_txt})" if scope_txt else "") + f". {sum(len(b[2]) for b in builds)} unit(s) built, {checks_done} of {checks_all} build checks passed.")
-        lines.append((need + " (red, below); it does not undo the release. " if n_yours else "Nothing needs a decision. ") +
-                     (f"{n_carried} item{'s are' if n_carried != 1 else ' is'} carried forward (listed below): decided, and closed at the next build or revision."
-                      if n_carried > 0 else "Nothing is carried forward."))
-    banner = (f"<section class='status {kind}'><p class='big'>{E(big)}</p>" + "".join(f"<p>{E(x)}</p>" for x in lines) +
-              ("<p><strong>Next:</strong></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in nxt) + "</ul>" if nxt else
-               "<p><strong>Next:</strong> nothing is planned (plan.yaml has no next step).</p>") + "</section>")
-    tiles = [("Status", "Change in progress" if changing else "Released" if released else (gate(current, False) if current else "–"),
-              (f"revision {rev} released · " + ", ".join(e["id"] for e in open_ecr)) if changing else f"revision {rev}" if released else " · ".join(GATES.get(current, ("",)))),
-             ("Product", str(pn or "–"), "top assembly part number"),
-             ("Revision", str(rev), str(state).replace("-", " ")),
-             ("Build checks", f"{checks_done} / {checks_all}" if checks_all else "–", f"{len(builds)} build(s), {sum(len(b[2]) for b in builds)} unit(s)"),
-             ("Needs a decision", str(n_yours), "from a person"),
-             ("Carried forward" if released and not changing else "Open items", str(len(open_nc) + len(open_f) + len(open_ecr)),
-              f"{len(open_nc)} nonconformances · {len(open_f)} findings · {len(open_ecr)} change requests"),
-             ("Document fixes", str(len(open_rl)), "open redlines"),
-             ("Risks open", f"{len(open_risk)} / {len(risks)}", "open / identified")]
-    if any(r.get("result") for r in reqs):
-        tiles.insert(4, ("Requirements verified", f"{n_ver} / {len(hw_reqs)}",
-                         "in scope of this release" + (f" · {len(sw_reqs)} of another item are out of scope" if sw_reqs else "")))
+        ctx.append(f"Released: {pn} revision {rev} ({rel_date or last.get('actual')}); {units} unit{'s' if units != 1 else ''} built, "
+                   f"{checks_done} of {checks_all} build checks passed.")
+    else:
+        ctx.append(f"Current gate: {gate(current)}. {len(blockers)} item{'s' if len(blockers) != 1 else ''} must close before the release.")
+    for e in (open_ecr if changing else []):
+        ctx.append(f"{e['id']}: {str(e['title']).split(':')[0]} ({e.get('status') or 'open'}). Details in {a('00_planning/ecrs.csv', 'change requests')}.")
+    ctx.append(f"{len(todo)} item{'s' if len(todo) != 1 else ''} open in the records" +
+               (f", {n_wait} of them settled by the decision above" if pending and n_wait else "") + ": folded under <a href='#attention'>all open items</a>.")
+    banner = (f"<section class='status {kind}'><p class='big'>{E(big)}</p>" +
+              (f"<h3>Waiting on you</h3><ol class='decide'>{''.join(decide)}</ol>" if decide else "") +
+              (f"<h3>Read before you decide</h3><ul class='reads'>{''.join(draft_docs)}</ul>" if decide and draft_docs else "") +
+              "".join(f"<p class='ctx'>{x if '<a' in x else E(x)}</p>" for x in ctx) +
+              ("<p><strong>Next:</strong></p><ul>" + "".join(f"<li>{E(x)}</li>" for x in nxt) + "</ul>" if nxt and not decide else "") + "</section>")
+    tiles = [("Status", "Decision needed" if pending else "Change in progress" if changing else "Released" if released else (gate(current, False) if current else "–"),
+              (f"revision {rev} released" + (" · " + ", ".join(e["id"] for e in open_ecr) if changing else "")) if released else " · ".join(GATES.get(current, ("",)))),
+             ("Waiting on you", str(n_yours), "decision" + ("s" if n_yours != 1 else "")),
+             ("Built", f"{units} unit{'s' if units != 1 else ''}", f"{checks_done} of {checks_all} build checks passed" if checks_all else "no build yet"),
+             ("Open in the records", str(len(todo)), (f"{n_wait} settled by the pending decision" if pending else "folded below"))]
 
     appr = []     # the auditor's view: what, decision, who and when, evidence
     for g in gates:
@@ -769,9 +804,6 @@ def main():
     for p in sorted(ROOT.glob("03_build_package/*")):
         if p.is_file():
             by_doc.setdefault(p.stem, []).append(p)
-    def doc_order(stem):
-        m = re.search(r"[-_]A(\d\d)_", stem)
-        return (1, int(m.group(1)), stem) if m else (0, 0, stem)
     docs = []
     for stem in sorted(by_doc, key=doc_order):
         kind = ("Bill of materials" if "A01" in stem else "Make files (print and CAD)" if "A02" in stem else "Test procedure" if "A03" in stem
@@ -809,8 +841,8 @@ def main():
                                         for t, v, s in tiles) + "</div>",
         section("gates", "Timeline: the five gates", f"<ol class='gates'>{''.join(steps)}</ol>",
                 "Left to right in time. A project passes five gates in order; each is passed by a recorded approval from a named person. "
-                "Each gate's name links to the section that holds its work.", open_=True),
-        section("attention", "What needs attention" if (n_yours or not released or changing) else "Carried forward", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo]), open_=True),
+                "Each gate's name links to the section that holds its work."),
+        section("attention", f"All open items ({len(todo)})", attention_note + LEGEND + table(["Kind", "Item", "Status"], [(E(k), i, pill(s)) for k, i, s in todo])),
         section("planning", "00 Planning: plan, approvals and changes",
                 f"<p>{a('00_planning/plan.yaml', 'Development plan')} · {a('00_planning/gates.yaml', 'gate requirements')} · {a('roles.yaml', 'roles')}"
                 + (f" · {a('00_planning/scorecard.csv', 'time scorecard')}" if (ROOT / "00_planning/scorecard.csv").exists() else "") + "</p>" +
@@ -835,7 +867,7 @@ def main():
                 "<h3>Design reviews</h3>" +
                 table(["Review", "For", "Date", "Decision", "Minutes", "Review package", "Review copy (comment here)"],
                 [(E(str(r.get("id") or Path(r["_dir"]).name)), E(gate(gate_of[r["_dir"]]) if r["_dir"] in gate_of else str(r.get("gate") or "–")), E(str(r.get("date") or "")),
-                  pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes"),
+                  pill(r.get("decision", "")), a(r["_dir"] + "/" + r["_rec"], "minutes") if r["_rec"] != "package.md" else "–",
                   a(r["_dir"] + "/" + ("package.md" if r["_rec"] == "minutes.md" else r["_rec"]), "package"),
                   f"<a href='{E(r['_copy'])}'>open</a>" if r["_copy"] else "–") for r in reviews]) +
                 "<h3>Design sources</h3>" + table(["What", "Where"], src) +
@@ -947,7 +979,7 @@ section{padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 8px}h3{font
 .gates li.done .gnode{background:var(--ok);border-color:var(--ok)}.gates li.now .gnode{border-color:var(--acc);color:var(--acc)}
 .gsub{font-size:12px;color:var(--mut);margin-bottom:6px}
 .status{border-left:6px solid var(--ok);padding:14px 18px}.status.work{border-left-color:var(--acc)}.status.decide{border-left-color:var(--red)}
-.status .big{font-size:20px;font-weight:650;margin:0 0 4px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
+.status .big{font-size:20px;font-weight:650;margin:0 0 4px}.status h3{margin:12px 0 4px;color:var(--ink);font-size:14px}.status ol.decide{margin:4px 0 0;padding-left:22px}.status ol.decide li{margin:0 0 8px;max-width:95ch}.status .reads{columns:2;column-gap:28px;margin:4px 0 8px}.status .ctx{color:var(--mut);font-size:13.5px}.status ul{margin:4px 0 0;padding-left:20px}.status p{margin:4px 0}
 @media(max-width:720px){.gates{grid-auto-flow:row}.gates li{text-align:left;padding:0 0 16px 44px}.gates li::before{top:-50%;left:13px;width:4px;height:100%}.gnode{left:0;transform:none}}
 .gnum{display:block;width:auto;float:none;position:static;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.gname{font-weight:650;font-size:16px}.gplain{font-size:13px;color:var(--mut)}
 .gstat{font-size:14px;margin:6px 0 0;font-weight:650}.gev{font-size:13px}
