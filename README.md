@@ -1,5 +1,7 @@
 # Lab sensor node
 
+**[Project tracker](https://kelvinchow23.github.io/minimal-qms-hello-pilot-lab-sensor-node/)**: where the project stands, what is next and what needs a decision, with links to every record. It follows the work in progress on each branch.
+
 ![Lab sensor node, LSN-A-0001](02_design/build_document/images/finished.png)
 
 The lab sensor node (LSN-A-0001) logs the temperature, relative humidity, barometric pressure and

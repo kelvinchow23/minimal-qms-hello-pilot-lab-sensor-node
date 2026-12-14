@@ -2,6 +2,12 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-14 (tracker published from work branches; minimalQMS cleanup list): agent (Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "It has more value during branches rather than main. If it's just in main, it's only in released state ever; that makes zero sense. The point is to assist it during the lifecycle."
+- **Done, in this repo, the photoreactor and the plate resort:** the tracker is published from `main` and every active branch (`tools/tracker_site.py`); the front page is the branch that changed last. The link is the first line of the README. Pages turned on for the photoreactor and the plate resort, and every branch may deploy in all three.
+- **Next:** port it to the rulebook product template. kc is collecting a minimalQMS cleanup list for after G2 (findings volume, audit rounds, the tracker as the gate-review source document).
+- **Time (qms, not product):** agent about 45 min; kc about 10 min.
+
 ## 2026-12-13 to 2026-12-14 (sensor board re-routed with Freerouting, pre-fab audit, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Ok, we should be free routing and redoing this board and running an independent
   review afterwards. No reason why you should be doing this yourself. We have it installed; please install it in
