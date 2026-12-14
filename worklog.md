@@ -2,6 +2,35 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-13 to 2026-12-14 (sensor board re-routed with Freerouting, pre-fab audit, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Ok, we should be free routing and redoing this board and running an independent
+  review afterwards. No reason why you should be doing this yourself. We have it installed; please install it in
+  this environment if needed. Do this again. Go and ensure it's following the latest KiCad skills with updated
+  JLCPCB requirements." Then: "I think the skill is to draw out the main component lines that are sensitive before
+  letting it freely autoroute; is it true for this skill?", "Yes, do it the skill's way", "but you can compare it
+  with the best option so far". On the result: "Do it on s3, but look at this trace; it doesn't look good. Is it
+  substantially better than r4? I see no real difference. What does more vias mean; is that good?"
+- **Done (LSN-A-0002 rev A, board only):** Freerouting 2.6.0 and Java 25 installed under C:\Users\kthch\tools.
+  Placement rounds r0 to r5 (r4 won: C7, R19, F1, U7 moved); Freerouting alone (r6 to r11) could not route round
+  the BMP581's single mask opening cleanly. Final (s3), the skill's way: power, ground and the BMP581/SHT40 bus exits
+  drawn and locked, Freerouting for the rest, then tidied (SDA's loop round U7 and J2 replaced by one straight
+  bottom track, Freerouting's ground tracks under the bottom pour removed). C5, C6, C8 turned 180°. Details and the
+  comparison with r4 in design_notes.md; scripts and every attempt in `routing/`.
+- **Done (from the audit):** BMP581 pads set to Bosch's land pattern (0.325 x 0.3 mm at 0.7625 mm; were 0.375 mm
+  long); the 0.12 mm exception at U4 removed; ground pours kept 0.5 mm from the board edge. DRC 0 errors,
+  0 unconnected, parity clean; ERC 0; routing audit no flags; mask check 0. Gerbers, drill, zip, CPL, reports and
+  render re-exported. Parts and the BOM unchanged.
+- **Independent audit:** a fresh agent session audited the board (`fab/LSN-A-0002_rev_A/LSN-A-0002_prefab_audit_rev_A.md`):
+  all tiers pass except one high item, the part orientation check at the order (ECR6-53); low items fixed as above,
+  or already decided (INT on GND, ECR6-45), or raised (no board washing, ECR6-54). DR-005 decision 2 and 5 updated.
+- **Answered kc:** s3 is better where it matters for this board: no bare track inside the BMP581's opening (r4 had
+  five, a solder-bridge risk) and power drawn on purpose; the shorter +3V3 is tidier but changes nothing electrically
+  at these currents. More vias are not better in themselves; here they are ground drops on the tongue and stitching.
+- **Not done:** the JLCPCB cart still has the older upload (item Y22): re-upload needs kc's OK; the Fusion board model
+  still has C7, R19, F1, U7 at their old places; the DR-005 review copy (Claude Docs) not updated to the new decision 2.
+- **Next:** kc's OK to re-upload to the cart; then kc's answer to DR-005.
+- **Time:** agent about 4 h (design); human about 0.3 h (design). My reading of the split.
+
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "So I have 46 open items; how many are actually open?" Then: "How do I review these
   cleanly? That's what you should help me decide before I am able to approve G2. This is how you should be

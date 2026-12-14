@@ -6,6 +6,89 @@ datasheets below. Not reviewed by a person yet.
 The design is the KiCad project in this folder (`LSN-A-0002_sensor_board.kicad_pro`). The bare PCB
 is LSN-0003 rev A, the assembled board LSN-A-0002 rev A.
 
+## Routing of 2026-12-13 and 2026-12-14: placement rounds, power drawn by hand, Freerouting for the rest
+
+kc, 2026-12-13: "Ok, we should be free routing and redoing this board and running an independent review
+afterwards. No reason why you should be doing this yourself. We have it installed; please install it in this
+environment if needed. Do this again. Go and ensure it's following the latest KiCad skills with updated JLCPCB
+requirements." Then, asked whether the skill draws the sensitive nets before the autorouter: "Yes, do it the
+skill's way", "but you can compare it with the best option so far". 2026-12-14, on the result: "Do it on s3."
+
+This replaces the routing by the agent's own router (finding ECR6-7) and the BMP581 fan-out of the section below.
+The skill followed is the KiCad skill on playbook PR #35 (`kicad-design/ai-routing-lessons`, not merged yet):
+placement rounds, critical nets drawn deliberately and locked, the rest with Freerouting, clean-up, audit. Rules:
+`LSN-A-0002_sensor_board.kicad_dru` (the private add-on's `jlcpcb-2layer.kicad_dru` plus the BMP581 rule), as before.
+Tools and every attempt are in `routing/` (`LSN-A-0002_routing_attempts.csv` has one row per attempt).
+
+**Net intent (set before routing):**
+
+| Net | Carries | Width | How routed |
+|---|---|---|---|
+| +3V3_IN | 3.3 V from Pi pin 1 to the polyfuse F1 | 0.5 mm (class Power) | Drawn |
+| +3V3 | 3.3 V after F1 to every part and J2 | 0.25 mm | Drawn |
+| GND | return | pours on both layers over the block; 0.25 mm tracks on the tongue | Drawn on the tongue; pours on the block |
+| SGP40_VDD | SGP40 VDD through R19 (4.7 ohm), C7 at U5 pin 1 (datasheet Fig. 5) | 0.25 mm | Drawn |
+| I2C_SDA, I2C_SCL | 100 kHz bus | 0.25 mm | BMP581 and SHT40 exits drawn; the rest Freerouting |
+| Net-(D1-A) | LED, about 1 mA | 0.25 mm | Freerouting |
+
++3V3 and GND stay 0.25 mm: 250 mA at most (F1 hold); IPC-2221 gives about 0.9 A for 0.25 mm of 1 oz outer copper
+at 10 °C rise, and the sensors' 0.5 mm-pitch pads take nothing wider. The tongue has no ground pour (heat from
+the Pi and the SGP40's heater, RISK-016; the SHT40 datasheet asks for no copper near the sensor).
+
+**Placement rounds (r0 to r5), housing-fixed parts not moved** (J1, MP1, J2, D1, U2, U4, U5): each round routed
+with Freerouting as a quick test and scored by the audit. r4 won (airwires 185 mm, 17 crossings, against 198 mm
+and 19 as committed): C7 beside the SGP40's VDD pin (92.1, 107.3), R19 above it (92.6, 105.0, 180°), F1 1.1 mm
+clear of J1's hand-soldered pins (109.65, 107.6), U7 0.6 mm lower (111.0, 111.6). r2 (F1 0.3 mm from J1 pin 3)
+and r3, r5 (longer) were rejected. For the final routing C5, C6 and C8 are turned 180° so each capacitor's supply
+and ground pads face the pins they serve (C5 270°, C6 180°, C8 270°); capacitors are not polarized.
+
+**Freerouting alone (r6 to r11) did not work round the BMP581.** Its ten pads share one solder-mask opening, and
+Freerouting ran bare +3V3 track across the middle, past ground pads (a solder-bridge risk); every keep-out that
+prevented that left BMP581 pins unrouted. The best of those boards (r4 routed whole) has five such tracks.
+
+**Final routing (s3), the skill's way:**
+- `routing/draw_power.py` removes every track and draws +3V3_IN, +3V3, SGP40_VDD and the tongue's ground, and
+  the BMP581's and SHT40's bus exits (that corner has one way out), all locked. Every BMP581 pad leaves outward;
+  nothing crosses the inside of its mask opening. The tongue's ground runs on the bottom along the foot of the
+  VOC section and up its slot side, leaving the side towards the neck free for the bus.
+- `routing/freeroute.py` (Freerouting 2.6.0, Java 25, 2 GB) routes the rest round the locked tracks, with rule
+  areas for the screw head round MP1, J1's two 5 V pins and no via under the serial box, and a router-only
+  keep-out over the BMP581's opening.
+- Clean-up by hand afterwards, each checked by DRC: Freerouting's 0.20 mm tracks widened to 0.25 mm where they fit
+  (`widen.py`); its ground tracks lying under the bottom pour removed (the pour joins them); SDA's second path
+  round U7 and under J2 to TP3 (a loop) replaced by one 9 mm bottom track from the neck run to J1's SDA run; one
+  via moved 0.03 mm off J2 pin 4 and its track squared to 45°; a ground jog at C8 squared.
+
+**Checks of the final board:** DRC 0 errors, 0 unconnected, parity clean (14 warnings: footprints differ from the
+library copies, as before); ERC 0; routing audit no flags; no bare track next to another net's pad inside a
+footprint's mask opening (`routing/mask_check.py`); connector check: J2 opens 1.5 mm from the board edge, no flags.
+
+| | Committed (own router) | r4, all Freerouting | Final (s3) |
+|---|---|---|---|
+| Airwires, crossings | 198 mm, 19 | 185 mm, 17 | 183 mm, 14 |
+| +3V3 routed / shortest | 1.41 | 1.65 | 1.33 |
+| Bends per +3V3 connection | | 3.2 | 1.3 |
+| Vias | 47 | 18 | 27 |
+| Bare track by another net's pad in the BMP581 opening | 0 | 5 | 0 |
+| Bottom-layer share of track | | 35 % | 39 % |
+
+The vias above r4's are mostly ground: on the tongue every ground pad reaches the bottom ground track through its
+own via (no pour there), and stitching vias join the two pours on the block. A via is not a gain in itself; at
+JLCPCB they cost nothing and are tented.
+
+**After the pre-fab audit (2026-12-14, `fab/LSN-A-0002_rev_A/LSN-A-0002_prefab_audit_rev_A.md`, a fresh agent
+session):** the BMP581 pads set to Bosch's land pattern (0.325 x 0.3 mm, centres 0.7625 mm from the middle,
+datasheet Fig. 32; they were 0.375 mm long), in the library footprint and on the board; the board's 0.12 mm rule
+at U4 removed (nothing uses it); both ground pours kept 0.5 mm from the board edge (rule in the `.kicad_dru`), clear
+of JLCPCB's break-off tabs. Checks again: DRC 0 errors, 0 unconnected, parity clean; ERC 0; audit no flags; mask
+check 0 (its threshold raised to 0.03 mm² because a pad's straight exit now crosses 0.095 mm of bare copper before
+the opening's edge, 0.024 mm²). The audit's orientation table for the JLCPCB preview is finding ECR6-53.
+
+**Changed outputs:** Gerbers, drill files and the zip; the CPL (C5, C6, C7, C8, F1, R19, U7 moved or turned); the
+DRC and ERC reports, the routing audit and the top render. Parts and the BOM are unchanged. Not changed yet: the
+JLCPCB cart still holds the earlier upload (item Y22), and the Fusion board model (`LSN-A-0002 Sensor board`)
+still has C7, R19, F1 and U7 where the committed board had them.
+
 ## Change of 2026-12-10 (evening): a small HAT over header pins 1 to 6, BMP581 for pressure
 
 kc, on the JLCPCB quote of the upright board: "It's still I2C, right? BMP581. Yeah, get off the difficult flag,

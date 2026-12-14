@@ -83,11 +83,10 @@
   (constraint silk_clearance (min 0.15mm)))
 
 # --- This board -------------------------------------------------------------
-# The BMP581 land pattern (project library Bosch_LGA-10_2x2mm_P0.5mm_BMP581, from Bosch's
-# BST-BMP581-DS004) has about 0.2 mm between its own corner pads, and the fan-out drawn by the
-# router script runs 0.25 mm tracks between them; allow 0.12 mm clearance from a track at that
-# part only (JLCPCB's copper minimum is 0.10 mm). Pad to pad keeps JLCPCB's 0.15 mm above.
-# Everywhere else the netclass 0.2 mm.
-(rule "LSN: BMP581 fine pitch"
-  (condition "(A.intersectsCourtyard('U4') || B.intersectsCourtyard('U4')) && !(A.Type == 'Pad' && B.Type == 'Pad')")
-  (constraint clearance (min 0.12mm)))
+# Both ground pours stop 0.5 mm from the board edge (Board Setup's value; the JLCPCB edge rule above is 0.20 mm
+# for tracks and vias): JLCPCB adds tooling rails with routed tabs for assembly, and the pour keeps clear of the
+# break-off points (pre-fab audit of 2026-12-14, L4). The earlier 0.12 mm exception at the BMP581 is gone: the
+# routing of 2026-12-14 leaves every BMP581 pad outward and needs no exception.
+(rule "LSN: pours 0.5 mm from the board edge"
+  (condition "A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.5mm)))

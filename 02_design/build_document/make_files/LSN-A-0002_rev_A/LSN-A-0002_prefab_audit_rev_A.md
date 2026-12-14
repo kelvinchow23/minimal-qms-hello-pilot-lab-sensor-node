@@ -1,385 +1,128 @@
-# LSN rev C: independent pre-release review (ECR-006)
+# LSN-A-0002 sensor board, rev A: pre-fab audit
 
-> **Superseded in part, 2026-12-09.** This review read the first draft, with two sensors for each reading
-> behind a multiplexer. Before anything was ordered, kc took the second sensors off. The one-sensor board
-> keeps the first draft's placement and most of its routing, but it has not had a review of its own
-> (finding ECR6-23). Findings about the HDC3020, BME688 and TCA9548A no longer apply.
+| | |
+|---|---|
+| Board | LSN-A-0002 sensor board (assembled), bare PCB LSN-0003 rev A; 37.1 x 21.1 mm, 2 layers, 1.6 mm |
+| Date | 2026-12-14 |
+| Reviewer | Claude (AI agent, an independent session; it did not design the board) |
+| Files audited | `LSN-A-0002_sensor_board.kicad_pcb` as saved 2026-12-14 01:06 (SHA-256 `698d0c7b855d...`), the four `.kicad_sch` sheets, `.kicad_pro`, `.kicad_dru` (`0047d4dd87cf...`), `bom.csv`, `jlc_rotations.csv`, and `fab/LSN-A-0002_rev_A/` (JLC BOM, CPL `41ae278dff9e...`, Gerbers, drill files, zip). Branch `ecr/006-stacked-sensor-pcb` at `25fd4d2` plus the uncommitted working tree. Files changed after 01:06 were not audited. |
+| Method | Public `kicad-design` skill (branch `kicad-design/ai-routing-lessons`), "What makes a board good" and section 5, with the JLCPCB add-on. KiCad 10.0.3: `kicad-cli sch erc --severity-all`; `kicad-cli pcb drc --schematic-parity --severity-all`, then again with `--refill-zones` on a scratch copy; `pcb_route_audit.py --critical "I2C_*,SGP40_VDD" --drc --power-min 0.25`; pcbnew Python scripts that measure pads, tracks under parts, via-to-pad and copper-to-edge distances, zone fills and decoupling paths; netlist export, walked pin by pin; Gerbers and drill files regenerated and compared by coordinates with the committed set; 3D renders and copper plots made for this audit. The design notes, `routing/`, `02_design/reviews/` and the earlier HAT review were not read before the findings below were written. |
 
-Reviewer: a fresh agent session (Claude Code) that did not do the design, 2026-12-09. I reviewed
-commit 805b89a (`ecr/006-stacked-sensor-pcb`). Method: kicad-design skill, section 5. I worked from the
-files and the makers' data. I read `design_notes.md` and `findings.csv` only after my own list was
-finished; the comparison is at the end.
-
-Sources:
-- **TI datasheets:** read in TI's HTML viewer: HDC3020 SNAS778D, TCA9548A SCPS207H.
-- **Sensirion, ST and Bosch:** these publish only PDFs, and I downloaded none. The pins of those parts
-  were checked against:
-  - KiCad 10's own symbols and footprints;
-  - the makers' driver code on GitHub (ST lps22hh-pid, Bosch BME68x_SensorAPI, Sensirion arduino
-    drivers);
-  - the open reference designs of Adafruit (SGP40, SHT40, LPS22, BME680) and SparkFun (BME688,
-    Qwiic SHIM);
-  - Bosch's and ST's community knowledge-base pages.
-- **JLCPCB:** part pages read on 2026-12-09.
-
-Where only a PDF holds the answer, this report says so.
-
-Nothing in the repo was changed. Nothing was committed, uploaded or installed. Scratch work is in the
-session scratchpad.
+Datasheets used (cited by page below):
+- [BMP581] Bosch Sensortec BST-BMP581-DS004-13 (2023).
+- [SHT4x] Sensirion SHT4x datasheet, version 7.3, June 2026.
+- [SGP40] Sensirion SGP40 datasheet, version 1.2, February 2022.
+- [M24C02] STMicroelectronics M24C01/02-W, DS9398 rev 8, July 2023.
+- [F1] TECHFUSE nSMD025-24V: LCSC listing C70069 (hold 250 mA, trip 500 mA, R 0.35 ohm, R1max 2.5 ohm, -40 to 85 °C). The maker's PDF could not be downloaded; distributor data only.
+- [Pi] Raspberry Pi documentation, "Raspberry Pi hardware", sections "40-pin GPIO header" and "Pin functions": pin 1 = 3V3, 2 and 4 = 5 V, 3 = GPIO2/SDA, 5 = GPIO3/SCL, 6 = GND; GPIO2 and GPIO3 have fixed 1.8 kohm pull-ups to 3.3 V.
+- J2's pinout was checked against SparkFun's Qwiic convention and KiCad's JST SH footprint; JST's own catalogue PDF could not be read as text.
 
 ## Scorecard
 
-### Tiers (KiCad skill, "What makes a board good")
-
 | Tier | Result | Numbers |
 |---|---|---|
-| 1. Correct | **Pass** | ERC 0 errors, 0 warnings (4 check types ignored in the project: single global label, four-way junction, SPICE, footprint filter). DRC with parity: 0 errors, 0 unconnected, 0 parity issues. Every IC pin walked against its datasheet or reference design: no wrong pin, rail, strap or polarity found. Not confirmed in the maker's PDF: the SGP40 land pattern (M5). |
-| 2. Within physical limits | **Pass** | About 20 mA normal draw; at most about 120 mA if the HDC3020 heater is used (TI §8.3: up to 100 mA). 0.25 mm and 0.5 mm tracks are ample. No part dissipates more than 0.25 W. Every IC has its decoupling. The audit flags 4 capacitors at 3.5 to 4.8 mm from a pin (C2 is bulk; C11 serves U7 at 3.9 mm). |
-| 3. Makeable | **Not yet** | DRC clean. All 16 LCSC numbers match their MPNs and are in stock, but the JST connector is on pre-order. Economic PCBA is not possible (H1/M1). HASL is used where the add-on asks for ENIG (H2). The CPL has no rotation corrections and the JLCPCB placement preview has not been checked (H1). |
-| 4. Testable | **Pass** | Test points on +3V3, GND, upstream SDA and SCL; power LED; J1 and J2 labelled; the PN and revision are on the silkscreen. Reference designators are on the fab layer only (L2). |
-| 5. Drawn with care | **Fail** | Routing audit: 3 acute corners, 5 tracks that double back, 2 jogs, 10 redundant vertices, 6 long bottom-layer runs (three +3V3 runs of 16 to 23 mm). The agent wrote its own router (ECR6-7, open). Tracks join the unconnected J1 and J2 mounting pads (L4). |
-| 6. Works | **Not yet** | No board built. |
-
-Other checks:
-- Zones are not stale: refilled, both GND pours have the same area as committed.
-- The released Gerbers match the board: copper, mask, paste and outline geometry are identical on
-  re-export, and the zip matches the folder. Only the silkscreen file differs (261 lines, not traced).
-- The 35 DRC "footprint does not match library" warnings have pads identical to the library. The design
-  notes give the reason: the silkscreen outlines were moved to the fab layer.
-- The DFM checker kicad-happy is not installed, so it was not run.
-
-### Board requirements (from the design notes' table)
+| 1. Correct | **Pass** | ERC: 0 errors, 0 warnings, no exclusions (four checks ignored by KiCad's defaults: single global label, four-way junction, SPICE model, footprint filters). Schematic parity: 0 issues. Netlist: every pin of U2, U4, U5 and U7 matches its datasheet (see "Checked and correct"). Footprint pinouts of U2, U4, U5, U7 match the datasheets; one land-pattern size deviation on U4 (L2). |
+| 2. Within physical limits | **Pass** | No part dissipates more than 0.25 W: SGP40 about 10 mW (3.0 mA max at 3.3 V, [SGP40] p5 Table 2); SHT40 heater 200 mW only when commanded, 1 s pulses, at most 10 % duty ([SHT4x] p14 sec. 4.9); LED and R1 about 2 mW each; F1 under 0.1 mW. Worst-case board current about 90 mA (SHT40 heater 75 mA peak plus about 10 mA of sensors and LED); 0.25 mm 1 oz external track carries about 0.87 A at 10 °C rise (IPC-2221). Decoupling: 6 capacitors, median 1.9 mm, worst 3.0 mm from their pins (audit limit 4 mm). Drop across F1 at 90 mA, R1max 2.5 ohm: 0.23 V, inside the 0.3 V margin the sensors allow on their I2C pins. |
+| 3. Makeable | **Open** (H1) | DRC: 0 errors, 0 unconnected items, 14 warnings, all `lib_footprint_mismatch` (local overrides: zone-connection settings on J1 and J2, reference text moved to F.Fab; pads identical to the library on every library footprint). Zones: refilled with `--refill-zones`, identical to the saved fill (F.Cu 244.3 mm2, B.Cu 301.1 mm2, one island each). Gerbers and drill files match the board (only differences: drill marks and plot options). CPL positions and rotations match the board. Via-to-pad: smallest 0.225 mm (rule 0.20). Thermal reliefs on all six J1 pads. JLCPCB placement preview not done for this placement, and U4's orientation is unresolved: H1. Stock not checked (day-of-order check, add-on Parts 3). |
+| 4. Testable | **Pass, with a gap** (L3) | Test points on +3V3, GND, SDA and SCL, labelled; power LED D1. No reference designators on the silkscreen. |
+| 5. Drawn with care | **Pass** | Routing audit: 0 flags (no off-angle tracks, acute corners, tracks that double back or vias that change no layer); tidy-up only: 1 short jog, 2 redundant vertices. 175 segments, 27 vias (all 0.6/0.3 mm), bottom layer 39 % of track. |
+| 6. Works | Not yet | Bring-up after the build. |
 
 | Requirement | Result | Evidence |
 |---|---|---|
-| Two makes per quantity, one sensor per mux channel, ID memory, spare port | Pass | Netlist: ch0 LPS22HH 0x5C, ch1 SHT40 0x44, ch2 J2, ch3 HDC3020 0x44, ch4 BME688 0x76, ch5 SGP40 0x59, ch6 M24C02 0x50, ch7 pull-ups only. Mux at 0x70. No address clashes within a channel. |
-| 3.3 V from the Qwiic cable through a 250 mA polyfuse | Pass, but the notes are wrong (L10) | F1 is nSMD025-24V (C70069): 250 mA hold, 500 mA trip, 24 V, R1max 2.5 Ω, so at most about 60 mV drop at 25 mA. The SHIM's 3.3 V comes from its own AP2112K regulator fed from the Pi's 5 V, not from the Pi's 3V3 rail. |
-| J1 and J2 Qwiic pinout | Pass | J1 and J2 are pin 1 GND, 2 3.3 V, 3 SDA, 4 SCL. This matches sparkfun.com/qwiic and the SHIM's own schematic (Qwiic_Pi_SHIM.sch: J1 pin 1 GND to pin 4 SCL). |
-| 66 x 29 mm, holes at 59 x 22 mm | Pass | Edge.Cuts 66.0 x 29.0. MP2 and MP3 land on the tray inserts at (29.5, 11) and (-29.5, -11) in the assembly STEP. MP1 and MP4 sit on solid rest posts. |
-| JLCPCB Economic PCBA, top side | **Fail** | U4 LPS22HHTR and U6 BME688 are "PCBA Type: Standard Only" on their JLCPCB part pages (H1). |
-| Rung 2 (makers' application circuits) | Pass | See "Checked and correct". |
-| No soldering by the builder (REQ-008) | Pass | All parts are SMD and placed by JLCPCB. The builder plugs in one cable and fits two screws. |
+| REQ-001 four quantities | Pass by design | SHT40 (T, RH), BMP581 (pressure), SGP40 (VOC) wired to I2C1 at 0x44, 0x46, 0x59; EEPROM at 0x50; no address clash. |
+| REQ-003 response; pressure within ±5 hPa | Pass by design | BMP581 absolute accuracy ±0.75 hPa over 300 to 1100 hPa, -40 to 85 °C, including solder drift ([BMP581] p9 Table 1). SHT40 and SGP40 on the tongue, off the Pi, open to air. |
+| REQ-006 15 to 35 °C, 20 to 80 %RH | Pass by analysis | Operating ranges: BMP581 -40 to 85 °C ([BMP581] p2), SHT40 -40 to 125 °C ([SHT4x] p1), SGP40 -20 to 55 °C ([SGP40] p7 Table 5), M24C02 -40 to 85 °C ([M24C02] p1), F1 -40 to 85 °C. |
+| REQ-007 unit within 100 x 50 x 50 mm | Not checked here | Needs the board STEP in the Fusion assembly. Note: U4 and U5 have no 3D model, so they are missing from the board STEP (0.8 mm tall, unlikely to matter). |
+| REQ-008 only through-hole hand soldering | Pass by design | J1 is the only part not in the JLCPCB files; all 15 SMD parts are in the JLC BOM and CPL. |
+| REQ-015 | Not applicable to the board | |
 
 ## Findings
 
 ### Critical
 
-None found.
+None.
 
 ### High
 
-**H1. The JLCPCB placement file (CPL) has no rotation corrections, and the placement preview has not been
-checked.**
-- **Part:** `fab/LSN-A-0002_rev_A/LSN-A-0002_jlc_cpl_rev_A.csv`; all polarized and IC parts.
-- **Evidence:**
-  - Every rotation in the CPL is the raw KiCad footprint angle (U1 to U7 at 0, J2 at 270, D1 at 180).
-  - The private add-on says to export with kicad-jlcpcb-tools or Fabrication-Toolkit, which apply a
-    rotation table, and to put corrections in the plugin's rotation field.
-  - The skill (Ordering 1) says to check rotation and pin 1 of every IC and polarized part in the
-    fabricator's preview.
-  - JLCPCB's library orientation often differs from KiCad's, commonly for TSSOP, SOIC, JST SH and LED
-    0805. I could not see JLCPCB's preview (that needs an upload), so this is unverified, not a known
-    error.
-- **Fix:**
-  - Before paying, open JLCPCB's placement preview and check, part by part: U1 TSSOP-24, U7 SOIC-8,
-    U2 to U6 (pin-1 corner against the footprint dot), D1 (cathode is pad 1, the GND end), and J1 and J2
-    (the opening faces the board edge).
-  - Put each correction in the exported CPL only, never in the footprints (skill, Releasing 4).
-  - Record the checked rotations in the A02 README.
+**H1. U2, U4 and U5 orientation for JLCPCB assembly is not confirmed for this placement; U4's is contradictory. A part placed 180° round kills the whole board.**
+- Reference: U4 (BMP581), U2 (SHT40), U5 (SGP40); also D1 (polarity) and J2.
+- Evidence: `jlc_rotations.csv` records a preview check (2026-12-10) for U7 and U4 only, and for U4 it records that JLCPCB's model shows its pin-1 dot at the board's pin-1 corner (top right) and also a "1" and a corner triangle at the top left. Since that check, C7, F1, R19 and U7 have moved (CPL in the working tree against `HEAD`), so the preview has to be done again anyway. The U4 land pattern has two pads on the top and bottom rows and three on each side, so a 90° error cannot fit; 0° and 180° both fit, so the preview pads alone do not prove it. The conflicting marks on JLCPCB's model (a top-left "1" matches Bosch's bottom-view drawing, [BMP581] p46 Fig. 23) suggest the model was drawn from the bottom view.
+- What a 180° error does, from the netlist: U4 rotated puts VSS (pin 9) on the I2C_SDA pad and VDD (pin 10) on a GND pad: SDA is held low and every sensor on the bus is lost. U5 rotated puts VDD on GND and VSS on +3V3 (supply reversed through the part); U2 rotated puts VDD on I2C_SDA and VSS on I2C_SCL.
+- Datasheet: [BMP581] p46 Fig. 23 (top view: pin 1 VDDIO top row, right; pin 2 SCK top row, left; pin-1 corner top right) and Table 28; [SHT4x] p17 Fig. 18 (pin 1 SDA top left); [SGP40] p15 sec. 5.1 and p16 Fig. 14 (pin 1 top left, die-pad chamfer at pin 1).
+- Fix: before paying, check each part in JLCPCB's placement preview against this table (board top view, footprint as placed), and record the result with the date in `jlc_rotations.csv`:
 
-**H2. Surface finish is HASL, but the board has 0.5 mm-pitch land-grid and no-lead parts.**
-- **Part:** `bom.csv` line A1 says "HASL lead-free". The parts concerned are U4 (HLGA-10, 0.5 mm), U3
-  (WSON-8, 0.5 mm), U6 (LGA-8), U2 (DFN-4) and U5 (DFN-6).
-- **Evidence:**
-  - The private add-on says: "HASL lead-free (ENIG where there are fine-pitch parts or castellated
-    edges)".
-  - HASL pads are domed and uneven. LGA joints under the body cannot be inspected or reworked by hand.
-  - JLCPCB rates U4 "Assembly Difficulty: High".
-- **Fix:** order ENIG and change the A1 description in `bom.csv` and in the A01 BOM.
+  | Ref | CPL rotation | Pin 1 must be at | How to recognise it |
+  |---|---|---|---|
+  | U4 | 0 | (84.75, 105.21): top row, right-hand pad | pin-1 corner top right (silkscreen dot); 2 pads top and bottom, 3 each side |
+  | U2 | 0 | (83.80, 113.10): top left | SHT40 laser dot top left |
+  | U5 | 0 | (91.45, 109.20): top left | die-pad chamfer top left; laser dot top left |
+  | U7 | 270 (0 + JLC correction -90) | (108.53, 109.70): top left | SOIC dot top left |
+  | D1 | 0 | cathode, pad 1, left (102.06, 111.20) | cathode mark left |
+  | J2 | 0 | pin 1 (GND) left (112.50, 115.73) | contacts toward board centre, opening toward bottom edge |
+
+  For U4, because JLCPCB's own model is ambiguous, set "Confirm Parts Placement" at the order and state in the confirmation that U4's pin 1 (VDDIO) is at the top-right corner as in Bosch's top view. This costs the order a few hours (add-on, "Getting boards fast"); a wrong U4 costs the build.
 
 ### Medium
 
-**M1. Economic PCBA is not available, and the connector is on pre-order.**
-- **Parts:** U4 C2827824 and U6 C3664478; J1 and J2 C160404.
-- **Evidence:**
-  - JLCPCB part pages (2026-12-09): U4 and U6 are "PCBA Type: Standard Only".
-  - C160404 is listed as "Pre-order", minimum 43. Stock is 36,518, but no available-order quantity is
-    shown.
-  - The design notes, `bom.csv` A1 and the add-on default all assume Economic PCBA.
-- **Fix:**
-  - Re-quote as Standard PCBA. It needs tooling rails and fiducials: let JLCPCB add them (add-on,
-    Assembly service).
-  - Update the A1 note and the design notes.
-  - Check C160404's lead time on the order day, or pick an in-stock SM04B-SRSS-TB listing.
-  - Minor: the design notes call C7562 "Preferred Extended (no fee)", but its JLCPCB page shows
-    Extended.
-
-**M2. The insert iron clears the tray's sensor-board bosses by 0.1 mm, using the instruction's own tool
-size.**
-- **Part:** LSN-0004 Tray, the two M2 bosses at (±29.5, ±11). Step 3 of the assembly instructions.
-- **Evidence:**
-  - Measured on `LSN-0004_tray_rev_A.stl`: boss axis to the end wall's inner face is 4.6 mm. The wall
-    rim is 8 mm above the boss top.
-  - The instruction says the tool is "at most 9 mm wide over the 20 mm above the tip", which is a
-    4.5 mm radius. That leaves 0.1 mm against the 2 mm heat margin (design-for-x, Tool access 3).
-  - If the iron has a Ø6 tip that reaches about 19 mm, the heater tube stays above the rim and the tip
-    clears by about 1.4 mm. That is still under 2 mm.
-  - The body's Pi bosses are 5.1 mm from the end walls (0.6 mm clear). This matches what B001 built
-    without damage (B001-C2).
-  - Step 3's check, unlike step 2's, does not look at the walls.
-  - The board holes cannot move (59 mm pitch in a 68.2 mm bay).
-- **Fix:** add a care note and "end walls not melted or marked" to step 3 and its traveller line. Better,
-  confirm the iron's tip reach and diameter and record them with the tool, as the skill asks. The
-  alternative is to press the M2 inserts before the walls are in reach, which this one-piece tray does
-  not allow.
-
-**M3. Step 8 needs the stack turned over, and nothing holds the tray to the body while that happens.**
-- **Part:** assembly instructions step 8; LSN-0004 and LSN-0005.
-- **Evidence:**
-  - The H3 screws go "up through the tray", so their heads are on the underside. The step does not
-    say to turn the unit over, what it then rests on, or how the loose tray is held.
-  - The tray's top (z 0) and the body's underside (z 0) are both flat. Neither STL has a lip or
-    spigot, so the body has no location on the tray until the screws are in (design-for-assembly 1
-    and 4).
-  - The cable is plugged into J1 across the joint at this point, so it can be pinched or pulled.
-- **Fix:**
-  - Write the turn-over into step 8: "hold tray and body together, turn the unit onto the body's open
-    rim, fit the 3 screws".
-  - At the next housing change, consider a 1 mm locating lip on the tray rim.
-
-**M4. AN-001 (operating environment) and AN-002 (capability) in A03 rev C still describe the rev B
-parts.**
-- **Part:** `LSN-A-0001-A03_test_rev_C.pdf`, pages 2 and 3.
-- **Evidence:**
-  - AN-001's rating table lists the BME280 (ECM-0001), the SGP40 breakout (ECM-0002) and housing
-    LSN-0001/0002, all from rev B. It has no row for the SHT40, HDC3020, LPS22HH, BME688, TCA9548A,
-    M24C02, F1, the bare PCB, or LSN-0004/5/6.
-  - AN-002's address and power rows cover only the BME280 and SGP40, not the multiplexer channels.
-  - REQ-006 is verified by analysis, so rev C has no valid analysis for it.
-  - From the datasheets I read: all new parts are rated at least -40 to 85 °C. The SGP40 remains the
-    limiting part (-10 to 50 °C). A corrected AN-001 should pass.
-- **Fix:** regenerate AN-001 and AN-002 for the rev C parts, the stacked housing and the TP-002
-  channel/address plan.
-
-**M5. The SGP40 land pattern could not be confirmed against Sensirion's drawing.**
-- **Part:** U5, `LSN_sensor_board.pretty/Sensirion_DFN-6-1EP_2.44x2.44mm_P0.8mm_SGP40`.
-- **Evidence:**
-  - The footprint has 0.55 x 0.4 mm pads at 0.8 mm pitch, rows 2.30 mm apart, and a 1.25 x 1.7 mm
-    die pad with a 0.3 mm chamfer. That leaves 0.25 mm from the die pad to the signal pads.
-  - The design notes cite Sensirion's Fig. 14 (p16) for these numbers, but I could not read it (PDF).
-  - Adafruit's proven SGP40 footprint differs: rows 2.45 mm apart and a 1.05 x 1.5 mm die pad, which
-    leaves 0.43 mm.
-  - The pin assignment is confirmed by Adafruit's reference design: pin 4 to GND, die pad to GND,
-    VDDH direct, VDD through 4.7 Ω and a capacitor (adafruit/Adafruit-SGP40-PCB).
-- **Fix:** kc (or this reviewer, with permission) reads Fig. 14 of the SGP40 datasheet v1.2 and confirms
-  the four numbers before ordering. The PDF is 936 KB, from
-  https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf.
-
-**M6. The cable route is not modelled. It looks feasible, but it is tight where it leaves the SHIM.**
-- **Parts:** W1 (ghost) and B3. Steps 5, 7 and 8.
-- **Evidence (from the STEP and STLs):**
-  - The SHIM's connector faces the SD-card end wall (SparkFun's photos and board file; step 5 agrees).
-  - The SHIM's end is at x = -25.4. A mated plug reaches about -29.5. The wall's inner face is at
-    -34.1, and the lid skirt starts at about -32.4 from z 24 up.
-  - So the cable turns within about 3 to 4.5 mm of the plug. It cannot drop past the Pi's end: there
-    is 1.6 mm between the Pi edge (-32.5) and the wall.
-  - It must run over the SD card and the mini-HDMI (top z 21), drop through the 7 mm gap at the Pi's
-    port edge (y -13.5 to -20.5), and enter the floor slot.
-  - The floor slot is 6.9 x 4.4 mm at x -23.45 to -16.55, y -19.45 to -15.05. It is centred over J1,
-    and a JST SH plug passes through it.
-  - My estimate of the path is about 60 to 65 mm, which leaves about 35 mm of slack to tuck under the
-    Pi.
-  - With a mini-HDMI cable plugged in, the Qwiic cable would sit in front of that port.
-  - The assembly-instructions skill (rules 5 and 6) asks for each cable route to be sketched and the
-    lid closed over it.
-- **Fix:** add a first-unit line to the traveller: "lid snaps home with W1 routed over the SD end; cable
-  not pressed by the lid skirt". Better, sketch W1 in the CAD.
+None.
 
 ### Low
 
-**L1. HDC3020 thermal-pad paste is 100 %.**
-- **Evidence:** U3 pad 9's paste opening is the full 1.2 x 1.9 mm. TI's example stencil (DEF0008A,
-  §11) is 1.13 x 1.71 mm, labelled 85 % coverage. On a pad that is left floating, extra paste can float
-  or tilt the 2.5 mm part.
-- **Fix:** set a paste ratio of about -15 % on pad 9.
+**L1. BMP581 INT is tied to GND, so the software must never enable the interrupt.**
+- Reference: U4 pin 7 (INT) on GND.
+- Evidence: netlist, `U4.7(INT) : GND`.
+- Datasheet: [BMP581] p46 Table 28 note a ("GND connection is allowed, as long as the IRQ pin is not activated") and sec. 6.2 (INT_CONFIG.int_en must stay disabled); INT_CONFIG register p52 to 53. An enabled interrupt in push-pull mode (int_od = 0) drives its output into ground.
+- Fix: no board change. Add a line to the lsn-node software requirements or driver configuration: do not set INT_CONFIG.int_en on the BMP581 (address 0x46); check any third-party driver used.
 
-**L2. Reference designators are on the fab layer only.** Layout 17 asks for them on the silkscreen. They
-help at bring-up and rework. Low because JLCPCB places from the CPL, which is the reason the design
-notes give.
+**L2. BMP581 land pads are 50 µm longer outward than Bosch's land pattern, although the footprint says it is drawn from it.**
+- Reference: `LSN_sensor_board.pretty/Bosch_LGA-10_2x2mm_P0.5mm_BMP581`, all ten pads.
+- Evidence: footprint pads 0.375 x 0.3 mm centred 0.7875 mm from the part centre (pad edges 0.600 to 0.975 mm). Bosch: device pads 0.275 x 0.25 mm on 1.525 mm row spacing (centres 0.7625 mm), land = device pad + 25 µm each side, so 0.325 x 0.3 mm centred 0.7625 mm (edges 0.600 to 0.925 mm).
+- Datasheet: [BMP581] p68 Fig. 30, p69 sec. 8.2 and Fig. 32; p71 sec. 8.4.2 ("avoid excess solder paste"). Pad gap is unchanged (0.2 mm, Bosch minimum 200 µm).
+- Fix: set the pads to 0.325 x 0.3 mm at ±0.7625 mm, or keep them and reduce the paste aperture to that size; or record why the longer pad was chosen. Low risk either way.
 
-**L3. No power net class.** Only `Default` (0.2 mm) exists, and `.kicad_dru` has no `track_width`
-rule for +3V3 or GND (Layout 3 and 10). The currents are small, so this is form, not risk.
+**L3. No reference designators on the silkscreen.**
+- Reference: all 21 footprints; references are on F.Fab / B.Fab only, 0.5 mm high.
+- Evidence: pcbnew dump; F.Silkscreen holds only `3V3`, `GND`, `SDA`, `SCL`; B.Silkscreen holds `LSN-0003 rev A`. Also no "Pi pin 1" or J2 ("Qwiic") label.
+- Pass mark: skill Layout step 17 and tier 4 (labelled connectors, every reference designator beside its part).
+- Fix: put references back on F.Silkscreen where they fit at 1.0 mm (the main board has room for C11, D1, F1, J2, R1, U7; the tongue is tight), or decide to rely on a printed assembly drawing from F.Fab for bring-up and write that down.
 
-**L4. Agent-router leftovers.**
-- Tracks join J1's two MP pads (y 113.1) and J2's two MP pads, which are on no-connect nets. They are
-  harmless floating copper.
-- The audit's style flags (Tier 5) are already tracked as ECR6-7.
+**L4. Design rules: board-edge clearance is 0.2 mm, the U4 relaxed rule is stale, and the power nets have no width rule.**
+- Evidence:
+  - Board Setup sets copper-to-edge 0.5 mm, but the `.kicad_dru` rule "JLC copper to board edge (routed)" (0.20 mm, no condition) overrides it. Result: both GND pours stop 0.20 mm from the edge, three vias are 0.30 mm and five bottom GND tracks 0.33 to 0.38 mm from it (18 items under 0.5 mm). JLCPCB adds tooling rails for Standard PCBA (`bom.csv` A1 notes); on this outline that means routed tabs, and the pour comes within 0.2 mm of the break-off points.
+  - Rule "LSN: BMP581 fine pitch" (0.12 mm clearance near U4) describes a fan-out between corner pads that no longer exists: with the rule removed, DRC finds no clearance violation at U4. Left in, it would hide a future 0.12 mm gap there.
+  - Net class `Power` covers `+3V3_IN` only; `+3V3`, `SGP40_VDD` and `GND` are in Default (0.25 mm), and no `track_width` rule enforces any power width (skill Layout 3, Pre-fab audit 3). At about 90 mA, 0.25 mm is ample, so this is a record-keeping gap, not an electrical one.
+- Fix: set the pour edge clearance to 0.5 mm (zone property, or a conditioned edge rule for zones) and move the three GND vias at x = 117.4 inward; delete the U4 rule; either add `+3V3` and `GND` to a power class with a `track_width` rule or note in the design that 0.25 mm is the power width by calculation.
 
-**L5. The SHT40 (ch1) and the HDC3020 (ch3) are both 0x44.** They cannot clash while the software opens
-one channel at a time, as TP-002 step 1 does. Tying HDC3020 ADDR (pin 2) to VDD instead makes it 0x45
-(TI Table 7-2), at no cost, and removes the clash if two channels are ever opened together.
+**L5. Order and hand-soldering must not wash the sensors.**
+- Reference: U2, U5 (open-cavity sensors); J1 soldered by hand next to them on the same board.
+- Datasheet: [SGP40] p16 sec. 5.4 ("Board wash and ultrasonic cleaning should be avoided"); [SHT4x] p15 sec. 5.1 (open-cavity package). JLCPCB uses no-clean flux and offers board cleaning as a paid option.
+- Fix: leave JLCPCB's board-cleaning option unticked; in the assembly instructions, solder J1 with no-clean flux and do not clean the board with solvent afterwards.
 
-**L6. No ESD protection at J2.** J2 is the spare port, reached from outside through the tray's end
-opening, and its lines go straight to TCA9548A channel 2. If the spare port will be hot-plugged in use,
-consider a 4-line TVS array at J2.
+### New against earlier records
 
-**L7. The ID memory is always writable.** M24C02 WC (pin 7) is tied to GND, by choice (design notes). If
-the serial number should survive a software fault, pull WC up to VDD with a pad to short it during
-programming.
+Read after the findings above were written: `design_notes.md`, `02_design/reviews/findings.csv` and `LSN-A-0002_hat_review_rev_A.md`.
 
-**L8. Tray printability.**
-- **J2 opening:** the end-wall opening is 7 x 7 mm. Its top edge is a 7 mm bridge, over design-for-x's
-  5 mm, so expect a little sag.
-- **M3 countersinks:** each countersink meets the 6.5 mm column's outer surface at z ≈ -11.5. That
-  leaves a feather edge on the inner side, and the first layers there have almost no area. The screw
-  head bears inside r = 3.0, so this is cosmetic.
-- **Board-to-column gap:** the board edge (y ±14.5) is 0.3 mm from the three M3 columns (|y| from
-  14.8). That is tight against JLCPCB's ±0.2 mm outline tolerance.
-
-**L9. REQ-001's VOC pair.** REQ-001 asks for a VOC air-quality index from two makes. The BME688 gives
-gas resistance; an index from it needs Bosch's BSEC library. TP-002 step 3 only asks for gas resistance.
-Confirm with kc that this meets REQ-001, or reword it.
-
-**L10. The design notes misstate the 3.3 V source.** They say the board's 3.3 V is "the controller's 3V3
-rail, through the Qwiic SHIM" and that F1 protects that rail. In fact the SHIM makes its own 3.3 V with
-an AP2112K (600 mA) from the Pi's 5 V, and header pin 1 is not connected (SparkFun Qwiic_Pi_SHIM.sch).
-F1 protects that regulator. This is harmless, and both rails are 3.3 V, but the notes should say so.
+| Finding | New? |
+|---|---|
+| H1 | Partly. U4's conflicting pin-1 marks and "Confirm Parts Placement" are ECR6-40. New: the placement changed after the 2026-12-10 preview (C7, F1, R19, U7), and U2, U5, D1 and J2 have no recorded check; the pin-1 table. |
+| L1 | Known as ECR6-45 (open; it proposed leaving INT unconnected, without the datasheet). New: Bosch's datasheet allows INT to GND with int_en disabled (p46), so the board can stay as it is and the action moves to the software. |
+| L2 | New as a finding. The HAT review noted the pad size against SparkFun's land pattern but not against Bosch's Fig. 32. |
+| L3 | Known as a design decision (`design_notes.md`, "Silkscreen": references on the fabrication layer because JLCPCB places from the CPL); never put to kc as a finding. |
+| L4 | New. The HAT review's "copper to edge 0.5 mm" no longer holds (pours at 0.2 mm). ECR6-52 keeps the U4 rule "for tracks"; no track now needs it. Power net class not raised before. |
+| L5 | New. |
 
 ## Checked and correct
 
-### Sensor board, by part
-
-- **TCA9548A U1:**
-  - Pins 1 to 24 match SCPS207H Table 4-1. A0 to A2 are tied to GND, giving 0x70 (Table 7-1).
-  - RESET has a 10 k pull-up to VCC (§7.4.1).
-  - All 8 channels have 4.7 k pull-ups to +3V3. Upstream pull-ups are the Pi's 1.8 k; the SHIM has
-    none (its schematic).
-  - Vpass at 3.3 V is 1.9 V typ, below the bus voltage (§8.2.1).
-  - Decoupling: 100 nF plus 1 µF.
-  - Every channel is off at power-up (§7.4.2).
-- **HDC3020 U3:**
-  - Pins match SNAS778D Table 5-1: 1 SDA, 2 ADDR to GND, 3 ALERT left open (push-pull, "must be left
-    floating"), 4 SCL, 5 VDD, 6 RESET to VDD (it has an internal 49 k pull-up), 7 ADDR1 to GND, 8 GND.
-    The thermal pad is floating, which TI calls best practice (§8.4.1). Address 0x44.
-  - 100 nF X7R (§8.3).
-  - Land pattern matches DEF0008A: 0.6 x 0.25 mm pads at 0.5 mm pitch, rows 2.3 mm apart, 1.2 x 1.9 mm
-    thermal pad, counter-clockwise from pin 1 top-left.
-  - No pour and no vias within the 6 x 6 mm keep-out (§8.4.1: no copper below).
-- **SHT40 U2:**
-  - Pins 1 SDA, 2 SCL, 3 VDD, 4 VSS, using KiCad's SHT4x footprint, which has no centre pad. These
-    match Adafruit's footprint.
-  - 0x44 for -AD1B (Sensirion driver).
-  - 100 nF; 5 x 5 mm keep-out.
-- **LPS22HH U4:**
-  - Pins match KiCad's library and Adafruit's. Pin 3 (reserved) to GND, as ST's staff on ST Community
-    require.
-  - CS high selects I2C. SA0 to GND gives 0x5C (ST lps22hh_reg.h: 8-bit 0xB9).
-  - INT_DRDY is open.
-  - 100 nF each on VDD and VDD_IO.
-- **BME688 U6:**
-  - Pins 1 GND, 2 CSB to VDDIO (I2C), 3 SDI, 4 SCK, 5 SDO to GND (0x76, Bosch BME68x API), 6 VDDIO,
-    7 GND, 8 VDD.
-  - Footprint is KiCad's Bosch LGA-8 clockwise, which is the BME680 default. Bosch's FAQ says the
-    BME688 fits any BME680 board.
-  - 100 nF each on VDD and VDDIO.
-- **SGP40 U5:**
-  - Pins 1 VDD (through 4.7 Ω with 1 µF), 2 VSS, 3 SDA, 4 GND, 5 VDDH (1 µF), 6 SCL, die pad GND. This
-    matches Adafruit's reference.
-  - 0x59 (Sensirion driver).
-  - R19 C23164 is 4.7 Ω (JLCPCB, LCSC).
-- **M24C02-W U7:**
-  - E0 to E2 to GND gives 0x50. WC low enables writes. VCC 2.5 to 5.5 V covers 3.3 V.
-  - 100 nF.
-- **Power:**
-  - F1 rating is adequate (see the requirement table).
-  - D1 cathode is pad 1, to GND, with its anode through 1 k to +3V3: about 1.4 mA, polarity correct.
-
-### Board as a whole
-
-- All 16 LCSC numbers match their MPN, manufacturer, package and value, and all are in stock on
-  2026-12-09.
-- `bom.csv` quantities match the schematic: 8 x 100 nF, 3 x 1 µF, 16 x 4.7 k.
-- The JLC BOM and the CPL list every placed part and leave out MP and TP.
-- The KiCad-library footprints have pads identical to KiCad 10's library.
-- The released Gerbers match the board (geometry), and the zip matches the folder.
-- No stale zones.
-- Copper keep-outs under U2 and U3. A thermal slot separates the T/RH half from the heated VOC sensors.
-
-### Housing and build package
-
-Measured on the rev A STLs, placed by the rev C assembly STEP: tray z -14 to 0, body 0 to 28, lid 24 to 30;
-72 x 45 x 44 mm.
-
-- **Insert holes against `heat-set-inserts.csv`:**
-  - M2: 3.22 mm diameter, 5.0 mm deep in both the tray and the body bosses. The table asks for 3.2004 and
-    at least 3.30; the insert is 2.5 mm long.
-  - M3: 5.23 mm diameter, 9.5 mm deep in the body pillars. The table asks for 5.2324 and at least 5.715;
-    the insert is 3.8 mm long.
-  - Bosses: M2 about 5.6 to 6 mm, M3 pillars about 8.5 mm, both at least 1.5 times the insert diameter.
-  - Holes are straight and blind, at least 1 mm deeper than the insert.
-- **M3 x 20 flat head (HWB-0009):**
-  - The head sits in a 90° countersink in a 6.5 mm counterbore, head top 2.5 mm above the tray's
-    underside, so it is recessed.
-  - It passes a 3.4 mm clearance hole, grips the full 3.8 mm insert, and its tip at z 8.5 stops 1.0 mm
-    short of the hole bottom (9.5).
-  - Drive is a 2 mm hex key.
-- **M2 x 5 (HWB-0036):**
-  - Through the 1.6 mm sensor board, it grips the full 2.5 mm insert; the tip at -11.4 has 1.6 mm to the
-    hole bottom.
-  - Pi: the tip is at about 12.6 against a hole bottom at 11.
-  - The Phillips #0 shaft clears the walls and the SHIM, with 1.6 mm to the SHIM edge at the (-29, 13)
-    hole.
-- **J1 to the SHIM:** the floor slot is directly above J1 and passes the plug (M6 for the rest of the
-  route).
-- **J2:** a 7 x 7 mm opening in a 2 mm end wall, on J2's axis.
-- **Keyholes:** two keyhole slots in the tray floor. A head in a keyhole has about 1.5 to 2 mm below the
-  board.
-- **BOM against the instruction:** H1 6 = 4 + 2, H2 6 = 4 + 2, H3 3, H4 3, A1 to A4, B1 to B4 and W1 all
-  match, and the final check counts 9 screws.
-- **Assembly order:** steps 1, 2, 4, 5, 6, 7, 9 and 10 can be done in the order given with the tools
-  listed (see M2 and M3 for steps 3 and 8).
-- **Fusion skill rule:** screws driven from the underside are flat-head.
-
-## Against the designer's records (read after my list)
-
-Already in `findings.csv`:
-- ECR6-7 (agent router) covers Tier 5 and part of L4.
-- ECR6-2 (HDC3020 pick-and-place nozzle) and ECR6-6 (LPS22HH 0.12 mm rule): I agree with both, and
-  neither is in my list.
-- ECR6-5 covers the J2 plug fit and the keyhole fit. I measured the J2 opening at 7 x 7 mm against the
-  finding's 7 x 8; within my 0.5 mm grid.
-- ECR6-10 (cable length) is consistent with M6's estimate. ECR6-10 and ECR6-11 cover the Pi bosses' fit
-  and stiffness, not the tray bosses in M2.
-
-New, not in the records:
-- H1 (CPL rotations and preview);
-- H2 (HASL against ENIG);
-- M1 (Standard-only PCBA and the pre-order connector);
-- M2 (tray bosses against the insert iron);
-- M3 (turn-over and location at step 8);
-- M4 (stale AN-001 and AN-002);
-- M5 (SGP40 land pattern not confirmed independently: the design notes cite Fig. 14, but the numbers
-  differ from Adafruit's);
-- M6 (W1 route at the SHIM end and under the lid);
-- L1, L3, L5 to L10.
-
-The design notes' own claims that are wrong:
-- "Economic PCBA" (M1);
-- "EEPROM Preferred Extended" (M1);
-- "the controller's 3V3 rail" (L10).
-
-## What this review could not do
-
-- **Maker PDFs:** I read no Sensirion, ST or Bosch PDF. kc can approve downloads of:
-  - SGP40 datasheet, 936 KB, sensirion.com (M5);
-  - LPS22HH datasheet and AN5227, st.com, size not shown;
-  - BME688 datasheet BST-BME688-DS000, bosch-sensortec.com, size not shown;
-  - BME680 handling and soldering instructions;
-  - M24C02 DS9398.
-
-  Then the pin tables and land patterns can be confirmed at the source.
-- **JLCPCB preview:** it needs an upload, which was not allowed (H1).
-- **kicad-happy DFM:** not installed.
-- **The sensor board inside the assembly STEP:** it is the KiCad export. The SHT40, HDC3020 and SGP40
-  have no 3D bodies in it, so sensor-to-housing clearance at those parts was taken from the board's
-  heights, not from the STEP.
+- **Pi header J1.** Pads land on Pi pins 1 to 6 with the board's top-left corner at the Pi's: pin 1 (3V3) at (8.37, 4.77) mm from the Pi corner, even pins on the board-edge row, MP1 on the Pi's (3.5, 3.5) mounting hole. Pin 1 → +3V3_IN, 3 → I2C_SDA, 5 → I2C_SCL, 6 → GND; 2 and 4 (Pi 5 V) on isolated pads with copper keep-outs. Socket on the bottom (KiCad's socket footprint, flipped, so pin positions are as seen from above). Pi pins 7 and 8 sit under the board with about 2.7 mm of air below it. Drill 1.0 mm for 0.64 mm square tails; thermal reliefs on every pad.
+- **Power entry.** Pi 3V3 → F1 (250 mA hold, 24 V) → +3V3; no reverse-polarity part (the supply comes keyed from the Pi header and MP1); LED D1 at about 1.3 mA through 1 kohm, cathode (pad 1) to GND. +3V3_IN track 0.5 mm.
+- **U4 BMP581** ([BMP581] p46 to 48): VDD and VDDIO on +3V3 with 100 nF each (C5 1.7 mm, C6 2.3 mm from their pins); all three VSS to GND; CSB to VDDIO for I2C (p31, p48); SDO to GND gives 0x46 (p38); INT to GND allowed (L1). Footprint pin numbering and pin-1 corner match Fig. 23 top view. One mask opening 2.04 mm square (body + 20 µm a side, p69); inside it, every track leaves its pad straight outward and only by 0.02 to 0.05 mm before the opening's edge; no track between pads, no via in or under it (nearest via 0.39 mm from pad 3, outside the opening); smallest copper gap inside it is the pad-to-pad 0.20 mm.
+- **U2 SHT40** ([SHT4x] p16 to 17): pins 1 SDA, 2 SCL, 3 VDD, 4 VSS; land pattern 0.5 x 0.3 mm on 1.4 x 0.8 mm centres matches Fig. 17; no central pad and no copper under the body (no pour on the tongue, keep-out "No pour: U2"); C3 100 nF 1.8 mm from VDD.
+- **U5 SGP40** ([SGP40] p7 to 8, p16): VDD through R19 4.7 ohm with C7 1 µF (the datasheet's RC); VDDH on +3V3 with C8 1 µF; pin 4 and die pad to GND; land pattern (pads 0.55 x 0.4 on 2.3 mm, die pad 1.25 x 1.7 with 0.3 mm chamfer, paste 1.05 wide) matches Fig. 14. R19 is C23164 = 4.7 ohm (LCSC).
+- **U7 M24C02-W** ([M24C02] p4): E0 to E2 and WC to GND (address 0x50, writes enabled), VCC 2.5 to 5.5 V on 3.3 V, C11 100 nF 3.0 mm from VCC.
+- **I2C pull-ups.** None on the board; the Pi's 1.8 kohm pull-ups serve, inside SHT4x's minimum of 390 ohm above 2 V ([SHT4x] p9 Table 4). Addresses 0x44, 0x46, 0x50, 0x59 do not clash.
+- **J2 Qwiic.** Pin 1 GND, 2 +3V3, 3 SDA, 4 SCL (SparkFun Qwiic order); +3V3 is behind F1, so a short on a Qwiic cable trips F1, not the Pi.
+- **Thermal separation.** The tongue (x 81 to 96.5 mm) lies beyond the Pi's edge and joins the main board through an 8 mm neck with no pour on either layer; only 0.25 mm tracks cross it. A 1.6 mm slot from the bottom edge separates U2 (and U4) from U5: the direct path from the SGP40 to the SHT40 crosses the slot, so heat goes about 14 mm round its end. With about 10 mW from the SGP40, the conducted rise at the SHT40 is well under 0.1 °C. The hot parts on the board (none above 3 mW) sit on the main board.
+- **Manufacturability against the rule file and add-on.** DRC clean against the JLCPCB rules; vias 0.6/0.3 mm, tented on both sides (board setup); slot 1.6 mm wide (non-plated minimum 1.0 mm); inside corners 0.5 mm radius; silkscreen text 1.0 mm high, 0.15 mm stroke; Edge.Cuts closed. Track widths: 0.25 mm signals and power, 0.2 mm on one SCL run, 0.5 mm +3V3_IN.
+- **Assembly files.** JLC BOM: 11 lines, LCSC numbers match `bom.csv` and the schematic's LCSC fields; C2848306 is SHT40-AD1B-R3 and C2874215 is SGP40-D-R4 (JLCPCB and LCSC listings). CPL: 15 parts, every SMD part on the top side; J1, the test points and MP1 rightly left out. U7's -90° correction matches the usual correction for KiCad SOIC-8 at JLCPCB.
+- **Not checked:** stock on the day of the order (add-on Parts 3); the board STEP in the Fusion assembly (REQ-007, Layout 1); the schematic PDF's drawing quality; a third-party DFM checker (kicad-happy `analyze_pcb.py` is not installed).

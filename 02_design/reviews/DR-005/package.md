@@ -52,15 +52,19 @@ decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002
    **Recommend: approve DEV-004.** Reason: a printed housing is always replaced with its unit, never
    on its own, so nobody can fit the wrong one. Look at: steps 1 and 6 of the
    [assembly instructions](/03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf).
-2. **The sensor board as designed, without a second layout review.** Routed by the agent's own router
-   instead of Freerouting, re-routed after the independent review (ECR6-7, ECR6-51); a fine-pitch
-   clearance exception under the pressure sensor (ECR6-6, ECR6-52); the review's low findings left for
-   the board's next revision (ECR6-20). Height: the Samtec socket soldered flush on the bench, on the
-   12 mm standoff (ECR6-37, ECR6-44; Samtec's drawing gives about 11 mm seated).
-   **Recommend: accept for these 5 boards.** Reason: it passes JLCPCB's design rules and every check
-   run (DRC and ERC clean); a fault costs one batch, 143 USD, and shows up in the bring-up test
-   (TP-002 step 1) on the first unit.
-   Look at: steps 4 and 5 of the [assembly instructions](/03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf).
+2. **The sensor board as re-routed on 2026-12-14.** Power and ground drawn by hand and locked, the rest
+   routed by Freerouting, as the KiCad skill asks (ECR6-7 done); the BMP581's pads now match Bosch's land
+   pattern and its fine-pitch exception is gone (ECR6-6, ECR6-52); every via 0.20 mm from every pad
+   (ECR6-51). A fresh-agent pre-fab audit of this board found one high item, the part orientation check
+   at the order (ECR6-53, in decision 5), and lows: board washing (ECR6-54, in decision 5); the rest
+   left for the board's next revision (ECR6-20). Height: the Samtec socket soldered flush on the bench,
+   on the 12 mm standoff (ECR6-37, ECR6-44; Samtec's drawing gives about 11 mm seated).
+   **Recommend: accept for these 5 boards.** Reason: DRC and ERC clean, the routing audit raises no
+   flags, and the independent audit passed every tier but the orientation check, which is done at the
+   order; a fault costs one batch, about 143 USD, and shows up in the bring-up test (TP-002 step 1).
+   Look at: the [pre-fab audit](/02_design/sensor_board/fab/LSN-A-0002_rev_A/LSN-A-0002_prefab_audit_rev_A.md),
+   the board's [top render](/02_design/sensor_board/fab/LSN-A-0002_rev_A/LSN-A-0002_top_rev_A.png) and
+   steps 4 and 5 of the [assembly instructions](/03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf).
 3. **Heat and air at the sensors are not modelled for this layout; they are measured on the first
    units.** The board sits 12 mm over the Pi, and the VOC sensor's heater is on the same board
    (ECR6-24, ECR6-36, ECR6-50; RISK-001, RISK-013, RISK-016).
@@ -72,8 +76,10 @@ decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002
    swapped whole for about 41 CAD.
 5. **Checks that happen later, not now.** You approve that they are scheduled; nothing is done or
    decided today.
-   - At the order: JLCPCB's part placement checked within 72 hours, including the LED's polarity
-     (ECR6-22, ECR6-40); stock checked on the day (ECR6-14, RISK-004).
+   - At the order: every polarized part checked in JLCPCB's placement preview against the audit's
+     table, and JLCPCB's own placement confirmed within 72 hours (ECR6-22, ECR6-40, ECR6-53); board
+     cleaning left off, and a no-clean line added to step 4 (ECR6-54); stock checked on the day
+     (ECR6-14, RISK-004).
    - On the first unit: the socket joints metered before power-up (RISK-005); the bring-up tool run
      on the new board (ECR6-4, ECR6-43); the snap-on lid tried (ECR6-34).
    - Before rev C is released: the socket ECJ-0008 put into the CAD assembly as its own part (ECR6-41).
@@ -82,7 +88,7 @@ decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002
 
 **Paperwork, no decision:** these close with the approval because the design they described is gone
 or the work is done. Superseded by the board-on-the-Pi design: ECR6-5, ECR6-9, ECR6-11, ECR6-19, ECR6-23,
-ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39 and the improvements FI-001 and FI-007. Done: ECR6-29 (sensor slot), ECR6-42 (socket
+ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39 and the improvements FI-001 and FI-007. Done: ECR6-7 (routed with Freerouting, power drawn), ECR6-51 (vias 0.20 mm from every pad), ECR6-6 and ECR6-52 (exception removed), ECR6-29 (sensor slot), ECR6-42 (socket
 temperature rating read from Samtec: -55 to 105 °C).
 
 **After you approve:** about 19 items stay open, none waiting on you: the scheduled checks in

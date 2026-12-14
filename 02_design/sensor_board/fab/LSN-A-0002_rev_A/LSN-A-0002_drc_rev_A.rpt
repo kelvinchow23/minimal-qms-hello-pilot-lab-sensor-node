@@ -1,5 +1,5 @@
 ** Drc report for LSN-A-0002_sensor_board.kicad_pcb **
-** Created on 2026-12-10T17:42:22 **
+** Created on 2026-12-14T01:28:09 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 14 DRC violations **
@@ -17,7 +17,7 @@
     @(106.0000 mm, 115.2000 mm): Footprint TP3
 [lib_footprint_mismatch]: Footprint 'Fuse_1206_3216Metric' does not match copy in library 'Fuse'
     Local override; warning
-    @(116.6000 mm, 103.6000 mm): Footprint F1
+    @(109.6500 mm, 107.6000 mm): Footprint F1
 [lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
     Local override; warning
     @(103.0000 mm, 108.8000 mm): Footprint R1
@@ -29,13 +29,13 @@
     @(116.5000 mm, 109.0000 mm): Footprint C11
 [lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
     Local override; warning
-    @(92.6000 mm, 106.6000 mm): Footprint R19
+    @(92.6000 mm, 105.0000 mm): Footprint R19
 [lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'
     Local override; warning
     @(106.0000 mm, 118.8000 mm): Footprint TP4
 [lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
     Local override; warning
-    @(92.6000 mm, 113.5000 mm): Footprint C7
+    @(92.1000 mm, 107.3000 mm): Footprint C7
 [lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
     Local override; warning
     @(84.5000 mm, 103.0000 mm): Footprint C6
