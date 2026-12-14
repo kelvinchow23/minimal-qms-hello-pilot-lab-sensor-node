@@ -86,7 +86,8 @@ the opening's edge, 0.024 mm²). The audit's orientation table for the JLCPCB pr
 
 **Changed outputs:** Gerbers, drill files and the zip; the CPL (C5, C6, C7, C8, F1, R19, U7 moved or turned); the
 DRC and ERC reports, the routing audit and the top render. Parts and the BOM are unchanged. The JLCPCB cart item
-is replaced (2026-12-14: Y42, 142.98 USD for 5, kc's OK; Y22 removed), its preview checked against
+is replaced (2026-12-14: Y42, 142.98 USD for 5, kc's OK; Y22 removed; uploaded again the same day as Y43 under the
+name LSN-A-0002_LSN-0003_sensor-board_rev_A, same files and price, Y42 removed), its preview checked against
 `fab/LSN-A-0002_rev_A/LSN-A-0002_placement_check_rev_A.png` (U2, U5, U7, J2 right; U4 and D1 not readable in
 JLCPCB's models, left to JLCPCB's placement confirmation, which now waits for our approval; `jlc_rotations.csv`).
 Not changed yet: the Fusion board model (`LSN-A-0002 Sensor board`) still has C7, R19, F1 and U7 where the
