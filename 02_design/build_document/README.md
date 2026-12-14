@@ -123,7 +123,7 @@ step pictures). Whether to do that, or fit the nylon screw at the next build, is
 Checked: `build_document.py` ran (every BOM line used once by the steps); the A02 zip holds the plate, both STLs,
 both `.f3d` and the STEP; `check.py --repo`: see the worklog.
 
-## Rev C: change request ECR-006 (2026-12-10, agent, Fusion LSN-A-0001 v49; draft, not approved)
+## Rev C: change request ECR-006 (2026-12-10, agent, Fusion LSN-A-0001 v49; approved for build 2026-12-14, DR-005)
 
 Rev C is a new housing: the vented base LSN-0007 with the Pi on two screws into inserts and a sensor pod past the
 SD-card end, the snap-on lid LSN-0009, and the sensor board LSN-A-0002 (44 x 20 mm) standing upright on the Pi's GPIO pins 1 to 6 on

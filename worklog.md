@@ -74,6 +74,17 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   not merged.
 - **kc (quoted, proofread), 2026-12-14:** "Merge it" (playbook-private PR #32).
 - **Done (playbook):** playbook-private PR #32 merged (d9250e2): JLCPCB cart items named by part number.
+- **kc (quoted), 2026-12-14, about 02:25 EST:** "Approve", to "Do you approve ECR-006 for build with the DR-005
+  decisions as proposed?"
+- **Done (approval record):** `02_design/reviews/DR-005/minutes.md`; ECR-006 `approved`; DEV-004 approved; the 33
+  findings, 7 risks and FI-001 and FI-007 set as the five decisions propose (closed, accepted, or `later:` with what
+  closes them); build package title block Approved for build, rebuilt; plan.yaml next, README status. The tracker
+  now carries risks marked `later:` with the other carried items instead of listing them as decisions (tools/lifecycle.py,
+  one line; the same fix belongs in the template, with the earlier tracker card). kc's three review-copy comments of
+  2026-12-13 were already answered; the heat one is quoted in the minutes under decision 3.
+- **Not done:** Fusion milestones for rev C (LSN-A-0001 v55, LSN-0001 v10, LSN-0002 v9, LSN-A-0002 v12): Fusion has the
+  plate resort assembly open and 2.3 GB RAM free, and milestones wait for kc's word. Not merged: PR #45. Not ordered:
+  B002 (the JLCPCB cart and the Mouser lines), each on kc's word.
 - **Time:** agent about 0.7 h (purchasing 0.5, qms 0.2); human about 0.05 h. My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc

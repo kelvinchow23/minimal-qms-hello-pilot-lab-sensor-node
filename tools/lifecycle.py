@@ -647,7 +647,7 @@ def main():
         rid = carried(r["id"])
         todo.append(("Risk", a("01_requirements/risks.csv", r["id"]) + " " + E(r["hazard_or_failure"]) +
                      (E(" (" + r["status"].split(":", 1)[1].strip() + ")") if ":" in r["status"] else ""),
-                     f"waiting on {rid}" if rid else "needs a decision"))
+                     f"waiting on {rid}" if rid else (str(r["status"]) if str(r["status"]).lower().startswith("later") else "needs a decision")))
     for d in devs:                                 # a deviation blocks until a named person approves or rejects it
         if is_open(str(d.get("status") or "open")):
             rid = carried(str(d.get("id") or Path(d["_path"]).stem))
