@@ -60,6 +60,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   The item titles are the uploaded file names and cannot be edited in the cart; they still mix bare and assembly
   numbers. Nothing else in the cart changed; nothing ordered or paid.
 - **Time:** agent about 0.6 h (review 0.4, purchasing 0.2); human about 0.1 h (review). My reading of the split.
+- **kc (quoted, proofread):** "Figure out how to rename it; it's going to get confusing if not."
+- **Done (cart):** every item renamed `<assembly PN>_<board PN>_<short name>_rev_A`, with Customer # set again to the
+  assembly PN. The LSN board was uploaded again from the same files under the new name (Y43, 142.98 USD, every
+  setting as Y42, U4 selected by hand) and Y42 deleted. The five photoreactor items were renamed through JLCPCB's
+  Edit Order (BOM, part choices and placement kept; each gets a new Y number): Y36 to Y44 PHR-A-0005 deep-UV LED,
+  Y41 to Y45 PHR-A-0002 hub, Y40 to Y46 PHR-A-0004 blue LED (baking kept), Y37 to Y47 PHR-A-0003 green LED, Y32 to
+  Y48 PHR-A-0001 controller. Prices unchanged except the controller's assembly line, 142.08 to 142.09 USD (part
+  pricing). Product description on the photoreactor items: DIY, HS 902300, as before. Nothing ordered or paid. The
+  photoreactor repo does not record this; it is only here.
+- **Done (records):** Y42 to Y43 in the design notes, the BOM's A3 note and the make-files README; package rebuilt.
+- **Proposed (playbook):** the naming rule and the rename steps in the KiCad private add-on, playbook-private PR #32,
+  not merged.
+- **Time:** agent about 0.7 h (purchasing 0.5, qms 0.2); human about 0.05 h. My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "So I have 46 open items; how many are actually open?" Then: "How do I review these
