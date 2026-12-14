@@ -56,7 +56,7 @@ decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002
    routed by Freerouting, as the KiCad skill asks (ECR6-7 done); the BMP581's pads now match Bosch's land
    pattern and its fine-pitch exception is gone (ECR6-6, ECR6-52); every via 0.20 mm from every pad
    (ECR6-51). A fresh-agent pre-fab audit of this board found one high item, the part orientation check
-   at the order (ECR6-53, in decision 5), and lows: board washing (ECR6-54, in decision 5); the rest
+   at the order (ECR6-53, in decision 5), and lows: board washing (ECR6-54, done); the rest
    left for the board's next revision (ECR6-20). Height: the Samtec socket soldered flush on the bench,
    on the 12 mm standoff (ECR6-37, ECR6-44; Samtec's drawing gives about 11 mm seated).
    **Recommend: accept for these 5 boards.** Reason: DRC and ERC clean, the routing audit raises no
@@ -77,21 +77,23 @@ decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002
 5. **Checks that happen later, not now.** You approve that they are scheduled; nothing is done or
    decided today.
    - At the order: every polarized part checked in JLCPCB's placement preview against the audit's
-     table, and JLCPCB's own placement confirmed within 72 hours (ECR6-22, ECR6-40, ECR6-53); board
-     cleaning left off, and a no-clean line added to step 4 (ECR6-54); stock checked on the day
-     (ECR6-14, RISK-004).
+     table (`LSN-A-0002_placement_check_rev_A.png`; U2, U5, U7 and J2 already match in the preview of
+     2026-12-14), and JLCPCB's own placement approved by us before production, U4 and D1 above all
+     (auto-confirm is off; ECR6-22, ECR6-40, ECR6-53); stock checked on the day (ECR6-14, RISK-004).
    - On the first unit: the socket joints metered before power-up (RISK-005); the bring-up tool run
      on the new board (ECR6-4, ECR6-43); the snap-on lid tried (ECR6-34).
-   - Before rev C is released: the socket ECJ-0008 put into the CAD assembly as its own part (ECR6-41).
+   - Before rev C is released: the socket ECJ-0008 put into the CAD assembly as its own part (ECR6-41),
+     and the Fusion board model brought to the re-routed placement (C7, R19, F1 and U7 moved by up to
+     1.1 mm; the assembly STEP and pictures still show the earlier places; nothing the builder does changes).
    - After B002: the product software `lsn-node` taught to read the new board (ECR6-3).
    **Recommend: yes.**
 
 **Paperwork, no decision:** these close with the approval because the design they described is gone
 or the work is done. Superseded by the board-on-the-Pi design: ECR6-5, ECR6-9, ECR6-11, ECR6-19, ECR6-23,
-ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39 and the improvements FI-001 and FI-007. Done: ECR6-7 (routed with Freerouting, power drawn), ECR6-51 (vias 0.20 mm from every pad), ECR6-6 and ECR6-52 (exception removed), ECR6-29 (sensor slot), ECR6-42 (socket
+ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39 and the improvements FI-001 and FI-007. Done: ECR6-7 (routed with Freerouting, power drawn), ECR6-51 (vias 0.20 mm from every pad), ECR6-6 and ECR6-52 (exception removed), ECR6-29 (sensor slot), ECR6-54 (board cleaning off at JLCPCB; step 4 now says no-clean flux and no washing), ECR6-42 (socket
 temperature rating read from Samtec: -55 to 105 °C).
 
-**After you approve:** about 19 items stay open, none waiting on you: the scheduled checks in
+**After you approve:** about 20 items stay open, none waiting on you: the scheduled checks in
 decision 5, the five risks that the B002 tests verify (RISK-001, 004, 005, 013, 016), ECR-006 itself,
 and the items already set for the next build.
 

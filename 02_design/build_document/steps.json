@@ -189,7 +189,7 @@
    "n": 4,
    "title": "Solder the socket to the sensor board",
    "img": "images/step4.png",
-   "tools": "Soldering iron, fine tip; lead-free solder wire 0.5 to 0.8 mm; a spare 2 x 3 (or longer) 2.54 mm male header; a multimeter with a continuity beep",
+   "tools": "Soldering iron, fine tip; lead-free no-clean solder wire 0.5 to 0.8 mm; a spare 2 x 3 (or longer) 2.54 mm male header; a multimeter with a continuity beep",
    "callouts": [
     {
      "id": "B4",
@@ -226,6 +226,7 @@
     "Away from the Pi, on the bench. The spare header holds the socket upright; prop the board's sensor end at the same height (a coin stack or a scrap of the same header) so the board lies level.",
     "Keep the socket's body pressed flat against the board while the first pin cools; then solder the other 5. A socket soldered at a tilt will not go onto the Pi's pins.",
     "Each joint a small cone round the pin; no solder bridging two pads. The square pad is pin 1 (3.3 V). Pins 2 and 4 carry the Pi's 5 V; a bridge from them to pin 6 (GND) would short the Pi's supply.",
+    "Use the flux in the solder wire (no-clean) and leave it: do not wash the board or wipe it with alcohol or any solvent. The humidity and VOC sensors are open to the air and cleaning fluid gets into them (Sensirion SGP40 datasheet, section 5.4).",
     "Meter on beep, probes on the joints on top of the board: no beep between 2 and 6, none between 4 and 6, and no steady beep between 1 and 6 (a short click as the capacitors charge is normal)."
    ],
    "check": "6 shiny joints, no bridges; meter: no beep 2 to 6 or 4 to 6, no steady beep 1 to 6; the socket square to the board, its body flat against the underside",

@@ -43,6 +43,23 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   confirm automatically" ticked, so JLCPCB's placement waits for our approval instead of going ahead after 72 h.
   BOM line A3, A02 README and DR-005 cost line updated to the new quote.
 - **Time:** agent about 4 h (design); human about 0.3 h (design). My reading of the split.
+- **2026-12-14, kc before approving (quoted, proofread):** "Ok, so we're good here? I'll double check one more
+  time, but in the meantime, are we good to approve? Give me the approval docs so I can review one more time."
+- **Done (review copy and package):** DR-005 package and its review copy (Claude Docs) brought to the re-routed
+  board: decision 2 rewritten (Freerouting the skill's way, the pre-fab audit); ECR6-7, ECR6-51, ECR6-6 and ECR6-52
+  marked done; ECR6-53 added to decision 5 and ECR6-54 to the done list; board price 41.10 CAD. ECR6-54 done now
+  instead of as a redline: step 4 asks for no-clean solder wire and says not to wash or wipe the board; build
+  package rebuilt. DR-005 also says the Fusion board model is brought to the new placement before release.
+- **2026-12-14, kc on the JLCPCB cart (quoted, proofread):** "The naming convention on JLCPCB boards is
+  inconsistent. I would like it to name the LSN-A-#### number; this is true for all ones, even the PHR project.
+  Consistency is important. If you want, you can name the non-assembly number too for the bare boards, and the
+  assembly one have the -A- number. Do it for all items in the cart."
+- **Done (cart):** JLCPCB's "Customer #" field set to the assembly part number on every cart item: Y42 LSN-A-0002,
+  Y41 PHR-A-0002, Y40 PHR-A-0004, Y37 PHR-A-0003, Y36 PHR-A-0005, Y32 PHR-A-0001. Read back after a reload. JLCPCB
+  keeps one Customer # per item (board and assembly share it), so the bare-board numbers could not go in as well.
+  The item titles are the uploaded file names and cannot be edited in the cart; they still mix bare and assembly
+  numbers. Nothing else in the cart changed; nothing ordered or paid.
+- **Time:** agent about 0.6 h (review 0.4, purchasing 0.2); human about 0.1 h (review). My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "So I have 46 open items; how many are actually open?" Then: "How do I review these
