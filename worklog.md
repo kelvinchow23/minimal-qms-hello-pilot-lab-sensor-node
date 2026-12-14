@@ -72,6 +72,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Done (records):** Y42 to Y43 in the design notes, the BOM's A3 note and the make-files README; package rebuilt.
 - **Proposed (playbook):** the naming rule and the rename steps in the KiCad private add-on, playbook-private PR #32,
   not merged.
+- **kc (quoted, proofread), 2026-12-14:** "Merge it" (playbook-private PR #32).
 - **Time:** agent about 0.7 h (purchasing 0.5, qms 0.2); human about 0.05 h. My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
