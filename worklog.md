@@ -2,6 +2,26 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "So I have 46 open items; how many are actually open?" Then: "How do I review these
+  cleanly? That's what you should help me decide before I am able to approve G2. This is how you should be
+  thinking." And: "So to me this is only one open item, and it should list all the findings, all the proposed items,
+  and an option for me to comment there whether or not I want to make any updates. And all the documents I want to
+  review, I can comment to adjust before approving too. That's how it should be for organization."
+- **Done (DR-005):** the package is now a decision sheet: the approval question, how to review, five decisions with a
+  recommendation each, the paperwork that closes with the approval, then the reference sections. Every one of the 39
+  open items sits under a decision or the paperwork, by its full ID. Decision 2's reason corrected (a routing fault
+  shows up in the bring-up test, not the step 4 meter check); decision 3 quotes kc.
+- **Done (review copy):** https://claude.ai/artifact/EX7EPNam9qDzhS3cEcFGWH (Claude Docs, private to kc). Decision
+  tab with every item, its proposed action as a dropdown, commentable by row; one tab each for the assembly
+  instructions (with the step pictures from v55), TP-002, the BOM, the traveller and the user guide.
+- **Done (QMS, tools/lifecycle.py):** "Open items" shows one row per thing open on its own; what a pending review
+  settles (a change request too) is folded inside that review's row, and items carried to the next build are folded
+  apart. LSN now reads one open item: DR-005, with 40 inside it and 5 carried.
+- **Fixed in passing:** a blank line split the service table of the rev C user guide.
+- **Next:** kc's comments in the review copy, then the answer to DR-005.
+- **Time:** agent about 1 h (review 0.6 h, qms 0.4 h); human about 0.1 h (review). My reading of the split.
+
 ## 2026-12-13 (tracker summary cut down; QMS): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Link to lifecycle tracker? I still see a released mess." Then: "Yeah, when I look at
   this, which is like a summary, it's ridiculous; I didn't even look past this. It needs to be shortened a lot. Past

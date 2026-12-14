@@ -13,6 +13,10 @@ Involvement: agent-driven. After the first release a change is a change request;
 needs its ECR line and one approval (SOP-004-A06), given here, on pull request #45, before anything is
 ordered. This approval does for rev C what G2 did for rev A.
 
+Review copy (Claude Docs, commentable): https://claude.ai/artifact/EX7EPNam9qDzhS3cEcFGWH. It holds the
+decision, every open item with its proposed action, and one tab per document to review (assembly
+instructions, TP-002, BOM, traveller, user guide). This file is the record.
+
 ## What this approval does
 
 LSN-A-0001 rev C is **approved for build**, not released. The parts for 5 units (build B002) may be
@@ -25,8 +29,69 @@ The rev B units built in B001 (LSN-A-0001-261202A and -261202B) are not changed 
 
 **Approval question:** *Do you approve ECR-006 for build: LSN-A-0001 rev C, with LSN-0001 and
 LSN-0002 rev B (deviation DEV-004) and LSN-A-0002 rev A, as in pull request #45 and this package, with
-the findings decided as recommended below, so that the parts for 5 units (build B002) can be ordered?*
+decisions 1 to 5 below as recommended, so that the parts for 5 units (build B002) can be ordered?*
 (yes / no)
+
+## How to review this (about 15 minutes)
+
+1. Open the review copy. Read the five decisions: every one of the 39 open items in the tracker
+   (31 findings, 7 risks, one deviation) is a row under one of them or under the paperwork that
+   closes with the approval, with its proposed action. To change one, comment on its row or pick
+   another value in its Proposed column.
+2. Read the document tabs (assembly instructions with their pictures, TP-002, BOM, traveller, user
+   guide) and comment anywhere you want a change before approving. Each comment is answered in its
+   thread and the change made in the repository.
+3. When nothing is left to change, answer on pull request #45 or in chat: "Approve DR-005 as
+   recommended", or "Approve, except decision N: ...".
+
+## Your decisions
+
+1. **Housing: the new base and lid are rev B of LSN-0001 and LSN-0002, not new part numbers
+   (deviation DEV-004).** They do not fit rev A units, so SOP-002 asks for new numbers; you chose to
+   keep the numbers ("It really should just be a rev of the first sensor pod").
+   **Recommend: approve DEV-004.** Reason: a printed housing is always replaced with its unit, never
+   on its own, so nobody can fit the wrong one. Look at: steps 1 and 6 of the
+   [assembly instructions](/03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf).
+2. **The sensor board as designed, without a second layout review.** Routed by the agent's own router
+   instead of Freerouting, re-routed after the independent review (ECR6-7, ECR6-51); a fine-pitch
+   clearance exception under the pressure sensor (ECR6-6, ECR6-52); the review's low findings left for
+   the board's next revision (ECR6-20). Height: the Samtec socket soldered flush on the bench, on the
+   12 mm standoff (ECR6-37, ECR6-44; Samtec's drawing gives about 11 mm seated).
+   **Recommend: accept for these 5 boards.** Reason: it passes JLCPCB's design rules and every check
+   run (DRC and ERC clean); a fault costs one batch, 143 USD, and shows up in the bring-up test
+   (TP-002 step 1) on the first unit.
+   Look at: steps 4 and 5 of the [assembly instructions](/03_build_package/LSN-A-0001_assembly_instructions_rev_C.pdf).
+3. **Heat and air at the sensors are not modelled for this layout; they are measured on the first
+   units.** The board sits 12 mm over the Pi, and the VOC sensor's heater is on the same board
+   (ECR6-24, ECR6-36, ECR6-50; RISK-001, RISK-013, RISK-016).
+   **Recommend: accept; TP-002 steps 4 to 6 measure the offset and the airflow on every B002 unit,
+   and a vent over the sensors goes in at the next lid change if they read poorly.** Reason: the node
+   gives relative values (ECR-004), and you said "Any CFD study is probably going to be similar".
+4. **No redundancy: one I2C bus and one sensor per reading, as rev B** (RISK-015, RISK-017).
+   **Recommend: accept both.** Reason: the scope is "no change in requirements"; a failed board is
+   swapped whole for about 41 CAD.
+5. **Checks that happen later, not now.** You approve that they are scheduled; nothing is done or
+   decided today.
+   - At the order: JLCPCB's part placement checked within 72 hours, including the LED's polarity
+     (ECR6-22, ECR6-40); stock checked on the day (ECR6-14, RISK-004).
+   - On the first unit: the socket joints metered before power-up (RISK-005); the bring-up tool run
+     on the new board (ECR6-4, ECR6-43); the snap-on lid tried (ECR6-34).
+   - Before rev C is released: the socket ECJ-0008 put into the CAD assembly as its own part (ECR6-41).
+   - After B002: the product software `lsn-node` taught to read the new board (ECR6-3).
+   **Recommend: yes.**
+
+**Paperwork, no decision:** these close with the approval because the design they described is gone
+or the work is done. Superseded by the board-on-the-Pi design: ECR6-5, ECR6-9, ECR6-11, ECR6-19, ECR6-23,
+ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39 and the improvements FI-001 and FI-007. Done: ECR6-29 (sensor slot), ECR6-42 (socket
+temperature rating read from Samtec: -55 to 105 °C).
+
+**After you approve:** about 19 items stay open, none waiting on you: the scheduled checks in
+decision 5, the five risks that the B002 tests verify (RISK-001, 004, 005, 013, 016), ECR-006 itself,
+and the items already set for the next build.
+
+---
+
+# Reference
 
 ## Scope
 
@@ -157,54 +222,7 @@ the findings decided as recommended below, so that the parts for 5 units (build 
 After approval, the Fusion milestones (`<PN> rev X`, "ECR-006 approved for build") go on exactly the
 versions above; if a design has changed since, it is re-exported and brought back first.
 
-## Findings that matter (decisions pre-filled)
-
-All findings, with their full text: `02_design/reviews/findings.csv`. Approving "as recommended"
-records each decision below.
-
-1. **ECR6-7 and ECR6-51: the board was routed by the agent's own router, not Freerouting as the KiCad
-   skill asks, and re-routed after the independent review** to meet the new via-to-pad rule. DRC is
-   clean against JLCPCB's rules; the re-route itself has not had a second reader.
-   **Recommend: accept the routing for these 5 boards.** Reason: a re-route with Freerouting means a
-   download, another review and another upload for a board that already passes every check; a fault
-   would cost one 143 USD batch.
-2. **ECR6-37 and ECR6-44: the board's height rests on the socket.** Samtec's drawing for the
-   SSQ-103-01-T-D: body 8.51 mm, tail 2.64 mm, so a fully seated socket wants about 11 mm; the
-   standoffs come in 10 and 12 mm.
-   **Recommend: keep the 12 mm standoff, solder the socket flush to the board on the bench (step 4)**,
-   pins about 5 mm into the socket; close ECR6-37 with the Samtec data. Reason: it is already in the
-   steps, and a first-unit check finds a board that does not sit flat.
-3. **ECR6-36, ECR6-50 and ECR6-24: heat and air at the sensors are not modelled for this layout.** The
-   board is 12 mm over the Pi; the SHT40 and BMP581 sit under a bar of the lid, not a slot.
-   **Recommend: accept for this build; TP-002 steps 4 and 5 measure it, and a slot is lined up at the
-   next lid change.** Reason: kc, "Any CFD study is probably going to be similar"; the node gives
-   relative values (ECR-004).
-4. **RISK-015 and RISK-017: one bus, and no second sensor for any reading.**
-   **Recommend: accept both, as rev B ran.** Reason: the scope is "no change in requirements" and no
-   redundancy (kc, 2026-12-09); a failed board is replaced whole, for about 41 CAD.
-5. **ECR6-41 and ECR6-42: the socket in the CAD.** It is inside the board model without its own part
-   number, so the CAD BOM has no line B4; its rating is now read: -55 to 105 °C (Samtec, tin).
-   **Recommend: close ECR6-42; insert the ECJ-0008 design (already in the OTS library) into the
-   assembly before release, and order B4 from the build BOM meanwhile.** Reason: it changes nothing
-   that is ordered or built.
-
-**Also decided as recommended:**
-- **Accept for this build:** ECR6-4 and ECR6-43 (bringup.py runs on the first B002 unit), ECR6-6 and
-  ECR6-52 (the fine-pitch clearance exception, kept for the BMP581's tracks only), ECR6-20 (the first review's low
-  findings, at the board's next revision), ECR6-34 (the lid's snap, as rev B).
-- **At the order:** ECR6-40 and ECR6-22 (Confirm Parts Placement on; check D1's polarity, U4, U7 and
-  J2 in JLCPCB's placement within 72 hours; the cart item Y22 is current), ECR6-14 (check stock on the
-  order day).
-- **Close as superseded by the HAT design:** ECR6-5, ECR6-9, ECR6-11, ECR6-19, ECR6-23 (the HAT had its
-  own independent review), ECR6-25, ECR6-27, ECR6-30, ECR6-32, ECR6-33, ECR6-39, and the
-  future improvements FI-001 (lid key) and FI-007 (tray).
-- **Close as done in the HAT layout:** ECR6-29 (the slot now runs between the SGP40 at the neck and the
-  SHT40 and BMP581 at the tip).
-- **Kept open, not part of this build:** ECR6-3 (the product software `lsn-node` does not read the rev C
-  board; a change to the software item after B002).
-
 ## Open items
-- **Deviation DEV-004** (base and lid as rev B though not interchangeable) is approved with this package.
 - **Separate approvals, not in this one:** rulebook #86 (a custom part redesigned with its assembly
   takes a revision), rulebook #85 (PCBA and PCB as BOM categories) and playbook #40 (a new revision is
   built in the same Fusion design). ECR-006 already works this way.
