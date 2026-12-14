@@ -91,6 +91,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Not done:** Fusion milestones for rev C (LSN-A-0001 v55, LSN-0001 v10, LSN-0002 v9, LSN-A-0002 v12): Fusion has the
   plate resort assembly open and 2.3 GB RAM free, and milestones wait for kc's word. Not merged: PR #45. Not ordered:
   B002 (the JLCPCB cart and the Mouser lines), each on kc's word.
+- **Done (future improvement, at the lab sensor node session's request), 2026-12-14:** FI-009 added: unit A
+  (LSN-A-0001-261202A) logged nothing from 2026-12-08 16:02 to 2026-12-14 13:43 EST after one failed I2C write to the
+  BME280 ended `bringup.py`, which cron starts only at boot; a reboot by kc cleared it. Suggestion: per-sensor reads,
+  driver rebuild and bus recovery, a systemd service with Restart=always, a watchdog and a stale-data flag. Software,
+  out of scope: noted only, not taken up in ECR-006 (kc: "this is more software ... software is out of scope of the
+  project but still good to note somewhere"). No unit history file exists for B001, so none was added.
 - **Time:** agent about 0.7 h (purchasing 0.5, qms 0.2); human about 0.05 h. My reading of the split.
 
 ## 2026-12-13 (DR-005 as one item, with a commentable review copy): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
