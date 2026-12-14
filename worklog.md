@@ -2,6 +2,24 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-13 (orange housing in the instructions, ECR-006): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
+- **kc (quoted, proofread):** "Change the colour to orange for assembly instructions. Other than that this is good.
+  Regenerate and let me look at the lifecycle tracker again." Then, asked when Fusion could be used: "Go ahead now."
+  Not recorded as an approval of ECR-006: the DR-005 question is still open.
+- **Done (tracker):** the ECR-006 line in `ecrs.csv` still described the first draft (LPS22HH, one cable, Qwiic SHIM,
+  new housing parts); brought to the design in DR-005, with RISK-017. `plan.yaml` next points to DR-005 (e2e181a).
+- **Done (CAD):** LSN-A-0001 v55: base LSN-0001 and lid LSN-0002 shown in `PETG orange F75403`, an appearance
+  override in the assembly as in rev B; part designs (v10, v9) and geometry unchanged. Held first while the
+  step-stool designs were open in Fusion and free RAM was 1.5 GB, until kc's go-ahead.
+- **Done (package):** cover, part pictures and steps 1 to 3 and 5 to 7 rendered again from v55 (step 4, the board
+  alone, stays); callouts placed again by the same rule; assembly STEP exported again from v55 (carries the orange);
+  every record that cited v54 now cites v55 (BOM sources, A02 README, A04 title block and first-unit check, REQ-007
+  note, README, DR-005 scope); `02_design/build_document/README.md` section on the change; package rebuilt.
+- **Checks:** parts check 0 errors; every CSV, JSON and YAML record parses; each step's callout checked on its part
+  in the PDF. The CAD BOM check was not run: the BOM and the components did not change, only an appearance.
+- **Next:** kc's answer to the DR-005 approval question on PR #45.
+- **Time:** agent about 0.75 h (documentation); human about 0.05 h (review).
+
 ## 2026-12-12 (ECR-006 review package DR-005): design-agent (agent, Claude Code / Claude Opus 5.5), with kc
 - **kc (quoted, proofread):** "Did you generate the G2 design review yet? Is that the stage we are at? Did we already
   do G0/G1?" Then: "Yeah, we need a review package for approval and what changes were made."

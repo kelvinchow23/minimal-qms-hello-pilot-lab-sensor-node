@@ -165,6 +165,15 @@ save, and the Fusion folder named `LSN-A-0001 Lab sensor node`. That re-saved LS
 v9 and LSN-A-0002 Sensor board as v12, with no geometry change. LSN-A-0001 v54 takes those versions, and the make files
 and the assembly STEP were exported again from v10, v9 and v54.
 
+## Rev C: housing shown orange (2026-12-13, agent, Fusion LSN-A-0001 v55)
+
+kc, reviewing DR-005: "Change the colour to orange for assembly instructions." The rev C pictures showed the base and
+lid grey; rev B and the printed parts are orange. LSN-A-0001 v55 sets the appearance `PETG orange F75403` (247, 84,
+3) on the base and lid occurrences, an override in the assembly as in rev B; the part designs (v10, v9) and the
+geometry are not changed, and any filament colour is still allowed. The cover, part pictures and steps 1 to 3 and
+5 to 7 are rendered again from v55 (step 4, the board alone, has no housing and stays), with the callouts placed
+again by the same rule. The assembly STEP is exported again from v55; the STLs and `.f3d` files do not change.
+
 ## Record
 
 Record the build in `builds/B00n/` (SOP-006). Note any step that could not be followed as

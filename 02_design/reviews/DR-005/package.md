@@ -32,7 +32,7 @@ the findings decided as recommended below, so that the parts for 5 units (build 
 
 | Item | From rev | To rev | Source |
 |---|---|---|---|
-| LSN-A-0001 Lab Sensor Node | B | C | Fusion LSN-A-0001 v54 (rev B stays v34) |
+| LSN-A-0001 Lab Sensor Node | B | C | Fusion LSN-A-0001 v55 (rev B stays v34; v55 only shows the base and lid orange) |
 | LSN-0001 Base | A | B (not interchangeable, DEV-004) | Fusion LSN-0001 Base v10 (rev A stays v8 with its milestones) |
 | LSN-0002 Lid | A | B (not interchangeable, DEV-004) | Fusion LSN-0002 Lid v9 (rev A stays v7 with its milestones) |
 | LSN-A-0002 Sensor board (assembled; new) | - | A | KiCad `02_design/sensor_board/`; Fusion LSN-A-0002 Sensor board v12 (the board's STEP) |
