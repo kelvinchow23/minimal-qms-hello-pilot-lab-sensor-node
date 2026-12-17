@@ -1,0 +1,117 @@
+ok   energy
+ok   laminar
+ok   gravity
+ok   op temp
+ok   DO
+DO children ['angular_discretization', 'do_acceleration', 'partially_specular_wall_treatment_method', 'fast_second_order_discrete_ordinate', 'blending_factor', 'do_energy_coupling']
+ang {'n_theta_divisions': 2, 'n_phi_divisions': 2, 'n_theta_pixels': 1, 'n_phi_pixels': 1}
+ok   DO ang state
+ok   rad freq
+rad freq children ['method', 'time_step_interval', 'time_interval', 'iteration_interval', 'maximum_radiation_iterations', 'residual_convergence_criteria', 'number_of_histories']
+air children ['name', 'chemical_formula', 'density', 'viscosity', 'specific_heat', 'thermal_conductivity', 'molecular_weight', 'premix_laminar_speed', 'premix_critical_strain', 'premix_unburnt_temp', 'premix_unburnt_density', 'premix_heat_trans_coeff', 'premix_heat_of_comb', 'premix_unburnt_fuel_mf', 'premix_adiabatic_temp', 'therm_exp_coeff', 'characteristic_vibrational_temperature', 'reference_diameter', 'viscosity_reference_temperature', 'viscosity_temperature_index', 'rotational_degrees_of_freedom', 'rotational_collision_number', 'vibrational_collision_number', 'absorption_coefficient', 'melting_heat', 'tsolidus', 'tliqidus', 'liquidus_slope', 'partition_coeff', 'eutectic_mf', 'solid_diffusion', 'solut_exp_coeff', 'scattering_coefficient', 'scattering_phase_function', 'refractive_index', 'formation_entropy', 'formation_enthalpy', 'reference_temperature', 'lennard_jones_length', 'lennard_jones_energy', 'thermal_accom_coefficient', 'velocity_accom_coefficient', 'degrees_of_freedom', 'electric_conductivity', 'dual_electric_conductivity', 'lithium_diffusivity', 'magnetic_permeability', 'speed_of_sound', 'critical_temperature', 'critical_pressure', 'critical_volume', 'acentric_factor', 'latent_heat', 'saturation_pressure', 'vaporization_temperature', 'charge', 'uds_diffusivity']
+ok   air boussinesq
+ok   air expansion
+air density allowed ['value', 'ideal-gas', 'incompressible-ideal-gas', 'rgp-table', 'real-gas-soave-redlich-kwong', 'real-gas-peng-robinson', 'real-gas-aungier-redlich-kwong', 'real-gas-redlich-kwong', 'real-gas-nist', 'boussinesq', 'piecewise-linear', 'piecewise-polynomial', 'polynomial', 'compressible-liquid']
+ok   create petg
+ok   props petg
+ok   create fr4_pi
+ok   props fr4_pi
+ok   create fr4_sensor
+ok   props fr4_sensor
+ok   create silicon_pkg
+ok   props silicon_pkg
+ok   create sensor_pkg
+ok   props sensor_pkg
+solids ['petg', 'pi_pcb', 'pi_soc', 'sensor_pcb', 'sht40', 'hdc3020', 'bme688', 'lps22hh'] fluids ['air_sensor', 'air_pi']
+ok   material petg
+ok   material pi_pcb
+ok   material pi_soc
+ok   material sensor_pcb
+ok   material sht40
+ok   material hdc3020
+ok   material bme688
+ok   material lps22hh
+ok   source enable
+terms {'energy': []}
+ok   source state
+ok   source energy
+after {'energy': [{'option': 'value', 'value': 3826530.612244898}]}
+ok   source after
+walls ['air_pi_petg', 'air_pi_pi_pcb', 'air_pi_pi_soc', 'air_sensor_bme688', 'air_sensor_hdc3020', 'air_sensor_lps22hh', 'air_sensor_petg', 'air_sensor_sensor_pcb', 'air_sensor_sht40', 'bench_air_sensor', 'bench_petg', 'floor_top', 'petg_pi_pcb', 'petg_sensor_pcb', 'pi_pcb_pi_soc', 'sensor_pcb_bme688', 'sensor_pcb_hdc3020', 'sensor_pcb_lps22hh', 'sensor_pcb_sht40', 'skin_petg', 'sensor_pcb_sht40-shadow', 'sensor_pcb_lps22hh-shadow', 'sensor_pcb_hdc3020-shadow', 'sensor_pcb_bme688-shadow', 'pi_pcb_pi_soc-shadow', 'petg_sensor_pcb-shadow', 'petg_pi_pcb-shadow', 'floor_top-shadow', 'air_sensor_sht40-shadow', 'air_sensor_sensor_pcb-shadow', 'air_sensor_petg-shadow', 'air_sensor_lps22hh-shadow', 'air_sensor_hdc3020-shadow', 'air_sensor_bme688-shadow', 'air_pi_pi_soc-shadow', 'air_pi_pi_pcb-shadow', 'air_pi_petg-shadow']
+ok   eps air_pi_petg 0.90
+ok   eps air_pi_pi_pcb 0.90
+ok   eps air_pi_pi_soc 0.90
+ok   eps air_sensor_bme688 0.90
+ok   eps air_sensor_hdc3020 0.90
+ok   eps air_sensor_lps22hh 0.90
+ok   eps air_sensor_petg 0.90
+ok   eps air_sensor_sensor_pcb 0.90
+ok   eps air_sensor_sht40 0.90
+ok   bench bench_air_sensor
+ok   eps bench_air_sensor 0.90
+ok   bench bench_petg
+ok   eps bench_petg 0.90
+ok   eps floor_top 0.90
+ok   eps petg_pi_pcb 0.90
+ok   eps petg_sensor_pcb 0.90
+ok   eps pi_pcb_pi_soc 0.90
+ok   eps sensor_pcb_bme688 0.90
+ok   eps sensor_pcb_hdc3020 0.90
+ok   eps sensor_pcb_lps22hh 0.90
+ok   eps sensor_pcb_sht40 0.90
+ok   skin skin_petg
+ok   eps skin_petg 0.90
+ok   eps sensor_pcb_sht40-shadow 0.90
+ok   eps sensor_pcb_lps22hh-shadow 0.90
+ok   eps sensor_pcb_hdc3020-shadow 0.90
+ok   eps sensor_pcb_bme688-shadow 0.90
+ok   eps pi_pcb_pi_soc-shadow 0.90
+ok   eps petg_sensor_pcb-shadow 0.90
+ok   eps petg_pi_pcb-shadow 0.90
+ok   eps floor_top-shadow 0.90
+ok   eps air_sensor_sht40-shadow 0.90
+ok   eps air_sensor_sensor_pcb-shadow 0.90
+ok   eps air_sensor_petg-shadow 0.90
+ok   eps air_sensor_lps22hh-shadow 0.90
+ok   eps air_sensor_hdc3020-shadow 0.90
+ok   eps air_sensor_bme688-shadow 0.90
+ok   eps air_pi_pi_soc-shadow 0.90
+ok   eps air_pi_pi_pcb-shadow 0.90
+ok   eps air_pi_petg-shadow 0.90
+skin {'thermal_condition': 'Mixed', 'material': 'aluminum', 'heat_transfer_coeff': {'option': 'value', 'value': 5.0}, 'free_stream_temp': {'option': 'value', 'value': 300}, 'external_emissivity': {'option': 'value', 'value': 0.9}, 'ext_rad_temperature': {'option': 'value', 'value': 300}, 'wall_thickness': {'option': 'value', 'value': 0}, 'heat_generation_rate': {'option': 'value', 'value': 0}, 'enable_shell_conduction': False, 'caf': {'option': 'value', 'value': 1}}
+ok   skin state
+po children ['name', 'phase', 'momentum', 'turbulence', 'thermal', 'radiation', 'species', 'discrete_phase', 'multiphase', 'potential', 'structure', 'uds', 'icing', 'geometry'] ['backflow_total_temperature']
+ok   po T vent_air_pi
+po children ['name', 'phase', 'momentum', 'turbulence', 'thermal', 'radiation', 'species', 'discrete_phase', 'multiphase', 'potential', 'structure', 'uds', 'icing', 'geometry'] ['backflow_total_temperature']
+ok   po T vent_air_sensor
+ok   coupled
+methods ['axisymmetric', 'p_v_coupling', 'spatial_discretization', 'spatial_discretization_parameters', 'pseudo_time_method', 'transient_formulation', 'unsteady_global_time', 'accelerated_non_iterative_time_marching', 'convergence_acceleration_for_stretched_meshes', 'divergence_prevention', 'expert', 'frozen_flux', 'high_order_term_relaxation', 'multiphase_numerics', 'nb_gradient_boundary_option', 'nita', 'nita_expert_controls', 'overset', 'phase_based_vof_discretization', 'reduced_rank_extrapolation', 'reduced_rank_extrapolation_options', 'use_limiter_in_time', 'vof_numerics', 'warped_face_gradient_correction', 'high_speed_numerics', 'species_disc_together', 'poor_mesh_robustness', 'poor_mesh_numerics', 'turbo_numerics']
+ok   pseudo state
+ok   init T
+ok   iterate
+iter 50 sht40 3.556 hdc3020 3.616 bme688 2.938 lps22hh 3.820 pi_soc 30.428 air_sensor 3.862 air_pi 9.740 mem free check
+ok   iterate
+iter 100 sht40 5.032 hdc3020 5.148 bme688 4.356 lps22hh 5.379 pi_soc 31.776 air_sensor 5.163 air_pi 10.701 mem free check
+ok   iterate
+iter 150 sht40 5.355 hdc3020 5.487 bme688 4.686 lps22hh 5.723 pi_soc 32.033 air_sensor 5.451 air_pi 10.891 mem free check
+ok   iterate
+iter 200 sht40 5.424 hdc3020 5.559 bme688 4.757 lps22hh 5.795 pi_soc 32.087 air_sensor 5.512 air_pi 10.930 mem free check
+ok   iterate
+iter 250 sht40 5.435 hdc3020 5.571 bme688 4.768 lps22hh 5.807 pi_soc 32.096 air_sensor 5.522 air_pi 10.937 mem free check
+ok   iterate
+iter 300 sht40 5.436 hdc3020 5.572 bme688 4.768 lps22hh 5.808 pi_soc 32.096 air_sensor 5.522 air_pi 10.937 mem free check
+converged: change below 0.01 K over 50 iterations
+solve seconds 69
+data petg 15721 mean T 304.957
+data pi_pcb 960 mean T 322.197
+data pi_soc 98 mean T 332.096
+data sensor_pcb 928 mean T 305.327
+data sht40 1 mean T 305.436
+data hdc3020 2 mean T 305.572
+data bme688 3 mean T 304.768
+data lps22hh 2 mean T 305.808
+data air_sensor 16168 mean T 305.522
+data air_pi 21197 mean T 310.937
+residual ok
+ok   write case-data
+DONE

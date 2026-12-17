@@ -1,0 +1,77 @@
+{
+ "rev B (calibration, measured 4.5 to 6)": [
+  4.67,
+  5.29,
+  5.86
+ ],
+ "rev C as designed, Pi only": [
+  4.23,
+  5.41,
+  7.34
+ ],
+ "  Pi chamber air": [
+  5.15,
+  6.81,
+  8.72
+ ],
+ "  floor": [
+  11.35,
+  13.6,
+  16.84
+ ],
+ "rev C as designed, Pi and board heaters": [
+  4.57,
+  5.8,
+  7.79
+ ],
+ "rev C, foil under the floor": [
+  2.72,
+  3.58,
+  5.05
+ ],
+ "rev C, double floor 3 mm air gap": [
+  3.83,
+  4.91,
+  6.71
+ ],
+ "rev C, 3x sensor-chamber vents": [
+  3.09,
+  4.16,
+  5.99
+ ],
+ "rev C, double floor and 3x vents": [
+  2.79,
+  3.77,
+  5.46
+ ],
+ "rev C, Pi busy (x2 power)": [
+  8.47,
+  10.82,
+  14.68
+ ],
+ "rev C, Pi raised 5 mm": [
+  3.82,
+  4.91,
+  6.7
+ ],
+ "rev C, foil on both floor faces": [
+  2.33,
+  3.07,
+  4.33
+ ],
+ "rev C, vented gap under the floor": [
+  1.78,
+  2.38,
+  3.35
+ ],
+ "rev C, vented gap + foil both faces": [
+  0.84,
+  1.21,
+  1.86
+ ],
+ "rev C, vented gap + foil + Pi raised 5 mm + 3x vents": [
+  0.48,
+  0.73,
+  1.16
+ ]
+}

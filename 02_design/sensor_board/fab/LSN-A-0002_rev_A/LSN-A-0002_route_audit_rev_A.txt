@@ -1,0 +1,9 @@
+LSN-A-0002_sensor_board.kicad_pcb
+  175 segments, 0 arcs, 27 vias, 8 routed nets
+  placement: 21 footprints, airwires 183 mm, 14 crossings, 6 decoupling caps (median 1.9 mm, worst 3.0 mm)
+  bottom layer: 39 % of track length, 5 runs over 10 mm
+  critical +3V3: routed 83.1 mm / shortest 62.5 mm = 1.33, 1.3 bends per connection, 3 vias
+  critical /Pi header and power/+3V3_IN: routed 2.8 mm / shortest 2.8 mm = 1.00, 0.0 bends per connection, 0 vias
+  critical /VOC sensor and ID memory/SGP40_VDD: routed 4.6 mm / shortest 4.3 mm = 1.06, 2.0 bends per connection, 0 vias
+  tidy-up, not flagged: short jog 1, redundant vertex 2
+  no flags
